@@ -11,6 +11,15 @@
 // opening text (`hash`): after a new version of the game, a replay that
 // does not lead to the same machine is detected and dropped.
 //
+// Never written down: what is typed at a hidden prompt (sudo's password,
+// su, ssh, a passphrase, a new password…), since the host page's scripts
+// can read this storage. A secret the game gave (a story's password, a
+// value the chapter showed) is kept as its hash and found again among the
+// same candidates on replay; one the player made up is replayed as a
+// stand-in (`standIn`), the same for the same value, so a password set then
+// typed again still matches. A chapter that would check the made-up value
+// itself ends elsewhere: the fingerprint sees it, and the chapter starts over.
+//
 // Not covered: what follows a passage through the workstation (exit, a
 // reboot that closes the connection, a resumed session), nor a 5250 session:
 // the console stops recording (Console.journal is null) and the autosave
@@ -25,7 +34,7 @@ export const AUTOSAVE_MAX_INPUTS = 4000;
 export const AUTOSAVE_MAX_CHARS = 1_000_000;
 
 /** An input written compactly: a line as itself, the rest as a short array (a run of follows as one). */
-export type Packed = string | ['s', string] | ['q'] | ['c'] | ['z'] | ['f', number, number];
+export type Packed = string | ['p', string | number] | ['s', string] | ['q'] | ['c'] | ['z'] | ['f', number, number];
 
 export interface AutosaveRecord {
   v: number;
@@ -48,10 +57,19 @@ export interface AutosaveRecord {
 /** The localStorage key of the autosave: one per language, since names and passwords are typed in it. */
 export const autosaveKey = (saveKey: string, language: string) => `${saveKey}-autosave-${language}`;
 
+/** What replays a secret the player made up (the k-th of the chapter): long, mixed, unlike any real one. */
+export const standIn = (k: number) => `Qds-replay-${k + 1}-xK7!`;
+
 export function encode(inputs: Input[]): Packed[] {
   const out: Packed[] = [];
+  const chosen = new Map<string, number>();
   for (const i of inputs) {
-    if ('line' in i) out.push(i.line);
+    if ('hidden' in i) out.push(['p', i.hidden]);
+    else if ('line' in i && i.secret === 'world') out.push(['p', hash(i.line)]);
+    else if ('line' in i && i.secret === 'chosen') {
+      if (!chosen.has(i.line)) chosen.set(i.line, chosen.size);
+      out.push(['p', chosen.get(i.line)!]);
+    } else if ('line' in i) out.push(i.line);
     else if ('save' in i) out.push(['s', i.save]);
     else if ('quit' in i) out.push(['q']);
     else if ('interrupt' in i) out.push(['c']);
@@ -72,6 +90,8 @@ export function decode(packed: unknown): Input[] | null {
   for (const p of packed) {
     if (typeof p === 'string') out.push({ line: p });
     else if (!Array.isArray(p)) return null;
+    else if (p[0] === 'p' && typeof p[1] === 'string') out.push({ hidden: p[1] });
+    else if (p[0] === 'p' && Number.isInteger(p[1]) && p[1] >= 0) out.push({ line: standIn(p[1]), secret: 'chosen' });
     else if (p[0] === 's' && typeof p[1] === 'string') out.push({ save: p[1] });
     else if (p[0] === 'q') out.push({ quit: true });
     else if (p[0] === 'c') out.push({ interrupt: true });

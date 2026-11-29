@@ -182,4 +182,34 @@ describe('Autosave', () => {
     a.execute('cd nowhere');
     expect(fingerprint(a)).not.toBe(fingerprint(b));
   });
+
+  it('keeps no password typed at a hidden prompt, and still replays them', () => {
+    const store = fakeStorage();
+    const key = autosaveKey('quetes-de-sysadmin', 'en');
+    const h = STORIES.find((x) => x.id === 'on-call')!;
+    const bottleneck = h.chapters.find((x) => x.id === 'bottleneck')!;
+    const open = () => {
+      const c = new Console({ language: 'en', finished: [] });
+      c.connect(storyMachine('on-call')!.name, bottleneck);
+      return c;
+    };
+    const c = open();
+    // A wrong sudo password, the story's one, a new account's password (made up, typed three times).
+    const lines = ['sudo whoami', 'Hunter2-real', 'antenna-2027', 'sudo adduser kai', 'Fjord-77q', 'Fjord-77q', '', '', '', '', '', 'Y', 'su kai', 'Fjord-77q'];
+    for (const l of lines) c.execute(l);
+    expect(c.execute('whoami')).toBe('kai');
+    expect(writeAutosave(store, key, recordOf(c, { exam: false })!)).toBe(true);
+    const kept = store.data.get(key)!;
+    for (const secret of ['Hunter2-real', 'antenna-2027', 'Fjord-77q']) expect(kept).not.toContain(secret);
+    // Replayed: the same machine (sudo's failure counted, kai's password the same), the session on kai.
+    const fresh = open();
+    const result = resume(fresh, readAutosave(store, key)!);
+    expect(result.ok).toBe(true);
+    expect(fresh.execute('whoami')).toBe('kai');
+    fresh.execute('exit');
+    expect(fresh.execute('whoami')).toBe('you');
+    // The replay's journal, kept again, gives the same record.
+    writeAutosave(store, key, recordOf(fresh, { exam: false })!);
+    expect(JSON.parse(store.data.get(key)!).inputs).toEqual(JSON.parse(kept).inputs.concat(['whoami', 'exit', 'whoami']));
+  });
 });

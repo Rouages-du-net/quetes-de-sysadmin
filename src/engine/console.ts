@@ -19,7 +19,8 @@ import { live } from './activity';
 import { family } from './families';
 import { isWindows } from './windows';
 import { windowsLogin } from './windows-accounts';
-import { LANGUAGES, translator, type Language, type Translate } from '../texts';
+import { LANGUAGES, translator, worldPasswords, type Language, type Translate } from '../texts';
+import { hash } from './autosave';
 
 export interface OptionsConsole {
   language?: Language;
@@ -32,7 +33,16 @@ export interface OptionsConsole {
 }
 
 
-export type Input = { line: string } | { save: string } | { quit: true } | { follow: number } | { interrupt: true } | { suspend: true };
+/**
+ * A line typed at a hidden prompt (sudo's password, su, ssh, a passphrase…)
+ * is marked `secret`: 'world' when the game gave it (a story's password, a
+ * value shown earlier in the chapter), 'chosen' when the player made it up.
+ * The autosave never writes either down (see autosave.ts): a 'world' one is
+ * found again on replay (`hidden`, its hash), a 'chosen' one is replaced by
+ * a stand-in, the same for the same value.
+ */
+export type Secret = 'world' | 'chosen';
+export type Input = { line: string; secret?: Secret } | { hidden: string } | { save: string } | { quit: true } | { follow: number } | { interrupt: true } | { suspend: true };
 
 export class Console {
   // The screen shows the outputs' colours (an interface setting); see colours.ts.
@@ -54,6 +64,10 @@ export class Console {
   opening = '';
   // During a replay: the steps seen, to show the end of the terminal (see replay).
   private transcript: { prompt: string; line: string; masked: boolean; output: string }[] | null = null;
+  // What the chapter showed since it opened (the words of its outputs) and the
+  // secrets the player made up: how a hidden input is told apart (see Secret).
+  private seen = new Set<string>();
+  private chosen = new Set<string>();
   t: Translate;
   finished: string[];
   workstation: Shell;
@@ -298,13 +312,15 @@ export class Console {
 
   private openChapter(c: Chapter): string {
     this.inputs = [];
+    this.seen = new Set();
+    this.chosen = new Set();
     if (!this.inRestore) this.serial++;
     const sh = this.remote!.shell;
     // On Windows, the welcome text is read directly (the session may be in cmd, where cat doesn't exist).
     this.opening = isWindows(sh)
       ? [this.title(this.remote!.story, c), (sh.read(`${sh.home}/${sh.welcome}`) ?? '').replace(/\r\n/g, '\n'), sh.events()].filter(Boolean).join('\n\n')
       : [this.title(this.remote!.story, c), sh.execute(`cat ${sh.welcome}`) ?? ''].join('\n\n');
-    return this.opening;
+    return this.noted(this.opening);
   }
 
   disconnect(): string {
@@ -377,7 +393,7 @@ export class Console {
 
   private run(line: string, sh: Shell): string | null {
     // An input on the chapter's machine (or its internal machines) is replayed; one on the workstation is not.
-    if (this.remote) this.inputs?.push({ line });
+    if (this.remote) this.inputs?.push(sh.maskedInput() ? { line, secret: this.secretKind(line) } : { line });
     else this.inputs = null;
     const alreadyFinished = sh.finished;
     // A new command: a forgotten follow (chapter left during tail -f) is over.
@@ -447,7 +463,34 @@ export class Console {
     if (sh === this.workstation) chunks.push(this.watchWorkstation());
     if (sh.edition) this.finishedBeforeEdition = sh.finished;
     if (!this.remote) this.inputs = null;
-    return chunks.filter(Boolean).join('\n\n');
+    return this.noted(chunks.filter(Boolean).join('\n\n'));
+  }
+
+  /** Keeps the words of a text shown (or written in nano), quotes and punctuation around them removed. */
+  private noted(text: string): string {
+    if (this.seen.size < 100_000)
+      for (const word of text.replace(/\x1b\[[0-9;]*m/g, '').split(/\s+/)) {
+        if (!word) continue;
+        this.seen.add(word);
+        const bare = word.replace(/^["'`(\[{<\p{Pi}\p{Pf}]+|["'`)\]}>,.;:!?\p{Pi}\p{Pf}]+$/gu, '');
+        if (bare) this.seen.add(bare);
+      }
+    return text;
+  }
+
+  /** What a line typed at a hidden prompt is (see Secret). */
+  private secretKind(line: string): Secret {
+    if (this.chosen.has(line)) return 'chosen';
+    if (this.seen.has(line) || worldPasswords(this.t.language).has(line)) return 'world';
+    this.chosen.add(line);
+    return 'chosen';
+  }
+
+  /** A secret the game gave, found again by its hash (a replay, see autosave.ts); '' if none matches. */
+  private findSecret(h: string): string {
+    for (const x of worldPasswords(this.t.language)) if (hash(x) === h) return x;
+    for (const x of this.seen) if (hash(x) === h) return x;
+    return '';
   }
 
   // After a command on the workstation: the chapters watching it check their events.
@@ -459,7 +502,7 @@ export class Console {
         s.commandLine = this.workstation.commandLine;
         chunks.push(s.events(), this.noteEnd(s, false));
       }
-    return chunks.filter(Boolean).join('\n\n');
+    return this.noted(chunks.filter(Boolean).join('\n\n'));
   }
 
   // A chapter has just ended: progress, and keys if any.
@@ -518,6 +561,10 @@ export class Console {
           this.execute(s.line);
           continue;
         }
+        if ('hidden' in s) {
+          this.execute(this.findSecret(s.hidden));
+          continue;
+        }
         let output = '';
         if ('save' in s) this.save(s.save);
         else if ('follow' in s) output = this.follow(s.follow);
@@ -548,7 +595,7 @@ export class Console {
     else this.inputs = null;
     live(sh.principal, seconds);
     const before = sh.principal.finished;
-    return [sh.follow.read(), sh.principal.events(), this.noteEnd(sh.principal, before)].filter(Boolean).join('\n\n');
+    return this.noted([sh.follow.read(), sh.principal.events(), this.noteEnd(sh.principal, before)].filter(Boolean).join('\n\n'));
   }
 
   /** The follow redraws the whole screen (watch) rather than adding lines. */
@@ -592,6 +639,7 @@ export class Console {
   save(text: string): { message: string; written: boolean } {
     if (this.remote) this.inputs?.push({ save: text });
     else this.inputs = null;
+    this.noted(text);
     const message = this.shell.saveEdition(text);
     return { message, written: this.shell.edition?.text === text };
   }
@@ -607,6 +655,6 @@ export class Console {
     // A file written on an internal machine can end the chapter.
     if (principal) chunks.push(principal.events(), this.noteEnd(principal, before));
     if (sh === this.workstation) chunks.push(this.watchWorkstation());
-    return chunks.filter(Boolean).join('\n\n');
+    return this.noted(chunks.filter(Boolean).join('\n\n'));
   }
 }
