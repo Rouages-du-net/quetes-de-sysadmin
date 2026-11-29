@@ -87,6 +87,7 @@ explainer-ps-not-recognized = PowerShell (oder cmd.exe) hat kein Cmdlet, keine F
 explainer-not-found = Die Shell hat kein Programm mit diesem Namen gefunden. Prüf die Schreibweise und die Groß- und Kleinschreibung (ls, nicht LS). Vielleicht ist das Programm auf dieser Maschine nicht installiert oder in diesem Kapitel noch nicht freigeschaltet: hilfe listet die Befehle, die du hast, und man -k durchsucht das Handbuch nach Stichwort.
     .match =
         Befehl nicht gefunden
+        Kommando nicht gefunden
         Diesen Befehl hast du in diesem Kapitel noch nicht
 
 explainer-access-denied = Windows hat den Zugriff verweigert: Dein Konto hat keine Berechtigung auf diese Datei, dieses Verzeichnis, diesen Schlüssel oder diesen Dienst. Bei einer Freigabe gelten die Rechte der Freigabe und die NTFS-Rechte zugleich, und die strengeren gewinnen. Get-Acl (oder icacls) zeigt, wer was darf, und whoami /groups die Gruppen, die dein Konto mitbringt.

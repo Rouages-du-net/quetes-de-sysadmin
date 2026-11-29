@@ -389,13 +389,36 @@ French spacing included where the translator wrote it (`Utilisation : `,
 | shadow (`usermod`, `userdel`, `useradd`, `gpasswd`, `chage`, `passwd`) | confirmed, the space before the colon is in the catalogue; corrected `Permission refusée.` and `impossible de vérouiller … ; réessayer plus tard.` (sic) |
 | nano's `[ Erreur lors de l'écriture de x : … ]` | corrected (the wording; the space is the catalogue's) |
 | The game's own remarks printed by a command (`scp: le jeu…`, `mdadm: dans ce jeu…`) | the program's name now ends with `: ` like the tool's, the rest stays the game's French |
-| adduser | unchanged: Debian 13's adduser 3.152 ships no catalogue and answers in English, but the game keeps its French translation |
-| bash's `line N:` in a script's errors | unchanged: bash says `ligne N : ` in French, the game keeps the English words built by the engine |
+| adduser | corrected: English, see the next section |
+| bash's `line N:` in a script's errors | corrected: from bash's catalogue, see the next section |
 | man-db: `man` alone, an unknown page, `man -k` with no match | corrected: `x comment ?`, `Aucune entrée de manuel pour x`, `x : rien d'adéquat` |
 
 Spanish and German were checked the same way against those packages'
 `es` and `de` catalogues: their tool messages already followed the rule
 (`prog: `, glibc's errors with their capitals, git's `advertencia: `).
+
+## Languages of adduser, chfn and bash (Debian 13, every story)
+
+Sources: the file lists of
+[adduser 3.152](https://packages.debian.org/trixie/all/adduser/filelist)
+(translated manual pages only, no `adduser.mo`) and its scripts `adduser`
+and `AdduserCommon.pm`; shadow 1:4.17.4-2's `po/fr.po`, `po/es.po` and
+`po/de.po`; bash 5.2.37-2's `po/fr.po`, `po/es.po`, `po/de.po`, `error.c`,
+`builtins/common.c`, `parse.y` and `execute_cmd.c`; glibc 2.41-12+deb13u5's
+`localedata/locales/{en_US,fr_FR,es_ES,de_DE}` (`yesexpr`, `noexpr`).
+translationproject.org's latest bash catalogues are 5.3's: Spanish there
+says "error de sintaxis" where 5.2's, the one Debian 13 installs, says
+"error sintáctico".
+
+| Item | Result |
+| --- | --- |
+| adduser's own lines and questions (``info: Adding user `x' ...``, "Is the information correct? [Y/n]", "Try again? [y/N]", the `fatal:` errors) | corrected: English in every language (they were translated in French) |
+| The questions adduser shows from chfn ("Changing the user information for x", "Enter the new value…", the GECOS fields) | corrected: shadow's catalogue, so French says "NOM" and "Numéro de chambre", Spanish "Cambiando la información de usuario para x"… (they were English in Spanish, other words in French) |
+| adduser's answers: `langinfo(YESEXPR)` / `NOEXPR`, an empty answer takes the default, anything else asks again | corrected: the locale's yes (`o` in French, `s` in Spanish, `y` everywhere, `+1`) and no (`n`, `-0`); an unknown answer used to count as yes |
+| bash's script errors: `"%s:" _(" line ") "%d: "` (error_prolog, parser_error), a built-in's `"%s: " _("line %d: ")` (builtin_error_prolog), "%s: command not found", ``syntax error near unexpected token `%s'``, "syntax error: unexpected end of file", ``unexpected EOF while looking for matching `%c'`` | corrected: in French, Spanish and German from bash's catalogue ("x.sh: ligne 3: y : commande introuvable", "x.sh: ligne 3 : cd: …", "x.sh: línea 3: y: orden no encontrada", "x.sh: Zeile 3: y: Kommando nicht gefunden."); they were English |
+| The interactive line's `-bash: x: command not found` | corrected: `-bash: x : commande introuvable`, `-bash: x: orden no encontrada`, `-bash: x: Kommando nicht gefunden.` (the `-bash: ` start is not translated); IBM i's PASE stays in English |
+| ``only meaningful in a `for', `while', or `until' loop`` in French and German, the syntax error near `\|` in French | corrected: "ceci n'a un sens que dans une boucle…", "nur in einer for-, while- oder until-Schleife sinnvoll." (lower case), "…près du symbole inattendu « \| »" |
+| dash's messages | confirmed: dash has no NLS, English in every language; FreeBSD's and Solaris's sh are played in English too |
 
 ## Not checked against sources
 

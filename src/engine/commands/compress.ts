@@ -501,7 +501,7 @@ function zdiff({ args, game, last }: Context): string {
 const notInstalled = (game: Shell, pkg: string) => {
   if (installedSet(game)[pkg]) return null;
   game.status = 127;
-  return game.error(`-bash: ${pkg}: command not found`), '';
+  return game.error(game.notFoundHere(pkg)), '';
 };
 
 const zipDate = (ms: number) => {

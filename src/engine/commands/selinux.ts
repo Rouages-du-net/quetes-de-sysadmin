@@ -34,7 +34,7 @@ const root = (game: Shell) => game.who === 'root';
 /** A tool of policycoreutils-python-utils: there only once the package is installed. */
 const missing = (game: Shell, path: string, name: string): boolean => {
   if (game.exists(path)) return false;
-  game.error(`-bash: ${name}: command not found`, 127);
+  game.error(game.notFoundHere(name), 127);
   return true;
 };
 

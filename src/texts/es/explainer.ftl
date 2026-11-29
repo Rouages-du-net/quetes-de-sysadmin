@@ -74,8 +74,8 @@ explainer-no-space = El almacenamiento que contiene este archivo está lleno, o 
 
 explainer-syntax = La shell no ha podido leer la línea, así que no se ha ejecutado nada: un carácter que significa algo para ella está en un sitio donde no encaja (un |, un ;, un paréntesis, una palabra como then o done), o una comilla o un bloque se han quedado abiertos. Mira el elemento que nombra el mensaje y comprueba que cada comilla esté cerrada. man bash, sección SHELL GRAMMAR, da las reglas.
     .match =
-        error de sintaxis cerca del elemento inesperado
-        error de sintaxis: no se esperaba el final del fichero
+        error sintáctico cerca del elemento inesperado
+        error sintáctico: no se esperaba el final del fichero
 
 explainer-ps-not-recognized = PowerShell (o cmd.exe) no ha encontrado ningún cmdlet, función ni programa con ese nombre. Comprueba cómo está escrito: los cmdlets se llaman Verbo-Nombre, como Get-Service, y un script de la carpeta actual se ejecuta con .\ delante de su nombre. Get-Command lista los comandos que conoce esta máquina; algunos vienen de un módulo que solo tienen ciertas máquinas.
 

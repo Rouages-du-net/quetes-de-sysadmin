@@ -157,7 +157,7 @@ for (const language of languagesFor('community-centre'))
     it('chapter 3 — solution: ssh -f -N -L, curl, then kill', () => {
       const { c, jouer: play } = team(['keys', 'jump']);
       let all = play(['ssh wiki', 'curl localhost:8080', 'ss -tln', 'exit']);
-      expect(all).toContain('-bash: curl: command not found');
+      expect(all).toContain(`-bash: ${translator(language)('bash-not-found', { command: 'curl' })}`);
       expect(all).toContain('127.0.0.1:8080');
       all = play(['ssh -f -N -L 8080:localhost:8080 wiki', 'curl localhost:8080/admin']);
       contains(all, 'promo-casino : en attente');

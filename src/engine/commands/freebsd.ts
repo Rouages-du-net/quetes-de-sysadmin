@@ -14,7 +14,7 @@ import type { Listening } from './ss';
 const RELEASE = '14.2-RELEASE';
 const notOnLinux = (game: Shell, cmd: string) => {
   game.status = 127;
-  return game.error(`-bash: ${cmd}: command not found`);
+  return game.error(game.notFoundHere(cmd));
 };
 
 // ——— service ———

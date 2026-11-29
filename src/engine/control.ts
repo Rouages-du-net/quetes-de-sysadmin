@@ -23,7 +23,7 @@ import type { Shell } from './shell';
 import { parseScript, type HereDoc, type List, type Node, type Redirect } from './compound';
 import { arithmetic, ArithError } from './arith';
 import { glob, listRuns, split, type Word } from './tools';
-import { notFound, rewrite, syntaxError, traceAssignment, traceWord } from './dialect';
+import { builtinLead, notFound, rewrite, syntaxError, traceAssignment, traceWord } from './dialect';
 import { conditional } from './commands/shell-builtins';
 
 /** Loop iterations on one input, past which the game stops the loop. */
@@ -100,6 +100,8 @@ function heredocText(sh: Shell, h: HereDoc, run: Run): string {
 
 /** The shell's own messages: "-bash: …" on the line, the script's name and line in a script. */
 const pre = (sh: Shell) => sh.errorPrefix();
+/** A built-in's complaint (break, return, exit, source): bash words its start apart. */
+const builtinPre = (sh: Shell) => builtinLead(sh.script, sh.t);
 
 // The words that change the flow, answered here.
 const FLOW = new Set(['return', 'exit', 'source', '.']);
@@ -115,11 +117,11 @@ function* simple(sh: Shell, run: Run, text: string, heredoc: HereDoc | undefined
     const arg = split(sh.expandLine(text).line)[1]?.text;
     const levels = arg === undefined ? 1 : Number(arg);
     if (!Number.isInteger(levels) || levels < 1) {
-      show(run, `${pre(sh)}: ${word}: ${arg}: ${Number.isInteger(levels) ? 'loop count out of range' : 'numeric argument required'}`);
+      show(run, `${builtinPre(sh)}${word}: ${arg}: ${Number.isInteger(levels) ? 'loop count out of range' : 'numeric argument required'}`);
       return 1;
     }
     if (!run.loops) {
-      show(run, sh.t('shell-loop-only', { command: word }));
+      show(run, sh.t('shell-loop-only', { command: word }).replace(/^-bash: /, builtinPre(sh)));
       return 0;
     }
     run.jump = { kind: word, levels: Math.min(levels, run.loops) };
@@ -203,20 +205,20 @@ function scriptCommand(sh: Shell, run: Run, text: string, stdin: string | null, 
   const exists = (c: string) =>
     c === '' || c === 'sudo' || c === ':' || c.includes('/') || c === '[' || (sh.isCommand(c) && !(c === 'source' && s.dialect !== 'bash') && !(c === 'local' && s.dialect === 'solaris'));
   if (!exists(cmd)) {
-    show(run, notFound(s, cmd));
+    show(run, notFound(s, cmd, sh.t));
     sh.lastStatus = 127;
     return 127;
   }
   // [ a == b ]: == is bash's; dash's test knows only =.
   if (s.dialect !== 'bash' && (cmd === '[' || cmd === 'test') && args[2] === '==') {
-    show(run, `${sh.errorPrefix()}: ${cmd}: ${args[1]}: unexpected operator`);
+    show(run, `${sh.errorPrefix()}${cmd}: ${args[1]}: unexpected operator`);
     sh.lastStatus = 2;
     return 2;
   }
   const r = sh.pipeline(expanded.line, stdin, !!io.capture);
   const command = cmd === 'sudo' ? (args.slice(1).find((a) => !a.startsWith('-')) ?? cmd) : cmd;
   // getopts writes its own complaint ("script: illegal option -- d"); a usage line stays as it is.
-  const words = (e: string) => e.split('\n').map((l, k) => (command === 'getopts' || (k > 0 && !l.startsWith('-bash: ')) ? l : rewrite(s, command, l)));
+  const words = (e: string) => e.split('\n').map((l, k) => (command === 'getopts' || (k > 0 && !l.startsWith('-bash: ')) ? l : rewrite(s, command, l, sh.t)));
   show(run, r.errors.map((e) => words(e).join('\n')).join('\n'));
   if (io.capture) io.capture.push(r.output);
   else show(run, r.output);
@@ -244,8 +246,8 @@ function* flow(sh: Shell, run: Run, text: string, word: string, io: IO): Steps {
   const code = (arg: string | undefined, fallback: number): number | null => {
     if (arg === undefined) return fallback;
     if (/^-?\d+$/.test(arg)) return ((Number(arg) % 256) + 256) % 256;
-    if (s && s.dialect !== 'bash') show(run, `${pre(sh)}: ${word}: Illegal number: ${arg}`);
-    else show(run, `${pre(sh)}: ${word}: ${arg}: numeric argument required`);
+    if (s && s.dialect !== 'bash') show(run, `${builtinPre(sh)}${word}: Illegal number: ${arg}`);
+    else show(run, `${builtinPre(sh)}${word}: ${arg}: numeric argument required`);
     return null;
   };
   if (word === 'exit') return stop(sh, run, code(args[1], sh.lastStatus) ?? 2);
@@ -253,7 +255,7 @@ function* flow(sh: Shell, run: Run, text: string, word: string, io: IO): Steps {
     if (!sh.locals.length && !s?.sourcing.length) {
       // dash: return outside a function ends the script.
       if (s && s.dialect !== 'bash') return stop(sh, run, code(args[1], sh.lastStatus) ?? 2);
-      show(run, `${pre(sh)}: return: can only \`return' from a function or sourced script`);
+      show(run, `${builtinPre(sh)}return: can only \`return' from a function or sourced script`);
       return 1;
     }
     const c = code(args[1], sh.lastStatus);
@@ -263,7 +265,7 @@ function* flow(sh: Shell, run: Run, text: string, word: string, io: IO): Steps {
   }
   // source is bash's; sh has only "." .
   if (word === 'source' && s && s.dialect !== 'bash') {
-    show(run, notFound(s, 'source'));
+    show(run, notFound(s, 'source', sh.t));
     return 127;
   }
   return yield* source(sh, run, word, args.slice(1), io);
@@ -272,7 +274,7 @@ function* flow(sh: Shell, run: Run, text: string, word: string, io: IO): Steps {
 /** A shell function: its arguments become $1…, its locals come back when it returns. */
 function* call(sh: Shell, run: Run, name: string, args: string[], redirects: { op: string; target: string }[], io: IO): Steps {
   if (sh.locals.length >= 1000) {
-    show(run, `${pre(sh)}: ${name}: maximum function nesting level exceeded (1000)`);
+    show(run, `${pre(sh)}${name}: maximum function nesting level exceeded (1000)`);
     run.stopped = true;
     return 1;
   }
@@ -313,7 +315,7 @@ function* source(sh: Shell, run: Run, word: string, args: string[], io: IO): Ste
   const [file, ...rest] = args;
   if (file === undefined) {
     if (s && s.dialect !== 'bash') return 0;
-    show(run, `${pre(sh)}: ${word}: filename argument required\n${word}: usage: ${word} filename [arguments]`);
+    show(run, `${builtinPre(sh)}${word}: filename argument required\n${word}: usage: ${word} filename [arguments]`);
     return 2;
   }
   // Without a /: looked for in the PATH (and, by bash only, here).
@@ -327,10 +329,10 @@ function* source(sh: Shell, run: Run, word: string, args: string[], io: IO): Ste
   if (text === null) {
     const errors = sh.recoverErrors();
     if (s && s.dialect !== 'bash') {
-      show(run, `${pre(sh)}: ${word}: ${file}: not found`);
+      show(run, `${pre(sh)}${word}: ${file}: not found`);
       return stop(sh, run, 2);
     }
-    show(run, found ? errors.join('\n') : `${pre(sh)}: ${file}: No such file or directory`);
+    show(run, found ? errors.join('\n') : `${pre(sh)}${file}: No such file or directory`);
     return 1;
   }
   const parsed = parseScript(text, !s || s.dialect === 'bash');
@@ -349,11 +351,13 @@ function* source(sh: Shell, run: Run, word: string, args: string[], io: IO): Ste
     } else if (parsed.error && !run.stopped && !run.jump) {
       status = 2;
       if (s) {
-        show(run, syntaxError(s, parsed.error, text));
+        show(run, syntaxError(s, parsed.error, text, sh.t));
         if (s.dialect !== 'bash') stop(sh, run, 2);
       } else {
         const e = parsed.error;
-        show(run, e.token ? `-bash: ${file}: line ${e.line}: syntax error near unexpected token \`${e.token}'` : `-bash: ${file}: line ${e.line}: syntax error: unexpected end of file`);
+        // parser_error in an interactive shell: "-bash: FILE: line N: …".
+        const at = `-bash: ${sh.t('bash-line-lead', { name: file, line: String(e.line) })}`;
+        show(run, at + (e.token ? sh.t('syntax-token', { token: e.token }) : sh.t('syntax-eof')));
       }
     }
   } finally {
@@ -493,7 +497,7 @@ function* compound(sh: Shell, run: Run, n: Exclude<Node, { kind: 'simple' | 'pip
         return v !== 0 ? 0 : 1;
       } catch (e) {
         if (!(e instanceof ArithError)) throw e;
-        show(run, `${pre(sh)}: ((: ${e.message}`);
+        show(run, `${pre(sh)}((: ${e.message}`);
         return 1;
       }
     }
@@ -501,7 +505,7 @@ function* compound(sh: Shell, run: Run, n: Exclude<Node, { kind: 'simple' | 'pip
       if (sh.script && n.line !== undefined) sh.script.line = n.line;
       if (sh.script && sh.options.x) trace(sh, run, ['[[', ...sh.argsOf(sh.expandLine(n.expr).line).args, ']]']);
       const status = conditional(sh, n.expr);
-      const errors = sh.recoverErrors().map((e) => e.replace(/^-bash/, pre(sh)));
+      const errors = sh.recoverErrors().map((e) => e.replace(/^-bash: /, pre(sh)));
       show(run, errors.join('\n'));
       return status;
     }
@@ -550,7 +554,7 @@ function* compound(sh: Shell, run: Run, n: Exclude<Node, { kind: 'simple' | 'pip
           return expr.trim() ? arithmetic(sh.expandArith(expr), vars) : 1;
         } catch (e) {
           if (!(e instanceof ArithError)) throw e;
-          show(run, `${pre(sh)}: ((: ${e.message}`);
+          show(run, `${pre(sh)}((: ${e.message}`);
           return null;
         }
       };

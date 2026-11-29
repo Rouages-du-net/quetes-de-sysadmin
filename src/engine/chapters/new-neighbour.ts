@@ -45,7 +45,7 @@ export const newNeighbour: Chapter = {
     }),
   afterCommand: (j) => passTime(j),
   events: [
-    { id: 'debian', condition: (j) => seen(j, /-bash: (apt|apt-get|apt-cache|dpkg|ufw|a2ensite|a2enmod|apache2ctl): command not found/), message: (j) => j.t('new-neighbour-event-debian') },
+    { id: 'debian', condition: (j) => ['apt', 'apt-get', 'apt-cache', 'dpkg', 'ufw', 'a2ensite', 'a2enmod', 'apache2ctl'].some((c) => seen(j, `-bash: ${j.t('bash-not-found', { command: c })}`)), message: (j) => j.t('new-neighbour-event-debian') },
     { id: 'rocky', condition: (j) => seen(j, 'Rocky Linux'), message: (j) => j.t('new-neighbour-event-rocky') },
     { id: 'installed', condition: (j) => installed(j, 'httpd'), message: (j) => j.t('new-neighbour-event-installed') },
     { id: 'running', condition: (j) => httpdUp(j) && httpdEnabled(j), message: (j) => j.t('new-neighbour-event-running') },

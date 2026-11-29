@@ -59,7 +59,7 @@ export const lineEndings: Chapter = {
   createWorld: (t) => compassWorld(t, { home: { 'email_ifeoma.txt': f(t('line-endings-email-ifeoma')) } }),
   events: [
     { id: 'bad-interpreter', condition: (j) => said(j, '^M: bad interpreter'), message: (j) => j.t('line-endings-event-bad-interpreter') },
-    { id: 'carriage-return', condition: (j) => said(j, "$'\\r': command not found"), message: (j) => j.t('line-endings-event-carriage-return') },
+    { id: 'carriage-return', condition: (j) => said(j, j.t('bash-not-found', { command: "$'\\r'" })), message: (j) => j.t('line-endings-event-carriage-return') },
     {
       id: 'chmod',
       condition: (j) => j.last.commands.some((c) => c.includes('chmod') && c.some((a) => a.endsWith('nightly-copy.sh'))) && script(j).includes('\r'),
