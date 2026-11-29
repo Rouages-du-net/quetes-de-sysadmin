@@ -93,6 +93,12 @@ AddType application/manifest+json .webmanifest
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # No third-party resource: everything comes from the site. Inline styles allowed
   # (Astro inlines small stylesheets, the game its own in its Shadow DOM).
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # The game embeds through a script, never a frame (docs/EMBEDDING.md): no
+  # other site may frame these pages (frame-ancestors above, against
+  # clickjacking). Browsers keep to HTTPS for a year; browsers ignore the
+  # header over plain HTTP, which the redirect at the top answers anyway.
+  # No includeSubDomains: other subdomains of the domain aren't ours to bind.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>

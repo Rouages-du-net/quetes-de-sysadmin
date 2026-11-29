@@ -1640,6 +1640,21 @@ check((await page.evaluate(() => navigator.serviceWorker.getRegistrations())).le
   await other.close();
 }
 
+// Another site may embed the game with its script, never frame its pages:
+// the CSP's frame-ancestors 'self' (public/.htaccess, against clickjacking).
+{
+  const framer = await browser.newPage();
+  await withCsp(framer);
+  await framer.route('http://framing-site.example/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><body>
+  <iframe src="${BASE}/en/" title="framed"></iframe></body></html>` }));
+  await framer.goto('http://framing-site.example/');
+  await framer.waitForTimeout(1500);
+  const framed = framer.frames().find((f) => f.url().startsWith(`${BASE}/en/`));
+  const shown = framed ? await framed.evaluate(() => !!document.querySelector('quetes-de-sysadmin')).catch(() => false) : false;
+  check(!shown, 'framing: another site cannot frame the game\'s pages (frame-ancestors)');
+  await framer.close();
+}
+
 await browser.close();
 console.log(failures ? `${failures} échec(s)` : 'Tout est bon.');
 process.exit(failures ? 1 : 0);
