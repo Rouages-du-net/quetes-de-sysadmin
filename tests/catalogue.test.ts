@@ -10,6 +10,7 @@ import { STORIES } from '../src/engine/chapters';
 import { CATALOGUE } from '../src/engine/catalogue';
 import { loadStory, STORY_MODULES } from '../src/engine/story-registry';
 import { FAMILIES, familyCommands, type Family } from '../src/engine/families';
+import { allSheets } from '../src/engine/sheets';
 
 const FILE = 'src/engine/catalogue.json';
 const FAMILY_FILE = 'src/engine/families.json';
@@ -53,6 +54,9 @@ function storyTexts(id: string, chapters: string[]): string[] {
   return [...files].filter((f) => existsSync(join(TEXTS, f))).sort();
 }
 
+// Each chapter's estimated time (the teachers' sheets): on-call duty draws from it.
+const MINUTES = new Map(allSheets().map((s) => [s.chapter.id, s.duration]));
+
 const generated = () => ({
   stories: STORIES.map((s) => ({
     id: s.id,
@@ -67,6 +71,7 @@ const generated = () => ({
       commands: c.commands,
       ...(c.withhold ? { withhold: c.withhold } : {}),
       events: c.events.length,
+      minutes: MINUTES.get(c.id)!,
       ...(c.watchesWorkstation ? { watchesWorkstation: true } : {}),
       ...(c.playerKeys ? { playerKeys: true } : {}),
     })),

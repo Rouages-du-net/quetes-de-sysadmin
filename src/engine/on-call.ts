@@ -18,13 +18,16 @@ export const MS_ERROR_COST = 20 * 1000;
 // without the first steps' ones (you must already know how to use the
 // terminal), nor those relying on the workstation as earlier chapters left
 // it (keys, ~/.ssh/config: watchesWorkstation, playerKeys): opened
-// directly, they could be impossible to finish.
+// directly, they could be impossible to finish. Nor the long ones:
+// an incident is drawn only when its estimated time (the teachers'
+// sheets, kept in the catalogue) fits in the budget, so a first attempt
+// can end with some of it left.
 const THEMES = ['production', 'web', 'security', 'network', 'backups', 'deployment'];
-const standalone = (id: string) => {
+const drawable = (id: string) => {
   const c = STORIES.flatMap((h) => h.chapters).find((x) => x.id === id)!;
-  return !c.watchesWorkstation && !c.playerKeys;
+  return !c.watchesWorkstation && !c.playerKeys && (c.minutes ?? 0) * 60 * 1000 <= BUDGET_MS;
 };
-export const INCIDENTS: string[] = [...new Set(PATH.filter((p) => THEMES.includes(p.id)).flatMap((p) => p.chapters))].filter(standalone);
+export const INCIDENTS: string[] = [...new Set(PATH.filter((p) => THEMES.includes(p.id)).flatMap((p) => p.chapters))].filter(drawable);
 
 // FNV-1a: a stable number drawn from a text.
 function condensed(text: string): number {

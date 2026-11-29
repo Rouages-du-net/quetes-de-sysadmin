@@ -18,6 +18,8 @@ export interface ChapterInfo {
   withhold?: readonly string[];
   /** The number of its events (its size, for difficulty.ts), or the events themselves. */
   events: number | readonly unknown[];
+  /** Its estimated time in minutes (the teachers' sheets, sheets.ts); only in the catalogue. */
+  minutes?: number;
   watchesWorkstation?: boolean;
   playerKeys?: boolean;
 }
