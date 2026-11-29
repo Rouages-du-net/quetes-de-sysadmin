@@ -2,13 +2,14 @@
 // (the previous chapter; for the stories that require them, the keys given
 // at the end of the Eraser), the commands it introduces (absent from the
 // chapters before it in the game's order), and an indicative duration,
-// derived from the number of steps the game checks.
+// derived from the number of steps on the chapter's route (those the
+// hints lead through, not the warnings and false leads it also watches).
 
 import { STORIES } from './chapters';
 import type { Chapter, Story } from './world';
 import { freshCommands } from './catalogue';
 import { page, recap } from './commands/manual';
-import type { Translate, Variables } from '../texts';
+import { REFERENCE_LANGUAGE, translator, type Translate, type Variables } from '../texts';
 
 export interface Sheet {
   story: Story;
@@ -23,13 +24,21 @@ export interface Sheet {
 /** The sheets of all the stories, in the game's order. */
 export function allSheets(): Sheet[] {
   const fresh = freshCommands(STORIES);
-  return STORIES.flatMap((story) =>
-    story.chapters.map((chapter, i) => {
-      // About ten minutes to read and settle in, then about three per checked step.
-      const duration = Math.max(15, Math.round((10 + 3 * chapter.events.length) / 5) * 5);
+  return STORIES.flatMap((story) => {
+    // The same duration in every language: the reference language's hints say which steps are on the route.
+    const t = translator(REFERENCE_LANGUAGE, story.id);
+    return story.chapters.map((chapter, i) => {
+      // About ten minutes to read and settle in, then about three per step on the route.
+      const duration = Math.max(15, Math.round((10 + 3 * routeSteps(chapter, t).length) / 5) * 5);
       return { story, chapter, before: i > 0 ? story.chapters[i - 1] : null, fresh: fresh.get(chapter.id)!, duration };
-    }),
-  );
+    });
+  });
+}
+
+/** The steps on a chapter's route, in the game's order: the events a hint leads to (see hints.ts). */
+export function routeSteps(chapter: Chapter, t: Translate): string[] {
+  const order = chapter.steps ?? chapter.events.map((e) => e.id);
+  return order.filter((e) => t.exists(`hint-${chapter.id}-${e}.lead`));
 }
 
 // ——— The printable story sheets (src/components/StorySheet.astro) ———
@@ -86,10 +95,7 @@ export function documentation(chapter: Chapter, t: Translate): { label: string; 
  * game itself gives a player who asks three times; see hints.ts).
  */
 export function solutionRoute(chapter: Chapter, t: Translate): { lead: string; solution: string }[] {
-  const order = chapter.steps ?? chapter.events.map((e) => e.id);
-  return order
-    .filter((e) => t.exists(`hint-${chapter.id}-${e}.lead`))
-    .map((e) => ({ lead: t(`hint-${chapter.id}-${e}.lead`, ANY), solution: t(`hint-${chapter.id}-${e}.solution`, ANY) }));
+  return routeSteps(chapter, t).map((e) => ({ lead: t(`hint-${chapter.id}-${e}.lead`, ANY), solution: t(`hint-${chapter.id}-${e}.solution`, ANY) }));
 }
 
 /** A duration for the sheets: "45 min", "1 h 05 min" in English, "1 h 05" in French. */

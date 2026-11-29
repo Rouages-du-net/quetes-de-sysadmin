@@ -4,8 +4,11 @@
 // expansion, here-documents, the secondary prompt (PS2) with Ctrl-C and
 // Ctrl-D, unset variables expanding to nothing, the story's events after each
 // command of a loop, sudo's password in the middle of a loop, the guard
-// against endless loops, history, the notebook, highlighting, seq and read.
+// against endless loops and runaway recursion, history, the notebook,
+// highlighting, seq and read.
 import { describe, expect, it } from 'vitest';
+import { Console } from '../src/engine/console';
+import { storyMachine } from '../src/engine/machines';
 import { Shell } from '../src/engine/shell';
 import { d, f, type Chapter } from '../src/engine/world';
 import { parse } from '../src/engine/compound';
@@ -207,5 +210,45 @@ describe('Control flow on the interactive line', () => {
       .map((t) => `${t.kind}:${t.text.trim()}`);
     expect(kinds).toEqual(['keyword:for', 'text:f', 'keyword:in', 'glob:*.log', 'operator:;', 'keyword:do', 'command:cat', 'text:$f', 'operator:;', 'keyword:done']);
     expect(colourise(s, 'if grep -q x f; then').find((t) => t.text === 'then')?.kind).toBe('keyword');
+  });
+});
+
+describe('Runaway recursion', () => {
+  it("stops a recursive function with bash's FUNCNEST message, and the game goes on", () => {
+    const s = shell();
+    expect(type(s, 'f(){ f; }; f')).toBe('-bash: f: maximum function nesting level exceeded (100)');
+    // What ran before the limit is kept; the rest of the line is dropped, as bash does.
+    const out = type(s, 'g(){ echo x; g; }; g; echo after')!.split('\n');
+    expect(out.filter((l) => l === 'x')).toHaveLength(100);
+    expect(out.at(-1)).toBe('-bash: g: maximum function nesting level exceeded (100)');
+    // Through subshells, $(…), redirections and nested compounds too.
+    for (const line of ['k(){ (k); }; k', 'm(){ $(m); }; m', 'p(){ { p; } > /tmp/o; }; p', 'n(){ for i in 1; do if true; then n; fi; done; }; n'])
+      expect(type(s, line)).toMatch(/maximum function nesting level exceeded \(100\)$/);
+    // FUNCNEST, when lower, is the limit.
+    expect(type(s, 'FUNCNEST=5', 'f')).toBe('-bash: f: maximum function nesting level exceeded (5)');
+    expect(type(s, 'pwd')).toBe('/home/you');
+  });
+
+  it('a line nested too deeply for the stack is stopped, not thrown', () => {
+    const s = shell();
+    expect(type(s, `${'('.repeat(5000)}true${')'.repeat(5000)}`)).toBe(s.t('shell-too-deep'));
+    const deep = 'n(){ for i in 1; do for j in 1; do if true; then while true; do { ( for a in 1; do case x in x) if true; then { ( n ); }; fi;; esac; done ); }; break; done; fi; done; done; }; n';
+    expect(type(s, deep)).toMatch(/nesting level exceeded \(100\)|too deeply/);
+    expect(s.continuation).toBeNull();
+    expect(type(s, 'echo ok')).toBe('ok');
+  });
+
+  it('the autosave replays such a line without failing', () => {
+    const open = () => {
+      const c = new Console({ language: 'en', finished: ['lighthouse'] });
+      c.connect(storyMachine('eraser')!.name);
+      return c;
+    };
+    const c = open();
+    c.execute('f(){ f; }; f');
+    c.execute(`${'('.repeat(5000)}true${')'.repeat(5000)}`);
+    const transcript = open().replay(c.journal!);
+    expect(transcript).not.toBeNull();
+    expect(transcript!.at(-2)!.output).toBe('-bash: f: maximum function nesting level exceeded (100)');
   });
 });

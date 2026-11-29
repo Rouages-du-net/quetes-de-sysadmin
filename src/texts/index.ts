@@ -94,6 +94,25 @@ function loadGroup(key: string): Promise<void> {
   return p;
 }
 
+/**
+ * The stories' passwords (passwords.ftl) as a language gives them, and as
+ * English does (a draft language keeps English's world): the autosave
+ * recognises them when typed at a hidden prompt (see autosave.ts).
+ */
+export function worldPasswords(language: Language): Set<string> {
+  const out = new Set<string>();
+  for (const l of fallbacks(gameLanguage(language))) {
+    const b = pkg(l);
+    const messages = (b as unknown as { _messages?: Map<string, unknown> })._messages;
+    for (const id of messages?.keys() ?? []) {
+      if (!id.startsWith('password-')) continue;
+      const m = b.getMessage(id);
+      if (m?.value) out.add(b.formatPattern(m.value));
+    }
+  }
+  return out;
+}
+
 /** The languages a translator reads, in order (English after every other one). */
 const fallbacks = (language: Language) => [...new Set([language, LANGUAGE_BY_DEFAULT, REFERENCE_LANGUAGE])];
 

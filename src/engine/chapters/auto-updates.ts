@@ -26,7 +26,7 @@ import { BASE_INSTALLED, PACKAGES, type AptState } from '../commands/apt';
 import { afterDaily, UU, checkDaily } from '../commands/unattended';
 import { cooperativeAccounts, M, cooperativeWorld, PASSWORD } from './coop';
 import { SITE } from './updates';
-import { NEW_KEY, tillEnv, tillState, tillWorld, BINARY_NGINX, nginxCooperative, tillSystemd } from './till-web';
+import { NEW_KEY, tillEnv, tillState, tillWorld, binaryNginx, nginxCooperative, tillSystemd } from './till-web';
 
 const KERNEL = '6.12.48+deb13-amd64';
 const NEW_KERNEL = '6.12.57+deb13-amd64';
@@ -267,7 +267,7 @@ export const automatic: Chapter = {
           { owner: 'root' },
         ),
       },
-      sbin: BINARY_NGINX,
+      sbin: binaryNginx(),
       more: tillWorld(t, { env: tillEnv(t, NEW_KEY, 'loopback'), envMode: 'rw-------', logAccess: '', appLog: '' }),
     }),
   events: [

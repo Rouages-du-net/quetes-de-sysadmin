@@ -1121,7 +1121,21 @@ export class Shell implements Game {
   // The jobs that ended since are reported after it, like bash before its prompt.
   execute(line: string): string | null {
     this.inputCount++;
-    const output = this.executeLine(line);
+    let output: string | null;
+    try {
+      output = this.executeLine(line);
+    } catch (e) {
+      // The JavaScript stack ran out (a line nested thousands deep): the
+      // line stops, the game goes on (and the autosave's replay too).
+      if (!(e instanceof RangeError)) throw e;
+      this.program = null;
+      this.pendingList = null;
+      this.continuation = null;
+      this.status = 1;
+      this.typedCommands++;
+      this.commandsInError++;
+      return this.t('shell-too-deep');
+    }
     if (output === null || this.continuation !== null || this.waiting || this.question || !this.jobs.length) return output;
     return [output, notices(this)].filter(Boolean).join('\n');
   }
@@ -2549,6 +2563,21 @@ export class Shell implements Game {
       }
       if (e.id === this.chapter.final) this.finished = true;
     }
+    const gone = this.placeGone();
+    if (gone) messages.push(this.prose(this.t('chapter-place-gone', { place: gone })));
     return messages;
+  }
+
+  // Whether the message about a needed place gone was given (once per game).
+  private placeGoneShown = false;
+
+  /** A place the chapter needs that is gone (see Chapter.needs), the first time; otherwise null. */
+  private placeGone(): string | null {
+    const needs = this.chapter.needs;
+    if (!needs || this.placeGoneShown || this.finished || this.exam) return null;
+    const gone = needs.map((p) => `${this.home}/${this.chapter.names ? path(this.t, p) : p}`).find((p) => !this.find(p));
+    if (!gone) return null;
+    this.placeGoneShown = true;
+    return gone.startsWith(`${this.home}/`) ? `~${gone.slice(this.home.length)}` : gone;
   }
 }

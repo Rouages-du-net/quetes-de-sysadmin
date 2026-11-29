@@ -283,14 +283,39 @@ export function mergeOnCall(a: Record<string, OnCallResult>, b: Record<string, O
   return out;
 }
 
+const string = (x: unknown): x is string => typeof x === 'string';
+const dictionary = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
+
+/**
+ * This game's save together with the one stored in the browser, which
+ * another tab (or another game with the same save key) may have written
+ * since: nothing earned there is lost. Finished chapters, tips and
+ * achievements are joined (an achievement keeps its first date), each
+ * chapter keeps its best time, the notebook its entries; the rest (where the
+ * player is, the exam setting, the name) is this game's.
+ */
+export function mergeBackup(mine: Backup, stored: unknown): Backup {
+  if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return mine;
+  const s = stored as Record<string, unknown>;
+  const strings = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === 'string') : []);
+  const join = (a: string[] = [], b: unknown) => [...a, ...strings(b).filter((x, i, all) => !a.includes(x) && all.indexOf(x) === i)];
+  const records = { ...(mine.records ?? {}) };
+  if (dictionary(s.records))
+    for (const [id, ms] of Object.entries(s.records))
+      if (typeof ms === 'number' && ms > 0 && !(records[id] > 0 && records[id] <= ms)) records[id] = ms;
+  const achievements = { ...(mine.achievements ?? {}) };
+  if (dictionary(s.achievements))
+    for (const [id, date] of Object.entries(s.achievements)) if (string(date) && !(achievements[id] && achievements[id] <= date)) achievements[id] = date;
+  const notebook = { ...(dictionary(s.notebook) ? (s.notebook as Backup['notebook']) : {}), ...(mine.notebook ?? {}) };
+  return { ...mine, finished: join(mine.finished, s.finished), records, achievements, tips: join(mine.tips, s.tips), notebook };
+}
+
 const FORMAT = 'quetes-de-sysadmin';
 
 /** The save file: the browser's save, dated. */
 export const backupFile = (s: Backup, date: Date) =>
   JSON.stringify({ format: FORMAT, version: VERSION, date: date.toISOString(), backup: s }, null, 2);
 
-const string = (x: unknown): x is string => typeof x === 'string';
-const dictionary = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x);
 const strings = (x: unknown) => (dictionary(x) ? Object.fromEntries(Object.entries(x).filter(([, v]) => string(v))) as Record<string, string> : undefined);
 
 export type FileError = 'file-unreadable' | 'file-other' | 'file-too-recent';

@@ -2,6 +2,7 @@
 // the error budget and its gauge.
 import { describe, expect, it } from 'vitest';
 import { STORIES } from '../src/engine/chapters';
+import { allSheets } from '../src/engine/sheets';
 import { BUDGET_MS, remainingBudget, MS_ERROR_COST, MS_HINT_COST, dayIncident, INCIDENTS, gauge, placeFor, percent } from '../src/engine/on-call';
 
 const ALL = STORIES.flatMap((h) => h.chapters.map((c) => c.id));
@@ -19,6 +20,14 @@ describe('On call', () => {
     expect(new Set(month).size).toBeGreaterThan(10);
     const { h, c } = placeFor(dayIncident('2026-10-24')!);
     expect(STORIES[h].chapters[c].id).toBe(dayIncident('2026-10-24'));
+  });
+
+  it('an incident fits in the budget: its estimated time (the teachers\' sheet) is 30 minutes at most', () => {
+    const minutes = new Map(allSheets().map((s) => [s.chapter.id, s.duration]));
+    expect(INCIDENTS.filter((id) => minutes.get(id)! * 60_000 > BUDGET_MS)).toEqual([]);
+    // Long chapters (several machines, a whole drill) stay out of the draw; there are still plenty.
+    expect(INCIDENTS).not.toContain('lost-disk');
+    expect(INCIDENTS.length).toBeGreaterThan(100);
   });
 
   it('the budget melts with time, hints and errors, without going below zero', () => {

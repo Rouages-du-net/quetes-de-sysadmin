@@ -841,6 +841,23 @@ for (const width of [1000, 375]) {
     'phone: ls fits in the width, with no hidden scrolling',
   );
   check(!(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'phone: no horizontal scrolling');
+  // A paste of several lines runs each one as typed (a here-document goes on
+  // at the PS2 prompt); the last one, without its newline, stays on the line.
+  await line.evaluate((input) => {
+    const data = new DataTransfer();
+    data.setData('text/plain', 'cd /etc\npwd\ncat <<EOF\npasted here-document\nEOF\necho end-of-paste');
+    input.focus();
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true, composed: true }));
+  });
+  await mobile.waitForTimeout(300);
+  const pastedOutput = await mobileGame.locator('.output').innerText();
+  check(
+    /\n\/etc\n/.test(pastedOutput) && /\npasted here-document(\n|$)/.test(pastedOutput),
+    'paste: several lines run one by one',
+  );
+  check((await line.inputValue()) === 'echo end-of-paste', 'paste: the last line stays on the command line');
+  await line.fill('cd');
+  await line.press('Enter');
   // A long press (contextmenu with a finger) keeps the phone's selection and menu;
   // with the mouse, right-click pastes, as in a Linux terminal.
   const cancelled = (type) =>
@@ -1392,21 +1409,21 @@ for (const width of [1000, 375]) {
 }
 
 // On-call duty: the incident of the day, drawn among the chapters open after
-// L'Effaceur (fixed date: 10 January 2027, "First day"),
+// L'Effaceur (fixed date: 13 January 2027, "First day"),
 // the budget that melts, the score card at the end, the result kept.
 for (const width of [1000, 375]) {
   const page = await browser.newPage({ viewport: { width: width, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.clock.install({ time: new Date('2027-01-10T10:00:00') });
+  await page.clock.install({ time: new Date('2027-01-13T10:00:00') });
   await withCsp(page);
   await page.goto(`${BASE}/fr/`);
   await page.evaluate(() => {
     localStorage.setItem('quetes-de-sysadmin', JSON.stringify({ finished: ['lighthouse', 'village', 'root', 'backup'] }));
-    // Two days on call already (the 8th and 9th): a streak going (see streak.ts).
+    // Two days on call already (the 11th and 12th): a streak going (see streak.ts).
     const day = { chapter: 'first-day', remaining: 900000, time: 600000, hints: 0, errors: 0 };
-    localStorage.setItem('quetes-de-sysadmin-on-call', JSON.stringify({ '2027-01-08': day, '2027-01-09': day }));
+    localStorage.setItem('quetes-de-sysadmin-on-call', JSON.stringify({ '2027-01-11': day, '2027-01-12': day }));
   });
   await page.reload();
   const game = page.locator('quetes-de-sysadmin');
@@ -1414,10 +1431,10 @@ for (const width of [1000, 375]) {
   const streakLine = (await game.locator('.stories .streak').textContent()).replace(/\s/g, ' ');
   check(/2 jours d.astreinte d.affilée/.test(streakLine) && streakLine.includes('repos'), `on-call ${width} px: the streak and the rest day, kindly (${streakLine})`);
   // The clock is stopped: time only moves with runFor (otherwise a second may pass before the gauge is read).
-  await page.clock.pauseAt(new Date('2027-01-10T10:00:10'));
+  await page.clock.pauseAt(new Date('2027-01-13T10:00:10'));
   await game.locator('.incident-button').click();
   const window = game.locator('dialog.on-call-window').first();
-  check((await window.evaluate((d) => d.open)) && (await window.textContent()).includes('10 janvier 2027'), `on-call ${width} px: the on-call dialog`);
+  check((await window.evaluate((d) => d.open)) && (await window.textContent()).includes('13 janvier 2027'), `on-call ${width} px: the on-call dialog`);
   await window.locator('button', { hasText: 'Prendre l' }).click();
   await waitReady(page);
   check((await game.locator('.prompt').textContent()).startsWith('vous@datacenter'), `on-call ${width} px: the incident opens`);
@@ -1432,13 +1449,13 @@ for (const width of [1000, 375]) {
   const end = game.locator('dialog.on-call-window').last();
   check(await end.evaluate((d) => d.open), `on-call ${width} px: the score card opens at the end`);
   const map = await end.locator('.score-card').textContent();
-  check(map.includes('astreinte du 2027-01-10') && map.includes('« Premier jour »') && /[🟩🟨⬜]{5} \d+ % du budget/.test(map) && map.includes('une erreur'), `on-call ${width} px: the score card`);
+  check(map.includes('astreinte du 2027-01-13') && map.includes('« Premier jour »') && /[🟩🟨⬜]{5} \d+ % du budget/.test(map) && map.includes('une erreur'), `on-call ${width} px: the score card`);
   const box = await end.boundingBox();
   check(box.x >= 0 && box.x + box.width <= width, `on-call ${width} px: the dialog fits on the screen`);
   check((await end.locator('.streak').textContent()).includes('3 jours'), `on-call ${width} px: the streak grows to three days`);
   check(/Trois nuits d.astreinte/.test(await game.locator('.output').textContent()), `on-call ${width} px: the three-day achievement`);
   const file = await page.evaluate(() => JSON.parse(localStorage.getItem('quetes-de-sysadmin-on-call')));
-  check(Object.keys(file).sort().join() === '2027-01-08,2027-01-09,2027-01-10', `on-call ${width} px: today's result joins the days kept`);
+  check(Object.keys(file).sort().join() === '2027-01-11,2027-01-12,2027-01-13', `on-call ${width} px: today's result joins the days kept`);
   await page.keyboard.press('Escape');
   check((await game.locator('.on-call-gauge').isHidden()) && (await game.locator('.incident-text').textContent()).includes('Fait aujourd’hui') || (await game.locator('.incident-text').textContent()).includes("Fait aujourd'hui"), `on-call ${width} px: the day's result is kept`);
   check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `on-call ${width} px: no horizontal scrolling`);
@@ -1601,6 +1618,22 @@ await page.route(`${BASE}/autre-site.html`, (r) => r.fulfill({ contentType: 'tex
   <h1>Another site</h1>
   <quetes-de-sysadmin histoire="paquet" cle="test" theme="sombre"></quetes-de-sysadmin>
   <script type="module" src="${BASE}/integration/quetes-de-sysadmin.js"></script></body></html>` }));
+// The game's timers, counted: none may be left once the element is removed.
+await page.addInitScript(() => {
+  const live = new Set();
+  const set = window.setInterval.bind(window);
+  const clear = window.clearInterval.bind(window);
+  window.setInterval = (...args) => {
+    const id = set(...args);
+    live.add(id);
+    return id;
+  };
+  window.clearInterval = (id) => {
+    live.delete(id);
+    clear(id);
+  };
+  window.liveIntervals = () => live.size;
+});
 await page.goto(`${BASE}/autre-site.html`);
 await page.waitForFunction(() => document.querySelector('quetes-de-sysadmin')?.shadowRoot?.querySelector('.output pre'));
 // With no language attribute, the game takes the page's language (here lang="en").
@@ -1616,6 +1649,22 @@ check(
 await page.waitForLoadState('load');
 await page.waitForTimeout(500);
 check((await page.evaluate(() => navigator.serviceWorker.getRegistrations())).length === 0, 'embedding: no service worker registered in the host page');
+
+// The page changes the element's lang: the game starts again in that language.
+await page.evaluate(() => document.querySelector('quetes-de-sysadmin').setAttribute('lang', 'fr'));
+await page.waitForFunction(() => document.querySelector('quetes-de-sysadmin')?.shadowRoot?.querySelector('.output')?.textContent?.includes('Le Paquet perdu'), null, { timeout: 30000 });
+check((await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelectorAll('.qds:not(.qds-loading)').length)) === 1, 'embedding: lang changed, the game starts again in French (one game, not two)');
+check((await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelector('.qds').lang)) === 'fr', 'embedding: lang changed, the game is in French');
+// Moved in the page: the game goes on, the same one.
+const before = await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelector('.output').textContent.length);
+await page.evaluate(() => document.body.prepend(document.querySelector('quetes-de-sysadmin')));
+await page.waitForTimeout(200);
+check((await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelector('.output').textContent.length)) === before, 'embedding: moved in the page, the game goes on');
+check((await page.evaluate(() => window.liveIntervals())) > 0, "embedding: the game's timer runs while it is in the page");
+// Removed from the page: its timers stop.
+await page.evaluate(() => document.querySelector('quetes-de-sysadmin').remove());
+await page.waitForTimeout(200);
+check((await page.evaluate(() => window.liveIntervals())) === 0, "embedding: removed from the page, the game's timers stop");
 
 // From another origin: the element fetches its chunks (the game, its texts,
 // the story) relative to its own address, with the CORS header that
@@ -1638,6 +1687,130 @@ check((await page.evaluate(() => navigator.serviceWorker.getRegistrations())).le
   check((await other.locator('quetes-de-sysadmin .output').textContent()).includes('Le Paquet perdu'), 'embedding from another origin: the chunks load from the game\'s site, the story opens in French');
   check(errors.length === 0, `embedding from another origin: no console error ${errors.join(' ')}`);
   await other.close();
+}
+
+// Another site may embed the game with its script, never frame its pages:
+// the CSP's frame-ancestors 'self' (public/.htaccess, against clickjacking).
+{
+  const framer = await browser.newPage();
+  await withCsp(framer);
+  await framer.route('http://framing-site.example/', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="en"><body>
+  <iframe src="${BASE}/en/" title="framed"></iframe></body></html>` }));
+  await framer.goto('http://framing-site.example/');
+  await framer.waitForTimeout(1500);
+  const framed = framer.frames().find((f) => f.url().startsWith(`${BASE}/en/`));
+  const shown = framed ? await framed.evaluate(() => !!document.querySelector('quetes-de-sysadmin')).catch(() => false) : false;
+  check(!shown, 'framing: another site cannot frame the game\'s pages (frame-ancestors)');
+  await framer.close();
+}
+
+// A chunk that can't be fetched (offline, or deleted by a new deploy while
+// the tab was open): the browser keeps the failed import until a reload, so
+// the message says to reload the page, with a button that does.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await withCsp(page);
+  await page.goto(`${BASE}/en/`);
+  await page.evaluate(() => localStorage.clear());
+  const gone = (route) => route.abort();
+  await page.route(/\/_astro\/eraser\./, gone);
+  await page.reload();
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  await input.fill('ssh kingdom');
+  await input.press('Enter');
+  const reload = game.locator('.output .reload-button');
+  await reload.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  check((await game.locator('.output pre.error').last().textContent()).includes('reload the page') && (await reload.textContent()) === 'Reload the page', 'a chunk that fails to load: the message says to reload, with a button');
+  await page.unroute(/\/_astro\/eraser\./, gone);
+  await Promise.all([page.waitForEvent('load'), reload.click()]);
+  await waitReady(page);
+  await input.fill('ssh kingdom');
+  await input.press('Enter');
+  await game.locator('.prompt', { hasText: 'Are you sure' }).waitFor({ timeout: 10000 }).catch(() => {});
+  check((await game.locator('.prompt').textContent()).startsWith('Are you sure'), 'a chunk that fails to load: after the reload, the story loads');
+  await page.close();
+}
+
+// Two tabs on one save (or two games with the same save key): each one
+// reads the save before writing it, so a tab left open doesn't wipe what
+// the other finished, and picks it up when the other saves.
+let lighthouseCode = '';
+{
+  const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
+  const a = await context.newPage();
+  const b = await context.newPage();
+  const errors = [];
+  for (const p of [a, b]) {
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await withCsp(p);
+  }
+  await a.goto(`${BASE}/en/`);
+  await a.evaluate(() => localStorage.clear());
+  await a.reload();
+  await b.goto(`${BASE}/en/`);
+  const typeIn = async (p, line) => {
+    const input = p.locator('quetes-de-sysadmin form input');
+    await input.fill(line);
+    await input.press('Enter');
+  };
+  for (const line of ['ssh kingdom', 'yes', 'cd ~/Pier', 'mv net ~/Harbour/Boathouse', 'cd ~/Harbour/Storeroom', 'mv .spare_bulb ~/Pier/Lighthouse/Stairs/Lantern/bulb']) await typeIn(a, line);
+  const finished = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('quetes-de-sysadmin') ?? '{}').finished ?? []);
+  check((await finished(a)).includes('lighthouse'), 'two tabs: the first one finishes a chapter');
+  const codeOf = async (p) => {
+    await p.locator('quetes-de-sysadmin button', { hasText: 'My progress' }).click();
+    const code = await p.locator('quetes-de-sysadmin dialog.progress-window .progress-code').textContent();
+    await p.keyboard.press('Escape');
+    return code;
+  };
+  lighthouseCode = await codeOf(a);
+  // The second tab heard of it (the storage event): its progress has the chapter, without a reload.
+  await b.bringToFront();
+  check((await codeOf(b)) === lighthouseCode, 'two tabs: the second one picks up the chapter the first one finished');
+  for (const line of ['ssh kingdom', 'yes']) await typeIn(b, line);
+  check((await finished(b)).includes('lighthouse'), 'two tabs: the second one, saving its own state, keeps the chapter the first one finished');
+  await b.reload();
+  check((await codeOf(b)) === lighthouseCode && (await finished(b)).includes('lighthouse'), 'two tabs: after a reload, the chapter is still finished');
+  check(errors.length === 0, `two tabs: no console error ${errors.join(' ')}`);
+  await context.close();
+}
+
+// A full storage (the quota, shared with the host page when embedded): the
+// game says once that the progress can't be kept, with the save file to
+// download; restoring a code says why it can't either.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await withCsp(page);
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (String(key) === 'quetes-de-sysadmin') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+      return setItem.call(this, key, value);
+    };
+  });
+  await page.goto(`${BASE}/en/`);
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  await page.waitForTimeout(300);
+  check((await game.locator('.qds [role="status"]').allTextContents()).some((x) => x.includes('could not be saved')), 'full storage: the notice is announced');
+  for (const line of ['ssh kingdom', 'yes', 'ls']) {
+    await input.fill(line);
+    await input.press('Enter');
+  }
+  const notices = game.locator('.output pre.error', { hasText: 'could not be saved in this browser' });
+  check((await notices.count()) === 1, 'full storage: the notice is shown, once');
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), game.locator('.output button', { hasText: 'Download my save' }).click()]);
+  check(download !== null, 'full storage: the notice offers the save file');
+  await game.locator('button', { hasText: 'My progress' }).click();
+  const dialog = game.locator('dialog.progress-window');
+  await dialog.locator('input[type="text"]').nth(1).fill(lighthouseCode);
+  await dialog.locator('button', { hasText: 'Resume' }).click();
+  check((await dialog.evaluate((d) => d.open)) && (await dialog.locator('.progress-state').textContent()).includes('could not be written'), 'full storage: restoring a code says it could not be kept');
+  check(errors.length === 0, `full storage: no page error ${errors.join(' ')}`);
+  await page.close();
 }
 
 await browser.close();

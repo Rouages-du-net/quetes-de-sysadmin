@@ -20,7 +20,7 @@ import { f, type Chapter } from '../world';
 import type { Game } from '../shell';
 import { loadNginx } from '../nginx';
 import { cooperativeAccounts, M, cooperativeWorld, PASSWORD } from './coop';
-import { till, NEW_KEY, tillEnv, tillState, tillWorld, BINARY_NGINX, nginxCooperative, tillSystemd, visit, loginPath } from './till-web';
+import { till, NEW_KEY, tillEnv, tillState, tillWorld, binaryNginx, nginxCooperative, tillSystemd, visit, loginPath } from './till-web';
 import type { Translate } from '../../texts';
 
 const ROBOT = '198.51.100.66';
@@ -130,7 +130,7 @@ export const proxy: Chapter = {
       withoutMarc: true,
       home: { 'email_awa.txt': f(t('proxy-email-awa')) },
       etc: nginxCooperative(SITE),
-      sbin: BINARY_NGINX,
+      sbin: binaryNginx(),
       more: tillWorld(t, { env: tillEnv(t, NEW_KEY), envMode: 'rw-------', logAccess: access(t), appLog: APP_LOG }),
     }),
   events: [

@@ -19,22 +19,30 @@
 // payload without `name` is a page view, with one an event. See
 // https://docs.umami.is/docs/api/sending-stats ("Sending stats").
 // Two deliberate differences: the url is the path alone (no query string,
-// no fragment), and the referrer only another site's origin.
+// no fragment), and the referrer only another site's origin. The embeds'
+// counter goes further: of the host page, only its host name, never its
+// title nor its path (a school platform's could name a course or a pupil):
+// the title is empty and the url always "/". The embeds'
+// counter goes further: of the host page, only its host name, never its
+// title nor its path (a school platform's could name a course or a pupil):
+// the title is empty and the url always "/".
 
 export interface Counter {
   /** https://host/api/send */
   endpoint: string;
   /** Umami's website id. */
   website: string;
+  /** The embeds' counter: the host page's host name only, no title nor path. */
+  hostOnly?: true;
 }
 
 /** A counter, or null when the host or the id is missing or not an https URL. */
-export function counterOf(host: unknown, website: unknown): Counter | null {
+export function counterOf(host: unknown, website: unknown, hostOnly = false): Counter | null {
   if (typeof host !== 'string' || typeof website !== 'string' || !host.trim() || !website.trim()) return null;
   try {
     const url = new URL(host.trim());
     if (url.protocol !== 'https:') return null;
-    return { endpoint: `${url.origin}/api/send`, website: website.trim() };
+    return { endpoint: `${url.origin}/api/send`, website: website.trim(), ...(hostOnly ? { hostOnly: true as const } : {}) };
   } catch {
     return null;
   }
@@ -43,7 +51,7 @@ export function counterOf(host: unknown, website: unknown): Counter | null {
 /** The site's pages (src/layouts/Base.astro, src/pwa/visit.ts) and the game on them. */
 export const SITE_COUNTER = counterOf(import.meta.env.PUBLIC_UMAMI_HOST, import.meta.env.PUBLIC_UMAMI_SITE_ID);
 /** The game embedded in another site (the build of vite.integration.config.ts). */
-export const EMBED_COUNTER = counterOf(import.meta.env.PUBLIC_UMAMI_HOST, import.meta.env.PUBLIC_UMAMI_EMBED_ID);
+export const EMBED_COUNTER = counterOf(import.meta.env.PUBLIC_UMAMI_HOST, import.meta.env.PUBLIC_UMAMI_EMBED_ID, true);
 
 /**
  * The counter of the <quetes-de-sysadmin> element (src/element.ts): on the
@@ -89,8 +97,8 @@ export function payload(counter: Counter, b: Browser, name?: string, data?: Reco
     hostname: b.location.hostname,
     screen: `${b.screen.width}x${b.screen.height}`,
     language: b.navigator.language ?? '',
-    title: encodeURIComponent(b.document.title),
-    url: encodeURI(b.location.pathname),
+    title: counter.hostOnly ? '' : encodeURIComponent(b.document.title),
+    url: counter.hostOnly ? '/' : encodeURI(b.location.pathname),
     referrer: encodeURI(referrerOf(b)),
     ...(name ? { name } : {}),
     ...(data ? { data } : {}),

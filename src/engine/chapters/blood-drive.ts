@@ -279,7 +279,8 @@ const hostsFile = () =>
     `${VIP}\t${SITE}`,
   ].join('\n');
 
-const ERRORS = Object.fromEntries(
+// A function: each world gets its own files (an edit must not outlive a restart).
+const errorFiles = () => Object.fromEntries(
   ['400', '403', '408', '500', '502', '503', '504'].map((c) => [`${c}.http`, file(`HTTP/1.0 ${c} ${c === '503' ? 'Service Unavailable' : 'Error'}\r\nCache-Control: no-cache\r\nConnection: close\r\nContent-Type: text/html\r\n\r\n<html><body><h1>${c}</h1></body></html>`)]),
 );
 
@@ -364,7 +365,7 @@ export function lbWorld(t: Translate, name: 'lb1' | 'lb2', n: ChapterNo, welcome
       hosts: file(hostsFile()),
       'resolv.conf': file(`search internal\nnameserver ${GATEWAY}`),
       keepalived: dir({ 'keepalived.conf': file(keepalivedConf(name, n), { owner: 'root', mode: 'rw-r--r--' }) }),
-      haproxy: dir({ 'haproxy.cfg': file(haproxyCfg(n), { owner: 'root', mode: 'rw-r--r--' }), errors: dir(ERRORS) }),
+      haproxy: dir({ 'haproxy.cfg': file(haproxyCfg(n), { owner: 'root', mode: 'rw-r--r--' }), errors: dir(errorFiles()) }),
       'nftables.conf': file(name === 'lb2' && n === 3 ? NFT_BASELINE : NFT_OPEN, { owner: 'root', mode: 'rwxr-xr-x' }),
       default: dir({ keepalived: file('# Options to pass to keepalived\n\n# DAEMON_ARGS are appended to the keepalived command-line\nDAEMON_ARGS=""') }),
       rsyslog: dir({ 'rsyslog.d': dir({ '49-haproxy.conf': file('# Create an additional socket in haproxy\'s chroot in order to allow logging via\n# /dev/log to chroot\'ed HAProxy processes\n$AddUnixListenSocket /var/lib/haproxy/dev/log\n\n# Send HAProxy messages to a dedicated logfile\n:programname, startswith, "haproxy" {\n  /var/log/haproxy.log\n  stop\n}') }) }),

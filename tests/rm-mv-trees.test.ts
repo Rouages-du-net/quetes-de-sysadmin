@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { Shell } from '../src/engine/shell';
-import { d, f, password, type Chapter } from '../src/engine/world';
+import { d, f, password, path, type Chapter } from '../src/engine/world';
 import { STORIES } from '../src/engine/chapters';
 
 const mine = { owner: 'you' };
@@ -243,4 +243,32 @@ describe('No chapter is won, nor broken, by wiping whole trees', () => {
           expect(s.finished, `${c.id}: ${line}`).toBe(false);
         }
   }, 600_000);
+});
+
+describe('A place the chapter needs, gone', () => {
+  const NEEDING = ['village', 'root', 'backup', 'manuscript', 'archives', 'versions', 'bare-repo', 'rollback'];
+  const chapterOf = (id: string) => STORIES.flatMap((s) => s.chapters).find((c) => c.id === id)!;
+
+  it('after rm -rf ~/*, the chapter says once that "Restart this chapter" gives it back', () => {
+    for (const language of ['en', 'fr', 'es', 'de'] as const)
+      for (const id of NEEDING) {
+        const c = chapterOf(id);
+        expect(c.needs, id).toBeDefined();
+        const s = new Shell(c, language);
+        expect(s.execute('ls'), `${language} ${id}`).not.toContain(s.t('button-restart'));
+        const out = s.execute('rm -rf ~/*') ?? '';
+        expect(out, `${language} ${id}`).toContain(s.t('button-restart'));
+        // Once only.
+        expect(s.execute('ls') ?? '', `${language} ${id}`).not.toContain(s.t('button-restart'));
+        // A fresh game has it all again.
+        expect(new Shell(c, language).execute('ls') ?? '').not.toContain(s.t('button-restart'));
+      }
+  });
+
+  it('names the place, under its name in the language', () => {
+    const s = new Shell(chapterOf('village'), 'fr');
+    const out = s.execute(`rm -r ${s.home}/${path(s.t, 'School')}`) ?? '';
+    expect(out).toContain(`~/${path(s.t, 'School')}.`);
+    expect(path(s.t, 'School')).toBe('Ecole');
+  });
 });

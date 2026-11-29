@@ -70,7 +70,7 @@ export function runLinePart(ctx: Context, out: ReturnType<typeof outputPart>, te
     if (loadingNow) return;
     const pending = needs(line);
     if (!pending) return submitNow(line);
-    waitFor(pending).then((ok) => (ok ? submitNow(line) : out.show(t('loading-failed'), 'error')));
+    waitFor(pending).then((ok) => (ok ? submitNow(line) : out.loadingFailed()));
   };
   let retried = false;
   const submitNow = (line: string) => {
@@ -101,7 +101,7 @@ export function runLinePart(ctx: Context, out: ReturnType<typeof outputPart>, te
       waitFor(e.load()).then((ok) => {
         retried = ok;
         if (ok) submitNow(line);
-        else out.show(t('loading-failed'), 'error');
+        else out.loadingFailed();
         retried = false;
       });
       return;

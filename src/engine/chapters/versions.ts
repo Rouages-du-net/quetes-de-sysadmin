@@ -115,6 +115,8 @@ export const versions: Chapter = {
   welcome: 'note_from_rosa.txt',
   names: true,
   final: 'end',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['collection'],
   accounts: () => ({
     users: { root: { uid: 0, group: 'root', home: '/root' }, you: { uid: 1000, group: 'you' }, rosa: { uid: 1001, group: 'rosa' } },
     groups: { root: { gid: 0, members: [] }, you: { gid: 1000, members: [] }, rosa: { gid: 1001, members: [] } },

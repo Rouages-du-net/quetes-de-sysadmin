@@ -151,6 +151,8 @@ export const rollback: Chapter = {
   welcome: 'message_from_samia.txt',
   names: true,
   final: 'end',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['gazette/.git'],
   password: 'gazette-2027',
   accounts: gazetteAccounts,
   state: (t) => {

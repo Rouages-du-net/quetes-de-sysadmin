@@ -34,7 +34,7 @@ import {
   PASSWORD,
   REMOTE_WORK_NFTABLES,
   lanWithDmz,
-  ROUTER_SYSCTL,
+  routerSysctl,
   hiveSystemd,
   hivePlan,
   fluxIn,
@@ -125,7 +125,7 @@ export const dmz: Chapter = {
       interfaces: interfacesVlan(t),
       dnsmasq: dnsmasqVlan(t),
       nftables: REMOTE_WORK_NFTABLES,
-      sysctl: ROUTER_SYSCTL,
+      sysctl: routerSysctl(),
       home: { 'email_ines.txt': f(t('dmz-email-ines')), 'switch-plan.txt': f(t('dmz-plan-switch'), { lines: true }) },
     }),
   events: [

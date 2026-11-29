@@ -60,6 +60,8 @@ export const archives: Chapter = {
   welcome: 'letter_from_rosa.txt',
   names: true,
   final: 'saved',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['collection'],
   state: (t) => ({
     mounts: [
       { path: path(t, KEY), capacity: 64 * Mo, name: '/dev/sdb1' },

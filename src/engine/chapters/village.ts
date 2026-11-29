@@ -29,6 +29,8 @@ export const village: Chapter = {
   names: true,
   welcome: 'crier.txt',
   final: 'nour',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['Workshop', 'School'],
   // In the game: the sourdough, the gears, the barricade, the manhole (its password is a line
   // of the long chronicle: grep's exercise), the rats, then Nour and her Class.
   steps: ['sourdough', 'gear', 'gears', 'barricade', 'manhole', 'rats', 'nour-without-class', 'class', 'nour'],

@@ -178,6 +178,7 @@ progress-download = Download my save
 progress-file-input = Resume from a file:
 progress-name-file = quetes-de-sysadmin.json
 progress-downloaded = Save downloaded.
+progress-save-failed = This save could not be written in this browser: its storage is full or blocked. Nothing was changed.
 # { $count }: the finished chapters in the file.
 progress-confirm = Resume this save ({ $count ->
         [one] { $count } finished chapter
@@ -543,7 +544,10 @@ tour-tab = Tab completes the names of commands, folders and files for you: type 
 
 # A story loads the first time it is opened (its chapters and texts).
 loading-story = Loading {$story}…
-loading-failed = This part of the game could not be loaded: check your connection, then try again.
+loading-failed = This part of the game could not be loaded: check your connection, then reload the page.
+button-reload = Reload the page
+# Shown once when the browser refuses to keep the save (localStorage full or blocked).
+save-failed = Your progress could not be saved in this browser: its storage is full or blocked. Download your save file to keep it, then load it back from “My progress” later.
 
 ## Screen readers (see docs/ACCESSIBILITY.md and src/engine/announce.ts)
 # The name of the terminal's output (a log: each new output is read once)

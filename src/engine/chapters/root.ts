@@ -34,6 +34,8 @@ export const root: Chapter = {
   names: true,
   welcome: 'arrival.txt',
   final: 'fixed',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['memories'],
   password: 'sunflower',
   createWorld: (t) =>
     d(
