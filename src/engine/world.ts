@@ -193,6 +193,10 @@ export interface Chapter {
   // The step the hints point to whatever the flags say, read on the state
   // (a step passed earlier that blocks again); undefined: the usual order.
   hintStep?: (game: Game) => string | undefined;
+  // Places under the home (English names) without which the chapter can't
+  // be won any more (rm -rf ~/*): once one is gone, a message says so, once,
+  // and points to "Restart this chapter".
+  needs?: string[];
   // Called after each command (e.g. the Eraser moving forward); returns a message.
   afterCommand?: (game: Game) => string | void;
   // Called just before running each command (e.g. time passing: the

@@ -44,6 +44,7 @@ shell-loop-only = -bash: { $command }: only meaningful in a `for', `while', or `
 # { $count }: the number of rounds after which the game stops a loop
 shell-loop-limit = (The game stopped this loop after { $count } rounds: a loop that never ends would freeze the page. On a real machine, Ctrl-C stops it.)
 shell-too-deep = (The game stopped this line: it nests too deeply for the simulated shell. On a real machine, bash could run out of stack and crash.)
+chapter-place-gone = Something this chapter needs is gone: { $place }. If you cannot bring it back, "Restart this chapter", below the terminal, gives you the chapter as it was at the start.
 redirection-is-one-directory = { $target }: Is a directory
 redirection-permission = { $target }: Permission denied
 redirection-sudo = (The > redirection is done by your own shell, not by sudo. Tip: send the text into "sudo tee -a file", which writes as root.)

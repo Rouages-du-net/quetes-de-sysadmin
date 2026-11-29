@@ -45,6 +45,7 @@ shell-loop-only = -bash: { $command }: nur in einer for-, while- oder until-Schl
 # { $count }: die Zahl der Durchläufe, nach denen das Spiel eine Schleife stoppt
 shell-loop-limit = (Das Spiel hat diese Schleife nach { $count } Durchläufen gestoppt: Eine Schleife ohne Ende würde die Seite einfrieren. Auf einer echten Maschine stoppt Strg-C sie.)
 shell-too-deep = (Das Spiel hat diese Zeile gestoppt: Sie ist für die simulierte Shell zu tief verschachtelt. Auf einer echten Maschine ginge bash der Speicher aus und es würde abstürzen.)
+chapter-place-gone = Etwas, das dieses Kapitel braucht, ist verschwunden: { $place }. Wenn du es nicht zurückholen kannst, gibt dir „Dieses Kapitel neu starten“ unter dem Terminal das Kapitel so zurück, wie es am Anfang war.
 redirection-is-one-directory = { $target }: Ist ein Verzeichnis
 redirection-permission = { $target }: Keine Berechtigung
 redirection-sudo = (Die Umleitung > macht deine eigene Shell, nicht sudo. Tipp: Schick den Text an „sudo tee -a datei“, das als root schreibt.)

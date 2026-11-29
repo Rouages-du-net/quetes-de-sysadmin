@@ -46,6 +46,7 @@ shell-loop-only = -bash: { $command }: solo tiene significado en un bucle `for',
 # { $count }: el número de vueltas tras el que el juego detiene un bucle
 shell-loop-limit = (El juego ha detenido este bucle tras { $count } vueltas: un bucle sin fin congelaría la página. En una máquina real, Ctrl-C lo detiene.)
 shell-too-deep = (El juego ha detenido esta línea: se anida demasiado para el shell simulado. En una máquina real, bash se quedaría sin memoria y fallaría.)
+chapter-place-gone = Ha desaparecido algo que este capítulo necesita: { $place }. Si no puedes recuperarlo, «Reiniciar este capítulo», debajo del terminal, te devuelve el capítulo tal como estaba al principio.
 redirection-is-one-directory = { $target }: Es un directorio
 redirection-permission = { $target }: Permiso denegado
 redirection-sudo = (La redirección > la hace tu propia shell, no sudo. Truco: envía el texto a «sudo tee -a archivo», que escribe como root.)

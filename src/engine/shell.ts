@@ -2563,6 +2563,21 @@ export class Shell implements Game {
       }
       if (e.id === this.chapter.final) this.finished = true;
     }
+    const gone = this.placeGone();
+    if (gone) messages.push(this.prose(this.t('chapter-place-gone', { place: gone })));
     return messages;
+  }
+
+  // Whether the message about a needed place gone was given (once per game).
+  private placeGoneShown = false;
+
+  /** A place the chapter needs that is gone (see Chapter.needs), the first time; otherwise null. */
+  private placeGone(): string | null {
+    const needs = this.chapter.needs;
+    if (!needs || this.placeGoneShown || this.finished || this.exam) return null;
+    const gone = needs.map((p) => `${this.home}/${this.chapter.names ? path(this.t, p) : p}`).find((p) => !this.find(p));
+    if (!gone) return null;
+    this.placeGoneShown = true;
+    return gone.startsWith(`${this.home}/`) ? `~${gone.slice(this.home.length)}` : gone;
   }
 }
