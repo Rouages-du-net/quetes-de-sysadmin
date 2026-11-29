@@ -265,7 +265,8 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     const columns = out.columns();
     if (columns !== null) gameTerminal.columns = columns;
   };
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(columnsUpdate).observe(out.output);
+  const columnsWatch = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(columnsUpdate) : null;
+  columnsWatch?.observe(out.output);
 
   // ——— Saving ———
   ctx.backupState = (): Backup => ({
@@ -404,8 +405,10 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
   // English's core texts (the fallback; both precached for offline play),
   // the manual's pages, and on the workstation the first open story not
   // finished (where `ssh` leads next).
+  let idleDone = false;
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 3000 }) : setTimeout(f, 1500));
   idle(() => {
+    if (idleDone) return;
     loadTexts(t.language, 'summaries').then(() => withTexts('summaries', () => {}), () => {});
     loadTexts(t.language, 'fallbacks').catch(() => {});
     if (navigator.onLine === false) return;
@@ -414,7 +417,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     if (departure < 0 || !accessible(departure)) ctx.prefetch(STORIES.findIndex((s, h) => accessible(h) && s.chapters.some((c) => !finished.includes(c.id))));
   });
   // A first visit (nothing played yet): the tour, once the page is laid out.
-  if (display.tour !== 'done' && !finished.length && !Object.keys(ctx.notebook).length && !gameTerminal.exam) setTimeout(tour.startTour, 300);
+  const tourDelay = display.tour !== 'done' && !finished.length && !Object.keys(ctx.notebook).length && !gameTerminal.exam ? setTimeout(tour.startTour, 300) : undefined;
   return {
     root: game,
     /** The game's language (the visit statistics of an embedded game, src/element.ts). */
@@ -425,5 +428,20 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     openFeedback: () => openFeedback(null),
     /** Asks for exam mode, as the checkbox does (a chapter in progress asks for confirmation first). */
     askExam: exam.askExam,
+    /**
+     * Stops what runs on its own (the second's timer, a follow, the
+     * observers, what waits for the page to be idle) and takes the game out
+     * of the page: the element removed from the page (src/element.ts).
+     * What was played is already saved as it happened.
+     */
+    unmount: () => {
+      clearInterval(timer);
+      clearTimeout(tourDelay);
+      idleDone = true;
+      term.followEnd();
+      columnsWatch?.disconnect();
+      tour.stop();
+      game.remove();
+    },
   };
 }

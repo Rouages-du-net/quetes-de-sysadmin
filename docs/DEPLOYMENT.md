@@ -209,16 +209,19 @@ checked in Chromium send nothing. The host is added to `connect-src` in
   (`src/pwa/visit.ts`, every page of `Base.astro`), and the game's events on
   them;
 - **embed** (`PUBLIC_UMAMI_EMBED_ID`): the game embedded in another site
-  from `dist/integration/`: one view when the game loads, with the host
-  page's name and path, then the game's events. On the site's own pages
+  from `dist/integration/`: one view when the game loads, then the game's
+  events; of the host page, only its host name (never its title nor its
+  path, which on a school's platform could name a course or a pupil). On the site's own pages
   the element uses the site's counter (no double count). A host page turns
   it off with `stats="off"` (`docs/EMBEDDING.md`).
 
 **What is sent**, in each request: the counter's website id, the page's
 host name, its path (`location.pathname`, never the query string nor the
-fragment), its title, the screen's size (`1280x800`), the browser's
-language (`navigator.language`), and the referrer reduced to another
-site's origin (`https://forum.example/`; empty from the same site). And:
+fragment) and its title on the site counter only (the embed counter sends
+an empty title and the url `/`), the screen's size (`1280x800`), the
+browser's language (`navigator.language`), and the referrer reduced to
+another site's origin (`https://forum.example/`; empty from the same
+site). And:
 
 | When | Name | Data |
 |---|---|---|
