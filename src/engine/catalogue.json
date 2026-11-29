@@ -2078,7 +2078,7 @@
       "last"
      ],
      "events": 10,
-     "minutes": 20
+     "minutes": 25
     },
     {
      "id": "exposure",
@@ -2132,7 +2132,7 @@
       "journalctl"
      ],
      "events": 13,
-     "minutes": 30
+     "minutes": 35
     },
     {
      "id": "follow-up",

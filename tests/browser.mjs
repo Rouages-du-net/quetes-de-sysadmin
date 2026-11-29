@@ -1409,21 +1409,21 @@ for (const width of [1000, 375]) {
 }
 
 // On-call duty: the incident of the day, drawn among the chapters open after
-// L'Effaceur (fixed date: 10 January 2027, "First day"),
+// L'Effaceur (fixed date: 13 January 2027, "First day"),
 // the budget that melts, the score card at the end, the result kept.
 for (const width of [1000, 375]) {
   const page = await browser.newPage({ viewport: { width: width, height: 900 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.clock.install({ time: new Date('2027-01-10T10:00:00') });
+  await page.clock.install({ time: new Date('2027-01-13T10:00:00') });
   await withCsp(page);
   await page.goto(`${BASE}/fr/`);
   await page.evaluate(() => {
     localStorage.setItem('quetes-de-sysadmin', JSON.stringify({ finished: ['lighthouse', 'village', 'root', 'backup'] }));
-    // Two days on call already (the 8th and 9th): a streak going (see streak.ts).
+    // Two days on call already (the 11th and 12th): a streak going (see streak.ts).
     const day = { chapter: 'first-day', remaining: 900000, time: 600000, hints: 0, errors: 0 };
-    localStorage.setItem('quetes-de-sysadmin-on-call', JSON.stringify({ '2027-01-08': day, '2027-01-09': day }));
+    localStorage.setItem('quetes-de-sysadmin-on-call', JSON.stringify({ '2027-01-11': day, '2027-01-12': day }));
   });
   await page.reload();
   const game = page.locator('quetes-de-sysadmin');
@@ -1431,10 +1431,10 @@ for (const width of [1000, 375]) {
   const streakLine = (await game.locator('.stories .streak').textContent()).replace(/\s/g, ' ');
   check(/2 jours d.astreinte d.affilée/.test(streakLine) && streakLine.includes('repos'), `on-call ${width} px: the streak and the rest day, kindly (${streakLine})`);
   // The clock is stopped: time only moves with runFor (otherwise a second may pass before the gauge is read).
-  await page.clock.pauseAt(new Date('2027-01-10T10:00:10'));
+  await page.clock.pauseAt(new Date('2027-01-13T10:00:10'));
   await game.locator('.incident-button').click();
   const window = game.locator('dialog.on-call-window').first();
-  check((await window.evaluate((d) => d.open)) && (await window.textContent()).includes('10 janvier 2027'), `on-call ${width} px: the on-call dialog`);
+  check((await window.evaluate((d) => d.open)) && (await window.textContent()).includes('13 janvier 2027'), `on-call ${width} px: the on-call dialog`);
   await window.locator('button', { hasText: 'Prendre l' }).click();
   await waitReady(page);
   check((await game.locator('.prompt').textContent()).startsWith('vous@datacenter'), `on-call ${width} px: the incident opens`);
@@ -1449,13 +1449,13 @@ for (const width of [1000, 375]) {
   const end = game.locator('dialog.on-call-window').last();
   check(await end.evaluate((d) => d.open), `on-call ${width} px: the score card opens at the end`);
   const map = await end.locator('.score-card').textContent();
-  check(map.includes('astreinte du 2027-01-10') && map.includes('« Premier jour »') && /[🟩🟨⬜]{5} \d+ % du budget/.test(map) && map.includes('une erreur'), `on-call ${width} px: the score card`);
+  check(map.includes('astreinte du 2027-01-13') && map.includes('« Premier jour »') && /[🟩🟨⬜]{5} \d+ % du budget/.test(map) && map.includes('une erreur'), `on-call ${width} px: the score card`);
   const box = await end.boundingBox();
   check(box.x >= 0 && box.x + box.width <= width, `on-call ${width} px: the dialog fits on the screen`);
   check((await end.locator('.streak').textContent()).includes('3 jours'), `on-call ${width} px: the streak grows to three days`);
   check(/Trois nuits d.astreinte/.test(await game.locator('.output').textContent()), `on-call ${width} px: the three-day achievement`);
   const file = await page.evaluate(() => JSON.parse(localStorage.getItem('quetes-de-sysadmin-on-call')));
-  check(Object.keys(file).sort().join() === '2027-01-08,2027-01-09,2027-01-10', `on-call ${width} px: today's result joins the days kept`);
+  check(Object.keys(file).sort().join() === '2027-01-11,2027-01-12,2027-01-13', `on-call ${width} px: today's result joins the days kept`);
   await page.keyboard.press('Escape');
   check((await game.locator('.on-call-gauge').isHidden()) && (await game.locator('.incident-text').textContent()).includes('Fait aujourd’hui') || (await game.locator('.incident-text').textContent()).includes("Fait aujourd'hui"), `on-call ${width} px: the day's result is kept`);
   check(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `on-call ${width} px: no horizontal scrolling`);
