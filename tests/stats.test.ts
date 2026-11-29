@@ -78,6 +78,21 @@ describe('statistics', () => {
     });
   });
 
+  it("embedded in another site, send only the host page's host name: no title, no path", () => {
+    const embed = counterOf('https://stats.example/', 'embed', true)!;
+    expect(embed).toEqual({ endpoint: 'https://stats.example/api/send', website: 'embed', hostOnly: true });
+    const { b, calls } = browser({}, 'https://forum.example/thread/42');
+    b.location.pathname = '/course/1234/pupil-jane-doe/';
+    b.document.title = 'Jane Doe — Year 9 networks';
+    send(embed, undefined, { language: 'en' }, b);
+    send(embed, 'story-opened', { story: 'eraser', language: 'en' }, b);
+    for (const { init } of calls) {
+      const sent = JSON.parse(String(init.body)).payload;
+      expect(sent).toMatchObject({ website: 'embed', hostname: 'school.example', title: '', url: '/', referrer: 'https://forum.example/' });
+      expect(String(init.body)).not.toMatch(/pupil|Jane|course|thread/);
+    }
+  });
+
   it('count an event with its name and data', () => {
     const { b, calls } = browser({}, 'https://school.example/');
     send(COUNTER, 'chapter-finished', { story: 'eraser', chapter: 'awakening', language: 'en' }, b);

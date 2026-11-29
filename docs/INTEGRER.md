@@ -124,7 +124,7 @@ inspiré de Terminus, créé au MIT par Shawn Conrad et Michele Pratusevich).
 **Statistiques de visite.** Le fichier servi par sysadmin.rouages.net
 compte, sur le propre serveur [Umami](https://umami.is) du projet, quelques
 chiffres anonymes, pour savoir où le jeu sert : une vue au chargement du
-jeu (le nom d'hôte et le chemin de ta page, sans ses paramètres ; l'origine
+jeu (le seul nom d'hôte de ta page, jamais son titre ni son chemin ; l'origine
 du site d'où vient la personne, si c'en est un autre ; la taille de l'écran
 et la langue du navigateur), puis un événement quand une histoire est
 ouverte (son identifiant), quand un chapitre est fini (son identifiant), et

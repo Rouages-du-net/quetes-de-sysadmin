@@ -122,7 +122,7 @@ Pratusevich).
 **Visit statistics.** The file served by sysadmin.rouages.net counts, on
 the project's own [Umami](https://umami.is) server, a few anonymous
 figures, so that we know where the game is used: one view when the game
-loads (your page's host name and path, without its query string; the
+loads (your page's host name only, never its title nor its path; the
 origin of the site the visitor came from, if another one; the screen's
 size and the browser's language), then an event when a story is opened
 (its id), when a chapter is finished (its id) and the game's language. No
