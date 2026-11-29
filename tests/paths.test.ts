@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { STORIES } from '../src/engine/chapters';
 import { pathSteps, PATH } from '../src/engine/paths';
+import { prerequisites } from '../src/engine/unlocking';
 import { LANGUAGES, translator } from '../src/texts';
 
 const ALL = STORIES.flatMap((h) => h.chapters.map((c) => c.id));
@@ -24,6 +25,22 @@ describe('Learning paths', () => {
         const here = p.chapters.filter((id) => h.chapters.some((c) => c.id === id)).map(rank);
         expect(here).toEqual([...here].sort((a, b) => a - b));
       }
+    }
+  });
+
+  // A path's "next" must never point at a closed chapter: taken in order,
+  // each chapter opens (its story's key, prerequisites(), and the story's
+  // earlier chapters) with only the path's earlier chapters done, plus the
+  // chapters the path doesn't cover: a path is a theme, it assumes the rest.
+  it('taken in order, each chapter of a path is open when its turn comes', () => {
+    for (const p of PATH) {
+      const outside = ALL.filter((id) => !p.chapters.includes(id));
+      const closed = p.chapters.filter((id, i) => {
+        const finished = [...outside, ...p.chapters.slice(0, i)];
+        const { steps } = pathSteps(p, finished, (h) => prerequisites(h).every((c) => finished.includes(c)));
+        return steps[i].state !== 'open';
+      });
+      expect(closed, p.id).toEqual([]);
     }
   });
 
