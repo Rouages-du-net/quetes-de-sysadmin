@@ -1121,7 +1121,21 @@ export class Shell implements Game {
   // The jobs that ended since are reported after it, like bash before its prompt.
   execute(line: string): string | null {
     this.inputCount++;
-    const output = this.executeLine(line);
+    let output: string | null;
+    try {
+      output = this.executeLine(line);
+    } catch (e) {
+      // The JavaScript stack ran out (a line nested thousands deep): the
+      // line stops, the game goes on (and the autosave's replay too).
+      if (!(e instanceof RangeError)) throw e;
+      this.program = null;
+      this.pendingList = null;
+      this.continuation = null;
+      this.status = 1;
+      this.typedCommands++;
+      this.commandsInError++;
+      return this.t('shell-too-deep');
+    }
     if (output === null || this.continuation !== null || this.waiting || this.question || !this.jobs.length) return output;
     return [output, notices(this)].filter(Boolean).join('\n');
   }

@@ -40,6 +40,7 @@ syntax-eof = erreur de syntaxe : fin de fichier prématurée
 heredoc-eof = avertissement : « here-document » à la ligne { $line } délimité par la fin du fichier (au lieu de « { $delimiter } »)
 shell-loop-only = -bash: { $command }: ceci n'a un sens que dans une boucle « for », « while » ou « until »
 shell-loop-limit = (Le jeu a arrêté cette boucle après { $count } tours : une boucle sans fin figerait la page. Sur une vraie machine, Ctrl-C l'arrête.)
+shell-too-deep = (Le jeu a arrêté cette ligne : elle s'imbrique trop profondément pour le shell simulé. Sur une vraie machine, bash manquerait de mémoire et planterait.)
 redirection-is-one-directory = { $target }: est un dossier
 redirection-permission = { $target }: Permission non accordée
 redirection-sudo = (La redirection > est faite par ton propre shell, pas par sudo. Astuce : envoie le texte dans « sudo tee -a fichier », qui écrit en tant que root.)

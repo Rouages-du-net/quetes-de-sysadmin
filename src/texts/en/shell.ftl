@@ -43,6 +43,7 @@ heredoc-eof = warning: here-document at line { $line } delimited by end-of-file 
 shell-loop-only = -bash: { $command }: only meaningful in a `for', `while', or `until' loop
 # { $count }: the number of rounds after which the game stops a loop
 shell-loop-limit = (The game stopped this loop after { $count } rounds: a loop that never ends would freeze the page. On a real machine, Ctrl-C stops it.)
+shell-too-deep = (The game stopped this line: it nests too deeply for the simulated shell. On a real machine, bash could run out of stack and crash.)
 redirection-is-one-directory = { $target }: Is a directory
 redirection-permission = { $target }: Permission denied
 redirection-sudo = (The > redirection is done by your own shell, not by sudo. Tip: send the text into "sudo tee -a file", which writes as root.)

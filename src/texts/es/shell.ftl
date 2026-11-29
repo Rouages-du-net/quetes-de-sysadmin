@@ -45,6 +45,7 @@ heredoc-eof = aviso: el documento-aquí en la línea { $line } está delimitado 
 shell-loop-only = -bash: { $command }: solo tiene significado en un bucle `for', `while', o `until'
 # { $count }: el número de vueltas tras el que el juego detiene un bucle
 shell-loop-limit = (El juego ha detenido este bucle tras { $count } vueltas: un bucle sin fin congelaría la página. En una máquina real, Ctrl-C lo detiene.)
+shell-too-deep = (El juego ha detenido esta línea: se anida demasiado para el shell simulado. En una máquina real, bash se quedaría sin memoria y fallaría.)
 redirection-is-one-directory = { $target }: Es un directorio
 redirection-permission = { $target }: Permiso denegado
 redirection-sudo = (La redirección > la hace tu propia shell, no sudo. Truco: envía el texto a «sudo tee -a archivo», que escribe como root.)

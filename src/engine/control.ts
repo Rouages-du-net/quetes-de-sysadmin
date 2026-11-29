@@ -271,13 +271,25 @@ function* flow(sh: Shell, run: Run, text: string, word: string, io: IO): Steps {
   return yield* source(sh, run, word, args.slice(1), io);
 }
 
+/**
+ * How deep shell functions may call each other. Bash has no limit unless
+ * FUNCNEST is set (it recurses until the stack runs out and the shell dies,
+ * "Segmentation fault"), dash none at all: the game stops at this depth, or
+ * at FUNCNEST when it is lower, with bash's FUNCNEST message (see the table
+ * of differences). The engine's generators need the browser's stack too.
+ */
+export const MAX_NESTING = 100;
+
 /** A shell function: its arguments become $1…, its locals come back when it returns. */
 function* call(sh: Shell, run: Run, name: string, args: string[], redirects: { op: string; target: string }[], io: IO): Steps {
-  if (sh.locals.length >= 1000) {
-    show(run, `${pre(sh)}${name}: maximum function nesting level exceeded (1000)`);
+  const funcnest = Number(sh.vars.FUNCNEST);
+  const limit = Number.isInteger(funcnest) && funcnest > 0 ? Math.min(funcnest, MAX_NESTING) : MAX_NESTING;
+  const exceeded = () => {
     run.stopped = true;
+    show(run, `${pre(sh)}${name}: maximum function nesting level exceeded (${limit})`);
     return 1;
-  }
+  };
+  if (sh.locals.length >= limit) return exceeded();
   const r = redirections(sh, run, redirects.filter((x) => x.op !== '2>&1' && x.op !== '>&2'), io);
   if (!r) return 1;
   const positional = sh.positional;
@@ -285,12 +297,19 @@ function* call(sh: Shell, run: Run, name: string, args: string[], redirects: { o
   const frame: Record<string, string | undefined> = {};
   sh.locals.push(frame);
   let status = 0;
+  // The JavaScript stack ran out before the limit (a deep body, a small
+  // stack): the same message, once there is room again (if there still
+  // isn't, the RangeError reaches the calling function's catch).
+  let overflow = false;
   try {
     status = yield* node(sh, run, sh.functions[name], r.io);
     if (run.jump?.kind === 'return') {
       status = run.jump.code ?? status;
       run.jump = null;
     }
+  } catch (e) {
+    if (!(e instanceof RangeError)) throw e;
+    overflow = true;
   } finally {
     sh.locals.pop();
     for (const [k, v] of Object.entries(frame)) {
@@ -299,6 +318,7 @@ function* call(sh: Shell, run: Run, name: string, args: string[], redirects: { o
     }
     sh.positional = positional;
   }
+  if (overflow) return exceeded();
   if (r.out) {
     const error = sh.writeOutput(r.out.file, r.io.capture!.join('\n'), r.out.append);
     if (error) {
