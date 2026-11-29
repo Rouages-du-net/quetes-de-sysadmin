@@ -53,6 +53,20 @@ describe('The printable story sheets', () => {
     expect(allSheets().filter((s) => documentation(s.chapter, t).length).length).toBeGreaterThan(allSheets().length / 2);
   });
 
+  it('a duration counts the steps on the route, not the false leads the chapter also watches', () => {
+    // web-host and full-powers check one step, and six warnings or false leads each.
+    for (const id of ['web-host', 'full-powers']) {
+      const sheet = allSheets().find((s) => s.chapter.id === id)!;
+      expect(sheet.chapter.events.length).toBeGreaterThan(3);
+      expect(sheet.duration).toBe(15);
+    }
+    // No chapter is longer than its route says (ten minutes, then three per step).
+    for (const s of allSheets()) {
+      const route = solutionRoute(s.chapter, translator('en', s.story.id));
+      expect(s.duration).toBe(Math.max(15, Math.round((10 + 3 * route.length) / 5) * 5));
+    }
+  });
+
   it('durations, written for each language', () => {
     expect(hours(45, 'en')).toBe('45 min');
     expect(hours(60, 'en')).toBe('1 h');
