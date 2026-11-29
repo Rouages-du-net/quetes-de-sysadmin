@@ -36,6 +36,8 @@ for (const h of STORIES)
           expect(itsOwn.length, `${language} : ${c.id} n'a aucun indice`).toBeGreaterThan(0);
           for (const id of itsOwn) expect(all[id].sort(), `${language} : ${id}`).toEqual(['lead', 'solution']);
           for (const e of c.steps ?? []) expect(c.events.some((x) => x.id === e), `${c.id} : étape ${e}`).toBe(true);
+          // The end has a hint too: a step it re-checks may be undone after its flag, and the hints must not run dry.
+          expect(itsOwn, `${language} : ${c.id} : the end has no hint`).toContain(`hint-${c.id}-${c.final}`);
           // At the start of the chapter, a hint is there.
           expect(hint(new Shell(c, language)).step, `${language} : ${c.id}`).not.toBeNull();
         }

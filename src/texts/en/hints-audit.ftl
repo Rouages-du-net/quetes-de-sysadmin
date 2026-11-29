@@ -17,6 +17,9 @@ hint-report-sudo =
 hint-report-secret =
     .lead = Finding C4: ls -l shows who can read /srv/orders/.env (man chmod). Close it to the other accounts, but not to its owner: the app is what reads it.
     .solution = sudo chmod 600 /srv/orders/.env (or 640 if the orders group must read it), then ls -l to check the owner is still orders.
+hint-report-end =
+    .lead = Every finding must hold at the same time: one fixed then undone, or half done, keeps the report open. Reread audit_report.txt and check each one on the machine (man sshd, man sudo, man ls).
+    .solution = sudo sshd -T | grep permitrootlogin says no, and your own account can still log in; lucas deleted, or locked, expired and out of the sudo group (groups lucas); sudo -l shows no NOPASSWD; ls -l /srv/orders/.env: 600 or 640, still owned by orders.
 
 ## Chapter 3 — The exposure
 
@@ -56,6 +59,9 @@ hint-traces-secret-seen =
 hint-traces-password =
     .lead = A database password is changed on both sides: in PostgreSQL (psql, ALTER ROLE, from the postgres account: man psql) AND in DATABASE_URL of the .env file; the app rereads .env only when it restarts. At least twelve characters.
     .solution = sudo -u postgres psql -c "ALTER ROLE orders PASSWORD 'a-long-passphrase'", then sudo nano /srv/orders/.env (the same password in DATABASE_URL), then sudo systemctl restart orders and systemctl status orders.
+hint-traces-end =
+    .lead = The incident is closed when everything holds at once: the intruder's key gone and Nadia's kept, her crontab clean but with its backup, the new database password on both sides and the app restarted with it. Check each one again (man ssh-keygen, man crontab, man systemctl).
+    .solution = sudo ssh-keygen -l -f /home/nadia/.ssh/authorized_keys (Nadia's key only), sudo crontab -u nadia -l (the backup.sh line only), the same password of at least twelve characters in ALTER ROLE and in DATABASE_URL of /srv/orders/.env, then sudo systemctl restart orders and systemctl status orders.
 
 ## Chapter 1 — The scope
 

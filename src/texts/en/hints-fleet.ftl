@@ -12,6 +12,9 @@ hint-inventory-account =
 hint-inventory-missing =
     .lead = ansible-inventory --graph shows the hosts in the centres group. One is missing.
     .solution = Add east under [centres] in ~/ansible/inventory.ini, then ansible centres -m ping
+hint-inventory-end =
+    .lead = The last ansible centres -m ping must reach north, south and east, all three in the centres group. Each UNREACHABLE line says why (man ansible, ansible-inventory --graph).
+    .solution = cd ~/ansible; ansible-inventory --graph (north, south and east under centres); for a host whose key isn't known yet: ssh deploy@east, yes, exit; then ansible centres -m ping: SUCCESS for all three.
 
 ## Chapter 2 — The Playbook
 
@@ -24,6 +27,9 @@ hint-playbook-modules =
 hint-playbook-second =
     .lead = An idempotent playbook is checked by running it again: the second run must change nothing.
     .solution = ansible-playbook site.yml a first time (changed), then a second time: changed=0 everywhere in the PLAY RECAP.
+hint-playbook-end =
+    .lead = Done when every centre has htop, the message line once in /etc/motd and the /srv/shared directory, and a complete run (no --check, no --limit) changes nothing. Read the PLAY RECAP (man ansible-playbook).
+    .solution = In site.yml, copy with content rewrites the whole /etc/motd (north's duplicated line goes); then ansible-playbook site.yml twice: the second PLAY RECAP shows changed=0 failed=0 for north, south and east.
 
 ## Chapter 3 — The Rehearsal
 

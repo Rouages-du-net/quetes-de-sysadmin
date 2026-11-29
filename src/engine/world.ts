@@ -190,6 +190,9 @@ export interface Chapter {
   // The order of the steps in the game, for hints (see indices.ts), when
   // it differs from the events' order.
   steps?: string[];
+  // The step the hints point to whatever the flags say, read on the state
+  // (a step passed earlier that blocks again); undefined: the usual order.
+  hintStep?: (game: Game) => string | undefined;
   // Called after each command (e.g. the Eraser moving forward); returns a message.
   afterCommand?: (game: Game) => string | void;
   // Called just before running each command (e.g. time passing: the

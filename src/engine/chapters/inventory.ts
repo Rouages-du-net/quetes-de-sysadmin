@@ -14,7 +14,7 @@ import { path, f, type Chapter } from '../world';
 import type { Game, Shell } from '../shell';
 import { hostsFor, readConfig, readInventory } from '../ansible';
 import { history } from '../commands/ansible';
-import { centre, pilotAccounts, DIRECTORY, pilotState, M, pilotWorld, NAMES } from './fleet';
+import { centre, pilotAccounts, DIRECTORY, pilotState, M, pilotWorld, NAMES, hostKeyFor } from './fleet';
 
 const CFG = `[defaults]
 inventory = inventory.ini
@@ -23,20 +23,24 @@ const INVENTORY = `[centres]
 north
 south`;
 
-// The hosts of the centres group, as Ansible reads them from ~/ansible.
-function inventoryCentres(j: Game): string[] {
+// The hosts of the centres group, and whether host keys are checked, as Ansible reads them from ~/ansible.
+function ansibleView(j: Game): { centres: string[]; checkHostKey: boolean; user?: string } {
   const s = j as Shell;
   const cwd = s.cwd;
   s.cwd = path(j.t, DIRECTORY);
   try {
     const c = readConfig(s);
-    return hostsFor(readInventory(s.read(c.inventory) ?? ''), 'centres');
+    return { centres: hostsFor(readInventory(s.read(c.inventory) ?? ''), 'centres'), checkHostKey: c.checkHostKey, user: c.user };
   } finally {
     s.cwd = cwd;
   }
 }
+const inventoryCentres = (j: Game) => ansibleView(j).centres;
 const lastPing = (j: Game) => history(j as Shell).pings.at(-1) ?? {};
 const seen = (j: Game, text: string) => j.last.output.includes(text) || j.last.errors.some((e) => e.includes(text));
+// A centre's host key is in known_hosts (what Ansible's connection needs, see connectWithoutQuestion).
+const knownCentre = (j: Game, name: string) =>
+  (j.read('~/.ssh/known_hosts') ?? '').split('\n').some((l) => l.split(' ')[0].split(',').includes(name) && l.endsWith(hostKeyFor(name)));
 
 export const inventory: Chapter = {
   id: 'inventory',
@@ -47,6 +51,17 @@ export const inventory: Chapter = {
   names: true,
   final: 'end',
   steps: ['key-host', 'account', 'missing', 'end'],
+  // The real blocker, read on the state once the first step is passed: the
+  // flags are symptoms seen (east's host key fails after the others were
+  // accepted; remote_user may be fixed before its error is ever seen).
+  hintStep: (j) => {
+    if (!j.flags.has('key-host')) return undefined;
+    const view = ansibleView(j);
+    if (view.checkHostKey && view.centres.some((n) => NAMES.includes(n) && !knownCentre(j, n))) return 'key-host';
+    if (view.user !== 'deploy') return 'account';
+    if (!NAMES.every((n) => view.centres.includes(n))) return 'missing';
+    return 'end';
+  },
   password: 'districts-2027',
   accounts: pilotAccounts,
   hosts: Object.fromEntries(NAMES.map((n) => [n, centre(n)])),

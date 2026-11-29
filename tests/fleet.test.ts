@@ -8,6 +8,7 @@ import { prerequisites } from '../src/engine/unlocking';
 import { translator } from '../src/texts';
 import { machineName } from '../src/engine/machines';
 import { inLanguage, languagesFor } from './names';
+import { hint } from '../src/engine/hints';
 
 const ERASER = STORIES.find((h) => h.id === 'eraser')!.chapters.map((c) => c.id);
 const BEFORE = [...new Set([...ERASER, ...prerequisites('fleet')])];
@@ -54,6 +55,25 @@ for (const language of languagesFor('fleet'))
         all = play(['ansible centres -m ping']);
         expect(all).toContain('east | SUCCESS => {');
         if (fr) expect(all).toContain('https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html');
+        expect(c.finished).toContain('inventory');
+      });
+
+      it("the hint follows the real blocker: east's host key, then the end", () => {
+        const { c, jouer: play, ecrire: write } = part([], 'inventory');
+        const s = () => c.remote!.shell;
+        play(['cd ansible', 'ansible centres -m ping']);
+        for (const n of ['north', 'south']) play([`ssh deploy@${n}`, 'yes', 'exit']);
+        // remote_user fixed before its error was ever seen: 'account' is never flagged.
+        write('ansible.cfg', (t) => t.replace('remote_user = theo', 'remote_user = deploy'));
+        play(['ansible centres -m ping']);
+        expect(s().flags.has('account')).toBe(false);
+        write('inventory.ini', (t) => `${t}\neast\n`);
+        expect(play(['ansible centres -m ping'])).toContain('east | UNREACHABLE! => {');
+        expect(hint(s()).step).toBe('key-host');
+        play(['ssh deploy@east', 'yes', 'exit']);
+        // Nothing blocks but the last ping: the end's hint, not a step already fixed.
+        expect(hint(s()).step).toBe('end');
+        play(['ansible centres -m ping']);
         expect(c.finished).toContain('inventory');
       });
 

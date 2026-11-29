@@ -4,7 +4,8 @@
 // Exam mode gives none, and the debrief says how many were asked for.
 // Texts: src/texts/<language>/hints-<story>.ftl, one message per step
 // (hint-<chapter>-<event>) with its .lead and .solution attributes.
-// A step with no message has no hint (a false lead, a warning).
+// A step with no message has no hint (a false lead, a warning). A chapter's
+// hintStep can point back to a step already passed that blocks again.
 
 import type { Shell } from './shell';
 import { freshCommands } from './catalogue';
@@ -29,7 +30,8 @@ export function hint(sh: Shell): Hint {
   const fresh = (FRESH ??= freshCommands()).get(c.id);
   const manual = fresh?.length ? fresh : c.commands.filter((x) => !['ls', 'cd', 'pwd', 'cat', 'less'].includes(x)).slice(0, 4);
   const order = c.steps ?? c.events.map((e) => e.id);
-  const step = order.find((e) => !sh.flags.has(e) && sh.t.exists(`hint-${c.id}-${e}.lead`));
+  const forced = c.hintStep?.(sh);
+  const step = forced && sh.t.exists(`hint-${c.id}-${forced}.lead`) ? forced : order.find((e) => !sh.flags.has(e) && sh.t.exists(`hint-${c.id}-${e}.lead`));
   if (!step) return { step: null, manual, lead: null, solution: null };
   const id = `hint-${c.id}-${step}`;
   return { step, manual, lead: sh.t(`${id}.lead`), solution: sh.t(`${id}.solution`) };
