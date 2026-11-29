@@ -275,11 +275,22 @@ function useradd(game: Shell, args: string[]): string {
   return '';
 }
 
+// The locale's yes and no (glibc's localedata, LC_MESSAGES of en_US, fr_FR,
+// es_ES: yesexpr "^[+1yY]", "^[+1oOyY]", "^[+1sSyY]"; noexpr "^[-0nN]").
+const YESEXPR: Record<string, RegExp> = { fr: /^[+1oOyY]/, es: /^[+1sSyY]/ };
+const localeYes = (game: Shell, answer: string) => (YESEXPR[game.t.language] ?? /^[+1yY]/).test(answer);
+const localeNo = (_game: Shell, answer: string) => /^[-0nN]/.test(answer);
+
 // adduser(8), Debian's friendlier front end (adduser 3.152, Debian 13): it
 // creates the group and the home directory (mode 0700), copies /etc/skel,
 // asks the password then the GECOS fields (chfn's questions), and adds the
 // account to the "users" group; "adduser ACCOUNT GROUP" adds an existing
 // account to a group. https://manpages.debian.org/trixie/adduser/adduser.8.en.html
+// Debian 13's adduser package ships no message catalogue (only translated
+// manual pages: https://packages.debian.org/trixie/all/adduser/filelist), so
+// its own lines and questions are English in every language; what it runs,
+// passwd and chfn (shadow), speaks shadow's catalogue. Its answers follow the
+// locale's yesexpr and noexpr (I18N::Langinfo in the adduser script).
 function adduser(game: Shell, args: string[]): string {
   const o: Record<string, string> = {};
   const names: string[] = [];
@@ -341,12 +352,19 @@ function adduser(game: Shell, args: string[]): string {
           next(k + 1);
           return '';
         }
-        game.ask(game.t('adduser-correct'), (yes) => {
-          if (/^n/i.test(yes)) return askInfo([]);
-          // chfn's GECOS: full name, room, work phone, home phone (and other, only if given).
-          accounts().users[name].gecos = [...values.slice(0, 4), ...(values[4] ? [values[4]] : [])].join(',');
-          return extra();
-        });
+        // "Is the information correct?": no asks chfn again, yes or Enter goes on, anything else asks again.
+        const confirm = (): void =>
+          game.ask(game.t('adduser-correct'), (answer) => {
+            if (localeNo(game, answer)) return askInfo([]);
+            if (answer !== '' && !localeYes(game, answer)) {
+              confirm();
+              return '';
+            }
+            // chfn's GECOS: full name, room, work phone, home phone (and other, only if given).
+            accounts().users[name].gecos = [...values.slice(0, 4), ...(values[4] ? [values[4]] : [])].join(',');
+            return extra();
+          });
+        confirm();
         return '';
       });
     };
@@ -363,14 +381,21 @@ function adduser(game: Shell, args: string[]): string {
   const askPassword = (): void => {
     askNew(game, name, undefined, false, (ok, out) => {
       if (ok) return afterPassword(out);
-      game.ask(game.t('adduser-try-again'), (again) => {
-        if (/^y/i.test(again)) {
-          askPassword();
-          return '';
-        }
-        game.status = 0;
-        return afterPassword([]);
-      });
+      // "Try again?": yes asks the password again, no or Enter goes on without one, anything else asks again.
+      const again = (): void =>
+        game.ask(game.t('adduser-try-again'), (answer) => {
+          if (localeYes(game, answer)) {
+            askPassword();
+            return '';
+          }
+          if (answer !== '' && !localeNo(game, answer)) {
+            again();
+            return '';
+          }
+          game.status = 0;
+          return afterPassword([]);
+        });
+      again();
       return out.join('\n');
     });
   };

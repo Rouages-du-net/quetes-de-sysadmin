@@ -124,6 +124,8 @@ adduser-usage =
     adduser [--uid id] [--ingroup group] [--shell shell] [--disabled-password] [--comment comment] [--home dir] user
     adduser user group
     (see man adduser)
+# adduser's own lines and questions: Debian 13's adduser has no message
+# catalogue, so every language keeps them in English (see accounts.ts).
 adduser-only-root = fatal: Only root may add a user or group to the system.
 adduser-exists = fatal: The user `{ $user }' already exists.
 adduser-user-missing = fatal: The user `{ $user }' does not exist.
@@ -139,6 +141,7 @@ adduser-adding-group = info: Adding new group `{ $group }' ({ $gid }) ...
 adduser-adding-new-user = info: Adding new user `{ $user }' ({ $uid }) with group `{ $group } ({ $gid })' ...
 adduser-creating-home = info: Creating home directory `{ $home }' ...
 adduser-copying = info: Copying files from `/etc/skel' ...
+# chfn's questions (shadow), which adduser runs: translated by shadow's catalogue.
 adduser-changing-info = Changing the user information for { $user }
 adduser-enter-value = Enter the new value, or press ENTER for the default
 adduser-full-name = Full Name
@@ -146,6 +149,7 @@ adduser-room = Room Number
 adduser-work-phone = Work Phone
 adduser-home-phone = Home Phone
 adduser-other = Other
+# adduser's own questions again (English in every language).
 adduser-correct = Is the information correct? [Y/n]{" "}
 adduser-try-again = Try again? [y/N]{" "}
 adduser-extra-groups = info: Adding new user `{ $user }' to supplemental / extra groups `users' ...

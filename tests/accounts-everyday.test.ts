@@ -185,7 +185,31 @@ describe('getent, w, lastlog2', () => {
     expect(s.prompt()).toBe('Mot de passe actuel : ');
     expect(s.execute('faux')).toBe("passwd : Erreur de manipulation du jeton d'authentification\npasswd : mot de passe inchangé");
     expect(s.execute('man adduser')).toContain('la façon Debian de créer un compte');
-    expect(s.execute('sudo adduser mei')).toContain('info: Ajout de l\'utilisateur « mei » ...');
+    // adduser has no catalogue: its own lines stay in English; passwd's and chfn's are shadow's French.
+    expect(s.execute('sudo adduser mei')).toContain("info: Adding user `mei' ...");
     expect(s.prompt()).toBe('Nouveau mot de passe : ');
+    s.execute('Lanterne-42');
+    expect(s.prompt()).toBe('Retapez le nouveau mot de passe : ');
+    const info = s.execute('Lanterne-42') ?? '';
+    expect(info).toContain('Modifier les informations associées à un utilisateur pour mei');
+    expect(s.prompt()).toBe('\tNOM []: ');
+    for (const v of ['Mei', '', '', '', '']) s.execute(v);
+    expect(s.prompt()).toBe('Is the information correct? [Y/n] ');
+    // An answer neither yes nor no asks again; the locale's "o" (oui) is a yes, as glibc's fr_FR yesexpr says.
+    s.execute('peut-être');
+    expect(s.prompt()).toBe('Is the information correct? [Y/n] ');
+    expect(s.execute('o')).toContain("info: Adding user `mei' to group `users' ...");
+    expect(s.execute('getent passwd mei')).toContain(':Mei,,,:');
+  });
+
+  it('adduser: no asks chfn again, Enter accepts', () => {
+    const s = shell();
+    s.execute('sudo adduser --disabled-password ana');
+    expect(s.prompt()).toBe('\tFull Name []: ');
+    for (const v of ['Ana', '', '', '', '']) s.execute(v);
+    expect(s.execute('n')).toContain('Changing the user information for ana');
+    for (const v of ['Ana B', '', '', '', '']) s.execute(v);
+    expect(s.execute('')).toContain("info: Adding user `ana' to group `users' ...");
+    expect(s.execute('getent passwd ana')).toContain(':Ana B,,,:');
   });
 });
