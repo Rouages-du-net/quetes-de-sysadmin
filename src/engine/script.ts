@@ -89,7 +89,7 @@ export function runScript(game: Shell, text: string, options: OptionsScript): Sc
       if (s.exit !== null) status = s.exit;
     }
     if (parsed.error && (options.check || (!run.stopped && s.exit === null))) {
-      show(run, syntaxError(s, parsed.error, text));
+      show(run, syntaxError(s, parsed.error, text, game.t));
       status = 2;
     }
     // trap '…' EXIT: its action runs as the script ends ($? is the script's code).

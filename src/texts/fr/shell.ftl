@@ -33,7 +33,7 @@ sudo-cd =
 
 # { $operator } : > ou >>
 syntax-redirection = erreur de syntaxe : il manque un nom de fichier après { $operator }
-syntax-pipe = erreur de syntaxe près du symbole « | »
+syntax-pipe = erreur de syntaxe près du symbole inattendu « | »
 syntax-token = erreur de syntaxe près du symbole inattendu « { $token } »
 syntax-end = erreur de syntaxe : fin de fichier prématurée
 syntax-eof = erreur de syntaxe : fin de fichier prématurée
@@ -53,6 +53,21 @@ help-commands = Commandes connues : { $commands }.
 # { $commands } : les commandes gardées des chapitres que celui-ci suppose, séparées par des virgules
 help-inherited = Apprises dans les chapitres précédents : { $commands }.
 help-more = Pour en savoir plus : « man commande » (le manuel complet), « commande --help » (un résumé), « man -k mot » (trouver une commande par mot-clé).
+
+
+## Les messages de bash, dans la langue du système (le bash 5.2.37 de Debian 13
+## a son catalogue : po/fr.po). dash, le sh de FreeBSD et celui de Solaris
+## répondent en anglais dans toutes les langues (src/engine/dialect.ts).
+
+# Le début d'une erreur dans un script (error.c : "%s:" + " ligne " + "%d: "), espace final compris.
+# { $name } : le script ; { $line } : son numéro de ligne
+bash-line-lead = { $name }: ligne { $line }:{" "}
+# La ligne de l'erreur d'une primitive dans un script (builtins/common.c : "ligne %d : "), après « script: ».
+bash-builtin-line = ligne { $line } :{" "}
+# { $command } : la commande tapée (execute_cmd.c : "%s : commande introuvable")
+bash-not-found = { $command } : commande introuvable
+# Une apostrophe ou une parenthèse restée ouverte (parse.y) ; { $char } : le caractère cherché
+bash-eof-matching = fin de fichier (EOF) prématurée lors de la recherche du « { $char } » correspondant
 
 ## man, apropos, whatis (messages de man-db)
 

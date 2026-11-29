@@ -35,10 +35,10 @@ sudo-cd =
 
 # { $operator }: > o >>
 syntax-redirection = error de sintaxis: falta un nombre de fichero después de { $operator }
-syntax-pipe = error de sintaxis cerca del elemento inesperado `|'
-syntax-token = error de sintaxis cerca del elemento inesperado `{ $token }'
-syntax-end = error de sintaxis: no se esperaba el final del fichero
-syntax-eof = error de sintaxis: no se esperaba el final del fichero
+syntax-pipe = error sintáctico cerca del elemento inesperado `|'
+syntax-token = error sintáctico cerca del elemento inesperado `{ $token }'
+syntax-end = error sintáctico: no se esperaba el final del fichero
+syntax-eof = error sintáctico: no se esperaba el final del fichero
 # { $line }: el número de línea de la entrada; { $delimiter }: la palabra del documento-aquí (EOF)
 heredoc-eof = aviso: el documento-aquí en la línea { $line } está delimitado por fin-de-fichero (se esperaba `{ $delimiter }')
 # { $command }: break o continue, escrito fuera de un bucle
@@ -58,6 +58,21 @@ help-commands = Comandos conocidos: { $commands }.
 # { $commands }: los comandos que este capítulo conserva de los capítulos que supone, separados por comas
 help-inherited = Aprendidos en capítulos anteriores: { $commands }.
 help-more = Para saber más: «man comando» (el manual completo), «comando --help» (un resumen), «man -k palabra» (buscar un comando por palabra clave).
+
+
+## Los mensajes de bash, en el idioma del sistema (el bash 5.2.37 de Debian 13
+## trae su catálogo: po/es.po). dash, el sh de FreeBSD y el de Solaris
+## responden en inglés en todos los idiomas (src/engine/dialect.ts).
+
+# El comienzo de un error en un script (error.c: "%s:" + " línea " + "%d: "), con el espacio final.
+# { $name }: el script; { $line }: su número de línea
+bash-line-lead = { $name }: línea { $line }:{" "}
+# La línea del error de una orden interna en un script (builtins/common.c: "línea %d: "), tras "script: ".
+bash-builtin-line = línea { $line }:{" "}
+# { $command }: la orden escrita (execute_cmd.c: "%s: orden no encontrada")
+bash-not-found = { $command }: orden no encontrada
+# Una comilla o un paréntesis sin cerrar (parse.y); { $char }: el carácter buscado
+bash-eof-matching = EOF inesperado mientras se buscaba un `{ $char }' coincidente
 
 ## man, apropos, whatis (mensajes de man-db)
 

@@ -62,8 +62,9 @@ for (const language of languagesFor('mixed-fleet'))
       expect(play(['./nightly-copy.sh'])).toContain('-bash: ./nightly-copy.sh: /bin/bash^M: bad interpreter: No such file or directory');
       expect(flag('bad-interpreter')).toBe(true);
       const run = play(['bash nightly-copy.sh']);
-      expect(run).toContain("nightly-copy.sh: line 5: $'\\r': command not found");
-      expect(run).toContain(by({ en: "nightly-copy.sh: line 6: cd: $'/srv/projects\\r': No such file or directory", fr: "nightly-copy.sh: line 6: cd: $'/srv/projects\\r': Aucun fichier ou dossier de ce nom", es: "nightly-copy.sh: line 6: cd: $'/srv/projects\\r': No existe el fichero o el directorio", de: "nightly-copy.sh: line 6: cd: $'/srv/projects\\r': Datei oder Verzeichnis nicht gefunden" }));
+      // bash's own words in the system's language (its catalogues); a built-in's line has its own text.
+      expect(run).toContain(by({ en: "nightly-copy.sh: line 5: $'\\r': command not found", fr: "nightly-copy.sh: ligne 5: $'\\r' : commande introuvable", es: "nightly-copy.sh: línea 5: $'\\r': orden no encontrada", de: "nightly-copy.sh: Zeile 5: $'\\r': Kommando nicht gefunden." }));
+      expect(run).toContain(by({ en: "nightly-copy.sh: line 6: cd: $'/srv/projects\\r': No such file or directory", fr: "nightly-copy.sh: ligne 6 : cd: $'/srv/projects\\r': Aucun fichier ou dossier de ce nom", es: "nightly-copy.sh: línea 6: cd: $'/srv/projects\\r': No existe el fichero o el directorio", de: "nightly-copy.sh: Zeile 6: cd: $'/srv/projects\\r': Datei oder Verzeichnis nicht gefunden" }));
       expect(first(play(['file nightly-copy.sh']))).toBe('nightly-copy.sh: Bourne-Again shell script, ASCII text executable, with CRLF line terminators');
       expect(play(['cat -A nightly-copy.sh'])).toContain('#!/bin/bash^M$');
       expect(flag('crlf')).toBe(true);

@@ -38,7 +38,7 @@ import { launchScript } from './commands/scripts';
 import { runScript } from './script';
 import { parse, parseScript, plainList, unterminated, type ListEntry, type List, type Node as TreeNode } from './compound';
 import { drain, flush, list as runTree, newRun, show, subshell, type Run, type Steps } from './control';
-import { prefix as dialectPrefix, type ScriptRun } from './dialect';
+import { lead as dialectLead, type ScriptRun } from './dialect';
 import { arithmetic, ArithError, type ArithVars } from './arith';
 import { addJob, notices, type Job } from './jobs';
 import { everydayHere, inherited, inheritedHere } from './availability';
@@ -1663,7 +1663,7 @@ export class Shell implements Game {
             if (!(e instanceof ArithError)) throw e;
             // dash words it its way (only division by zero is told apart here).
             const dash = !!this.script && this.script.dialect !== 'bash';
-            errors.push(`${this.errorPrefix()}: ${dash ? (/division by 0/.test(e.message) ? `arithmetic expression: division by zero: "${expr}"` : `arithmetic expression: expecting primary: "${expr}"`) : e.message}`);
+            errors.push(`${this.errorPrefix()}${dash ? (/division by 0/.test(e.message) ? `arithmetic expression: division by zero: "${expr}"` : `arithmetic expression: expecting primary: "${expr}"`) : e.message}`);
             failed = true;
           }
           continue;
@@ -1759,7 +1759,7 @@ export class Shell implements Game {
       return { value: String([...(this.variable(length[1]) ?? '')].length) };
     }
     const m = /^([A-Za-z_]\w*|\d+|[?$!#@*-])(.*)$/s.exec(inner);
-    if (!m) return { error: `${this.errorPrefix()}: \${${inner}}: bad substitution` };
+    if (!m) return { error: `${this.errorPrefix()}\${${inner}}: bad substitution` };
     const [, name, rest] = m;
     const value = this.variable(name);
     // A word inside: its variables expanded, its quotes removed.
@@ -1776,11 +1776,11 @@ export class Shell implements Game {
       if (kind === '+') return { value: unset ? '' : word(op[2]) };
       if (kind === '=') {
         if (!unset) return { value: value! };
-        if (!/^[A-Za-z_]/.test(name)) return { error: `${this.errorPrefix()}: $${name}: cannot assign in this way` };
+        if (!/^[A-Za-z_]/.test(name)) return { error: `${this.errorPrefix()}$${name}: cannot assign in this way` };
         this.vars[name] = word(op[2]);
         return { value: this.vars[name] };
       }
-      if (unset) return { error: `${this.errorPrefix()}: ${name}: ${op[2] ? word(op[2]) : this.script && this.script.dialect !== 'bash' ? (op[1].startsWith(':') ? 'parameter null or not set' : 'parameter not set') : 'parameter null or not set'}` };
+      if (unset) return { error: `${this.errorPrefix()}${name}: ${op[2] ? word(op[2]) : this.script && this.script.dialect !== 'bash' ? (op[1].startsWith(':') ? 'parameter null or not set' : 'parameter not set') : 'parameter null or not set'}` };
       return { value: value! };
     }
     const v = value ?? '';
@@ -1840,12 +1840,22 @@ export class Shell implements Game {
     if (rest === ',,') return { value: v.toLowerCase() };
     if (rest === '^') return { value: v.charAt(0).toUpperCase() + v.slice(1) };
     if (rest === ',') return { value: v.charAt(0).toLowerCase() + v.slice(1) };
-    return { error: `${this.errorPrefix()}: \${${inner}}: bad substitution` };
+    return { error: `${this.errorPrefix()}\${${inner}}: bad substitution` };
   }
 
-  /** Where the shell's own messages come from: -bash on the line, the script's name and line in a script. */
+  /** The start of the shell's own messages, separator included: "-bash: " on the line, the script's name and line in a script. */
   errorPrefix(): string {
-    return dialectPrefix(this.script);
+    return dialectLead(this.script, this.t);
+  }
+
+  /**
+   * bash's "command not found" on the interactive line: "-bash: x: command not
+   * found", in the system's language (Debian's and Rocky's bash have its
+   * catalogues); IBM i's PASE is played in English.
+   */
+  notFoundHere(cmd: string): string {
+    if (isIbmi(this)) return `-bash: ${cmd}: command not found`;
+    return `-bash: ${this.t('bash-not-found', { command: cmd })}`;
   }
 
   /** set -u: an unset variable is an error (in a script), except $@ and $*. */
@@ -1854,7 +1864,7 @@ export class Shell implements Game {
   }
 
   private unboundMessage(name: string): string {
-    return `${this.errorPrefix()}: ${name}: ${this.script?.dialect === 'bash' ? 'unbound variable' : 'parameter not set'}`;
+    return `${this.errorPrefix()}${name}: ${this.script?.dialect === 'bash' ? 'unbound variable' : 'parameter not set'}`;
   }
 
   /** Whether a name is one of the game's commands (a man page for a file is not). */
@@ -2369,7 +2379,7 @@ export class Shell implements Game {
     // Rocky Linux (rhel.ts): Debian's own tools aren't there.
     if (isRhel(this) && DEBIAN_ONLY.includes(cmd)) {
       this.status = 127;
-      return this.error(`-bash: ${cmd}: command not found`);
+      return this.error(this.notFoundHere(cmd));
     }
     // Solaris 10: neither Linux's tools nor FreeBSD's.
     if (isSolaris(this) && NOT_ON_SOLARIS.includes(cmd) && !otherBin) {
@@ -2380,7 +2390,7 @@ export class Shell implements Game {
     // A CL command is no PASE program (system "WRKACTJOB" runs it), and tn5250 is a client of the workstation.
     if (isIbmi(this) && (NOT_ON_IBMI.includes(cmd) || COMMANDS[cmd]?.cl || cmd === 'tn5250')) {
       this.status = 127;
-      return this.error(`-bash: ${cmd}: command not found`);
+      return this.error(this.notFoundHere(cmd));
     }
     // A path (./deployer.sh, /srv/site/deployer.sh): a script, if it is executable.
     if (cmd.includes('/')) {
@@ -2425,7 +2435,7 @@ export class Shell implements Game {
     const command: Command | undefined = COMMANDS[cmd]?.section === 5 ? undefined : COMMANDS[cmd];
     // On a story's internal machine, a missing program really is missing (bash, code 127).
     if (this.parent && !this.known().includes(cmd)) {
-      const output = this.error(`-bash: ${cmd}: command not found`);
+      const output = this.error(this.notFoundHere(cmd));
       this.status = 127;
       return output;
     }
@@ -2442,7 +2452,7 @@ export class Shell implements Game {
     // An inherited command missing from this machine: the system's own answer.
     if (command && !this.known().includes(cmd) && this.notHere(cmd)) {
       this.status = 127;
-      return this.error(isBsd(this) || isSolaris(this) ? `${cmd}: not found` : `-bash: ${cmd}: command not found`);
+      return this.error(isBsd(this) || isSolaris(this) ? `${cmd}: not found` : this.notFoundHere(cmd));
     }
     if (!this.known().includes(cmd) || !command)
       return this.error(this.t(command || cmd === 'sudo' ? 'command-not-still' : 'command-missing', { command: cmd }));

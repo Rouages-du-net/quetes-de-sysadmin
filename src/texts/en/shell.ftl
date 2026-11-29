@@ -57,6 +57,21 @@ help-commands = Known commands: { $commands }.
 help-inherited = Learned in earlier chapters: { $commands }.
 help-more = To learn more: "man command" (the full manual), "command --help" (a summary), "man -k word" (find a command by keyword).
 
+
+## bash's own messages, in the system's language (Debian 13's bash 5.2.37
+## ships its catalogue: po/<language>.po). dash, FreeBSD's sh and Solaris's sh
+## answer in English in every language (src/engine/dialect.ts).
+
+# The start of an error in a script (error.c: "%s:" + " line " + "%d: "), its trailing space included.
+# { $name }: the script; { $line }: its line number
+bash-line-lead = { $name }: line { $line }:{" "}
+# The line of a built-in's error in a script (builtins/common.c: "line %d: "), after "script: ".
+bash-builtin-line = line { $line }:{" "}
+# { $command }: the command typed (execute_cmd.c: "%s: command not found")
+bash-not-found = { $command }: command not found
+# A quote or parenthesis left open (parse.y); { $char }: the character bash looked for
+bash-eof-matching = unexpected EOF while looking for matching `{ $char }'
+
 ## man, apropos, whatis (man-db messages)
 
 manual-not-still = (You don't have this command yet in this chapter.)

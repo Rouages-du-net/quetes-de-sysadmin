@@ -93,7 +93,7 @@ line-endings-event-bad-interpreter =
     Windows termina cada línea con CR LF (\r\n), Linux solo con LF (\n).
     Mira los bytes del archivo en lugar de su texto: file, cat -A, od -c.
 line-endings-event-carriage-return =
-    «$'\r': command not found»: bash muestra el retorno de carro entre
+    «$'\r': orden no encontrada»: bash muestra el retorno de carro entre
     comillas $'…', como escribe los caracteres que no se ven. Para bash, la
     línea 5 vacía es un comando llamado \r, y SRC contiene
     «/srv/projects\r»: ese directorio no existe. Cada línea lleva un \r al

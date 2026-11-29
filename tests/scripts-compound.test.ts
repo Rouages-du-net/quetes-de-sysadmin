@@ -105,6 +105,44 @@ describe('Scripts, compared with the real dash and bash', () => {
   }
 });
 
+// bash speaks the system's language through its catalogue (Debian 13's bash
+// 5.2.37, po/fr.po, po/es.po and po/de.po: " line " → " ligne ", "line %d: " → "ligne %d : "…);
+// dash has no NLS and answers in English whatever LANG says.
+describe('Scripts in French, Spanish and German: bash translated, dash in English', () => {
+  const run = (language: 'fr' | 'es' | 'de', line: string) => {
+    const s = new Shell(chapter(), language);
+    return { out: s.execute(line), s };
+  };
+  it('bash in French', () => {
+    expect(run('fr', 'bash fifi.sh').out).toBe("a\nfifi.sh: ligne 4: erreur de syntaxe près du symbole inattendu « fi »\nfifi.sh: ligne 4: `fi fi'");
+    expect(run('fr', 'bash quote.sh').out).toBe('start\nquote.sh: ligne 2: fin de fichier (EOF) prématurée lors de la recherche du « " » correspondant');
+    expect(run('fr', 'bash eof.sh').out).toBe('start\neof.sh: ligne 4: erreur de syntaxe : fin de fichier prématurée');
+    expect(run('fr', 'bash codes.sh').out).toContain('codes.sh: ligne 3: nosuch : commande introuvable');
+    // A built-in's complaint: builtin_error_prolog's own "ligne %d : ".
+    expect(run('fr', 'bash local.sh').out).toContain('local.sh: ligne 8 : return:');
+  });
+  it('bash in German', () => {
+    expect(run('de', 'bash fifi.sh').out).toBe("a\nfifi.sh: Zeile 4: Syntaxfehler beim unerwarteten Symbol »fi«\nfifi.sh: Zeile 4: `fi fi'");
+    expect(run('de', 'bash quote.sh').out).toBe('start\nquote.sh: Zeile 2: Dateiende beim Suchen nach »"« erreicht.');
+    expect(run('de', 'bash codes.sh').out).toContain('codes.sh: Zeile 3: nosuch: Kommando nicht gefunden.');
+  });
+  it('bash in Spanish', () => {
+    expect(run('es', 'bash fifi.sh').out).toBe("a\nfifi.sh: línea 4: error sintáctico cerca del elemento inesperado `fi'\nfifi.sh: línea 4: `fi fi'");
+    expect(run('es', 'bash quote.sh').out).toBe("start\nquote.sh: línea 2: EOF inesperado mientras se buscaba un `\"' coincidente");
+    expect(run('es', 'bash codes.sh').out).toContain('codes.sh: línea 3: nosuch: orden no encontrada');
+  });
+  it('dash stays in English', () => {
+    for (const language of ['fr', 'es', 'de'] as const) {
+      expect(run(language, 'sh codes.sh').out).toContain('codes.sh: 3: nosuch: not found');
+      expect(run(language, 'sh fifi.sh').out).toBe('a\nfifi.sh: 4: Syntax error: "fi" unexpected');
+    }
+  });
+  it('the interactive line: -bash: x: command not found, translated', () => {
+    expect(new Shell(chapter(), 'fr').notFoundHere('curl')).toBe('-bash: curl : commande introuvable');
+    expect(new Shell(chapter(), 'es').notFoundHere('curl')).toBe('-bash: curl: orden no encontrada');
+  });
+});
+
 describe('Scripts: the interpreter, the session, the line endings', () => {
   it('the #! line chooses the shell; without one, bash runs the file itself', () => {
     const s = shell();

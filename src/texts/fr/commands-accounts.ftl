@@ -120,32 +120,36 @@ passwd-unlock-empty =
     passwd : déverrouiller le mot de passe aboutirait à un compte sans mot de passe.
     Vous devriez définir un mot de passe avec usermod -p pour déverrouiller le mot de passe de cet utilisateur.
 adduser-usage =
-    adduser [--uid id] [--ingroup groupe] [--shell shell] [--disabled-password] [--comment commentaire] [--home rép] utilisateur
-    adduser utilisateur groupe
+    adduser [--uid id] [--ingroup group] [--shell shell] [--disabled-password] [--comment comment] [--home dir] user
+    adduser user group
     (voir man adduser)
-adduser-only-root = fatal : seul le superutilisateur peut ajouter un utilisateur ou un groupe au système.
-adduser-exists = fatal : L'utilisateur « { $user } » existe déjà.
-adduser-user-missing = fatal : L'utilisateur « { $user } » n'existe pas.
-adduser-group-missing = fatal : Le groupe « { $group } » n'existe pas.
+# Les lignes et les questions d'adduser : l'adduser de Debian 13 n'a pas de
+# catalogue de messages, elles restent en anglais dans toutes les langues.
+adduser-only-root = fatal: Only root may add a user or group to the system.
+adduser-exists = fatal: The user `{ $user }' already exists.
+adduser-user-missing = fatal: The user `{ $user }' does not exist.
+adduser-group-missing = fatal: The group `{ $group }' does not exist.
 adduser-bad-name =
-    fatal : Veuillez entrer un nom d'utilisateur qui corresponde à l'expression rationnelle
-    configurée par la variable NAME_REGEX. Utilisez l'option « --allow-bad-names » pour assouplir cette vérification ou reconfigurez NAME_REGEX
-    dans la configuration.
-adduser-adding-user = info: Ajout de l'utilisateur « { $user } » ...
-adduser-selecting = info: Choix d'un UID/GID dans la plage { $from } à { $to } ...
-adduser-adding-group = info: Ajout du nouveau groupe « { $group } » ({ $gid }) ...
-adduser-adding-new-user = info: Ajout du nouvel utilisateur « { $user } » ({ $uid }) avec le groupe « { $group } ({ $gid }) » ...
-adduser-creating-home = info: Création du répertoire personnel « { $home } » ...
-adduser-copying = info: Copie des fichiers depuis « /etc/skel » ...
+    fatal: Please enter a username matching the regular expression
+    configured via the NAME_REGEX configuration variable.  Use the `--allow-bad-names' option to relax this check or reconfigure NAME_REGEX
+    in configuration.
+adduser-adding-user = info: Adding user `{ $user }' ...
+adduser-selecting = info: Selecting UID/GID from range { $from } to { $to } ...
+adduser-adding-group = info: Adding new group `{ $group }' ({ $gid }) ...
+adduser-adding-new-user = info: Adding new user `{ $user }' ({ $uid }) with group `{ $group } ({ $gid })' ...
+adduser-creating-home = info: Creating home directory `{ $home }' ...
+adduser-copying = info: Copying files from `/etc/skel' ...
+# Les questions de chfn (shadow), qu'adduser lance : traduites par le catalogue de shadow.
 adduser-changing-info = Modifier les informations associées à un utilisateur pour { $user }
 adduser-enter-value = Entrer la nouvelle valeur, ou appuyer sur ENTER pour la valeur par défaut
-adduser-full-name = Nom complet
-adduser-room = N° de bureau
+adduser-full-name = NOM
+adduser-room = Numéro de chambre
 adduser-work-phone = Téléphone professionnel
 adduser-home-phone = Téléphone personnel
 adduser-other = Autre
-adduser-correct = Cette information est-elle correcte ? [O/n]{" "}
-adduser-try-again = Essayer à nouveau ? [o/N]{" "}
-adduser-extra-groups = info: Ajout du nouvel utilisateur « { $user } » aux groupes supplémentaires « users » ...
-adduser-adding-to-group = info: Ajout de l'utilisateur « { $user } » au groupe « { $group } » ...
-adduser-already-member = info: L'utilisateur « { $user } » appartient déjà au groupe « { $group } ».
+# De nouveau les questions d'adduser (en anglais dans toutes les langues).
+adduser-correct = Is the information correct? [Y/n]{" "}
+adduser-try-again = Try again? [y/N]{" "}
+adduser-extra-groups = info: Adding new user `{ $user }' to supplemental / extra groups `users' ...
+adduser-adding-to-group = info: Adding user `{ $user }' to group `{ $group }' ...
+adduser-already-member = info: The user `{ $user }' is already a member of `{ $group }'.

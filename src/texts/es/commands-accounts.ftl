@@ -125,6 +125,8 @@ adduser-usage =
     adduser [--uid id] [--ingroup group] [--shell shell] [--disabled-password] [--comment comment] [--home dir] user
     adduser user group
     (mira man adduser)
+# Las líneas y preguntas de adduser: el adduser de Debian 13 no tiene
+# catálogo de mensajes, quedan en inglés en todos los idiomas.
 adduser-only-root = fatal: Only root may add a user or group to the system.
 adduser-exists = fatal: The user `{ $user }' already exists.
 adduser-user-missing = fatal: The user `{ $user }' does not exist.
@@ -140,13 +142,15 @@ adduser-adding-group = info: Adding new group `{ $group }' ({ $gid }) ...
 adduser-adding-new-user = info: Adding new user `{ $user }' ({ $uid }) with group `{ $group } ({ $gid })' ...
 adduser-creating-home = info: Creating home directory `{ $home }' ...
 adduser-copying = info: Copying files from `/etc/skel' ...
-adduser-changing-info = Changing the user information for { $user }
-adduser-enter-value = Enter the new value, or press ENTER for the default
-adduser-full-name = Full Name
-adduser-room = Room Number
-adduser-work-phone = Work Phone
-adduser-home-phone = Home Phone
-adduser-other = Other
+# Las preguntas de chfn (shadow), que adduser ejecuta: traducidas por el catálogo de shadow.
+adduser-changing-info = Cambiando la información de usuario para { $user }
+adduser-enter-value = Introduzca el nuevo valor, o pulse INTRO para usar el valor predeterminado
+adduser-full-name = Nombre completo
+adduser-room = Número de habitación
+adduser-work-phone = Teléfono del trabajo
+adduser-home-phone = Teléfono de casa
+adduser-other = Otro
+# De nuevo las preguntas de adduser (en inglés en todos los idiomas).
 adduser-correct = Is the information correct? [Y/n]{" "}
 adduser-try-again = Try again? [y/N]{" "}
 adduser-extra-groups = info: Adding new user `{ $user }' to supplemental / extra groups `users' ...

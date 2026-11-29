@@ -94,7 +94,7 @@ line-endings-event-bad-interpreter =
     LF (\r\n), Linux mit LF (\n) allein. Sieh dir die Bytes der Datei an
     statt ihres Texts: file, cat -A, od -c.
 line-endings-event-carriage-return =
-    „$'\r': command not found“: bash schreibt den Wagenrücklauf in
+    „$'\r': Kommando nicht gefunden.“: bash schreibt den Wagenrücklauf in
     $'…'-Quoting, seine Art, Zeichen zu zeigen, die man nicht sieht. Für
     bash ist die leere Zeile 5 ein Befehl namens \r, und SRC enthält
     „/srv/projects\r“: Dieses Verzeichnis gibt es nicht. Jede Zeile trägt

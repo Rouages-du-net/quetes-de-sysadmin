@@ -41,7 +41,7 @@ syntax-eof = Syntaxfehler: Unerwartetes Dateiende.
 # { $line }: die Zeilennummer der Eingabe; { $delimiter }: das Wort des Here-Dokuments (EOF)
 heredoc-eof = Warnung: Das in der Zeile { $line } beginnende Here-Dokument geht bis zum Dateiende (erwartet wird »{ $delimiter }«).
 # { $command }: break oder continue, außerhalb einer Schleife getippt
-shell-loop-only = -bash: { $command }: Nur in einer for-, while- oder until-Schleife sinnvoll.
+shell-loop-only = -bash: { $command }: nur in einer for-, while- oder until-Schleife sinnvoll.
 # { $count }: die Zahl der Durchläufe, nach denen das Spiel eine Schleife stoppt
 shell-loop-limit = (Das Spiel hat diese Schleife nach { $count } Durchläufen gestoppt: Eine Schleife ohne Ende würde die Seite einfrieren. Auf einer echten Maschine stoppt Strg-C sie.)
 redirection-is-one-directory = { $target }: Ist ein Verzeichnis
@@ -57,6 +57,21 @@ help-commands = Bekannte Befehle: { $commands }.
 # { $commands }: die Befehle, die dieses Kapitel aus den vorausgesetzten Kapiteln hat, durch Kommas getrennt
 help-inherited = In früheren Kapiteln gelernt: { $commands }.
 help-more = Mehr erfahren: „man befehl“ (das ganze Handbuch), „befehl --help“ (eine Kurzübersicht), „man -k wort“ (einen Befehl per Stichwort finden).
+
+
+## Die Meldungen von bash, in der Sprache des Systems (das bash 5.2.37 von
+## Debian 13 bringt seinen Katalog mit: po/de.po). dash, das sh von FreeBSD
+## und das von Solaris antworten in jeder Sprache auf Englisch (src/engine/dialect.ts).
+
+# Der Anfang eines Fehlers in einem Skript (error.c: "%s:" + " Zeile " + "%d: "), mit dem Leerzeichen am Ende.
+# { $name }: das Skript; { $line }: seine Zeilennummer
+bash-line-lead = { $name }: Zeile { $line }:{" "}
+# Die Zeile des Fehlers eines eingebauten Befehls in einem Skript (builtins/common.c: "Zeile %d: "), nach „Skript: “.
+bash-builtin-line = Zeile { $line }:{" "}
+# { $command }: der getippte Befehl (execute_cmd.c: "%s: Kommando nicht gefunden.")
+bash-not-found = { $command }: Kommando nicht gefunden.
+# Ein offen gelassenes Anführungszeichen oder eine Klammer (parse.y); { $char }: das gesuchte Zeichen
+bash-eof-matching = Dateiende beim Suchen nach »{ $char }« erreicht.
 
 ## man, apropos, whatis (Meldungen von man-db)
 

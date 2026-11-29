@@ -74,7 +74,7 @@ export const wrongLabel: Chapter = {
     { id: 'error-log', condition: (j) => seen(j, 'AH00132') || seen(j, 'AH00035'), message: (j) => j.t('wrong-label-event-error-log') },
     { id: 'labels', condition: (j) => seen(j, ':user_home_t:'), message: (j) => j.t('wrong-label-event-labels') },
     { id: 'avc', condition: (j) => seen(j, 'avc:  denied'), message: (j) => j.t('wrong-label-event-avc') },
-    { id: 'tools-missing', condition: (j) => seen(j, /-bash: (semanage|audit2why|audit2allow): command not found/), message: (j) => j.t('wrong-label-event-tools-missing') },
+    { id: 'tools-missing', condition: (j) => ['semanage', 'audit2why', 'audit2allow'].some((c) => seen(j, `-bash: ${j.t('bash-not-found', { command: c })}`)), message: (j) => j.t('wrong-label-event-tools-missing') },
     { id: 'tools', condition: (j) => installed(j, 'policycoreutils-python-utils'), message: (j) => j.t('wrong-label-event-tools') },
     { id: 'permissive', condition: (j) => !enforcing(j), message: (j) => j.t('wrong-label-event-permissive') },
     { id: 'config-off', condition: (j) => !enforcingAtBoot(j), message: (j) => j.t('wrong-label-event-config-off') },

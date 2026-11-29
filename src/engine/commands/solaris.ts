@@ -11,7 +11,7 @@ import { isSolaris, matchFmri, smf, zfs, type SmfService } from '../solaris';
 
 const notHere = (game: Shell, cmd: string) => {
   game.status = 127;
-  return game.error(`-bash: ${cmd}: command not found`);
+  return game.error(game.notFoundHere(cmd));
 };
 const only = (f: (game: Shell, args: string[]) => string, name: string): Command['launch'] => ({ args, game }) => (isSolaris(game) ? f(game, args) : notHere(game, name));
 

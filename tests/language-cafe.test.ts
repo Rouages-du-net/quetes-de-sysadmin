@@ -51,7 +51,8 @@ for (const language of languagesFor('language-cafe'))
     it('chapter 1 — solution: dnf, systemctl enable --now, http and https at runtime and permanently', () => {
       const { play, flag, done } = part();
       let all = play(['apt install apache2']);
-      expect(all).toContain('-bash: apt: command not found');
+      expect(all).toContain(`-bash: ${t('bash-not-found', { command: 'apt' })}`);
+      if (fr) expect(all).toContain('-bash: apt : commande introuvable');
       contains(all, "n'est pas une Debian");
       all = play(['cat /etc/os-release', 'dnf search httpd', 'sudo dnf install httpd']);
       expect(all).toContain('Installing dependencies:');
@@ -102,7 +103,7 @@ for (const language of languagesFor('language-cafe'))
       expect(flag('labels')).toBe(true);
       all = play(['sudo ausearch -m avc -ts recent', 'audit2why']);
       expect(all).toContain('avc:  denied  { read }');
-      expect(all).toContain('-bash: audit2why: command not found');
+      expect(all).toContain(`-bash: ${t('bash-not-found', { command: 'audit2why' })}`);
       all = play(['dnf provides semanage', 'sudo dnf install -y policycoreutils-python-utils', 'sudo ausearch -m avc -ts recent | audit2why']);
       expect(all).toContain('policycoreutils-python-utils-3.11-1.el10.noarch');
       expect(all).toContain('The boolean httpd_read_user_content was set incorrectly.');

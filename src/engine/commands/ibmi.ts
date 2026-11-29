@@ -980,7 +980,7 @@ function tn5250(game: Shell, args: string[]): string {
 function system(game: Shell, args: string[]): string {
   if (!isIbmi(game)) {
     game.status = 127;
-    return game.error(`-bash: system: command not found`);
+    return game.error(game.notFoundHere('system'));
   }
   const flags = args.filter((a) => /^-[a-z]+$/.test(a)).join('');
   const bad = [...flags.replace(/-/g, '')].find((l) => !'bikvnqs'.includes(l));
@@ -997,7 +997,7 @@ function system(game: Shell, args: string[]): string {
 function db2(game: Shell, args: string[]): string {
   if (!isIbmi(game)) {
     game.status = 127;
-    return game.error(`-bash: db2: command not found`);
+    return game.error(game.notFoundHere('db2'));
   }
   const sql = args.join(' ').trim().replace(/;$/, '');
   if (!sql) return game.error('Usage: db2 [-v] "SQL statement"', 1);
@@ -1040,7 +1040,7 @@ function db2(game: Shell, args: string[]): string {
 
 const notHere = (cl: string) => ({ game }: { game: Shell }) => {
   game.status = 127;
-  return game.error(isIbmi(game) ? `-bash: ${cl}: command not found` : `-bash: ${cl}: command not found`);
+  return game.error(game.notFoundHere(cl));
 };
 
 export const IBMI: Record<string, Command> = {
