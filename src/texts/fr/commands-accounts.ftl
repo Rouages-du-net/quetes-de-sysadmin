@@ -4,30 +4,30 @@
 
 # Sortie de id : { $uid }, { $gid } et { $groups } ont la forme « 1000(vous) »
 id-line = uid={ $uid } gid={ $gid } groupes={ $groups }
-id-missing = id : '{ $user }' : utilisateur inexistant
-groups-missing = groups : '{ $user }' : utilisateur inexistant
+id-missing = id: « { $user } » : utilisateur inexistant
+groups-missing = groups: « { $user } » : utilisateur inexistant
 
 # Communs à chgrp et chown ; { $command } : chgrp ou chown
-error-access-missing = { $command } : impossible d'accéder à '{ $target }' : aucun fichier ou dossier de ce nom
-error-access-permission = { $command } : impossible d'accéder à '{ $target }' : Permission non accordée
+error-access-missing = { $command }: impossible d'accéder à '{ $target }': Aucun fichier ou dossier de ce nom
+error-access-permission = { $command }: impossible d'accéder à '{ $target }': Permission non accordée
 
 chgrp-usage = Usage : chgrp [-R] groupe fichier... (voir man chgrp)
-chgrp-group-incorrect = chgrp : groupe incorrect : « { $group } »
-chgrp-not-allowed = chgrp : modification du groupe de '{ $target }' : Opération non permise
+chgrp-group-incorrect = chgrp: groupe incorrect: « { $group } »
+chgrp-not-allowed = chgrp: modification du groupe de '{ $target }': Opération non permise
 
 chown-usage = Usage : chown [-R] propriétaire[:groupe] fichier... (voir man chown)
 # { $owner } : ce qui a été tapé, ex. « malo:equipe »
-chown-user-incorrect = chown : utilisateur incorrect : « { $owner } »
-chown-group-incorrect = chown : groupe incorrect : « { $owner } »
-chown-not-allowed = chown : modification du propriétaire de '{ $target }' : Opération non permise
+chown-user-incorrect = chown: utilisateur incorrect: « { $owner } »
+chown-group-incorrect = chown: groupe incorrect: « { $owner } »
+chown-not-allowed = chown: modification du propriétaire de '{ $target }': Opération non permise
 
 usermod-usage =
     Usage : usermod [options] IDENTIFIANT
     (ex. : usermod -aG groupe utilisateur ; voir man usermod)
 usermod-a-without-G = usermod : l'option -a n'est autorisée qu'avec l'option -G
 usermod-permission =
-    usermod : Permission non accordée.
-    usermod : impossible de verrouiller /etc/passwd ; réessayez plus tard.
+    usermod : Permission refusée.
+    usermod : impossible de vérouiller /etc/passwd ; réessayer plus tard.
 usermod-user-missing = usermod : l'utilisateur « { $user } » n'existe pas
 usermod-group-missing = usermod : le groupe « { $group } » n'existe pas
 # { $date } : la date donnée à usermod -e
@@ -45,8 +45,8 @@ userdel-usage =
     Usage : userdel [options] IDENTIFIANT
     (ex. : userdel -r utilisateur ; voir man userdel)
 userdel-permission =
-    userdel : Permission non accordée.
-    userdel : impossible de verrouiller /etc/passwd ; réessayez plus tard.
+    userdel : Permission refusée.
+    userdel : impossible de vérouiller /etc/passwd ; réessayer plus tard.
 userdel-missing = userdel : l'utilisateur « { $user } » n'existe pas
 # { $pid } : le numéro du processus
 userdel-used = userdel : l'utilisateur { $user } est actuellement utilisé par le processus { $pid }
@@ -54,7 +54,7 @@ userdel-without-mail = userdel : boîte aux lettres de { $user } (/var/mail/{ $u
 gpasswd-usage =
     Usage : gpasswd [option] GROUPE
     (ex. : gpasswd -d utilisateur groupe ; voir man gpasswd)
-gpasswd-permission = gpasswd : Permission non accordée.
+gpasswd-permission = gpasswd : Permission refusée.
 gpasswd-group-missing = gpasswd : le groupe « { $group } » n'existe pas
 gpasswd-user-missing = gpasswd : l'utilisateur « { $user } » n'existe pas
 gpasswd-addition = Ajout de l'utilisateur { $user } au groupe { $group }
@@ -64,7 +64,7 @@ chage-usage =
     Usage : chage [options] IDENTIFIANT
     (ex. : chage -l utilisateur ; chage -E 0 utilisateur ; voir man chage)
 chage-missing = chage : l'utilisateur « { $user } » n'existe pas
-chage-permission = chage : Permission non accordée.
+chage-permission = chage : Permission refusée.
 chage-date-invalid = chage : date « { $date } » non valable
 # { $expire } : la fin de validité du compte (AAAA-MM-JJ), ou never
 chage-list =
@@ -85,8 +85,8 @@ useradd-usage =
     Usage : useradd [options] IDENTIFIANT
     (ex. : useradd -m -s /bin/bash -G groupe compte ; voir man useradd)
 useradd-permission =
-    useradd : Permission non accordée.
-    useradd : impossible de verrouiller /etc/passwd ; réessayez plus tard.
+    useradd : Permission refusée.
+    useradd : impossible de vérouiller /etc/passwd ; réessayer plus tard.
 useradd-exists = useradd : l'utilisateur « { $user } » existe déjà
 useradd-group-missing = useradd : le groupe « { $group } » n'existe pas
 useradd-group-exists = useradd : le groupe { $group } existe. Si vous voulez ajouter cet utilisateur à ce groupe, utilisez -g.
@@ -112,7 +112,7 @@ passwd-token-error =
     passwd : Erreur de manipulation du jeton d'authentification
     passwd : mot de passe inchangé
 passwd-not-allowed = passwd : vous ne pouvez pas voir ni modifier les informations de mot de passe de { $user }.
-passwd-permission = passwd : Permission non accordée.
+passwd-permission = passwd : Permission refusée.
 passwd-unknown-user = passwd : l'utilisateur « { $user } » n'existe pas
 passwd-changed = passwd : mot de passe modifié.
 passwd-expiry-changed = passwd : informations d'expiration du mot de passe modifiées.

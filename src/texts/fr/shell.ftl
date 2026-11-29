@@ -4,12 +4,12 @@
 
 ## Messages communs
 
-error-missing = { $command } : { $target } : aucun fichier ou dossier de ce nom
-error-is-one-directory = { $command } : { $target } : est un dossier
-error-permission = { $command } : { $target } : Permission non accordée
-error-binary = { $command } : { $target } : fichier binaire (une archive : pour voir ce qu'elle contient, tar -tf { $target })
-error-creation-permission = { $command } : impossible de créer '{ $target }' : Permission non accordée
-error-space = { $command } : erreur d'écriture : Aucun espace disponible sur le périphérique
+error-missing = { $command }: { $target }: Aucun fichier ou dossier de ce nom
+error-is-one-directory = { $command }: { $target }: est un dossier
+error-permission = { $command }: { $target }: Permission non accordée
+error-binary = { $command }: { $target }: fichier binaire (une archive : pour voir ce qu'elle contient, tar -tf { $target })
+error-creation-permission = { $command }: impossible de créer '{ $target }': Permission non accordée
+error-space = { $command }: erreur d'écriture: Aucun espace disponible sur le périphérique
 
 ## sudo
 
@@ -24,7 +24,7 @@ sudo-lecture =
 sudo-prompt = [sudo] Mot de passe de { $user } :
 sudo-bad-password = Désolé, essayez de nouveau.
 sudo-three-failures = sudo : 3 saisies de mots de passe incorrectes
-sudo-not-still = sudo : tu n’as pas encore cette commande dans ce chapitre.
+sudo-not-still = sudo: tu n’as pas encore cette commande dans ce chapitre.
 sudo-cd =
     sudo : cd : commande introuvable
     (cd fait partie du shell lui-même, sudo ne peut pas le lancer. Avec sudo, on regarde et on agit à distance : sudo ls lieu, sudo cat fichier…)
@@ -38,14 +38,14 @@ syntax-token = erreur de syntaxe près du symbole inattendu « { $token } »
 syntax-end = erreur de syntaxe : fin de fichier prématurée
 syntax-eof = erreur de syntaxe : fin de fichier prématurée
 heredoc-eof = avertissement : « here-document » à la ligne { $line } délimité par la fin du fichier (au lieu de « { $delimiter } »)
-shell-loop-only = -bash: { $command } : n'a de sens que dans une boucle « for », « while » ou « until »
+shell-loop-only = -bash: { $command }: ceci n'a un sens que dans une boucle « for », « while » ou « until »
 shell-loop-limit = (Le jeu a arrêté cette boucle après { $count } tours : une boucle sans fin figerait la page. Sur une vraie machine, Ctrl-C l'arrête.)
-redirection-is-one-directory = { $target } : est un dossier
-redirection-permission = { $target } : Permission non accordée
+redirection-is-one-directory = { $target }: est un dossier
+redirection-permission = { $target }: Permission non accordée
 redirection-sudo = (La redirection > est faite par ton propre shell, pas par sudo. Astuce : envoie le texte dans « sudo tee -a fichier », qui écrit en tant que root.)
-command-not-still = { $command } : tu n’as pas encore cette commande dans ce chapitre. Tape « aide » pour la liste.
-command-missing = { $command } : commande introuvable. Tape « aide » pour la liste.
-command-replaced = { $command } : commande introuvable. (Debian 13 n'a plus { $command } : essaie { $replacement }.)
+command-not-still = { $command }: tu n’as pas encore cette commande dans ce chapitre. Tape « aide » pour la liste.
+command-missing = { $command }: commande introuvable. Tape « aide » pour la liste.
+command-replaced = { $command }: commande introuvable. (Debian 13 n'a plus { $command } : essaie { $replacement }.)
 # { $commands } : liste des commandes, séparées par des virgules
 # Le nom de la commande qui liste les autres, dans la langue (aide, help)
 command-help = aide
@@ -95,12 +95,12 @@ mount-usage =
     (Ici : mount, ou sudo mount [-o ro] périphérique point_de_montage ; voir man mount)
 # sfdisk sans script : le vrai sfdisk ouvrirait un dialogue (écart du jeu)
 sfdisk-interactive =
-    sfdisk : le mode interactif n'existe pas dans ce jeu. Donne-lui un script
+    sfdisk: le mode interactif n'existe pas dans ce jeu. Donne-lui un script
     sur son entrée standard : par exemple la table d'un autre disque,
     sfdisk -d /dev/sda | sudo sfdisk /dev/sdb (voir man sfdisk).
 # mdadm --create d'un autre niveau que RAID 1 (écart du jeu)
 # { $level } : le niveau demandé
-mdadm-level = mdadm : dans ce jeu, seul le RAID 1 (--level=1) est simulé, pas « { $level } ».
+mdadm-level = mdadm: dans ce jeu, seul le RAID 1 (--level=1) est simulé, pas « { $level } ».
 update-initramfs-usage =
     Usage: update-initramfs {"{"} -c | -d | -u {"}"} [-k version] [-v] [-b directory]
 umount-usage =
@@ -111,7 +111,7 @@ umount-usage =
 error-read-only = { $command }: { $target }: Système de fichiers accessible en lecture seulement
 
 # sudo -u avec un compte qui n'existe pas ; { $account } : le nom donné
-sudo-account-unknown = sudo: unknown user { $account }
+sudo-account-unknown = sudo: utilisateur { $account } inconnu
 
 # Un joker qui donne trop de noms : la limite des arguments d'un programme (ARG_MAX).
 # { $program } : le chemin du programme, ex. /usr/bin/rm
@@ -141,7 +141,7 @@ egg-sl =
 
 # --color=QUAND inconnu (ls, grep, diff), comme coreutils en français.
 colour-argument-invalid =
-    { $command } : argument « { $value } » incorrect pour « --color »
+    { $command }: argument « { $value } » incorrect pour « --color »
     Les arguments valables sont :
       - « always », « yes », « force »
       - « never », « no », « none »
@@ -149,5 +149,5 @@ colour-argument-invalid =
     Saisissez « { $command } --help » pour plus d'informations.
 
 # vim, vi, emacs… : pas simulés ; le jeu montre son éditeur.
-editor-only-nano = { $command } : commande introuvable. L'éditeur de ce jeu est nano : nano { $file } (Ctrl-O pour enregistrer, Ctrl-X pour quitter).
+editor-only-nano = { $command }: commande introuvable. L'éditeur de ce jeu est nano : nano { $file } (Ctrl-O pour enregistrer, Ctrl-X pour quitter).
 editor-file = fichier

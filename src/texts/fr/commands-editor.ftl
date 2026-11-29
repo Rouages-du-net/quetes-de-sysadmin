@@ -21,9 +21,9 @@ nano-lines-written =
        *[other] { $lines } lignes écrites
     } ]
 nano-read-only = [ Le fichier « { $path } » est protégé en écriture ]
-nano-error-read = [ Erreur de lecture de { $path } : Permission non accordée ]
-nano-error-write = [ Erreur d'écriture de { $path } : Permission non accordée ]
-nano-error-directory = [ Erreur d'écriture de { $path } : Aucun fichier ou dossier de ce nom ]
+nano-error-read = [ Erreur lors de la lecture de { $path } : Permission non accordée ]
+nano-error-write = [ Erreur lors de l'écriture de { $path } : Permission non accordée ]
+nano-error-directory = [ Erreur lors de l'écriture de { $path } : Aucun fichier ou dossier de ce nom ]
 nano-binary = [ { $path } est un fichier binaire ]
 
 ## Interface de l'éditeur

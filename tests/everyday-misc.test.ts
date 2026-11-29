@@ -73,7 +73,7 @@ describe('Another editor than nano', () => {
     expect(s.execute('echo $?')).toBe('127');
     expect(s.execute('vi')).toContain('nano file');
     const fr = new Shell(chapter(), 'fr');
-    expect(fr.execute('emacs notes.txt')).toBe("emacs : commande introuvable. L'éditeur de ce jeu est nano : nano notes.txt (Ctrl-O pour enregistrer, Ctrl-X pour quitter).");
+    expect(fr.execute('emacs notes.txt')).toBe("emacs: commande introuvable. L'éditeur de ce jeu est nano : nano notes.txt (Ctrl-O pour enregistrer, Ctrl-X pour quitter).");
   });
 
   it('without nano in the chapter, the usual message', () => {

@@ -106,11 +106,9 @@ explainer-not-directory = Une partie du chemin donné est un fichier, pas un dos
 explainer-is-directory = La commande attendait un fichier et a reçu un dossier. ls montre ce que contient un dossier ; cat, nano et une redirection (>) ne marchent que sur des fichiers. Supprimer ou copier un dossier entier demande une option : voir man rm et man cp.
     .match =
         est un dossier
-        Est un dossier
 
 explainer-no-such-file = Rien n'existe à ce chemin, tel qu'il est écrit. Un chemin qui ne commence pas par / est relatif : il part du dossier courant, que montre pwd ; un chemin qui commence par / part de la racine. Les noms tiennent compte des majuscules (Notes n'est pas notes), et Tab ne complète qu'un nom qui existe : un bon test.
     .match =
-        aucun fichier ou dossier de ce
         Aucun fichier ou dossier de ce
 
 ## Le réglage, à côté d'Astuces et de Sauvegarde auto.

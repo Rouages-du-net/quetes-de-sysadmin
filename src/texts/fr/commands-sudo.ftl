@@ -3,8 +3,8 @@
 ### des identifiants techniques.
 
 visudo-usage = usage : visudo [-chqsV] [[-f] sudoers ]
-visudo-permission = visudo : ouverture de { $file } impossible : Permission non accordée
-visudo-missing = visudo : ouverture de { $file } impossible : Aucun fichier ou dossier de ce type
+visudo-permission = visudo: ouverture de { $file } impossible: Permission non accordée
+visudo-missing = visudo: ouverture de { $file } impossible: Aucun fichier ou dossier de ce nom
 visudo-analysis-succeeded = { $file } : analyse réussie
 visudo-and-now = Et maintenant ?
 visudo-options =
