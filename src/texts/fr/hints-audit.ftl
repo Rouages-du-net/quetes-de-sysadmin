@@ -17,6 +17,9 @@ hint-report-sudo =
 hint-report-secret =
     .lead = Constat C4 : ls -l montre qui peut lire /srv/commandes/.env (man chmod). Ferme-le aux autres comptes, mais pas à son propriétaire : c'est l'appli qui le lit.
     .solution = sudo chmod 600 /srv/commandes/.env (ou 640 si le groupe commandes doit le lire), puis ls -l pour vérifier que le propriétaire est toujours commandes.
+hint-report-end =
+    .lead = Chaque constat doit tenir en même temps : un constat corrigé puis défait, ou à moitié traité, laisse le rapport ouvert. Relis rapport-audit.txt et vérifie chacun sur la machine (man sshd, man sudo, man ls).
+    .solution = sudo sshd -T | grep permitrootlogin dit no, et ton propre compte peut toujours se connecter ; lucas supprimé, ou verrouillé, expiré et sorti du groupe sudo (groups lucas) ; sudo -l ne montre plus de NOPASSWD ; ls -l /srv/commandes/.env : 600 ou 640, toujours à commandes.
 
 ## Chapitre 3 — L'exposition
 
@@ -56,6 +59,9 @@ hint-traces-secret-seen =
 hint-traces-password =
     .lead = Un mot de passe de base se change des deux côtés : dans PostgreSQL (psql, ALTER ROLE, depuis le compte postgres : man psql) ET dans DATABASE_URL du fichier .env ; l'appli ne relit .env qu'en redémarrant. Au moins douze caractères.
     .solution = sudo -u postgres psql -c "ALTER ROLE commandes PASSWORD 'une-phrase-de-passe-longue'", puis sudo nano /srv/commandes/.env (le même mot de passe dans DATABASE_URL), puis sudo systemctl restart commandes et systemctl status commandes.
+hint-traces-end =
+    .lead = L'incident est clos quand tout tient à la fois : la clé de l'intrus partie et celle de Nadia gardée, sa crontab propre mais avec sa sauvegarde, le nouveau mot de passe de la base des deux côtés et l'appli redémarrée avec. Revérifie chaque point (man ssh-keygen, man crontab, man systemctl).
+    .solution = sudo ssh-keygen -l -f /home/nadia/.ssh/authorized_keys (la seule clé de Nadia), sudo crontab -u nadia -l (la seule ligne de sauvegarde.sh), le même mot de passe d'au moins douze caractères dans ALTER ROLE et dans DATABASE_URL de /srv/commandes/.env, puis sudo systemctl restart commandes et systemctl status commandes.
 
 ## Chapitre 1 — Le périmètre
 

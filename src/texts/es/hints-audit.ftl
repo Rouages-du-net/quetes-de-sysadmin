@@ -17,6 +17,9 @@ hint-report-sudo =
 hint-report-secret =
     .lead = Hallazgo C4: ls -l muestra quién puede leer /srv/pedidos/.env (man chmod). Ciérralo a las demás cuentas, pero no a su dueño: es la aplicación la que lo lee.
     .solution = sudo chmod 600 /srv/pedidos/.env (o 640 si el grupo pedidos tiene que leerlo), y luego ls -l para comprobar que el dueño sigue siendo pedidos.
+hint-report-end =
+    .lead = Todos los hallazgos deben cumplirse a la vez: uno corregido y luego deshecho, o resuelto a medias, deja el informe abierto. Relee informe_auditoria.txt y comprueba cada uno en la máquina (man sshd, man sudo, man ls).
+    .solution = sudo sshd -T | grep permitrootlogin dice no, y tu propia cuenta todavía puede conectarse; lucas borrada, o bloqueada, caducada y fuera del grupo sudo (groups lucas); sudo -l ya no muestra NOPASSWD; ls -l /srv/pedidos/.env: 600 o 640, todavía de pedidos.
 
 ## Capítulo 3 — La exposición
 
@@ -56,6 +59,9 @@ hint-traces-secret-seen =
 hint-traces-password =
     .lead = La contraseña de una base de datos se cambia en los dos lados: en PostgreSQL (psql, ALTER ROLE, desde la cuenta postgres: man psql) Y en DATABASE_URL del archivo .env; la aplicación solo relee .env al reiniciarse. Doce caracteres como mínimo.
     .solution = sudo -u postgres psql -c "ALTER ROLE pedidos PASSWORD 'una-frase-larga'", luego sudo nano /srv/pedidos/.env (la misma contraseña en DATABASE_URL), y luego sudo systemctl restart pedidos y systemctl status pedidos.
+hint-traces-end =
+    .lead = El incidente se cierra cuando todo se cumple a la vez: la clave del intruso eliminada y la de Nadia conservada, su crontab limpia pero con su copia de seguridad, la nueva contraseña de la base en los dos lados y la aplicación reiniciada con ella. Vuelve a comprobar cada punto (man ssh-keygen, man crontab, man systemctl).
+    .solution = sudo ssh-keygen -l -f /home/nadia/.ssh/authorized_keys (solo la clave de Nadia), sudo crontab -u nadia -l (solo la línea de copia.sh), la misma contraseña de doce caracteres como mínimo en ALTER ROLE y en DATABASE_URL de /srv/pedidos/.env, y luego sudo systemctl restart pedidos y systemctl status pedidos.
 
 ## Capítulo 1 — El perímetro
 

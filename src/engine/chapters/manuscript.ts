@@ -46,6 +46,8 @@ export const time: Chapter = {
   welcome: 'message_from_ines.txt',
   names: true,
   final: 'end',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['novel/.git'],
   state: (t) => ({
     git: { [path(t, NOVEL)]: history(t) },
     author: t('manuscript-author'),

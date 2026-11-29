@@ -344,8 +344,9 @@ export function initialiseFirewall(j: Game) {
   j.state.nft = readConf(j, { tables: [] }).ruleset ?? { tables: [] };
 }
 
-// The routing setting, written in the chapter "The Zones".
-export const ROUTER_SYSCTL = { '90-router.conf': f('net.ipv4.ip_forward = 1', { lines: true, owner: 'root' }) };
+// The routing setting, written in the chapter "The Zones" (a function: each world gets
+// its own file, so an edit doesn't outlive a restart nor reach another chapter).
+export const routerSysctl = () => ({ '90-router.conf': f('net.ipv4.ip_forward = 1', { lines: true, owner: 'root' }) });
 
 // The firewall at the end of "Working from home": WireGuard comes in (UDP 51820) and goes to the offices.
 export const REMOTE_WORK_NFTABLES = NFTABLES_ZONES.replace(

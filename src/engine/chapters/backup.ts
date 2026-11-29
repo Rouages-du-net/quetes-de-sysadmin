@@ -41,6 +41,8 @@ export const backup: Chapter = {
   names: true,
   welcome: 'note_from_maelle.txt',
   final: 'end',
+  // Gone (rm -rf ~/*), the chapter can't be won: see Chapter.needs.
+  needs: ['memories'],
   state: () => ({ crontabs: {}, crontabVersion: 0, nightVersion: 0, originals: {} }),
   initialise: (j) => {
     for (const n of FILES) j.state.originals[n] = j.read(path(j.t, `${MEMORIES}/${n}`));

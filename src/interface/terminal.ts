@@ -366,6 +366,43 @@ export function terminalPart(ctx: Context, out: ReturnType<typeof outputPart>, s
     target.focus();
     colourInput();
   };
+  // A paste of several lines on the command line (Ctrl+V, the phone's menu)
+  // runs them one by one, as typed, as a real terminal does with the
+  // newlines it receives: an unfinished compound or a here-document goes on
+  // at the PS2 prompt, a question takes the next line as its answer; the
+  // last line, without its newline, stays on the command line. While a line
+  // loads, or nano or a follow has the screen, the next ones wait.
+  let pasted: { lines: string[]; rest: string } | null = null;
+  const runPasted = () => {
+    if (!pasted) return;
+    if (form.hidden || input.readOnly) {
+      setTimeout(runPasted, 50);
+      return;
+    }
+    const line = pasted.lines.shift();
+    if (line === undefined) {
+      input.value = pasted.rest;
+      pasted = null;
+      input.setSelectionRange(input.value.length, input.value.length);
+      colourInput();
+      return;
+    }
+    input.value = line;
+    submitLine(line);
+    setTimeout(runPasted);
+  };
+  input.addEventListener('paste', (e) => {
+    const text = e.clipboardData?.getData('text/plain') ?? '';
+    if (query || !/[\r\n]/.test(text)) return;
+    e.preventDefault();
+    const start = input.selectionStart ?? input.value.length;
+    const end = input.selectionEnd ?? start;
+    const lines = `${input.value.slice(0, start)}${text.replace(/\r\n?/g, '\n')}${input.value.slice(end)}`.split('\n');
+    const rest = lines.pop()!;
+    const running = pasted !== null;
+    pasted = { lines: [...(pasted?.lines ?? []), ...lines], rest };
+    if (!running) runPasted();
+  });
   terminal.addEventListener('contextmenu', (e) => {
     if (!e.shiftKey && mouse(e)) paste(e);
   });

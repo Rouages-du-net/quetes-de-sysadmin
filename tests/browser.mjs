@@ -841,6 +841,23 @@ for (const width of [1000, 375]) {
     'phone: ls fits in the width, with no hidden scrolling',
   );
   check(!(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'phone: no horizontal scrolling');
+  // A paste of several lines runs each one as typed (a here-document goes on
+  // at the PS2 prompt); the last one, without its newline, stays on the line.
+  await line.evaluate((input) => {
+    const data = new DataTransfer();
+    data.setData('text/plain', 'cd /etc\npwd\ncat <<EOF\npasted here-document\nEOF\necho end-of-paste');
+    input.focus();
+    input.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true, composed: true }));
+  });
+  await mobile.waitForTimeout(300);
+  const pastedOutput = await mobileGame.locator('.output').innerText();
+  check(
+    /\n\/etc\n/.test(pastedOutput) && /\npasted here-document(\n|$)/.test(pastedOutput),
+    'paste: several lines run one by one',
+  );
+  check((await line.inputValue()) === 'echo end-of-paste', 'paste: the last line stays on the command line');
+  await line.fill('cd');
+  await line.press('Enter');
   // A long press (contextmenu with a finger) keeps the phone's selection and menu;
   // with the mouse, right-click pastes, as in a Linux terminal.
   const cancelled = (type) =>

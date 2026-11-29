@@ -19,7 +19,7 @@ import { loadNginx } from '../nginx';
 import { systemd } from '../systemd';
 import { BASE_INSTALLED, PACKAGES } from '../commands/apt';
 import { cooperativeAccounts, M, cooperativeWorld, PASSWORD } from './coop';
-import { NEW_KEY, tillEnv, tillState, tillWorld, BINARY_NGINX, nginxCooperative, tillSystemd } from './till-web';
+import { NEW_KEY, tillEnv, tillState, tillWorld, binaryNginx, nginxCooperative, tillSystemd } from './till-web';
 
 const OLD_KERNEL = '6.12.38+deb13-amd64';
 const NEW_KERNEL = '6.12.48+deb13-amd64';
@@ -126,7 +126,7 @@ export const updates: Chapter = {
       withoutMarc: true,
       home: { 'email_awa.txt': f(t('updates-email-awa')) },
       etc: nginxCooperative(SITE),
-      sbin: BINARY_NGINX,
+      sbin: binaryNginx(),
       more: tillWorld(t, { env: tillEnv(t, NEW_KEY, 'loopback'), envMode: 'rw-------', logAccess: '', appLog: '' }),
     }),
   events: [

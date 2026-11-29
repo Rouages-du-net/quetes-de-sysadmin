@@ -17,6 +17,9 @@ hint-report-sudo =
 hint-report-secret =
     .lead = Befund C4: ls -l zeigt, wer /srv/bestellungen/.env lesen kann (man chmod). Schließ sie für die anderen Konten, aber nicht für ihren Besitzer: Die App ist es, die sie liest.
     .solution = sudo chmod 600 /srv/bestellungen/.env (oder 640, wenn die Gruppe bestellungen sie lesen muss), dann ls -l, um zu prüfen, dass der Besitzer noch bestellungen ist.
+hint-report-end =
+    .lead = Alle Befunde müssen gleichzeitig erledigt sein: Einer, der behoben und dann rückgängig gemacht oder nur halb erledigt wurde, hält den Bericht offen. Lies auditbericht.txt noch einmal und prüfe jeden auf der Maschine (man sshd, man sudo, man ls).
+    .solution = sudo sshd -T | grep permitrootlogin sagt no, und dein eigenes Konto kann sich noch anmelden; lucas gelöscht, oder gesperrt, abgelaufen und aus der Gruppe sudo (groups lucas); sudo -l zeigt kein NOPASSWD mehr; ls -l /srv/bestellungen/.env: 600 oder 640, Besitzer weiterhin bestellungen.
 
 ## Kapitel 3 — Die Exposition
 
@@ -56,6 +59,9 @@ hint-traces-secret-seen =
 hint-traces-password =
     .lead = Ein Datenbankpasswort ändert man auf beiden Seiten: in PostgreSQL (psql, ALTER ROLE, vom Konto postgres aus: man psql) UND in DATABASE_URL der Datei .env; die App liest .env erst beim Neustart neu. Mindestens zwölf Zeichen.
     .solution = sudo -u postgres psql -c "ALTER ROLE bestellungen PASSWORD 'eine-lange-passphrase'", dann sudo nano /srv/bestellungen/.env (dasselbe Passwort in DATABASE_URL), dann sudo systemctl restart bestellungen und systemctl status bestellungen.
+hint-traces-end =
+    .lead = Der Vorfall ist abgeschlossen, wenn alles zugleich stimmt: der Schlüssel des Eindringlings entfernt und Nadias behalten, ihre Crontab sauber, aber mit ihrer Sicherung, das neue Datenbankpasswort auf beiden Seiten und die App damit neu gestartet. Prüfe jeden Punkt noch einmal (man ssh-keygen, man crontab, man systemctl).
+    .solution = sudo ssh-keygen -l -f /home/nadia/.ssh/authorized_keys (nur Nadias Schlüssel), sudo crontab -u nadia -l (nur die Zeile mit sicherung.sh), dasselbe Passwort mit mindestens zwölf Zeichen in ALTER ROLE und in DATABASE_URL von /srv/bestellungen/.env, dann sudo systemctl restart bestellungen und systemctl status bestellungen.
 
 ## Kapitel 1 — Der Rahmen
 
