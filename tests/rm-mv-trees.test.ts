@@ -159,8 +159,8 @@ describe('rm on places', () => {
 
   it('speaks the system’s language', () => {
     const s = shell('fr');
-    expect(s.execute('rm tree')).toBe("rm : impossible de supprimer 'tree' : est un dossier");
-    expect(s.execute('rm -rf /')).toContain("rm : il est dangereux d'opérer récursivement sur '/'");
+    expect(s.execute('rm tree')).toBe("rm: impossible de supprimer 'tree': est un dossier");
+    expect(s.execute('rm -rf /')).toContain("rm: il est dangereux d'opérer récursivement sur '/'");
     s.execute('rm -ri box');
     expect(s.prompt()).toBe("rm : supprimer 'box' du type répertoire ? ");
   });

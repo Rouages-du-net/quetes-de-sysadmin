@@ -23,10 +23,10 @@ sudo-lecture =
 # { $user } : nom de l'utilisateur (identifiant technique)
 sudo-prompt = [sudo] Mot de passe de { $user } :
 sudo-bad-password = Désolé, essayez de nouveau.
-sudo-three-failures = sudo : 3 saisies de mots de passe incorrectes
+sudo-three-failures = sudo: 3 saisies de mots de passe incorrectes
 sudo-not-still = sudo: tu n’as pas encore cette commande dans ce chapitre.
 sudo-cd =
-    sudo : cd : commande introuvable
+    sudo: cd : commande introuvable
     (cd fait partie du shell lui-même, sudo ne peut pas le lancer. Avec sudo, on regarde et on agit à distance : sudo ls lieu, sudo cat fichier…)
 
 ## Lignes de commande, tubes et redirections
@@ -57,12 +57,12 @@ help-more = Pour en savoir plus : « man commande » (le manuel complet), « com
 ## man, apropos, whatis (messages de man-db)
 
 manual-not-still = (Tu n’as pas encore cette commande dans ce chapitre.)
-manual-what-search = { $command } : que faut-il chercher ?
-manual-nothing = { $word } : rien d'approprié.
+manual-what-search = { $command } comment ?
+manual-nothing = { $word } : rien d'adéquat
 manual-which-page =
     Quelle page de manuel voulez-vous ?
     Par exemple, essayez « man man ».
-manual-not-page = Il n'y a pas de page de manuel pour { $command }.
+manual-not-page = Aucune entrée de manuel pour { $command }
 
 ## Scripts (/bin/sh) : crochets de git, scripts de déploiement (src/engine/script.ts)
 

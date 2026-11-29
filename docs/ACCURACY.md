@@ -372,7 +372,7 @@ of Debian 13's packages, read from deb.debian.org: coreutils 9.7-3,
 libc-l10n 2.41-12+deb13u5 (glibc's `strerror`), bash 5.2.37-2+b10,
 sudo 1.9.16p2-3+deb13u5 (`sudo` and `sudoers`), passwd 1:4.17.4-2 (shadow),
 libpam0g 1.7.0-5, findutils 4.10.0-3, tar 1.35+dfsg-3.1, diffutils, nano,
-git 2.47.3-0+deb13u1; coreutils' `src/chown.c` on
+man-db, git 2.47.3-0+deb13u1; coreutils' `src/chown.c` on
 `sources.debian.org/data/main/c/coreutils/9.7-3/`. The rule, from how the
 programs build a message: the program's name and the separator before a
 `strerror` text come from `error()` and are not translated (`ls: `,
@@ -388,12 +388,14 @@ French spacing included where the translator wrote it (`Utilisation : `,
 | git's prefixes | corrected: git translates them (`fatal : `, `erreur : `, `avertissement : `, `astuce : `, `option inconnue : `), and its `die_errno()` adds an untranslated `: ` before the system's error; `remote: ` stays as it is |
 | shadow (`usermod`, `userdel`, `useradd`, `gpasswd`, `chage`, `passwd`) | confirmed, the space before the colon is in the catalogue; corrected `Permission refusée.` and `impossible de vérouiller … ; réessayer plus tard.` (sic) |
 | nano's `[ Erreur lors de l'écriture de x : … ]` | corrected (the wording; the space is the catalogue's) |
-| The game's own remarks printed by a command (`mv: … est un lieu`, `scp: le jeu…`) | the program's name now ends with `: ` like the tool's, the rest stays the game's French |
+| The game's own remarks printed by a command (`scp: le jeu…`, `mdadm: dans ce jeu…`) | the program's name now ends with `: ` like the tool's, the rest stays the game's French |
 | adduser | unchanged: Debian 13's adduser 3.152 ships no catalogue and answers in English, but the game keeps its French translation |
 | bash's `line N:` in a script's errors | unchanged: bash says `ligne N : ` in French, the game keeps the English words built by the engine |
+| man-db: `man` alone, an unknown page, `man -k` with no match | corrected: `x comment ?`, `Aucune entrée de manuel pour x`, `x : rien d'adéquat` |
 
-Spanish was checked the same way: its tool messages already followed the
-rule (`prog: `, glibc's Spanish errors, git's `advertencia: `).
+Spanish and German were checked the same way against those packages'
+`es` and `de` catalogues: their tool messages already followed the rule
+(`prog: `, glibc's errors with their capitals, git's `advertencia: `).
 
 ## Not checked against sources
 

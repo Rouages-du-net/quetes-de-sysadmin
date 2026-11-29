@@ -2066,7 +2066,7 @@ for (const language of LANGUAGES)
       });
       it('man-db messages', () => {
         expect(s.execute('man')).toContain(L('Quelle page de manuel voulez-vous ?'));
-        expect(s.execute('man xyz')).toBe("Il n'y a pas de page de manuel pour xyz.");
+        expect(s.execute('man xyz')).toBe('Aucune entrée de manuel pour xyz');
       });
       it('every command of the game has a page', () => {
         // Each command once: many chapters list the same ones.
