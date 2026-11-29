@@ -276,8 +276,9 @@ function useradd(game: Shell, args: string[]): string {
 }
 
 // The locale's yes and no (glibc's localedata, LC_MESSAGES of en_US, fr_FR,
-// es_ES: yesexpr "^[+1yY]", "^[+1oOyY]", "^[+1sSyY]"; noexpr "^[-0nN]").
-const YESEXPR: Record<string, RegExp> = { fr: /^[+1oOyY]/, es: /^[+1sSyY]/ };
+// es_ES, de_DE: yesexpr "^[+1yY]", "^[+1oOyY]", "^[+1sSyY]", "^[+1jJyY]";
+// noexpr "^[-0nN]").
+const YESEXPR: Record<string, RegExp> = { fr: /^[+1oOyY]/, es: /^[+1sSyY]/, de: /^[+1jJyY]/ };
 const localeYes = (game: Shell, answer: string) => (YESEXPR[game.t.language] ?? /^[+1yY]/).test(answer);
 const localeNo = (_game: Shell, answer: string) => /^[-0nN]/.test(answer);
 

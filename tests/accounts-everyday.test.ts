@@ -21,10 +21,10 @@ const chapter = (): Chapter => ({
       home: d({ you: d({ notes: f('x') }) }),
     }),
 });
-const shell = (language: 'en' | 'fr' = 'en') => {
+const shell = (language: 'en' | 'fr' | 'de' = 'en') => {
   const s = new Shell(chapter(), language, 'kneader');
   s.execute('sudo true');
-  s.execute(language === 'fr' ? 'tournesol' : 'sunflower');
+  s.execute({ en: 'sunflower', fr: 'tournesol', de: 'sonnenblume' }[language]);
   return s;
 };
 
@@ -200,6 +200,15 @@ describe('getent, w, lastlog2', () => {
     expect(s.prompt()).toBe('Is the information correct? [Y/n] ');
     expect(s.execute('o')).toContain("info: Adding user `mei' to group `users' ...");
     expect(s.execute('getent passwd mei')).toContain(':Mei,,,:');
+  });
+
+  it('adduser in German: chfn in shadow\'s German, adduser in English, j for ja', () => {
+    const s = shell('de');
+    s.execute('sudo adduser --disabled-password ana');
+    expect(s.prompt()).toBe('\tVollständiger Name []: ');
+    for (const v of ['Ana', '', '', '', '']) s.execute(v);
+    expect(s.prompt()).toBe('Is the information correct? [Y/n] ');
+    expect(s.execute('j')).toContain("info: Adding user `ana' to group `users' ...");
   });
 
   it('adduser: no asks chfn again, Enter accepts', () => {
