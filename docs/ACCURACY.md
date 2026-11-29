@@ -363,7 +363,39 @@ the system errors after the colon (`strerror`) against glibc's
 | de: "Das Verzeichnis ist nicht leer", "Ist ein Verzeichnis", "Keine Berechtigung" | corrected for the first (libc de.po); the others confirmed |
 | `mv`'s "cannot overwrite non-directory … with directory …" and "cannot overwrite directory … with non-directory" in fr and de | unverifiable: these catalogues (coreutils 9.11 and later) no longer carry the messages; the earlier translations are kept |
 | The game's own refusals (a place of the story, the system's places) | the game's wording, translated in the same form as the tool's "cannot remove"/"cannot move" |
-| The space before the colon in French ("rm : …") | kept: the game's French typography for every command; the real `error()` prefix is "rm: " |
+| The space before the colon in French ("rm : …") | corrected: "rm: ", like `error()` (see the next section) |
+
+## Translated tool messages (French)
+
+Sources: the French catalogues (`/usr/share/locale/fr/LC_MESSAGES/*.mo`)
+of Debian 13's packages, read from deb.debian.org: coreutils 9.7-3,
+libc-l10n 2.41-12+deb13u5 (glibc's `strerror`), bash 5.2.37-2+b10,
+sudo 1.9.16p2-3+deb13u5 (`sudo` and `sudoers`), passwd 1:4.17.4-2 (shadow),
+libpam0g 1.7.0-5, findutils 4.10.0-3, tar 1.35+dfsg-3.1, diffutils, nano,
+man-db, git 2.47.3-0+deb13u1; coreutils' `src/chown.c` on
+`sources.debian.org/data/main/c/coreutils/9.7-3/`. The rule, from how the
+programs build a message: the program's name and the separator before a
+`strerror` text come from `error()` and are not translated (`ls: `,
+`…'x': Permission non accordée`); the body is the catalogue's `msgstr`,
+French spacing included where the translator wrote it (`Utilisation : `,
+`%s : voulez-vous écraser`, shadow's `usermod : l'utilisateur…`).
+
+| Item | Result |
+| --- | --- |
+| coreutils (`ls`, `cp`, `mv`, `rm`, `rmdir`, `mkdir`, `chmod`, `chown`, `chgrp`, `id`, `groups`, `du`, `truncate`, `ln`), findutils, tar, diffutils, bash, sudo: `prog : … : erreur` | corrected: `prog: …: Erreur`, with glibc's capitals (`Aucun fichier ou dossier de ce nom`; `est un dossier` stays lower case, as in glibc's catalogue) and a few bodies (`identifient le même fichier`, `lien direct`, `Aucun processus ayant ce numéro`, `utilisateur … inconnu` for `sudo -u`, `Seulement dans x: y`) |
+| `chown`/`chgrp`: `utilisateur incorrect: « x »` | corrected: the separator is chown.c's own `"%s: %s"` |
+| `id`/`groups` of an unknown account | corrected: `« x » : utilisateur inexistant` (`quote()` and the catalogue's `%s : `) |
+| git's prefixes | corrected: git translates them (`fatal : `, `erreur : `, `avertissement : `, `astuce : `, `option inconnue : `), and its `die_errno()` adds an untranslated `: ` before the system's error; `remote: ` stays as it is |
+| shadow (`usermod`, `userdel`, `useradd`, `gpasswd`, `chage`, `passwd`) | confirmed, the space before the colon is in the catalogue; corrected `Permission refusée.` and `impossible de vérouiller … ; réessayer plus tard.` (sic) |
+| nano's `[ Erreur lors de l'écriture de x : … ]` | corrected (the wording; the space is the catalogue's) |
+| The game's own remarks printed by a command (`scp: le jeu…`, `mdadm: dans ce jeu…`) | the program's name now ends with `: ` like the tool's, the rest stays the game's French |
+| adduser | unchanged: Debian 13's adduser 3.152 ships no catalogue and answers in English, but the game keeps its French translation |
+| bash's `line N:` in a script's errors | unchanged: bash says `ligne N : ` in French, the game keeps the English words built by the engine |
+| man-db: `man` alone, an unknown page, `man -k` with no match | corrected: `x comment ?`, `Aucune entrée de manuel pour x`, `x : rien d'adéquat` |
+
+Spanish and German were checked the same way against those packages'
+`es` and `de` catalogues: their tool messages already followed the rule
+(`prog: `, glibc's errors with their capitals, git's `advertencia: `).
 
 ## Not checked against sources
 

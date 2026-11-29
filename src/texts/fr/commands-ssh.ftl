@@ -13,12 +13,12 @@ ssh-banned = (fail2ban, sur { $machine }, a banni l'adresse de ton poste ({ $add
 # ssh refuse une clé d'hôte qui a changé. { $fingerprint } : l'empreinte annoncée.
 ssh-key-changed = (La machine { $machine } ne présente plus la même clé qu'avant. C'est normal si elle vient d'être réinstallée ; sinon, quelqu'un se fait peut-être passer pour elle. Ne retire jamais l'ancienne clé sans vérifier : l'hébergeur a annoncé par courriel l'empreinte de la nouvelle clé, { $fingerprint }. Si c'est bien celle affichée plus haut, retire l'ancienne clé de known_hosts (la commande est écrite juste au-dessus ; man ssh-keygen), puis reconnecte-toi.)
 # ssh-keygen sans option : le jeu ne crée pas de clés.
-ssh-keygen-generate = ssh-keygen : ici, on ne crée pas de nouvelle clé (le jeu donne les clés dont tu as besoin). Essaie ssh-keygen -R, -F ou -l (man ssh-keygen).
+ssh-keygen-generate = ssh-keygen: ici, on ne crée pas de nouvelle clé (le jeu donne les clés dont tu as besoin). Essaie ssh-keygen -R, -F ou -l (man ssh-keygen).
 # { $type } : le type de clé demandé
-ssh-keygen-type = ssh-keygen : le jeu ne fabrique que des clés ed25519 (le type recommandé aujourd'hui) ; « { $type } » n'est pas simulé.
+ssh-keygen-type = ssh-keygen: le jeu ne fabrique que des clés ed25519 (le type recommandé aujourd'hui) ; « { $type } » n'est pas simulé.
 ssh-without-back-plan = (ssh -N garde la connexion ouverte sans rendre la main : dans un vrai terminal, il faudrait un deuxième terminal pour s'en servir. Ajoute -f pour le passer en arrière-plan, comme ssh -f -N -L …)
-scp-local = scp : aucune machine d'en face (écris machine:chemin) ; pour copier sur la même machine, cp suffit.
-scp-two-remote = scp : le jeu ne copie qu'entre la machine où tu es et une autre (pas d'une machine distante à une autre).
+scp-local = scp: aucune machine d'en face (écris machine:chemin) ; pour copier sur la même machine, cp suffit.
+scp-two-remote = scp: le jeu ne copie qu'entre la machine où tu es et une autre (pas d'une machine distante à une autre).
 sftp-usage =
     usage: sftp [-46AaCfNpqrv] [-B buffer_size] [-b batchfile] [-c cipher]
               {"["}-D sftp_server_command] [-F ssh_config] [-i identity_file]

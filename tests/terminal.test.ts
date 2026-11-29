@@ -63,7 +63,7 @@ describe('The terminal', () => {
     expect(s.recoverErrors().join('')).toContain('cd: OLDPWD not set');
     const fr = new Shell(chapter('lighthouse'), 'fr');
     fr.execute('cd -');
-    expect(fr.recoverErrors().join('')).toContain('OLDPWD non défini');
+    expect(fr.recoverErrors().join('')).toContain('cd: « OLDPWD » non défini');
     s = fr;
     const home = s.cwd;
     s.execute('cd Port');
@@ -109,7 +109,7 @@ describe('The terminal', () => {
     expect(s.history.at(-1)).toBe('sudo ls /root');
     // Inside single quotes, ! stays a character.
     s.execute("cat '!!'");
-    expect(s.recoverErrors().join('')).toContain('cat : !! :');
+    expect(s.recoverErrors().join('')).toContain('cat: !!: Aucun fichier ou dossier de ce nom');
     s.execute('history -c');
     expect(s.execute('history')).toBe('    1  history');
   });

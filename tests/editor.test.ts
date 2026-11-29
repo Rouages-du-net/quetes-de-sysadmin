@@ -38,7 +38,7 @@ for (const language of languagesFor('datacenter'))
       s.execute(`nano ${BLOCKED}`);
       if (fr) expect(s.edition?.message).toBe(`[ Le fichier « ${BLOCKED} » est protégé en écriture ]`);
       const addition = s.edition!.text + 'deny 198.51.100.77;\n';
-      if (fr) expect(s.saveEdition(addition)).toBe(`[ Erreur d'écriture de ${BLOCKED} : Permission non accordée ]`);
+      if (fr) expect(s.saveEdition(addition)).toBe(`[ Erreur lors de l'écriture de ${BLOCKED} : Permission non accordée ]`);
       s.quitEdition();
       expect(s.read(BLOCKED)).not.toContain('198.51.100.77');
       s.execute(`sudo nano ${BLOCKED}`);
@@ -70,7 +70,7 @@ for (const language of languagesFor('datacenter'))
       c.execute('nano /nulle/part/notes.txt');
       const { written, message } = c.save('x\n');
       expect(written).toBe(false);
-      if (fr) expect(message).toBe("[ Erreur d'écriture de /nulle/part/notes.txt : Aucun fichier ou dossier de ce nom ]");
+      if (fr) expect(message).toBe("[ Erreur lors de l'écriture de /nulle/part/notes.txt : Aucun fichier ou dossier de ce nom ]");
     });
 
     it('a chapter end reached in the editor is recorded by the console', () => {

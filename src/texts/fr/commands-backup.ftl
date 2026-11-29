@@ -25,7 +25,7 @@ cryptsetup-usage =
     (Ici : cryptsetup luksFormat|open|close|status|luksDump|luksAddKey|luksRemoveKey|luksKillSlot|isLuks|luksUUID ; voir man cryptsetup)
 cryptsetup-only-luks2 = (Le jeu ne simule que LUKS2, le type par défaut de cryptsetup : omettez --type, ou écrivez --type luks2.)
 mkfs-only-ext4 = (Le jeu ne crée que des systèmes de fichiers ext4 : mkfs.ext4 PÉRIPHÉRIQUE.)
-dd-random-endless = dd : { $file } ne se tarit jamais : donnez count= (et bs=) pour dire combien lire. (Sur un vrai système, dd lirait jusqu'à ce que vous l'arrêtiez avec Ctrl-C.)
+dd-random-endless = dd: { $file } ne se tarit jamais : donnez count= (et bs=) pour dire combien lire. (Sur un vrai système, dd lirait jusqu'à ce que vous l'arrêtiez avec Ctrl-C.)
 
 ## rsnapshot
 

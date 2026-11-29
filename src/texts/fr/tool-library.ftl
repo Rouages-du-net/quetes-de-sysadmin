@@ -23,7 +23,7 @@ forgejo-user-usage =
     (dans ce jeu : voir man forgejo)
 forgejo-web-service = forgejo web tourne ici comme le service forgejo : utilisez systemctl (status, restart forgejo).
 # { $command } : la sous-commande tapée
-forgejo-not-simulated = { $command } : non simulé dans ce jeu (voir man forgejo, man forgejo-runner).
+forgejo-not-simulated = { $command }: non simulé dans ce jeu (voir man forgejo, man forgejo-runner).
 forgejo-runner-usage =
     Usage:
       forgejo-runner [command]

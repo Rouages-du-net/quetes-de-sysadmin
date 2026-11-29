@@ -4,14 +4,14 @@
 
 kill-usage = Usage : kill PID (le numéro du processus, donné par ps)
 # { $pid } : le numéro tapé
-kill-none = kill : ({ $pid }) - Aucun processus de ce type
-kill-not-allowed = kill : ({ $pid }) - Opération non permise
+kill-none = kill: ({ $pid }) - Aucun processus ayant ce numéro
+kill-not-allowed = kill: ({ $pid }) - Opération non permise
 systemctl-usage = Usage : systemctl status service (ex. : systemctl status nginx ; voir man systemctl)
 # Première ligne : message de systemctl (en anglais) ; seconde : conseil du jeu.
 systemctl-access-refuse =
     Failed to { $action } { $service }.service: Access denied
     (il faut être root : sudo systemctl { $action } { $service })
-journalctl-argument = journalctl : argument inattendu « { $argument } » (pour un service : journalctl -u { $argument })
+journalctl-argument = journalctl: argument inattendu « { $argument } » (pour un service : journalctl -u { $argument })
 poweroff-refuse =
     Call to PowerOff failed: Access denied
     (il faut être root : sudo poweroff)
@@ -31,7 +31,7 @@ truncate-operand =
 # { $size } : la taille donnée
 truncate-size-incorrect = truncate: Taille incorrecte : « { $size } »
 # { $file } : le fichier
-truncate-directory = truncate: impossible d'ouvrir '{ $file }' en écriture: Est un dossier
+truncate-directory = truncate: impossible d'ouvrir '{ $file }' en écriture: est un dossier
 truncate-permission = truncate: impossible d'ouvrir '{ $file }' en écriture: Permission non accordée
 logrotate-usage =
     logrotate 3.21.0 - Copyright (C) 1995-2001 Red Hat, Inc.
@@ -48,4 +48,4 @@ killall-none = killall: { $name }: no process found
 killall-not-allowed = { $name }({ $pid }): Operation not permitted
 
 # ionice suivi d'une commande : le jeu ne sait régler que des processus déjà lancés.
-ionice-command = ionice : ici, seulement pour un processus qui tourne déjà (ionice -p PID, ou ionice -c 3 -p PID). Voir man ionice.
+ionice-command = ionice: ici, seulement pour un processus qui tourne déjà (ionice -p PID, ou ionice -c 3 -p PID). Voir man ionice.

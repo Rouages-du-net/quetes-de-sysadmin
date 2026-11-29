@@ -295,11 +295,11 @@ for (const language of LANGUAGES)
         ]);
         contains(all, 'uid=1000(vous) gid=1000(vous) groupes=1000(vous),4(adm),27(sudo),1003(web-team)');
         contains(all, '-rw-r----- 1 www-data adm');
-        contains(all, 'usermod : Permission non accordée.');
+        contains(all, 'usermod : Permission refusée.');
         contains(all, 'malo : malo adm');
         contains(all, 'Malo n’est plus dans le groupe web-team'.replace('’', "'"));
         contains(all, 'TOUS les comptes de la machine peuvent lire');
-        contains(all, "chgrp : modification du groupe de '/srv/equipe' : Opération non permise");
+        contains(all, "chgrp: modification du groupe de '/srv/equipe': Opération non permise");
         contains(all, 'n’importe quel compte'.replace('’', "'"));
         contains(all, 'https://wiki.debian.org/SystemGroups');
         expect(s.finished).toBe(true);
@@ -1068,7 +1068,7 @@ for (const language of LANGUAGES)
 
       it("solution: the drift first, a bare repository of one's own, an executable hook, then each fix through git push", () => {
         const { s, tout: all } = play('bare-repo', ['diff -r gazette /var/www/gazette', 'sudo git init --bare /srv/git/gazette.git', 'gazette-2027']);
-        if (reference) expect(all).toContain('Seulement dans gazette : fete-des-voisins.html');
+        if (reference) expect(all).toContain('Seulement dans gazette: fete-des-voisins.html');
         if (reference) expect(all).toContain('> <h1>La Gazette du quartier</h1>');
         contains(all, 'Voilà la correction de Théo');
         if (reference) expect(all).toContain('Dépôt Git vide initialisé dans /srv/git/gazette.git/');
@@ -1104,7 +1104,7 @@ for (const language of LANGUAGES)
           'git remote add prod /srv/git/gazette.git',
         ]);
         const root = s.execute('git push prod main') ?? '';
-        if (reference) expect(root).toContain('error: droits insuffisants pour ajouter un objet');
+        if (reference) expect(root).toContain('erreur : droits insuffisants pour ajouter un objet');
         expect(root).toContain(' ! [remote rejected] main -> main (unpacker error)');
         contains(root, 'il appartient à root');
         s.execute(L('sudo chown -R you: /srv/git/gazette.git'));
@@ -1118,7 +1118,7 @@ for (const language of LANGUAGES)
         s.execute('git add style.css');
         s.execute('git commit -m "Style is back"');
         const withoutF = s.execute('git push prod main') ?? '';
-        if (reference) expect(withoutF).toContain("remote: error: Les fichiers suivants non suivis de la copie de travail seraient écrasés par l'extraction :");
+        if (reference) expect(withoutF).toContain("remote: erreur : Les fichiers suivants non suivis de la copie de travail seraient écrasés par l'extraction :");
         contains(withoutF, 'Avec -f (force)');
         edit(s, '/srv/git/gazette.git/hooks/post-receive', (t) => t.replace('checkout main', 'checkout -f main'));
         edit(s, 'agenda.html', (t) => t.replace('8 h', '9 h'));
@@ -1512,7 +1512,7 @@ for (const language of LANGUAGES)
           `${PG} pg_dump -Fc -f ${DUMP} gamelib`,
           `${PG} pg_restore -d gamelib ${DUMP}`,
         ]);
-        if (reference) expect(all).toContain('/var/backups/postgresql/gamelib.sql : Permission non accordée');
+        if (reference) expect(all).toContain('/var/backups/postgresql/gamelib.sql: Permission non accordée');
         expect(all).toContain(`pg_restore: error: could not execute query: ERROR:  relation "${L('boardgames')}" already exists`);
         contains(all, 'Restaurer par-dessus la vraie base');
         expect(count(s, 'gamelib', 'loans')).toContain('  1873 ');
@@ -1786,7 +1786,7 @@ for (const language of LANGUAGES)
         ]);
         // A web address, not a path of the world: given in the language (LIVE), typed as is.
         expect(s.execute(`/usr/lib/nagios/plugins/check_http -H localhost -p 8000 -u ${LIVE}`)).toContain('HTTP OK: HTTP/1.1 200 OK');
-        if (reference) expect(all).toContain('check_disk : commande introuvable');
+        if (reference) expect(all).toContain('check_disk: commande introuvable');
         contains(all, 'ne sont pas dans le PATH');
         expect(all).toContain('DISK OK - free space: /srv/radio 122 MB (47% inode=99%);');
         expect(all).toContain('Normalized form: *-*-* *:00/5:00');
@@ -2066,7 +2066,7 @@ for (const language of LANGUAGES)
       });
       it('man-db messages', () => {
         expect(s.execute('man')).toContain(L('Quelle page de manuel voulez-vous ?'));
-        expect(s.execute('man xyz')).toBe("Il n'y a pas de page de manuel pour xyz.");
+        expect(s.execute('man xyz')).toBe('Aucune entrée de manuel pour xyz');
       });
       it('every command of the game has a page', () => {
         // Each command once: many chapters list the same ones.
