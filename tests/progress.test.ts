@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { STORIES } from '../src/engine/chapters';
-import { progressCode, backupFile, readCode, readFile, CODE_ORDER } from '../src/engine/progress';
+import { progressCode, backupFile, readCode, readFile, mergeBackup, CODE_ORDER } from '../src/engine/progress';
 
 const ALL = STORIES.flatMap((h) => h.chapters.map((c) => c.id));
 
@@ -84,5 +84,23 @@ describe('The file', () => {
     expect(readFile('pas du JSON')).toEqual({ error: 'file-unreadable' });
     expect(readFile('{"format":"autre"}')).toEqual({ error: 'file-other' });
     expect(readFile('{"format":"quetes-de-sysadmin","version":9,"backup":{}}')).toEqual({ error: 'file-too-recent' });
+  });
+});
+
+describe('Two tabs, one save', () => {
+  it("merges the stored save into this game's before writing: nothing earned elsewhere is lost", () => {
+    const mine = { finished: ['lighthouse'], story: 'eraser', records: { lighthouse: 5000, village: 9000 }, achievements: { first: '2026-03-02' }, tips: ['silence'], notebook: { ls: { line: 'ls', chapter: 'lighthouse' } }, exam: false };
+    const stored = { finished: ['village', 'lighthouse', 7], story: 'packet', records: { lighthouse: 4000, village: 12000, root: 3000 }, achievements: { first: '2026-03-01', other: '2026-03-05' }, tips: ['cd-dash'], notebook: { cd: { line: 'cd', chapter: 'village' } }, exam: true };
+    const merged = mergeBackup(mine, stored);
+    expect(merged.finished).toEqual(['lighthouse', 'village']);
+    expect(merged.records).toEqual({ lighthouse: 4000, village: 9000, root: 3000 });
+    expect(merged.achievements).toEqual({ first: '2026-03-01', other: '2026-03-05' });
+    expect(merged.tips).toEqual(['silence', 'cd-dash']);
+    expect(Object.keys(merged.notebook!)).toEqual(['cd', 'ls']);
+    // Where this game is, and its settings, stay its own.
+    expect(merged.story).toBe('eraser');
+    expect(merged.exam).toBe(false);
+    expect(mergeBackup(mine, null)).toBe(mine);
+    expect(mergeBackup(mine, 'broken')).toBe(mine);
   });
 });

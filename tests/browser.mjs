@@ -1668,6 +1668,50 @@ check((await page.evaluate(() => navigator.serviceWorker.getRegistrations())).le
   await page.close();
 }
 
+// Two tabs on one save (or two games with the same save key): each one
+// reads the save before writing it, so a tab left open doesn't wipe what
+// the other finished, and picks it up when the other saves.
+let lighthouseCode = '';
+{
+  const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
+  const a = await context.newPage();
+  const b = await context.newPage();
+  const errors = [];
+  for (const p of [a, b]) {
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await withCsp(p);
+  }
+  await a.goto(`${BASE}/en/`);
+  await a.evaluate(() => localStorage.clear());
+  await a.reload();
+  await b.goto(`${BASE}/en/`);
+  const typeIn = async (p, line) => {
+    const input = p.locator('quetes-de-sysadmin form input');
+    await input.fill(line);
+    await input.press('Enter');
+  };
+  for (const line of ['ssh kingdom', 'yes', 'cd ~/Pier', 'mv net ~/Harbour/Boathouse', 'cd ~/Harbour/Storeroom', 'mv .spare_bulb ~/Pier/Lighthouse/Stairs/Lantern/bulb']) await typeIn(a, line);
+  const finished = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('quetes-de-sysadmin') ?? '{}').finished ?? []);
+  check((await finished(a)).includes('lighthouse'), 'two tabs: the first one finishes a chapter');
+  const codeOf = async (p) => {
+    await p.locator('quetes-de-sysadmin button', { hasText: 'My progress' }).click();
+    const code = await p.locator('quetes-de-sysadmin dialog.progress-window .progress-code').textContent();
+    await p.keyboard.press('Escape');
+    return code;
+  };
+  lighthouseCode = await codeOf(a);
+  // The second tab heard of it (the storage event): its progress has the chapter, without a reload.
+  await b.bringToFront();
+  check((await codeOf(b)) === lighthouseCode, 'two tabs: the second one picks up the chapter the first one finished');
+  for (const line of ['ssh kingdom', 'yes']) await typeIn(b, line);
+  check((await finished(b)).includes('lighthouse'), 'two tabs: the second one, saving its own state, keeps the chapter the first one finished');
+  await b.reload();
+  check((await codeOf(b)) === lighthouseCode && (await finished(b)).includes('lighthouse'), 'two tabs: after a reload, the chapter is still finished');
+  check(errors.length === 0, `two tabs: no console error ${errors.join(' ')}`);
+  await context.close();
+}
+
 await browser.close();
 console.log(failures ? `${failures} échec(s)` : 'Tout est bon.');
 process.exit(failures ? 1 : 0);

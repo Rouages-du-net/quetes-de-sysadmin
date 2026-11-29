@@ -513,6 +513,18 @@ export class Console {
     return this.giveKeys(openOnes);
   }
 
+  /**
+   * Chapters finished elsewhere (another tab, another game with the same
+   * save): counted here too, with the keys of the stories they open.
+   */
+  adoptFinished(ids: string[]): void {
+    const fresh = ids.filter((id) => !this.finished.includes(id));
+    if (!fresh.length) return;
+    const openOnes = CATALOGUE.filter((h) => this.isOpen(h.id)).map((h) => h.id);
+    this.finished.push(...fresh);
+    this.giveKeys(openOnes);
+  }
+
   // ——— The rescue snapshot ———
 
   /** The inputs since the chapter was opened (a copy); null: not replayable (see autosave.ts). */

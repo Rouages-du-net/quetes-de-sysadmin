@@ -7,7 +7,7 @@ import type { Shell } from '../engine/shell';
 import { CATALOGUE as STORIES } from '../engine/catalogue';
 import { remainingBudget, dayIncident, gauge, placeFor, percent } from '../engine/on-call';
 import { localDate, streak } from '../engine/streak';
-import type { OnCallResult } from '../engine/progress';
+import { cleanOnCall, mergeOnCall, type OnCallResult } from '../engine/progress';
 import type { Context } from './context';
 import { el, minutes, quiet, refocusOnClose, uid } from './dom';
 
@@ -162,6 +162,8 @@ export function onCallPart(ctx: Context, examOff: () => void) {
     const before = results[onCall.date];
     if (!before || r.remaining > before.remaining) results[onCall.date] = r;
     try {
+      // Another tab's days are kept (the best of each day).
+      Object.assign(results, mergeOnCall(results, cleanOnCall(JSON.parse(localStorage.getItem(ON_CALL_KEY) ?? '{}'))));
       localStorage.setItem(ON_CALL_KEY, JSON.stringify(results));
     } catch {}
     scoreMap.textContent = t('on-call-map', {

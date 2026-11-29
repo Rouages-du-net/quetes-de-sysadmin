@@ -32,7 +32,7 @@ import { storyMachine } from '../engine/machines';
 import type { Notebook } from '../engine/notebook';
 import { PATH } from '../engine/paths';
 import { localDate } from '../engine/streak';
-import { cleanName, cleanOnCall, type Backup, type OnCallResult } from '../engine/progress';
+import { cleanName, cleanOnCall, mergeBackup, mergeOnCall, type Backup, type OnCallResult } from '../engine/progress';
 import { loadTexts, textsLoaded, translator, typography } from '../texts';
 import { loadExamples } from '../engine/commands/manual';
 import { DISPLAY, type Context, type Display, type Options } from './context';
@@ -281,11 +281,42 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     achievements: ctx.achievements,
     tips: ctx.shownTips,
   });
+  // What another tab (or another game with the same save key) earned: kept here too.
+  const adopt = (b: Backup) => {
+    gameTerminal.adoptFinished(b.finished ?? []);
+    Object.assign(ctx.records, b.records);
+    for (const [id, date] of Object.entries(b.achievements ?? {})) ctx.achievements[id] = date;
+    for (const tip of b.tips ?? []) if (!ctx.shownTips.includes(tip)) ctx.shownTips.push(tip);
+    for (const [n, e] of Object.entries(b.notebook ?? {})) if (!(n in ctx.notebook)) ctx.notebook[n] = e;
+  };
+  const stored = (): unknown => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  // The save is read before it is written: what was stored since is merged, never overwritten.
   ctx.save = () => {
+    adopt(mergeBackup(ctx.backupState(), stored()));
     try {
       localStorage.setItem(KEY, JSON.stringify(ctx.backupState()));
     } catch {}
   };
+  // Another tab saved: its progress shows here (the menu's locks, the notebook).
+  addEventListener('storage', (e) => {
+    if (!game.isConnected) return;
+    if (e.key === KEY && e.newValue) {
+      adopt(mergeBackup(ctx.backupState(), stored()));
+      menu.navUpdate();
+      ctx.notebookUpdate();
+    } else if (e.key === `${KEY}-on-call` && e.newValue) {
+      try {
+        Object.assign(results, mergeOnCall(results, cleanOnCall(JSON.parse(e.newValue))));
+      } catch {}
+      onCall.onCallUpdate();
+    }
+  });
 
   // Every second: the exam's timer and the on-call gauge.
   const timer = setInterval(() => {
