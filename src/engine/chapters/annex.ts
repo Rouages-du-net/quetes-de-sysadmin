@@ -53,7 +53,7 @@ import {
   PASSWORD,
   NFTABLES_DMZ,
   lanWithDmz,
-  ROUTER_SYSCTL,
+  routerSysctl,
   hiveSystemd,
   hivePlan,
 } from './hive';
@@ -199,7 +199,7 @@ export const annex: Chapter = {
       interfaces: interfacesDmz(t),
       dnsmasq: dnsmasqVlan(t),
       nftables: NFTABLES_DMZ,
-      sysctl: ROUTER_SYSCTL,
+      sysctl: routerSysctl(),
       etc: {
         wireguard: {
           type: 'directory',

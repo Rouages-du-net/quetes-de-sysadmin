@@ -184,8 +184,8 @@ export const tillState = (env: string, more: Record<string, unknown> = {}) => ({
 
 const root = { owner: 'root' };
 
-/** /usr/sbin/nginx (installed). */
-export const BINARY_NGINX: Record<string, Node> = { nginx: f('', { owner: 'root', mode: 'rwxr-xr-x', size: 1_342_520 }) };
+/** /usr/sbin/nginx (installed): a function, each world gets its own file (an edit must not outlive a restart). */
+export const binaryNginx = (): Record<string, Node> => ({ nginx: f('', { owner: 'root', mode: 'rwxr-xr-x', size: 1_342_520 }) });
 const file = (content: string, rights: { owner?: string; group?: string; mode?: string } = root) => f(content, { lines: true, ...rights });
 
 /** /etc/nginx (the cooperative site enabled), and the logs. */

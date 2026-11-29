@@ -42,7 +42,7 @@ import {
   hiveWorld,
   PASSWORD,
   NFTABLES_DMZ,
-  ROUTER_SYSCTL,
+  routerSysctl,
   hiveSystemd,
   hivePlan,
 } from './hive';
@@ -310,7 +310,7 @@ export const wifi: Chapter = {
       interfaces: interfacesDmz(t),
       dnsmasq: dnsmasqVlan(t),
       nftables: NFTABLES_DMZ,
-      sysctl: ROUTER_SYSCTL,
+      sysctl: routerSysctl(),
       etc: {
         wireguard: d({ 'wg0.conf': f(annexWg0(t), { lines: true, owner: 'root', mode: 'rw-------' }) }, undefined, {
           owner: 'root',

@@ -35,7 +35,7 @@ import {
   initialiseFirewall,
   NFTABLES_ZONES,
   newLan,
-  ROUTER_SYSCTL,
+  routerSysctl,
   hiveSystemd,
   hivePlan,
 } from './hive';
@@ -150,7 +150,7 @@ export const vpn: Chapter = {
       interfaces: interfacesVlan(t),
       dnsmasq: dnsmasqVlan(t),
       nftables: NFTABLES_ZONES,
-      sysctl: ROUTER_SYSCTL,
+      sysctl: routerSysctl(),
       etc: { wireguard: d({}, undefined, { owner: 'root', mode: 'rwx------' }) },
       home: {
         'email_malik.txt': f(t('remote-work-email-malik', { key: MALIK_PUBLIC })),

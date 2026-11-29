@@ -18,7 +18,7 @@
 import { f, type Chapter } from '../world';
 import type { Game } from '../shell';
 import { cooperativeAccounts, M, cooperativeWorld, PASSWORD } from './coop';
-import { till, BINARY_NGINX, OLD_KEY, NEW_KEY, ENV, tillEnv, tillState, tillWorld, nginxCooperative, visit, paymentKey } from './till-web';
+import { till, binaryNginx, OLD_KEY, NEW_KEY, ENV, tillEnv, tillState, tillWorld, nginxCooperative, visit, paymentKey } from './till-web';
 import { loadNginx } from '../nginx';
 
 const ATTACKER = '203.0.113.77';
@@ -106,7 +106,7 @@ export const secret: Chapter = {
       withoutMarc: true,
       home: { 'email_awa.txt': f(t('secret-email-awa', { key: NEW_KEY })) },
       etc: nginxCooperative(SITE),
-      sbin: BINARY_NGINX,
+      sbin: binaryNginx(),
       more: webTill,
     });
   },
