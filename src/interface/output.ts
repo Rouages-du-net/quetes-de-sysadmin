@@ -115,5 +115,15 @@ export function outputPart(t: Translate) {
     reread();
   });
 
-  return { output, announcer, rereadButton, announce, show, echo, clear, scrollables, columns, reread };
+  // A part of the game that could not be fetched (offline, or a new version
+  // deployed since the page opened, its old files gone): the browser keeps
+  // a failed import until the page reloads, so trying again can't help.
+  // The message says so, with a button that reloads the page.
+  const loadingFailed = () => {
+    show(t('loading-failed'), 'error');
+    const reload = el('button', { type: 'button', class: 'button reload-button' }, t('button-reload'));
+    reload.addEventListener('click', () => location.reload());
+    output.appendChild(el('p', { class: 'reload' }, reload));
+  };
+  return { output, announcer, rereadButton, announce, show, echo, clear, scrollables, columns, reread, loadingFailed };
 }

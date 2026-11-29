@@ -1687,6 +1687,115 @@ check((await page.evaluate(() => window.liveIntervals())) === 0, "embedding: rem
   await framer.close();
 }
 
+// A chunk that can't be fetched (offline, or deleted by a new deploy while
+// the tab was open): the browser keeps the failed import until a reload, so
+// the message says to reload the page, with a button that does.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await withCsp(page);
+  await page.goto(`${BASE}/en/`);
+  await page.evaluate(() => localStorage.clear());
+  const gone = (route) => route.abort();
+  await page.route(/\/_astro\/eraser\./, gone);
+  await page.reload();
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  await input.fill('ssh kingdom');
+  await input.press('Enter');
+  const reload = game.locator('.output .reload-button');
+  await reload.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  check((await game.locator('.output pre.error').last().textContent()).includes('reload the page') && (await reload.textContent()) === 'Reload the page', 'a chunk that fails to load: the message says to reload, with a button');
+  await page.unroute(/\/_astro\/eraser\./, gone);
+  await Promise.all([page.waitForEvent('load'), reload.click()]);
+  await waitReady(page);
+  await input.fill('ssh kingdom');
+  await input.press('Enter');
+  await game.locator('.prompt', { hasText: 'Are you sure' }).waitFor({ timeout: 10000 }).catch(() => {});
+  check((await game.locator('.prompt').textContent()).startsWith('Are you sure'), 'a chunk that fails to load: after the reload, the story loads');
+  await page.close();
+}
+
+// Two tabs on one save (or two games with the same save key): each one
+// reads the save before writing it, so a tab left open doesn't wipe what
+// the other finished, and picks it up when the other saves.
+let lighthouseCode = '';
+{
+  const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
+  const a = await context.newPage();
+  const b = await context.newPage();
+  const errors = [];
+  for (const p of [a, b]) {
+    p.on('pageerror', (e) => errors.push(e.message));
+    p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    await withCsp(p);
+  }
+  await a.goto(`${BASE}/en/`);
+  await a.evaluate(() => localStorage.clear());
+  await a.reload();
+  await b.goto(`${BASE}/en/`);
+  const typeIn = async (p, line) => {
+    const input = p.locator('quetes-de-sysadmin form input');
+    await input.fill(line);
+    await input.press('Enter');
+  };
+  for (const line of ['ssh kingdom', 'yes', 'cd ~/Pier', 'mv net ~/Harbour/Boathouse', 'cd ~/Harbour/Storeroom', 'mv .spare_bulb ~/Pier/Lighthouse/Stairs/Lantern/bulb']) await typeIn(a, line);
+  const finished = (p) => p.evaluate(() => JSON.parse(localStorage.getItem('quetes-de-sysadmin') ?? '{}').finished ?? []);
+  check((await finished(a)).includes('lighthouse'), 'two tabs: the first one finishes a chapter');
+  const codeOf = async (p) => {
+    await p.locator('quetes-de-sysadmin button', { hasText: 'My progress' }).click();
+    const code = await p.locator('quetes-de-sysadmin dialog.progress-window .progress-code').textContent();
+    await p.keyboard.press('Escape');
+    return code;
+  };
+  lighthouseCode = await codeOf(a);
+  // The second tab heard of it (the storage event): its progress has the chapter, without a reload.
+  await b.bringToFront();
+  check((await codeOf(b)) === lighthouseCode, 'two tabs: the second one picks up the chapter the first one finished');
+  for (const line of ['ssh kingdom', 'yes']) await typeIn(b, line);
+  check((await finished(b)).includes('lighthouse'), 'two tabs: the second one, saving its own state, keeps the chapter the first one finished');
+  await b.reload();
+  check((await codeOf(b)) === lighthouseCode && (await finished(b)).includes('lighthouse'), 'two tabs: after a reload, the chapter is still finished');
+  check(errors.length === 0, `two tabs: no console error ${errors.join(' ')}`);
+  await context.close();
+}
+
+// A full storage (the quota, shared with the host page when embedded): the
+// game says once that the progress can't be kept, with the save file to
+// download; restoring a code says why it can't either.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await withCsp(page);
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (String(key) === 'quetes-de-sysadmin') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+      return setItem.call(this, key, value);
+    };
+  });
+  await page.goto(`${BASE}/en/`);
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  await page.waitForTimeout(300);
+  check((await game.locator('.qds [role="status"]').allTextContents()).some((x) => x.includes('could not be saved')), 'full storage: the notice is announced');
+  for (const line of ['ssh kingdom', 'yes', 'ls']) {
+    await input.fill(line);
+    await input.press('Enter');
+  }
+  const notices = game.locator('.output pre.error', { hasText: 'could not be saved in this browser' });
+  check((await notices.count()) === 1, 'full storage: the notice is shown, once');
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), game.locator('.output button', { hasText: 'Download my save' }).click()]);
+  check(download !== null, 'full storage: the notice offers the save file');
+  await game.locator('button', { hasText: 'My progress' }).click();
+  const dialog = game.locator('dialog.progress-window');
+  await dialog.locator('input[type="text"]').nth(1).fill(lighthouseCode);
+  await dialog.locator('button', { hasText: 'Resume' }).click();
+  check((await dialog.evaluate((d) => d.open)) && (await dialog.locator('.progress-state').textContent()).includes('could not be written'), 'full storage: restoring a code says it could not be kept');
+  check(errors.length === 0, `full storage: no page error ${errors.join(' ')}`);
+  await page.close();
+}
+
 await browser.close();
 console.log(failures ? `${failures} échec(s)` : 'Tout est bon.');
 process.exit(failures ? 1 : 0);

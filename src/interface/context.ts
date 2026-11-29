@@ -102,13 +102,17 @@ export interface Context {
   echo: (promptText: string, ...line: (Node | string)[]) => void;
   /** Empties the terminal's output. */
   clearOutput: () => void;
+  /** A part of the game could not be loaded: the message, and a button that reloads the page. */
+  loadingFailed: () => void;
   announce: (text: string) => void;
   /** Everything to refresh after a line, a launch or a change. */
   after: (sh?: Shell | null) => void;
   launch: (h: number, c?: number) => Promise<void>;
   launchNow: (h: number, c?: number) => void;
   goWorkstation: () => void;
-  save: () => void;
+  save: () => boolean;
+  /** The browser refused to keep a save: a notice, once, with the save file to download. */
+  saveFailed: () => void;
   backupState: () => Backup;
   waitFor: (p: Promise<unknown>) => Promise<boolean>;
   prefetch: (h: number) => void;

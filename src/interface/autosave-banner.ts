@@ -138,7 +138,7 @@ export function autosavePart(ctx: Context) {
       pendingResume = r;
       ctx.waitFor(e.load()).then((ok) => {
         pendingResume = null;
-        if (!ok) return ctx.show(t('loading-failed'), 'error');
+        if (!ok) return ctx.loadingFailed();
         ctx.launchNow(h, c);
         replayLeft(r, h, c, true);
       });

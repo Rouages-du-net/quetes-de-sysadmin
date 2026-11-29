@@ -32,11 +32,11 @@ import { storyMachine } from '../engine/machines';
 import type { Notebook } from '../engine/notebook';
 import { PATH } from '../engine/paths';
 import { localDate } from '../engine/streak';
-import { cleanName, cleanOnCall, type Backup, type OnCallResult } from '../engine/progress';
+import { backupFile, cleanName, cleanOnCall, mergeBackup, mergeOnCall, type Backup, type OnCallResult } from '../engine/progress';
 import { loadTexts, textsLoaded, translator, typography } from '../texts';
 import { loadExamples } from '../engine/commands/manual';
 import { DISPLAY, type Context, type Display, type Options } from './context';
-import { el, icon, ICON_FEEDBACK, ICON_MAP, ICON_MISSION, ICON_NOTEBOOK, ICON_RESTART, quiet } from './dom';
+import { downloadFile, el, icon, ICON_FEEDBACK, ICON_MAP, ICON_MISSION, ICON_NOTEBOOK, ICON_RESTART, quiet } from './dom';
 import { outputPart } from './output';
 import { terminalPart } from './terminal';
 import { runLinePart } from './run-line';
@@ -79,7 +79,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
       then();
     };
     if (textsLoaded(t.language, group)) return fill();
-    loadTexts(t.language, group).then(fill, () => ctx.announce(t('loading-failed')));
+    loadTexts(t.language, group).then(fill, () => ctx.loadingFailed());
   };
   const KEY = options.saveKey ?? 'quetes-de-sysadmin';
   // Display (theme, size, menu view, colours): a setting of this browser only.
@@ -168,6 +168,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
   ctx.echo = out.echo;
   ctx.clearOutput = out.clear;
   ctx.announce = out.announce;
+  ctx.loadingFailed = out.loadingFailed;
   const notes = notesPart(ctx);
   let submitLine = (_line: string) => {};
   const term = terminalPart(ctx, out, (line) => submitLine(line));
@@ -281,11 +282,58 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     achievements: ctx.achievements,
     tips: ctx.shownTips,
   });
+  // The browser refuses to keep the save (its storage full, the host page's
+  // included, or blocked): said once, with the save file to download.
+  let saveFailedShown = false;
+  ctx.saveFailed = () => {
+    if (saveFailedShown) return;
+    saveFailedShown = true;
+    out.show(t('save-failed'), 'error');
+    const download = el('button', { type: 'button', class: 'button' }, t('progress-download'));
+    download.addEventListener('click', () => downloadFile(backupFile({ ...ctx.backupState(), onCall: ctx.results }, new Date()), 'application/json', t('progress-name-file')));
+    out.output.appendChild(el('p', { class: 'reload' }, download));
+    out.announce(t('save-failed'));
+  };
+  // What another tab (or another game with the same save key) earned: kept here too.
+  const adopt = (b: Backup) => {
+    gameTerminal.adoptFinished(b.finished ?? []);
+    Object.assign(ctx.records, b.records);
+    for (const [id, date] of Object.entries(b.achievements ?? {})) ctx.achievements[id] = date;
+    for (const tip of b.tips ?? []) if (!ctx.shownTips.includes(tip)) ctx.shownTips.push(tip);
+    for (const [n, e] of Object.entries(b.notebook ?? {})) if (!(n in ctx.notebook)) ctx.notebook[n] = e;
+  };
+  const stored = (): unknown => {
+    try {
+      return JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  // The save is read before it is written: what was stored since is merged, never overwritten.
   ctx.save = () => {
+    adopt(mergeBackup(ctx.backupState(), stored()));
     try {
       localStorage.setItem(KEY, JSON.stringify(ctx.backupState()));
-    } catch {}
+      return true;
+    } catch {
+      ctx.saveFailed();
+      return false;
+    }
   };
+  // Another tab saved: its progress shows here (the menu's locks, the notebook).
+  addEventListener('storage', (e) => {
+    if (!game.isConnected) return;
+    if (e.key === KEY && e.newValue) {
+      adopt(mergeBackup(ctx.backupState(), stored()));
+      menu.navUpdate();
+      ctx.notebookUpdate();
+    } else if (e.key === `${KEY}-on-call` && e.newValue) {
+      try {
+        Object.assign(results, mergeOnCall(results, cleanOnCall(JSON.parse(e.newValue))));
+      } catch {}
+      onCall.onCallUpdate();
+    }
+  });
 
   // Every second: the exam's timer and the on-call gauge.
   const timer = setInterval(() => {
@@ -352,7 +400,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     return ctx.waitFor(loadStory(id, t.language)).then((ok) => {
       if (ticket !== launching) return;
       if (ok) ctx.launchNow(h, c);
-      else out.show(t('loading-failed'), 'error');
+      else out.loadingFailed();
     });
   };
   ctx.launchNow = (h: number, c?: number) => {

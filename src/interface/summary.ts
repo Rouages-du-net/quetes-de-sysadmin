@@ -65,7 +65,9 @@ export function summaryPart(ctx: Context) {
     runs = addRun(runs, run);
     try {
       localStorage.setItem(RUNS_KEY, JSON.stringify(runs));
-    } catch {}
+    } catch {
+      ctx.saveFailed();
+    }
     const detail = el('button', { type: 'button', class: 'link summary-button', 'aria-haspopup': 'dialog' }, t('summary-button'));
     detail.addEventListener('click', () => dialog.use((d) => d.show(sh, recap, comparisons.get(sh) ?? null)));
     const again = el('button', { type: 'button', class: 'link replay-button' }, t('replay-button'));
