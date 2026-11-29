@@ -69,7 +69,8 @@ export function tourPart(ctx: Context, steps: [() => HTMLElement, string][]) {
       endTour();
     }
   });
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(placeTour).observe(game);
+  const watch = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(placeTour) : null;
+  watch?.observe(game);
 
-  return { startTour };
+  return { startTour, stop: () => watch?.disconnect() };
 }

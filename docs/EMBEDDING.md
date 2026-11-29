@@ -32,7 +32,7 @@ another domain than your page, set the same header.
 
 | Attribute | Values | Effect |
 |---|---|---|
-| `lang` | `en`, `fr` | the game's language; without it, the page's language (`lang` of a parent element), otherwise English; an unknown language gives English |
+| `lang` | `en`, `fr`, and in beta `es`, `de` | the game's language; without it, the page's language (`lang` of a parent element), otherwise English; an unknown language gives English. Changed on the element, the game starts again in the new language (what was played is kept); a change of the page's own `lang` is not followed |
 | `story` | a story's identifier: `eraser`, `datacenter`, `packet`, `time-machine`, `archives`… (the older French ids, `effaceur`, `paquet`…, still work) | the story opened at start, directly on its machine, even without its SSH key (without the attribute, you start from the workstation, or from the story in progress) |
 | `save-key` | text | the save's key in `localStorage` (default `quetes-de-sysadmin`); change it to keep several games apart on one site |
 | `theme` | `light`, `dark` | forces a theme (default: the system's) |
@@ -41,6 +41,10 @@ another domain than your page, set the same header.
 
 The French attribute names used before still work:
 `langue`, `histoire`, `cle`, and `theme="clair"` / `"sombre"`.
+
+Removed from the page (a single-page application changing views, for
+example), the element stops its timers; moved within the page, the game
+goes on; put back later, it starts again from the save.
 
 Example: a networking course that opens "The Lost Packet" directly:
 

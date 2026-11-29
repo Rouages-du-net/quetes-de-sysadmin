@@ -1601,6 +1601,22 @@ await page.route(`${BASE}/autre-site.html`, (r) => r.fulfill({ contentType: 'tex
   <h1>Another site</h1>
   <quetes-de-sysadmin histoire="paquet" cle="test" theme="sombre"></quetes-de-sysadmin>
   <script type="module" src="${BASE}/integration/quetes-de-sysadmin.js"></script></body></html>` }));
+// The game's timers, counted: none may be left once the element is removed.
+await page.addInitScript(() => {
+  const live = new Set();
+  const set = window.setInterval.bind(window);
+  const clear = window.clearInterval.bind(window);
+  window.setInterval = (...args) => {
+    const id = set(...args);
+    live.add(id);
+    return id;
+  };
+  window.clearInterval = (id) => {
+    live.delete(id);
+    clear(id);
+  };
+  window.liveIntervals = () => live.size;
+});
 await page.goto(`${BASE}/autre-site.html`);
 await page.waitForFunction(() => document.querySelector('quetes-de-sysadmin')?.shadowRoot?.querySelector('.output pre'));
 // With no language attribute, the game takes the page's language (here lang="en").
@@ -1616,6 +1632,22 @@ check(
 await page.waitForLoadState('load');
 await page.waitForTimeout(500);
 check((await page.evaluate(() => navigator.serviceWorker.getRegistrations())).length === 0, 'embedding: no service worker registered in the host page');
+
+// The page changes the element's lang: the game starts again in that language.
+await page.evaluate(() => document.querySelector('quetes-de-sysadmin').setAttribute('lang', 'fr'));
+await page.waitForFunction(() => document.querySelector('quetes-de-sysadmin')?.shadowRoot?.querySelector('.output')?.textContent?.includes('Le Paquet perdu'), null, { timeout: 30000 });
+check((await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelectorAll('.qds:not(.qds-loading)').length)) === 1, 'embedding: lang changed, the game starts again in French (one game, not two)');
+check((await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelector('.qds').lang)) === 'fr', 'embedding: lang changed, the game is in French');
+// Moved in the page: the game goes on, the same one.
+const before = await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelector('.output').textContent.length);
+await page.evaluate(() => document.body.prepend(document.querySelector('quetes-de-sysadmin')));
+await page.waitForTimeout(200);
+check((await page.evaluate(() => document.querySelector('quetes-de-sysadmin').shadowRoot.querySelector('.output').textContent.length)) === before, 'embedding: moved in the page, the game goes on');
+check((await page.evaluate(() => window.liveIntervals())) > 0, "embedding: the game's timer runs while it is in the page");
+// Removed from the page: its timers stop.
+await page.evaluate(() => document.querySelector('quetes-de-sysadmin').remove());
+await page.waitForTimeout(200);
+check((await page.evaluate(() => window.liveIntervals())) === 0, "embedding: removed from the page, the game's timers stop");
 
 // From another origin: the element fetches its chunks (the game, its texts,
 // the story) relative to its own address, with the CORS header that

@@ -33,7 +33,7 @@ que ta page, configure le même en-tête.
 
 | Attribut | Valeurs | Effet |
 |---|---|---|
-| `lang` | `en`, `fr` | langue du jeu ; sans l'attribut, la langue de la page (`lang` d'un élément parent), sinon l'anglais ; une langue inconnue donne l'anglais |
+| `lang` | `en`, `fr`, et en bêta `es`, `de` | langue du jeu ; sans l'attribut, la langue de la page (`lang` d'un élément parent), sinon l'anglais ; une langue inconnue donne l'anglais. Changé sur l'élément, le jeu repart dans la nouvelle langue (ce qui a été joué est gardé) ; un changement du `lang` de la page elle-même n'est pas suivi |
 | `story` | l'identifiant d'une histoire : `eraser`, `datacenter`, `packet`, `time-machine`, `archives`… (les anciens identifiants français, `effaceur`, `paquet`…, marchent toujours) | histoire ouverte au départ, directement sur sa machine, même sans sa clé SSH (sans l'attribut, on part du poste, ou de l'histoire en cours) |
 | `save-key` | texte | clé de sauvegarde dans `localStorage` (par défaut `quetes-de-sysadmin`) ; à changer pour séparer plusieurs jeux sur un même site |
 | `theme` | `light`, `dark` | force un thème (par défaut, celui du système) |
@@ -42,6 +42,10 @@ que ta page, configure le même en-tête.
 
 Les anciens noms français marchent toujours : `langue`, `histoire`, `cle`,
 et `theme="clair"` / `"sombre"`.
+
+Retiré de la page (une application d'une seule page qui change de vue,
+par exemple), l'élément arrête ses minuteries ; déplacé dans la page, le
+jeu continue ; remis plus tard, il repart de la sauvegarde.
 
 Exemple : un cours sur le réseau qui ouvre directement « Le Paquet perdu » :
 
