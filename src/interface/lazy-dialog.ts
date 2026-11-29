@@ -29,7 +29,7 @@ export function lazyDialog<D extends Dialog>(ctx: Context, group: string | null,
         }
         ready(then);
       },
-      () => ctx.announce(ctx.t('loading-failed')),
+      () => ctx.loadingFailed(),
     );
   };
   return { slot, use, built: () => built };

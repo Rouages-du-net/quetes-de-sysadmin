@@ -543,7 +543,8 @@ tour-tab = Tab completes the names of commands, folders and files for you: type 
 
 # A story loads the first time it is opened (its chapters and texts).
 loading-story = Loading {$story}…
-loading-failed = This part of the game could not be loaded: check your connection, then try again.
+loading-failed = This part of the game could not be loaded: check your connection, then reload the page.
+button-reload = Reload the page
 
 ## Screen readers (see docs/ACCESSIBILITY.md and src/engine/announce.ts)
 # The name of the terminal's output (a log: each new output is read once)

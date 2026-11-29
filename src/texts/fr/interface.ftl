@@ -543,7 +543,8 @@ tour-tab = Tab complète pour toi les noms de commandes, de dossiers et de fichi
 
 # Une histoire se charge la première fois qu'on l'ouvre (ses chapitres et ses textes).
 loading-story = Chargement de {$story}…
-loading-failed = Cette partie du jeu n'a pas pu être chargée : vérifie ta connexion, puis réessaie.
+loading-failed = Cette partie du jeu n'a pas pu être chargée : vérifie ta connexion, puis recharge la page.
+button-reload = Recharger la page
 
 ## Lecteurs d'écran (voir docs/ACCESSIBILITY.md et src/engine/announce.ts)
 # Le nom de la sortie du terminal (un journal : chaque nouvelle sortie est lue une fois)

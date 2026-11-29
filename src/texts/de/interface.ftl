@@ -543,7 +543,8 @@ tour-tab = Tab vervollständigt die Namen von Befehlen, Verzeichnissen und Datei
 
 # A story loads the first time it is opened (its chapters and texts).
 loading-story = {$story} wird geladen…
-loading-failed = Dieser Teil des Spiels konnte nicht geladen werden: Prüfe deine Verbindung und versuche es dann noch einmal.
+loading-failed = Dieser Teil des Spiels konnte nicht geladen werden: Prüfe deine Verbindung und lade dann die Seite neu.
+button-reload = Seite neu laden
 
 ## Screen readers (see docs/ACCESSIBILITY.md and src/engine/announce.ts)
 # The name of the terminal's output (a log: each new output is read once)

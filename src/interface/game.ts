@@ -79,7 +79,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
       then();
     };
     if (textsLoaded(t.language, group)) return fill();
-    loadTexts(t.language, group).then(fill, () => ctx.announce(t('loading-failed')));
+    loadTexts(t.language, group).then(fill, () => ctx.loadingFailed());
   };
   const KEY = options.saveKey ?? 'quetes-de-sysadmin';
   // Display (theme, size, menu view, colours): a setting of this browser only.
@@ -168,6 +168,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
   ctx.echo = out.echo;
   ctx.clearOutput = out.clear;
   ctx.announce = out.announce;
+  ctx.loadingFailed = out.loadingFailed;
   const notes = notesPart(ctx);
   let submitLine = (_line: string) => {};
   const term = terminalPart(ctx, out, (line) => submitLine(line));
@@ -351,7 +352,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     return ctx.waitFor(loadStory(id, t.language)).then((ok) => {
       if (ticket !== launching) return;
       if (ok) ctx.launchNow(h, c);
-      else out.show(t('loading-failed'), 'error');
+      else out.loadingFailed();
     });
   };
   ctx.launchNow = (h: number, c?: number) => {

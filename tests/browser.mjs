@@ -1640,6 +1640,34 @@ check((await page.evaluate(() => navigator.serviceWorker.getRegistrations())).le
   await other.close();
 }
 
+// A chunk that can't be fetched (offline, or deleted by a new deploy while
+// the tab was open): the browser keeps the failed import until a reload, so
+// the message says to reload the page, with a button that does.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  await withCsp(page);
+  await page.goto(`${BASE}/en/`);
+  await page.evaluate(() => localStorage.clear());
+  const gone = (route) => route.abort();
+  await page.route(/\/_astro\/eraser\./, gone);
+  await page.reload();
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  await input.fill('ssh kingdom');
+  await input.press('Enter');
+  const reload = game.locator('.output .reload-button');
+  await reload.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  check((await game.locator('.output pre.error').last().textContent()).includes('reload the page') && (await reload.textContent()) === 'Reload the page', 'a chunk that fails to load: the message says to reload, with a button');
+  await page.unroute(/\/_astro\/eraser\./, gone);
+  await Promise.all([page.waitForEvent('load'), reload.click()]);
+  await waitReady(page);
+  await input.fill('ssh kingdom');
+  await input.press('Enter');
+  await game.locator('.prompt', { hasText: 'Are you sure' }).waitFor({ timeout: 10000 }).catch(() => {});
+  check((await game.locator('.prompt').textContent()).startsWith('Are you sure'), 'a chunk that fails to load: after the reload, the story loads');
+  await page.close();
+}
+
 await browser.close();
 console.log(failures ? `${failures} échec(s)` : 'Tout est bon.');
 process.exit(failures ? 1 : 0);

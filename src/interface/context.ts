@@ -102,6 +102,8 @@ export interface Context {
   echo: (promptText: string, ...line: (Node | string)[]) => void;
   /** Empties the terminal's output. */
   clearOutput: () => void;
+  /** A part of the game could not be loaded: the message, and a button that reloads the page. */
+  loadingFailed: () => void;
   announce: (text: string) => void;
   /** Everything to refresh after a line, a launch or a change. */
   after: (sh?: Shell | null) => void;

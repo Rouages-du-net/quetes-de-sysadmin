@@ -257,6 +257,7 @@
 /* To measure a character's width (the terminal's width in columns). */
 .qds .output .measure { position: absolute; visibility: hidden; pointer-events: none; white-space: pre; }
 .qds .output .cut { margin: 0; font-style: italic; color: var(--_terminal-prompt); }
+.qds .output .reload { margin: 0 0 0.5rem; }
 .qds .output .cmd { color: color-mix(in oklab, var(--_terminal-text) 75%, var(--_terminal-background)); }
 .qds form { display: flex; flex-wrap: wrap; gap: 0 0.5ch; margin: 0; }
 .qds .prompt { color: var(--_terminal-prompt); overflow-wrap: anywhere; }

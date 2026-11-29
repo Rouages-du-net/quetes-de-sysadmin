@@ -543,7 +543,8 @@ tour-tab = Tab completa por ti los nombres de comandos, carpetas y archivos: esc
 
 # Una historia se carga la primera vez que se abre (sus capítulos y textos).
 loading-story = Cargando {$story}…
-loading-failed = No se ha podido cargar esta parte del juego: comprueba tu conexión e inténtalo de nuevo.
+loading-failed = No se ha podido cargar esta parte del juego: comprueba tu conexión y vuelve a cargar la página.
+button-reload = Volver a cargar la página
 
 ## Lectores de pantalla (ver docs/ACCESSIBILITY.md y src/engine/announce.ts)
 # El nombre de la salida de la terminal (un registro: cada salida nueva se lee una vez)
