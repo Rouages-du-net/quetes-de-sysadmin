@@ -32,11 +32,11 @@ import { storyMachine } from '../engine/machines';
 import type { Notebook } from '../engine/notebook';
 import { PATH } from '../engine/paths';
 import { localDate } from '../engine/streak';
-import { cleanName, cleanOnCall, mergeBackup, mergeOnCall, type Backup, type OnCallResult } from '../engine/progress';
+import { backupFile, cleanName, cleanOnCall, mergeBackup, mergeOnCall, type Backup, type OnCallResult } from '../engine/progress';
 import { loadTexts, textsLoaded, translator, typography } from '../texts';
 import { loadExamples } from '../engine/commands/manual';
 import { DISPLAY, type Context, type Display, type Options } from './context';
-import { el, icon, ICON_FEEDBACK, ICON_MAP, ICON_MISSION, ICON_NOTEBOOK, ICON_RESTART, quiet } from './dom';
+import { downloadFile, el, icon, ICON_FEEDBACK, ICON_MAP, ICON_MISSION, ICON_NOTEBOOK, ICON_RESTART, quiet } from './dom';
 import { outputPart } from './output';
 import { terminalPart } from './terminal';
 import { runLinePart } from './run-line';
@@ -281,6 +281,18 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     achievements: ctx.achievements,
     tips: ctx.shownTips,
   });
+  // The browser refuses to keep the save (its storage full, the host page's
+  // included, or blocked): said once, with the save file to download.
+  let saveFailedShown = false;
+  ctx.saveFailed = () => {
+    if (saveFailedShown) return;
+    saveFailedShown = true;
+    out.show(t('save-failed'), 'error');
+    const download = el('button', { type: 'button', class: 'button' }, t('progress-download'));
+    download.addEventListener('click', () => downloadFile(backupFile({ ...ctx.backupState(), onCall: ctx.results }, new Date()), 'application/json', t('progress-name-file')));
+    out.output.appendChild(el('p', { class: 'reload' }, download));
+    out.announce(t('save-failed'));
+  };
   // What another tab (or another game with the same save key) earned: kept here too.
   const adopt = (b: Backup) => {
     gameTerminal.adoptFinished(b.finished ?? []);
@@ -301,7 +313,11 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     adopt(mergeBackup(ctx.backupState(), stored()));
     try {
       localStorage.setItem(KEY, JSON.stringify(ctx.backupState()));
-    } catch {}
+      return true;
+    } catch {
+      ctx.saveFailed();
+      return false;
+    }
   };
   // Another tab saved: its progress shows here (the menu's locks, the notebook).
   addEventListener('storage', (e) => {

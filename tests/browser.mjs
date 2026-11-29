@@ -1712,6 +1712,43 @@ let lighthouseCode = '';
   await context.close();
 }
 
+// A full storage (the quota, shared with the host page when embedded): the
+// game says once that the progress can't be kept, with the save file to
+// download; restoring a code says why it can't either.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await withCsp(page);
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (String(key) === 'quetes-de-sysadmin') throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
+      return setItem.call(this, key, value);
+    };
+  });
+  await page.goto(`${BASE}/en/`);
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  await page.waitForTimeout(300);
+  check((await game.locator('.qds [role="status"]').allTextContents()).some((x) => x.includes('could not be saved')), 'full storage: the notice is announced');
+  for (const line of ['ssh kingdom', 'yes', 'ls']) {
+    await input.fill(line);
+    await input.press('Enter');
+  }
+  const notices = game.locator('.output pre.error', { hasText: 'could not be saved in this browser' });
+  check((await notices.count()) === 1, 'full storage: the notice is shown, once');
+  const [download] = await Promise.all([page.waitForEvent('download', { timeout: 5000 }).catch(() => null), game.locator('.output button', { hasText: 'Download my save' }).click()]);
+  check(download !== null, 'full storage: the notice offers the save file');
+  await game.locator('button', { hasText: 'My progress' }).click();
+  const dialog = game.locator('dialog.progress-window');
+  await dialog.locator('input[type="text"]').nth(1).fill(lighthouseCode);
+  await dialog.locator('button', { hasText: 'Resume' }).click();
+  check((await dialog.evaluate((d) => d.open)) && (await dialog.locator('.progress-state').textContent()).includes('could not be written'), 'full storage: restoring a code says it could not be kept');
+  check(errors.length === 0, `full storage: no page error ${errors.join(' ')}`);
+  await page.close();
+}
+
 await browser.close();
 console.log(failures ? `${failures} échec(s)` : 'Tout est bon.');
 process.exit(failures ? 1 : 0);

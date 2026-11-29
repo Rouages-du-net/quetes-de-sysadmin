@@ -165,7 +165,9 @@ export function onCallPart(ctx: Context, examOff: () => void) {
       // Another tab's days are kept (the best of each day).
       Object.assign(results, mergeOnCall(results, cleanOnCall(JSON.parse(localStorage.getItem(ON_CALL_KEY) ?? '{}'))));
       localStorage.setItem(ON_CALL_KEY, JSON.stringify(results));
-    } catch {}
+    } catch {
+      ctx.saveFailed();
+    }
     scoreMap.textContent = t('on-call-map', {
       date: onCall.date,
       chapter: t(`chapter-${r.chapter}`),

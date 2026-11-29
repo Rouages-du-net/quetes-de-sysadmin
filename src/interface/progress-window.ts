@@ -54,12 +54,21 @@ export function progressPart(ctx: Context, remount: () => void) {
   ) as HTMLDialogElement;
 
   // A restored save (code or file): it is written, then the game restarts from it.
+  // If the browser refuses to keep it (storage full or blocked), the dialog says so and nothing changes.
   const resume = ({ onCall: days, ...s }: Backup) => {
+    let before: string | null = null;
     try {
+      before = localStorage.getItem(ctx.KEY);
       localStorage.setItem(ctx.KEY, JSON.stringify(s));
       // The file's on-call days join this browser's (the best of each day): the streak follows.
       if (days) localStorage.setItem(`${ctx.KEY}-on-call`, JSON.stringify(mergeOnCall(ctx.results, days)));
-    } catch {}
+    } catch {
+      try {
+        if (before !== null) localStorage.setItem(ctx.KEY, before);
+      } catch {}
+      progressState.textContent = t('progress-save-failed');
+      return;
+    }
     progressWindow.close();
     remount();
   };

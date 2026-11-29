@@ -178,6 +178,7 @@ progress-download = Télécharger ma sauvegarde
 progress-file-input = Reprendre avec un fichier :
 progress-name-file = quetes-de-sysadmin.json
 progress-downloaded = Sauvegarde téléchargée.
+progress-save-failed = Cette sauvegarde n'a pas pu être écrite dans ce navigateur : son stockage est plein ou bloqué. Rien n'a changé.
 # { $count } : les chapitres terminés dans le fichier.
 progress-confirm = Reprendre cette sauvegarde ({ $count ->
         [one] { $count } chapitre terminé
@@ -545,6 +546,8 @@ tour-tab = Tab complète pour toi les noms de commandes, de dossiers et de fichi
 loading-story = Chargement de {$story}…
 loading-failed = Cette partie du jeu n'a pas pu être chargée : vérifie ta connexion, puis recharge la page.
 button-reload = Recharger la page
+# Shown once when the browser refuses to keep the save (localStorage full or blocked).
+save-failed = Ta progression n'a pas pu être enregistrée dans ce navigateur : son stockage est plein ou bloqué. Télécharge ta sauvegarde pour la garder, puis recharge-la plus tard depuis « Ma progression ».
 
 ## Lecteurs d'écran (voir docs/ACCESSIBILITY.md et src/engine/announce.ts)
 # Le nom de la sortie du terminal (un journal : chaque nouvelle sortie est lue une fois)

@@ -178,6 +178,7 @@ progress-download = Meinen Spielstand herunterladen
 progress-file-input = Aus einer Datei fortsetzen:
 progress-name-file = quetes-de-sysadmin.json
 progress-downloaded = Spielstand heruntergeladen.
+progress-save-failed = Dieser Spielstand konnte in diesem Browser nicht geschrieben werden: Sein Speicher ist voll oder gesperrt. Es wurde nichts geändert.
 # { $count }: the finished chapters in the file.
 progress-confirm = Diesen Spielstand fortsetzen ({ $count ->
         [one] { $count } abgeschlossenes Kapitel
@@ -545,6 +546,8 @@ tour-tab = Tab vervollständigt die Namen von Befehlen, Verzeichnissen und Datei
 loading-story = {$story} wird geladen…
 loading-failed = Dieser Teil des Spiels konnte nicht geladen werden: Prüfe deine Verbindung und lade dann die Seite neu.
 button-reload = Seite neu laden
+# Shown once when the browser refuses to keep the save (localStorage full or blocked).
+save-failed = Dein Fortschritt konnte in diesem Browser nicht gespeichert werden: Sein Speicher ist voll oder gesperrt. Lade deinen Spielstand herunter, um ihn zu behalten, und lade ihn später unter „Mein Fortschritt“ wieder.
 
 ## Screen readers (see docs/ACCESSIBILITY.md and src/engine/announce.ts)
 # The name of the terminal's output (a log: each new output is read once)

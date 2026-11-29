@@ -178,6 +178,7 @@ progress-download = Descargar mi guardado
 progress-file-input = Continuar desde un archivo:
 progress-name-file = quetes-de-sysadmin.json
 progress-downloaded = Guardado descargado.
+progress-save-failed = No se ha podido escribir este guardado en este navegador: su almacenamiento está lleno o bloqueado. No ha cambiado nada.
 # { $count }: los capítulos terminados en el archivo.
 progress-confirm = ¿Continuar con este guardado ({ $count ->
         [one] { $count } capítulo terminado
@@ -545,6 +546,8 @@ tour-tab = Tab completa por ti los nombres de comandos, carpetas y archivos: esc
 loading-story = Cargando {$story}…
 loading-failed = No se ha podido cargar esta parte del juego: comprueba tu conexión y vuelve a cargar la página.
 button-reload = Volver a cargar la página
+# Shown once when the browser refuses to keep the save (localStorage full or blocked).
+save-failed = No se ha podido guardar tu progreso en este navegador: su almacenamiento está lleno o bloqueado. Descarga tu guardado para conservarlo y vuelve a cargarlo más tarde desde «Mi progreso».
 
 ## Lectores de pantalla (ver docs/ACCESSIBILITY.md y src/engine/announce.ts)
 # El nombre de la salida de la terminal (un registro: cada salida nueva se lee una vez)

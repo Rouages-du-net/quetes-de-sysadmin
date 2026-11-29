@@ -110,7 +110,9 @@ export interface Context {
   launch: (h: number, c?: number) => Promise<void>;
   launchNow: (h: number, c?: number) => void;
   goWorkstation: () => void;
-  save: () => void;
+  save: () => boolean;
+  /** The browser refused to keep a save: a notice, once, with the save file to download. */
+  saveFailed: () => void;
   backupState: () => Backup;
   waitFor: (p: Promise<unknown>) => Promise<boolean>;
   prefetch: (h: number) => void;
