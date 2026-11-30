@@ -118,7 +118,7 @@ manuscript-event-saved =
     du chat est toujours là (git log) ; on a simplement ajouté une nouvelle
     photo, réparée, par-dessus. Avec git, on ne perd presque jamais rien.
 
-    Reste les poèmes d'Inès : dans le dossier poemes, transforme-le en dépôt
+    Restent les poèmes d'Inès : transforme le dossier poemes en dépôt
     (git init), puis prends une première photo de tous les poèmes.
 manuscript-event-poems = Les trois poèmes sont désormais dans un commit : même si le chat revient, ils sont à l'abri dans l'historique.
 manuscript-event-end =

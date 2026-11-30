@@ -81,7 +81,7 @@ versions-event-password =
 versions-event-bad-password =
     Mauvais mot de passe : sans lui, restic ne peut rien déchiffrer, pas même
     la liste des sauvegardes. C'est voulu. Perdre ce mot de passe, c'est
-    perdre toutes les sauvegardes : gardez-en toujours une copie ailleurs
+    perdre toutes les sauvegardes : garde-en toujours une copie ailleurs
     (Rosa a la sienne au coffre).
 versions-event-elsewhere =
     La bonne version du journal est revenue… mais pas à sa place : restic
