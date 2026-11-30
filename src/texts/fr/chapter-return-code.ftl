@@ -37,8 +37,8 @@ return-code-email-ayesha =
 ## Événements
 
 return-code-event-copy-missing =
-    COPY CONTRIBA : cobc cherche le copybook dans le répertoire courant et
-    dans les répertoires qu'on lui indique ; ceux de Ramón sont dans
+    COPY CONTRIBA : cobc cherche le copybook dans le dossier courant et
+    dans les dossiers qu'on lui indique ; ceux de Ramón sont dans
     /opt/batch/copybooks. Dis à cobc où chercher (man cobc, -I).
 return-code-event-indicator =
     « invalid indicator at column 7 » : le format de référence de COBOL

@@ -79,7 +79,7 @@ nfs-owners-event-end =
     LES MÊMES NUMÉROS PARTOUT
     - id sam sur chaque machine, ls -n pour voir les numéros.
     - usermod -u 1002 sam (le compte ne doit pas être utilisé ; les
-      fichiers du répertoire personnel suivent ; groupmod -g pour le
+      fichiers du dossier personnel suivent ; groupmod -g pour le
       groupe), puis chown sur le serveur pour ce qui a été écrit avec les
       mauvais numéros.
     - Pour beaucoup de machines : un annuaire (LDAP, voir « L'Annuaire »)
