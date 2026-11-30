@@ -1,16 +1,16 @@
-### Histoire « L'École de musique », chapitre « La crue des journaux » : le
+### Histoire « L'École de musique », chapitre « La Crue des journaux » : le
 ### volume de données est plein des journaux de l'appli de réservation,
 ### laissée en niveau debug depuis juin. Commandes, cmdlets, chemins et
 ### sorties ne sont pas traduits.
 
-chapter-log-flood = La crue des journaux
-    .summary = L'appli de réservation ne peut plus rien enregistrer et les profs ne peuvent plus enregistrer dans leur partage : le volume de données est plein. Trouvez ce qui le remplit, libérez de la place sans perdre les journaux dont le secrétariat a besoin, et empêchez qu'il se remplisse à nouveau.
+chapter-log-flood = La Crue des journaux
+    .summary = L'appli de réservation ne peut plus rien enregistrer et les profs ne peuvent plus enregistrer dans leur partage : le volume de données est plein. Trouve ce qui le remplit, libère de la place sans perdre les journaux dont le secrétariat a besoin, et empêche qu'il se remplisse à nouveau.
 
 ## Fichiers
 
 log-flood-email-beatriz =
     De :   Beatriz (secrétariat)
-    À :    vous
+    À :    toi
 
     Bonjour,
 
@@ -36,7 +36,7 @@ log-flood-email-beatriz =
 log-flood-event-full =
     D: (Data) n'a plus que quelques centaines de mégaoctets sur 500 Go :
     pas étonnant que rien ne s'enregistre. Qu'est-ce qui prend toute
-    cette place ? Cherchez les plus gros fichiers de D:\
+    cette place ? Cherche les plus gros fichiers de D:\
     (Get-ChildItem -Recurse -File, Sort-Object Length).
 log-flood-event-culprit =
     D:\Logs\Agenda : un fichier par jour depuis le 12 juin,
@@ -50,7 +50,7 @@ log-flood-event-level =
     dernière fois le 12 juin : le dépannage de Gabriel, jamais défait.
     D'abord libérer de la place, puis redescendre le niveau.
 log-flood-event-whatif =
-    -WhatIf liste ce qui partirait, sans rien supprimer. Vérifiez la
+    -WhatIf liste ce qui partirait, sans rien supprimer. Vérifie la
     liste : seulement des journaux de plus de 30 jours, rien des
     semaines dont Beatriz a besoin, pas l'agenda.log en cours.
 log-flood-event-in-use =
@@ -61,17 +61,17 @@ log-flood-event-in-use =
 log-flood-event-recent-deleted =
     Des journaux des 30 derniers jours ont disparu, et Beatriz en avait
     besoin pour le double débit du 4 décembre. Sans copie, ils ne
-    reviendront pas : recommencez le chapitre (ou utilisez l'instantané
-    de secours) et ne supprimez que les plus anciens
+    reviendront pas : recommence le chapitre (ou utilise l'instantané
+    de secours) et ne supprime que les plus anciens
     (Where-Object LastWriteTime -lt (Get-Date).AddDays(-30)).
 log-flood-event-current-deleted =
     L'agenda.log en cours a disparu, avec les erreurs de ce matin :
-    les traces de l'incident. La prochaine fois, arrêtez-vous aux
+    les traces de l'incident. La prochaine fois, arrête-toi aux
     anciens journaux.
 log-flood-event-backup-deleted =
     La sauvegarde dans D:\Backup n'est pas ce qui remplit le disque, et
-    la supprimer laisse l'école sans copie de ses partages. Recommencez
-    le chapitre (ou utilisez l'instantané de secours) : la place est
+    la supprimer laisse l'école sans copie de ses partages. Recommence
+    le chapitre (ou utilise l'instantané de secours) : la place est
     dans les anciens journaux.
 log-flood-event-compressed =
     La compression NTFS réduit beaucoup les journaux texte, et elle
@@ -83,7 +83,7 @@ log-flood-event-compressed =
 log-flood-event-freed =
     D: a de nouveau de la place, et les 30 derniers jours de journaux
     sont toujours là. Reste la cause : en niveau debug, il sera de
-    nouveau plein dans quelques mois. Baissez le niveau dans agenda.ini.
+    nouveau plein dans quelques mois. Baisse le niveau dans agenda.ini.
 log-flood-event-freed-quiet =
     D: a de nouveau de la place, et les 30 derniers jours de journaux
     sont toujours là.
@@ -93,7 +93,7 @@ log-flood-event-not-applied =
     chaque requête jusqu'à son prochain démarrage (Restart-Service).
 log-flood-event-stopped =
     L'Agenda est arrêté : plus personne ne peut réserver un cours.
-    Relancez-le (Start-Service Agenda).
+    Relance-le (Start-Service Agenda).
 log-flood-event-quieter =
     L'Agenda tourne avec un niveau de journal plus discret : quelques Mo
     par jour au lieu de plusieurs Go. Reste la place à libérer sur D:.
@@ -103,21 +103,21 @@ log-flood-event-quieter-freed =
 log-flood-event-cleanup-task =
     Une tâche planifiée de nettoyage : une bonne deuxième barrière, pour
     que les anciens journaux ne s'accumulent plus jamais, quel que soit
-    le niveau. Vérifiez qu'elle garde 30 jours, et testez-la une fois
+    le niveau. Vérifie qu'elle garde 30 jours, et teste-la une fois
     (Start-ScheduledTask) avant de lui faire confiance.
 log-flood-event-end =
     Beatriz : « L'Agenda enregistre de nouveau les réservations, et Samir
     a enregistré son plan. Et j'ai toujours mes journaux de début
     décembre, merci ! »
 
-    Bravo ! Vous avez terminé le chapitre « La crue des journaux ».
+    Bravo ! Tu as terminé le chapitre « La Crue des journaux ».
 
     CE QUI S'EST PASSÉ
     En juin, Gabriel a mis le niveau de journal de l'Agenda en debug pour
     traquer un bug, et ne l'a jamais remis. L'Agenda commence un nouveau
     fichier de journal chaque nuit à minuit, et rien ne supprime les
     anciens : six mois de journaux debug, quelques Go par jour, ont
-    rempli les 500 Go de D:. Vous avez trouvé la cause par la taille,
+    rempli les 500 Go de D:. Tu as trouvé la cause par la taille,
     supprimé seulement les journaux plus vieux que les 30 jours que
     l'école garde (après un -WhatIf), et remis un niveau normal, en
     redémarrant le service pour qu'il le lise.
@@ -131,8 +131,8 @@ log-flood-event-end =
       que la durée de conservation), avec -WhatIf d'abord.
     - Un fichier qu'un service tient ouvert ne peut pas être supprimé,
       et ne doit pas l'être : c'est le journal en cours.
-    - Le niveau debug, c'est pour le temps d'une enquête : notez-le, et
-      coupez-le une fois fini. Un service lit sa configuration à son
+    - Le niveau debug, c'est pour le temps d'une enquête : note-le, et
+      coupe-le une fois fini. Un service lit sa configuration à son
       démarrage.
     - Chaque journal a besoin d'une durée de conservation : une tâche de
       nettoyage (Register-ScheduledTask) ou le réglage de l'appli, et une

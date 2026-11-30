@@ -340,7 +340,7 @@ for (const language of languagesFor('ferry'))
       all = play(['sudo systemctl restart booking']);
       expect(flag('upstream-ok')).toBe(true);
       expect(done('both-ways')).toBe(true);
-      contains(all, 'Vous avez terminé Le Bac');
+      contains(all, 'Tu as terminé Le Bac');
       all = play([`ssh ${LOOK}`, 'curl -6 http://www.ferry.example/booking/', 'curl -4 -I http://www.ferry.example/']);
       expect(all).toContain('<h1>');
       expect(all).toContain('HTTP/1.1 200 OK');

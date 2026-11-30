@@ -6,7 +6,7 @@
 ### chemins, lignes de configuration et sorties ne sont pas traduits.
 
 chapter-last-cut = La Dernière Coupure
-    .summary = Une tempête a coupé le courant de la salle d'escalade pendant une heure et demie. Le serveur était branché sur un onduleur acheté exactement pour ça, et il s'est pourtant éteint comme une prise arrachée. Trouvez pourquoi il n'entendait pas l'onduleur, faites-le écouter, et prouvez-le par un vrai exercice.
+    .summary = Une tempête a coupé le courant de la salle d'escalade pendant une heure et demie. Le serveur était branché sur un onduleur acheté exactement pour ça, et il s'est pourtant éteint comme une prise arrachée. Trouve pourquoi il n'entendait pas l'onduleur, fais-le écouter, et prouve-le par un vrai exercice.
 
 ## Fichiers
 
@@ -27,12 +27,12 @@ last-cut-message-nkechi =
 
     L'onduleur est là justement pour que relais s'arrête proprement avant
     que la batterie soit vide. C'est Haruto qui a tout installé en 2028 ;
-    il vit à Sapporo maintenant, mais il a laissé des notes dans votre
-    répertoire.
+    il vit à Sapporo maintenant, mais il a laissé des notes dans ton
+    dossier.
 
-    La salle est fermée jusqu'à demain 10 h : ce soir, vous pouvez tester
+    La salle est fermée jusqu'à demain 10 h : ce soir, tu peux tester
     pour de vrai. Ikaika, notre électricien bénévole, est au bureau s'il
-    faut appuyer sur un bouton. sudo fonctionne avec votre mot de passe.
+    faut appuyer sur un bouton. sudo fonctionne avec ton mot de passe.
 
     Nkechi
 
@@ -106,7 +106,7 @@ last-cut-event-blind-drill =
     qui n'existe pas : il a essayé de lui mettre l'« arrêt forcé », a
     échoué, et a arrêté relais quand même. upsmon -c fsd teste l'arrêt, pas
     la détection : sur une vraie coupure, cet upsmon n'aurait toujours rien
-    vu. Corrigez d'abord la ligne MONITOR, puis refaites l'exercice.
+    vu. Corrige d'abord la ligne MONITOR, puis refais l'exercice.
 
 last-cut-event-drill =
     L'exercice s'est déroulé comme il faut : upsmon a mis FSD sur
@@ -121,7 +121,7 @@ last-cut-event-stayed-off =
     tournait quand le courant est parti. Mardi il a planté en marche, donc
     il est revenu ; ce soir il s'était arrêté proprement, donc il est resté
     éteint. Sur une coupure à 3 h du matin, personne n'appuie sur le bouton.
-    Regardez ipmitool chassis status (man ipmitool).
+    Regarde ipmitool chassis status (man ipmitool).
 
 last-cut-event-policy =
     Power Restore Policy : always-on. Chaque fois que l'onduleur rend ses
@@ -132,13 +132,13 @@ last-cut-event-end =
     relais est revenu tout seul deux minutes plus tard. Le meilleur
     spectacle qu'on ait eu au bureau. »
 
-    Bravo ! Vous avez terminé La Dernière Coupure.
+    Bravo ! Tu as terminé La Dernière Coupure.
 
     CE QUI S'EST PASSÉ
     upsmon surveillait eaton@localhost, le nom d'un onduleur remplacé en
     2030 : upsd répondait « does not exist », et un onduleur dont upsmon n'a
     jamais eu de nouvelles n'est jamais sur batterie pour lui. Mardi, la
-    batterie s'est vidée et relais a planté. Vous avez fait surveiller
+    batterie s'est vidée et relais a planté. Tu as fait surveiller
     hallups par upsmon en primaire, puis fait l'exercice avec upsmon -c fsd :
     FSD sur l'onduleur, un arrêt propre, et la coupure de l'onduleur tout à
     la fin (le POWERDOWNFLAG d'upsmon, puis upsdrvctl shutdown lancé par les

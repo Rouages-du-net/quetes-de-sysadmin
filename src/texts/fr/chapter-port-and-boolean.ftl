@@ -5,7 +5,7 @@
 ### options, chemins, étiquettes et sorties ne sont pas traduits.
 
 chapter-port-and-boolean = Un port et un booléen
-    .summary = Un planning des bénévoles sur son propre port, une appli d'inscription derrière httpd, et depuis vendredi tout le site est en panne. SELinux refuse à httpd un port et une connexion : donnez-lui exactement ces deux-là, gardez le planning sur le réseau du café, et vérifiez que tout tient après un redémarrage.
+    .summary = Un planning des bénévoles sur son propre port, une appli d'inscription derrière httpd, et depuis vendredi tout le site est en panne. SELinux refuse à httpd un port et une connexion : donne-lui exactement ces deux-là, garde le planning sur le réseau du café, et vérifie que tout tient après un redémarrage.
 
 ## Fichiers
 
@@ -25,9 +25,9 @@ port-and-boolean-message-dilnoza =
     doit être vu que depuis le réseau du café (les ordinateurs du café et le
     panneau). Puis il a redémarré quelque chose et a dû attraper son train ;
     il est en montagne sans téléphone jusqu'à mercredi. Ses notes sont dans
-    votre répertoire.
+    ton dossier.
 
-    S'il vous plaît, remettez tout en marche, comme il faut, comme Seun
+    S'il te plaît, remets tout en marche, comme il faut, comme Seun
     l'aimerait.
 
     Dilnoza
@@ -45,7 +45,7 @@ port-and-boolean-notes-tenzin =
       avec un « Permission denied » à propos d'une socket. Pas les fichiers,
       cette fois !
     - J'ai lancé audit2allow sur le journal d'audit et il m'a écrit un
-      module qui autoriserait tout (dans mon répertoire :
+      module qui autoriserait tout (dans mon dossier :
       /home/tenzin/httpd-fix.te). Je ne l'ai pas chargé : ça m'a paru
       beaucoup. J'ai bien fait ?
 
@@ -68,20 +68,20 @@ port-and-boolean-event-nis =
     nis_enabled laisse tout programme qui utilise NSS (presque tous les
     services) écouter et se connecter sur n'importe quel port non réservé :
     audit2why le propose parce que ça marcherait, pas parce que ça convient.
-    Éteignez-le (et avec -P), et donnez à httpd seulement le port dont il a
+    Éteins-le (et avec -P), et donne à httpd seulement le port dont il a
     besoin.
 
 port-and-boolean-event-module =
     Un module d'audit2allow est chargé : httpd_t peut maintenant écouter et
     se connecter sur tous les ports non réservés, bien plus que 8010 et 8086.
-    Tenzin avait raison de ne pas le charger : retirez-le (semodule -r) et
-    utilisez les moyens de la politique elle-même, un type de port et un
+    Tenzin avait raison de ne pas le charger : retire-le (semodule -r) et
+    utilise les moyens de la politique elle-même, un type de port et un
     booléen.
 
 port-and-boolean-event-port =
     8010 est maintenant un port web pour la politique (semanage port -l |
     grep http). httpd a lu sa configuration la dernière fois qu'il a essayé
-    de démarrer : démarrez-le de nouveau.
+    de démarrer : démarre-le de nouveau.
 
 port-and-boolean-event-up =
     httpd est revenu, et avec lui le site du café. Maintenant les deux
@@ -99,7 +99,7 @@ port-and-boolean-event-connect-avc =
     { "{" } name_connect { "}" } : httpd_t qui se connecte au port 8086 a été
     refusé. Par défaut, httpd ne peut se connecter à aucun autre port ; la
     politique offre un booléen pour un proxy inverse. audit2why le nomme (et
-    un autre, trop large : lisez les descriptions).
+    un autre, trop large : lis les descriptions).
 
 port-and-boolean-event-label-8086 =
     8086 est maintenant http_port_t, mais httpd n'a toujours pas le droit de
@@ -115,7 +115,7 @@ port-and-boolean-event-boolean-runtime =
 
 port-and-boolean-event-boolean =
     httpd_can_network_connect est allumé, maintenant et au prochain
-    démarrage : httpd peut joindre son application. Vérifiez la page
+    démarrage : httpd peut joindre son application. Vérifie la page
     d'inscription.
 
 port-and-boolean-event-open-to-all =
@@ -127,7 +127,7 @@ port-and-boolean-event-open-to-all =
 
 port-and-boolean-event-rota-office =
     Le planning est joignable depuis le réseau du café, et seulement de là.
-    Gardez la règle à la fois à l'exécution et dans la configuration
+    Garde la règle à la fois à l'exécution et dans la configuration
     permanente.
 
 port-and-boolean-event-end =
@@ -135,13 +135,13 @@ port-and-boolean-event-end =
     et le planning est revenu sur l'ordinateur du café. Tenzin va être
     soulagé. »
 
-    Bravo ! Vous avez terminé Un port et un booléen.
+    Bravo ! Tu as terminé Un port et un booléen.
 
     CE QUI S'EST PASSÉ
     Le nouvel hôte virtuel de Tenzin écoutait sur 8010, un port que SELinux
     ne type pas pour le web (unreserved_port_t) : httpd_t s'est vu refuser
     name_bind, et un httpd qui ne peut pas ouvrir une de ses sockets ne
-    démarre pas du tout. Vous avez donné à 8010 le type http_port_t
+    démarre pas du tout. Tu as donné à 8010 le type http_port_t
     (semanage port -a), donc httpd démarre. Derrière la page d'inscription,
     httpd doit se connecter à l'appli sur 127.0.0.1:8086, ce que httpd_t ne
     peut pas faire par défaut : httpd_can_network_connect, posé avec -P,
@@ -150,18 +150,18 @@ port-and-boolean-event-end =
 
     LA BONNE PRATIQUE
     - Un service qui ne peut pas écouter sur un port avec « Permission
-      denied », rien d'autre ne l'occupant : cherchez un AVC (name_bind),
+      denied », rien d'autre ne l'occupant : cherche un AVC (name_bind),
       puis semanage port -a -t avec le type que son domaine peut utiliser
       (http_port_t pour httpd).
     - Un proxy inverse qui répond 503 : name_connect. La politique a des
       booléens pour les besoins courants (getsebool -a | grep httpd) ;
-      posez-les avec -P, sinon ils disparaissent au prochain démarrage.
-    - Lisez les suggestions d'audit2why : nis_enabled marche, et ouvre tous
+      pose-les avec -P, sinon ils disparaissent au prochain démarrage.
+    - Lis les suggestions d'audit2why : nis_enabled marche, et ouvre tous
       les ports non réservés à tous les services qui utilisent NSS.
-      Choisissez la plus étroite.
+      Choisis la plus étroite.
     - audit2allow -M écrit ce qui a été refusé, aussi largement que ça a été
       refusé : c'est le dernier recours, après les étiquettes, les types de
-      port et les booléens ; lisez le fichier .te avant tout semodule -i.
+      port et les booléens ; lis le fichier .te avant tout semodule -i.
     - Une règle riche (adresse source, port, accept) garde un service sur un
       réseau ; firewall-cmd --add-port l'ouvre à tous.
 

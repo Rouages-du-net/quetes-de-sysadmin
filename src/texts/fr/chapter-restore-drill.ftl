@@ -5,8 +5,8 @@
 ### sha256sum -c, et la base que la sauvegarde oubliait. Les commandes,
 ### options, chemins et sorties ne sont pas traduits.
 
-chapter-restore-drill = L'exercice de restauration
-    .summary = Samedi matin, l'épicerie simule la perte de son serveur : un portable prêté, le disque de sauvegarde, et l'enveloppe de la trésorière, rien d'autre. Ouvrez le disque, relisez le dépôt jusqu'à ses données, restaurez, prouvez que les fichiers sont intacts, et découvrez ce que la sauvegarde n'a jamais contenu.
+chapter-restore-drill = L'Exercice de restauration
+    .summary = Samedi matin, l'épicerie simule la perte de son serveur : un portable prêté, le disque de sauvegarde, et l'enveloppe de la trésorière, rien d'autre. Ouvre le disque, relis le dépôt jusqu'à ses données, restaure, prouve que les fichiers sont intacts, et découvre ce que la sauvegarde n'a jamais contenu.
 
 ## Fichiers
 
@@ -17,7 +17,7 @@ restore-drill-message-fatou =
     Aujourd'hui, on fait comme si cagette avait disparu : brûlée, volée,
     peu importe. Noor nous a prêté son vieux portable, que nous appelons
     secours. Debian vient d'y être installé (avec cryptsetup et restic),
-    vous pouvez l'atteindre depuis cagette (ssh secours), et Joaquín y a
+    tu peux l'atteindre depuis cagette (ssh secours), et Joaquín y a
     branché le disque de sauvegarde.
 
     La règle du jeu : sur secours, seulement le disque et ce qu'il y a
@@ -63,26 +63,26 @@ restore-drill-event-copied-secret =
     C'est un secret de cagette (son fichier de clé, ou le mot de passe
     restic du script), copié sur secours. Dans un vrai sinistre, il
     aurait brûlé avec cagette : l'exercice ne prouve rien ainsi.
-    Supprimez-le de secours et utilisez l'enveloppe.
+    Supprime-le de secours et utilise l'enveloppe.
 restore-drill-event-opened-key =
     Le disque a été ouvert avec le fichier de clé de cagette : c'est la
-    clé qui meurt avec cagette. Fermez-le, et rouvrez-le avec la phrase
+    clé qui meurt avec cagette. Ferme-le, et rouvre-le avec la phrase
     de passe de Mei.
 restore-drill-event-opened =
     Le disque s'ouvre avec la seule phrase de passe de l'enveloppe :
     première moitié de la question de Mei, vérifiée pour de vrai.
-    secours n'a pas de /mnt/offsite : n'importe quel répertoire vide fera
+    secours n'a pas de /mnt/offsite : n'importe quel dossier vide fera
     un point de montage (mkdir).
 restore-drill-event-mounted =
     Monté. Le dépôt est dans restic/ : secours n'a pas de
-    /root/.restic-pass, donc restic demandera le mot de passe (ou donnez
-    -r et tapez celui de l'enveloppe).
+    /root/.restic-pass, donc restic demandera le mot de passe (ou donne
+    -r et tape celui de l'enveloppe).
 restore-drill-event-nightly-key =
     C'est le mot de passe du script, venu de cagette : un vrai jour de
-    sinistre, vous ne l'auriez pas. Utilisez celui de l'enveloppe.
+    sinistre, tu ne l'aurais pas. Utilise celui de l'enveloppe.
 restore-drill-event-snapshots =
     Le dépôt s'ouvre avec le mot de passe de l'enveloppe : deuxième moitié
-    de la question. Avant de lui faire confiance, vérifiez-le, jusqu'aux
+    de la question. Avant de lui faire confiance, vérifie-le, jusqu'aux
     données.
 restore-drill-event-check-only =
     restic check, sans option, vérifie la structure du dépôt (index,
@@ -90,21 +90,21 @@ restore-drill-event-check-only =
     octet depuis le disque, c'est --read-data (man restic).
 restore-drill-event-read-data =
     Chaque paquet relu et vérifié : les données de ce disque sont
-    entières. Restaurez maintenant le dernier instantané, à côté :
+    entières. Restaure maintenant le dernier instantané, à côté :
     restore … --target RÉPERTOIRE recrée le chemin complet sous lui.
 restore-drill-event-over-root =
     --target / écrit les fichiers là où ils étaient. Sur un secours vierge,
     c'est sans danger, mais sur une machine en service, cela écraserait
     les données du jour avec celles de la nuit. Pendant un exercice,
-    restaurez à côté et comparez.
+    restaure à côté et compare.
 restore-drill-event-restored =
     Les fichiers sont revenus, sous le chemin complet que restic a recréé.
-    Restauré ne veut pas dire juste : comparez-les avec ce que le script a
+    Restauré ne veut pas dire juste : compare-les avec ce que le script a
     noté avant la sauvegarde (SHA256SUMS, sha256sum -c, depuis leur
-    répertoire).
+    dossier).
 restore-drill-event-mismatch =
     sha256sum signale un fichier qui ne correspond pas, ou qu'il ne peut
-    pas lire. Lancez-le depuis le répertoire où se trouve SHA256SUMS : les
+    pas lire. Lance-le depuis le dossier où se trouve SHA256SUMS : les
     noms dedans sont relatifs.
 restore-drill-event-verified =
     Chaque fichier correspond à son SHA-256 : la restauration est exacte.
@@ -113,7 +113,7 @@ restore-drill-event-no-dump =
     Aucun pantry.sql dans aucun instantané : le script ne sauvegarde que
     /srv/epicerie. La sauvegarde de la base est écrite sur cagette, dans
     { $dump }, et rien ne l'emporte jamais. Sans elle, l'appli
-    redémarrerait vide : aucun passage, aucun rendez-vous. Corrigez le
+    redémarrerait vide : aucun passage, aucun rendez-vous. Corrige le
     script sur cagette (sa ligne restic backup).
 restore-drill-event-fixed =
     Le script sauvegarde maintenant aussi la sauvegarde de la base : dès
@@ -126,10 +126,10 @@ restore-drill-event-end =
     intacts, et on a trouvé le trou avant l'incendie. Même exercice dans
     six mois ? » Mei scelle déjà une nouvelle enveloppe.
 
-    Bravo ! Vous avez terminé L'Épicerie solidaire.
+    Bravo ! Tu as terminé L'Épicerie solidaire.
 
     CE QUI S'EST PASSÉ
-    Vous avez simulé la perte de cagette sur une machine vierge, avec
+    Tu as simulé la perte de cagette sur une machine vierge, avec
     seulement le disque et l'enveloppe : la phrase de passe a ouvert le
     disque, le mot de passe de secours a ouvert le dépôt, check
     --read-data a relu chaque paquet, le dernier instantané est revenu à
@@ -143,13 +143,13 @@ restore-drill-event-end =
       régulièrement, sur une autre machine, avec seulement ce qui
       survivrait à un sinistre.
     - « backup completed » prouve que le script est allé au bout, pas
-      qu'il contient les bonnes choses : listez ce qu'il faut pour
-      repartir (fichiers, base, configuration) et cherchez chacun.
+      qu'il contient les bonnes choses : liste ce qu'il faut pour
+      repartir (fichiers, base, configuration) et cherche chacun.
     - restic check --read-data relit chaque octet : de temps en temps
       (ou --read-data-subset sur les gros dépôts).
     - Restaurer à côté, puis comparer (empreintes, diff) : jamais
       par-dessus des données vivantes.
-    - Notez combien de temps a pris l'exercice : c'est votre vrai délai
+    - Note combien de temps a pris l'exercice : c'est ton vrai délai
       de reprise.
     - La base : sauvegarder un export (pg_dump), fait avant le passage de
       la sauvegarde.

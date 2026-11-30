@@ -1,9 +1,9 @@
-### Histoire « La Maison des associations », chapitre « Le rebond » : joindre
+### Histoire « La Maison des associations », chapitre « Le Rebond » : joindre
 ### une machine interne en passant par la passerelle (ssh -J, ProxyJump).
 ### Les options de ssh_config, les commandes, les chemins et les messages
 ### d'OpenSSH (en anglais) ne se traduisent pas.
 
-chapter-jump = Le rebond
+chapter-jump = Le Rebond
     .summary = Le wiki n'est joignable que par la passerelle : ssh -J, puis un raccourci ProxyJump dans ~/.ssh/config.
 
 ## Fichiers
@@ -78,7 +78,7 @@ jump-event-end =
     passerelle. Yasmine : « C'est plus propre que du temps de Gaspard… mais
     ne lui dis pas ! »
 
-    Bravo ! Tu as terminé le chapitre « Le rebond ».
+    Bravo ! Tu as terminé le chapitre « Le Rebond ».
 
     CE QUI S'EST PASSÉ
     Avec -J (ou ProxyJump), ssh se connecte d'abord à la passerelle et lui

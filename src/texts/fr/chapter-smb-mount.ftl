@@ -1,16 +1,16 @@
-### Histoire « Les Voisins Windows », chapitre « Le partage d'à côté » :
+### Histoire « Les Voisins Windows », chapitre « Le Partage d'à côté » :
 ### le partage SMB d'un serveur Windows monté sous Linux (mount -t cifs),
 ### ses identifiants, ses propriétaires et sa ligne dans /etc/fstab. Les
 ### commandes, options, chemins et sorties d'outils ne sont pas traduits.
 
-chapter-smb-mount = Le partage d'à côté
-    .summary = Plotter doit enregistrer ses PDF sur le partage du serveur Windows : montez-le sous Linux avec un fichier d'identifiants, rendez-le inscriptible pour le service, et écrivez la ligne de fstab qui survit à un démarrage sans le serveur.
+chapter-smb-mount = Le Partage d'à côté
+    .summary = Plotter doit enregistrer ses PDF sur le partage du serveur Windows : monte-le sous Linux avec un fichier d'identifiants, rends-le inscriptible pour le service, et écris la ligne de fstab qui survit à un démarrage sans le serveur.
 
 ## Fichiers
 
 smb-mount-email-ifeoma =
     De :  Ifeoma
-    À :   vous
+    À :   toi
 
     Bonjour !
 
@@ -21,7 +21,7 @@ smb-mount-email-ifeoma =
     les recopiait à la main.
 
     Priya a laissé ses notes (notes-de-priya.txt) : le partage, le compte
-    qu'elle a créé pour compas, le mot de passe. Pourriez-vous monter le
+    qu'elle a créé pour compas, le mot de passe. Pourrais-tu monter le
     partage sur compas, dans /mnt/plans, de sorte que Plotter puisse y
     écrire, et qu'il revienne tout seul après un redémarrage ? Attention :
     armoire redémarre certains mardis la nuit pour Windows Update, et
@@ -42,7 +42,7 @@ smb-mount-notes-priya =
     Le partage a aussi un dossier exports, pour Plotter.
 
     SMB1 est désactivé sur armoire, exprès. SMB 3, c'est très bien.
-    Ne laissez pas traîner ce mot de passe une fois en place.
+    Ne laisse pas traîner ce mot de passe une fois en place.
 
 ## Événements
 
@@ -65,21 +65,21 @@ smb-mount-event-smb1 =
     coupé la connexion. vers=1.0 demande SMB1, le protocole des années
     1980 derrière le ver WannaCry en 2017 ; Windows Server ne l'installe
     plus depuis 2019, et Priya le laisse désactivé. L'ancien NAS d'Henrik
-    ne parlait que SMB1 ; armoire parle SMB 3. Omettez vers= (le noyau
-    choisit la meilleure), ou demandez vers=3.0 ou 3.1.1.
+    ne parlait que SMB1 ; armoire parle SMB 3. Omets vers= (le noyau
+    choisit la meilleure), ou demande vers=3.0 ou 3.1.1.
 smb-mount-event-denied =
     « Permission denied » (erreur 13) : armoire a refusé le compte ou le
-    mot de passe. Vérifiez username= et le mot de passe (dans les notes de
-    Priya), et que c'est bien à armoire que vous le demandez.
+    mot de passe. Vérifie username= et le mot de passe (dans les notes de
+    Priya), et que c'est bien à armoire que tu le demandes.
 smb-mount-event-password-visible =
     Ça marche, mais ce mot de passe est maintenant dans l'historique de
-    votre shell (history), et tant que mount.cifs tournait, n'importe qui
-    sur compas pouvait le lire dans ps ou /proc/PID/cmdline. Mettez le
+    ton shell (history), et tant que mount.cifs tournait, n'importe qui
+    sur compas pouvait le lire dans ps ou /proc/PID/cmdline. Mets le
     compte et son mot de passe dans un fichier que seul root lit (man
-    mount.cifs : credentials=), et désignez-le.
+    mount.cifs : credentials=), et désigne-le.
 smb-mount-event-mounted =
     Le partage est monté : /mnt/plans, c'est D:\Shares\plans d'armoire.
-    Regardez à qui appartient ce qu'il contient (ls -l), et demandez-vous
+    Regarde à qui appartient ce qu'il contient (ls -l), et demande-toi
     sous quel compte tourne Plotter.
 smb-mount-event-root-owned =
     Tout, dans /mnt/plans, appartient à root, avec les droits 755 :
@@ -90,7 +90,7 @@ smb-mount-event-root-owned =
 smb-mount-event-chown =
     chown et chmod n'ont rien dit, et rien n'a changé : sur un partage
     venu d'un serveur Windows, le propriétaire et les droits affichés
-    viennent des options du montage, pas des fichiers. Remontez avec uid=
+    viennent des options du montage, pas des fichiers. Remonte avec uid=
     et gid= (umount, puis mount à nouveau).
 smb-mount-event-writable =
     plotter peut écrire dans /mnt/plans : le montage présente le partage
@@ -115,18 +115,18 @@ smb-mount-event-fstab-password =
 smb-mount-event-fstab =
     La ligne de fstab est bonne : le partage plans d'armoire sur
     /mnt/plans, le fichier d'identifiants, les propriétaires qu'il faut à
-    Plotter, _netdev et nofail. Essayez-la : umount /mnt/plans, puis
+    Plotter, _netdev et nofail. Essaie-la : umount /mnt/plans, puis
     mount -a (ou mount /mnt/plans).
 smb-mount-event-end =
     Ifeoma : « Les PDF de ce matin sont dans exports ! Et Henrik a appris
     ce que voulait dire vers=1.0. Merci. »
 
-    Bravo ! Vous avez terminé le chapitre « Le partage d'à côté ».
+    Bravo ! Tu as terminé le chapitre « Le Partage d'à côté ».
 
     CE QUI S'EST PASSÉ
     armoire partage ses dossiers en SMB, le protocole de partage de
     fichiers de Windows. Linux les monte avec le client cifs du noyau et
-    son assistant, mount.cifs (paquet cifs-utils). Vous avez listé les
+    son assistant, mount.cifs (paquet cifs-utils). Tu as listé les
     partages avec smbclient, monté plans avec un fichier d'identifiants
     plutôt qu'un mot de passe sur la ligne de commande, donné aux
     fichiers le propriétaire qu'il fallait à Plotter (uid=, gid= : un
@@ -141,17 +141,17 @@ smb-mount-event-end =
       droits qu'il lui faut sur le partage.
     - uid=, gid=, file_mode=, dir_mode= : à qui appartiennent les fichiers
       sous Linux se décide au montage ; chown et chmod n'y changent rien.
-    - Jamais vers=1.0 : SMB1 est obsolète et dangereux ; laissez le noyau
-      choisir (SMB 3.1.1 avec un Windows récent), ou demandez vers=3.0.
+    - Jamais vers=1.0 : SMB1 est obsolète et dangereux ; laisse le noyau
+      choisir (SMB 3.1.1 avec un Windows récent), ou demande vers=3.0.
     - Dans fstab, _netdev et nofail pour un partage réseau : le démarrage
-      ne dépend pas d'une autre machine. Testez la ligne avec umount, puis
+      ne dépend pas d'une autre machine. Teste la ligne avec umount, puis
       mount -a.
 
     UNE AUTRE VOIE
     x-systemd.automount monte le partage au premier accès plutôt qu'au
     démarrage (et le remonte si armoire revient plus tard). Pour un
     partage que plusieurs utilisateur·rices Linux atteignent avec leur
-    propre compte Windows, voyez l'option multiuser et Kerberos
+    propre compte Windows, vois l'option multiuser et Kerberos
     (sec=krb5) dans mount.cifs(8).
 
     LA DOCUMENTATION

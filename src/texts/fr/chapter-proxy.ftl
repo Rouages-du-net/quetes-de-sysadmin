@@ -1,8 +1,8 @@
-### Histoire « La Coopérative », chapitre « Le proxy » : l'appli derrière
+### Histoire « La Coopérative », chapitre « Le Proxy » : l'appli derrière
 ### nginx ne voit que 127.0.0.1 (X-Forwarded-For, trust proxy). Les
 ### directives de nginx, les variables et les chemins ne se traduisent pas.
 
-chapter-proxy = Le proxy
+chapter-proxy = Le Proxy
     .summary = Un robot fait verrouiller tout le monde : derrière nginx, la caisse voit chaque client en 127.0.0.1. X-Forwarded-For, et à qui faire confiance.
 
 ## Fichiers
@@ -50,7 +50,7 @@ proxy-event-end =
     Cinq minutes plus tard : le robot ({ $robot }) est verrouillé, et Lina
     entre sans souci. Awa : « On peut rouvrir les caisses ! »
 
-    Bravo ! Tu as terminé le chapitre « Le proxy ».
+    Bravo ! Tu as terminé le chapitre « Le Proxy ».
 
     CE QUI S'EST PASSÉ
     Derrière un proxy (nginx), une appli reçoit toutes ses connexions du

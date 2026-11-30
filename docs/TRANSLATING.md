@@ -181,6 +181,22 @@ Each language is **complete** or a **draft**, in `src/texts/languages.json`.
 | `es` | Spanish | draft: the interface, the dialogs, the shell's and the commands' messages (from the Spanish catalogues of the [Translation Project](https://translationproject.org/team/es.html) and of git: `ls: no se puede acceder a…`, `No existe el fichero o el directorio`), the names of places, objects, machines and passwords, the workstation, The Eraser, the stories' titles and summaries, the whole manual (every page; command names, options, paths and quoted tool messages stay as the tools write them). `npm run coverage:texts -- es` says what is left |
 | `de` | German | draft: the interface, the dialogs, the shell's and the commands' messages (from the German catalogues of the [Translation Project](https://translationproject.org/team/de.html) and of git: `ls: Zugriff auf '…' nicht möglich`, `Datei oder Verzeichnis nicht gefunden`), the names of places, objects, machines and passwords of every story, the workstation, The Eraser (`Der Radierer`) and its manual pages, the stories' titles and summaries. The term choices are in [glossary-de.md](glossary-de.md). `npm run coverage:texts -- de` says what is left |
 
+English calls a directory a *folder* in the stories' prose and the
+interface, and a *directory* in the manual pages, as real man pages do.
+
+French addresses the player with "tu" everywhere: the interface, the
+narrator, the hints, the debriefs, the menu's summaries, the manual and
+the colleagues' messages. "Vous" stays where it is really plural (a
+character speaking to a team or a group), where a character is formal on
+purpose (a hosting company, an official letter, a client, a stranger
+writing to the organisation, a public web page) and in the tools' own
+messages and quoted documents. In prose, a directory is a *dossier*: the
+stories, hints, debriefs, interface and the manual's explanations; the
+first pages that name one (`cd`, `mkdir`, `pwd`) add once "on dit aussi
+répertoire". *Répertoire* stays in the tools' outputs and messages
+(coreutils, git, useradd…) and in fixed terms such as PostgreSQL's
+*répertoire de données*.
+
 Spanish is neutral international Spanish, usable in Spain and in Latin
 America, with the informal "tú", like the French "tu"; inclusive where it is
 natural, through neutral phrasing ("el alumnado", "quien juega") rather than

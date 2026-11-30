@@ -8,7 +8,7 @@ chapter-firewall = The firewall
 ## Files
 
 firewall-email-kofi =
-    From:    Kofi (The Anthill)
+    From:    Kofi (The Neighbourhood Letters association)
     To:      you
     Subject: One door too many?
 

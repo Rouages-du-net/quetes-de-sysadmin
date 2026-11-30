@@ -1,9 +1,9 @@
-### Histoire « L'Audit », chapitre « Le périmètre » : lire la lettre de mission,
+### Histoire « L'Audit », chapitre « Le Périmètre » : lire la lettre de mission,
 ### faire l'inventaire du serveur vu d'internet avec nmap, rester dans le
 ### périmètre. Les commandes, les options, les chemins et les sorties de nmap
 ### (en anglais) ne se traduisent pas.
 
-chapter-scope = Le périmètre
+chapter-scope = Le Périmètre
     .summary = Avant de balayer : lire la lettre de mission, faire l'inventaire avec nmap, et ne pas toucher à ce qui n'est pas dans le périmètre.
 
 ## Fichiers
@@ -140,7 +140,7 @@ scope-event-end =
     Salomé : « Voilà un inventaire propre : un périmètre, des preuves, et des
     notes honnêtes. On pourra s'en servir pour le rapport. »
 
-    Bravo ! Tu as terminé le chapitre « Le périmètre ».
+    Bravo ! Tu as terminé le chapitre « Le Périmètre ».
 
     CE QUI S'EST PASSÉ
     Tu as lu la lettre de mission avant de toucher à quoi que ce soit, puis tu

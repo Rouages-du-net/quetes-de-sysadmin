@@ -6,7 +6,7 @@
 ### Les commandes, options, chemins et sorties ne se traduisent pas.
 
 chapter-rebuild = Reconstruire sur la machine de secours
-    .summary = Cette nuit, la cave a été inondée, et le serveur avec. Une machine donnée attend, fraîchement installée, et avec elle les sauvegardes et l'enveloppe de la trésorière. Suivez le plan : les paquets, une restauration à côté du nouveau système, la base vérifiée ligne à ligne, les services dans le bon ordre, et un test avant que quiconque ne bascule quoi que ce soit.
+    .summary = Cette nuit, la cave a été inondée, et le serveur avec. Une machine donnée attend, fraîchement installée, et avec elle les sauvegardes et l'enveloppe de la trésorière. Suis le plan : les paquets, une restauration à côté du nouveau système, la base vérifiée ligne à ligne, les services dans le bon ordre, et un test avant que quiconque ne bascule quoi que ce soit.
 
 ## Fichiers
 
@@ -27,8 +27,8 @@ rebuild-message-teuila =
     enveloppe.txt, à côté de ce message.
 
     Le plan que nous avons corrigé ensemble est dans /srv/drp/plan.md, avec
-    son ordre de restauration. Pourriez-vous remettre le site et l'appli en
-    route sur abri ? Ne basculez rien pour l'instant : nous le ferons
+    son ordre de restauration. Pourrais-tu remettre le site et l'appli en
+    route sur abri ? Ne bascule rien pour l'instant : nous le ferons
     ensemble cet après-midi, une fois que ça marche.
 
     Teuila
@@ -54,10 +54,10 @@ rebuild-event-down =
     de données perdues, bien dans le RPO de 24 heures du plan.
 rebuild-event-paddock-gone =
     enclos ne répond plus, et ne répondra plus : il est sous l'eau. Tout ce
-    dont vous avez besoin est désormais dans le dépôt et dans l'enveloppe.
+    dont tu as besoin est désormais dans le dépôt et dans l'enveloppe.
 rebuild-event-haven =
     abri : une Debian 13 neuve, restic installé, rien d'autre. L'ordre de
-    restauration du plan est votre liste (/srv/drp/plan.md sur prairie) :
+    restauration du plan est ta liste (/srv/drp/plan.md sur prairie) :
     d'abord, les paquets dont les services ont besoin.
 rebuild-event-no-lists =
     Une machine fraîchement installée ne connaît encore aucun paquet : apt
@@ -72,8 +72,8 @@ rebuild-event-wrong-password =
     nocturne s'est noyé avec enclos : c'est celui de l'enveloppe.
 rebuild-event-snapshots =
     Le dépôt s'ouvre avec la clé de l'enveloppe, par sftp depuis abri : le
-    dernier instantané date de 2 h cette nuit. Restaurez-le à côté du
-    nouveau système (--target sur un répertoire vide), puis reprenez ce qui
+    dernier instantané date de 2 h cette nuit. Restaure-le à côté du
+    nouveau système (--target sur un dossier vide), puis reprends ce qui
     doit revenir.
 rebuild-event-over-etc =
     La restauration est passée par-dessus / : { $files } d'enclos ont
@@ -82,14 +82,14 @@ rebuild-event-over-etc =
     nouvelle clé d'hôte SSH ; deux machines avec un même machine-id
     embrouillent le DHCP et le journal. Wiremu, qui avait gardé une copie
     du /etc de l'installation neuve, remet en place les fichiers propres à
-    abri. Restaurez à côté (--target /srv/restore, par exemple) et ne
-    recopiez que ce qui est aux refuges.
+    abri. Restaure à côté (--target /srv/restore, par exemple) et ne
+    recopie que ce qui est aux refuges.
 rebuild-event-restored =
     L'instantané est à côté du nouveau système, ses chemins complets
-    recréés sous la cible. Recopiez maintenant ce qui est aux refuges : le
+    recréés sous la cible. Recopie maintenant ce qui est aux refuges : le
     site (/var/www/shelter), l'appli (/srv/adopt), les fiches de vetlink
     (/srv/vetlink), le fichier de site de nginx, l'unité de l'appli.
-    Laissez où ils sont le fstab, le nom, le machine-id et les clés SSH
+    Laisse où ils sont le fstab, le nom, le machine-id et les clés SSH
     d'enclos.
 rebuild-event-copied =
     Le site et l'appli sont en place. L'unité de l'appli est lue après
@@ -98,10 +98,10 @@ rebuild-event-copied =
 rebuild-event-too-early =
     adopt n'a pas pu démarrer : sa base n'est pas encore là (journalctl -u
     adopt dit laquelle). C'est pour cela que le plan démarre la base avant
-    l'appli : restaurez-la, puis redémarrez adopt.
+    l'appli : restaure-la, puis redémarre adopt.
 rebuild-event-database =
     Toutes les lignes du dump de cette nuit sont de retour dans shelter.
-    Avant de lui faire confiance, comparez avec ce que la tâche a noté :
+    Avant de lui faire confiance, compare avec ce que la tâche a noté :
     shelter.sha256 pour le dump lui-même, shelter.counts pour les lignes de
     chaque table.
 rebuild-event-verified =
@@ -112,7 +112,7 @@ rebuild-event-adopt =
 rebuild-event-default-site =
     C'est la page par défaut de nginx : la requête est arrivée au site par
     défaut. Le site des refuges répond à son propre nom (server_name) :
-    demandez-le, avec curl -H "Host: …", ou activez d'abord le site.
+    demande-le, avec curl -H "Host: …", ou active d'abord le site.
 rebuild-event-nginx =
     nginx sert le site des refuges sur abri.
 rebuild-event-vetlink =
@@ -125,11 +125,11 @@ rebuild-event-end =
     Teuila : « Mirela vient de voir la page de Biscotte sur abri. On
     déjeune, puis on bascule. »
 
-    Bravo ! Vous avez terminé le chapitre 2 du Refuge.
+    Bravo ! Tu as terminé le chapitre 2 du Refuge.
 
     CE QUI S'EST PASSÉ
     enclos a été perdu avec la cave. Sur une machine vierge, avec le dépôt
-    et l'enveloppe seulement, vous avez suivi le plan : les paquets depuis
+    et l'enveloppe seulement, tu as suivi le plan : les paquets depuis
     Debian, le dernier instantané restauré à côté du nouveau système, les
     fichiers propres aux refuges recopiés à leur place, la base recréée
     depuis son dump et vérifiée avec la somme de contrôle et les nombres de
@@ -141,7 +141,7 @@ rebuild-event-end =
       une liste vaut mieux que la mémoire.
     - Restaurer à côté, puis recopier ce qui est à soi. Le /etc d'une
       machine porte son identité (fstab et les UUID de ses disques, nom,
-      machine-id, clés d'hôte SSH, réseau) : n'y restaurez jamais celui
+      machine-id, clés d'hôte SSH, réseau) : n'y restaure jamais celui
       d'une autre.
     - Une base revient depuis son dump, puis se vérifie (somme de
       contrôle, nombres de lignes) avant que quoi que ce soit ne s'en serve.

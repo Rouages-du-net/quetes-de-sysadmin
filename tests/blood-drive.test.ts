@@ -112,7 +112,7 @@ for (const language of languagesFor('blood-drive'))
       let all = run('cat message_from_zainab.txt', 'cat note_from_bastien.txt', 'systemctl status haproxy');
       expect(all).toContain('Active: failed (Result: exit-code)');
       expect(all).toContain('Start request repeated too quickly');
-      contains(all, 'Regardez qui tient 192.0.2.108');
+      contains(all, 'Regarde qui tient 192.0.2.108');
       all = run('ip a', 'curl -s http://donate.lindenvale.example/', 'cat /etc/keepalived/keepalived.conf');
       expect(all).toContain('inet 192.0.2.108/24 brd 192.0.2.255 scope global secondary eth0');
       contains(all, 'keepalived ne surveille que keepalived');
@@ -141,7 +141,7 @@ for (const language of languagesFor('blood-drive'))
       all = run('sudo systemctl stop haproxy', 'sleep 10', 'curl -s -o /dev/null -w "%{http_code}" http://donate.lindenvale.example/', 'sudo systemctl start haproxy', 'sleep 10');
       expect(all).toContain('200');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé La Bascule qui n\'a pas eu lieu.');
+      contains(everything(), 'Tu as terminé La Bascule qui n\'a pas eu lieu.');
     });
 
     it('chapter 1 — false leads: restarting only, both MASTER, nopreempt with a weight; another solution: weight 0 (FAULT)', () => {
@@ -206,7 +206,7 @@ for (const language of languagesFor('blood-drive'))
       expect(finished()).toBe(false);
       all = run('echo "set server be_booking/web2 state ready" | sudo socat stdio /run/haproxy/admin.sock', 'sleep 5');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé Le Serveur malade.');
+      contains(everything(), 'Tu as terminé Le Serveur malade.');
     });
 
     it('chapter 2 — false leads: a TCP check only, the server line removed, a hard cut; another solution: maint', () => {
@@ -260,7 +260,7 @@ for (const language of languagesFor('blood-drive'))
       all = run('sudo keepalived -t', 'sudo systemctl reload keepalived', 'sleep 10', 'sudo tcpdump -c 4 -n vrrp');
       expect(all).toContain('vrid 61, prio 101');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé Le Cerveau coupé en deux.');
+      contains(everything(), 'Tu as terminé Le Cerveau coupé en deux.');
     });
 
     it("chapter 3 — false lead: Kirsi's message gives the symptom, not the causes (lb2's baseline, VRID 51)", () => {

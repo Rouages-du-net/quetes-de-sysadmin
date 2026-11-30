@@ -69,7 +69,7 @@ for (const language of languagesFor('language-cafe'))
       contains(all, 'prochain');
       expect(done('new-neighbour')).toBe(false);
       all = play(['sudo firewall-cmd --permanent --add-service=http --add-service=https']);
-      contains(all, 'Vous avez terminé Nouveau voisin');
+      contains(all, 'Tu as terminé Nouveau voisin');
       expect(done('new-neighbour')).toBe(true);
       expect(play(['rpm -q httpd'])).toContain('httpd-2.4.63-13.el10_2.8.x86_64');
     });
@@ -113,7 +113,7 @@ for (const language of languagesFor('language-cafe'))
       play(['sudo semanage fcontext -a -t httpd_sys_content_t "/srv/site(/.*)?"']);
       expect(flag('rule')).toBe(true);
       all = play(['sudo restorecon -Rv /srv/site']);
-      contains(all, 'Vous avez terminé Permission refusée');
+      contains(all, 'Tu as terminé Permission refusée');
       expect(done('wrong-label')).toBe(true);
       expect(play(['curl -s http://localhost/'])).toContain('common-tongue-site');
     });
@@ -177,7 +177,7 @@ for (const language of languagesFor('language-cafe'))
       play([`sudo firewall-cmd --add-rich-rule=${RICH}`]);
       expect(done('port-and-boolean')).toBe(false);
       all = play(['sudo firewall-cmd --runtime-to-permanent']);
-      contains(all, 'Vous avez terminé Un port et un booléen');
+      contains(all, 'Tu as terminé Un port et un booléen');
       expect(done('port-and-boolean')).toBe(true);
       const rota = play([`ssh ${board}`, 'yes', `curl -s http://${machineName(t, 'kettle')}:8010/`]);
       expect(rota, rota).toContain('common-tongue-rota');

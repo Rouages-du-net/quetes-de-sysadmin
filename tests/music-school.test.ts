@@ -123,7 +123,7 @@ for (const language of languagesFor('music-school'))
     // ——— Chapter 2: "Locked Out" ———
     it('chapter 2 — solution: Get-Service, Start-Service, 7038, the account, sc.exe config', () => {
       const { c, play, flag, banner, server } = part(['two-locks']);
-      contains(banner, 'Le service à la porte');
+      contains(banner, 'Le Service à la porte');
       play(['powershell']);
       expect(play(['Get-Service Agenda'])).toMatch(/Stopped +Agenda +Agenda - lessons and rooms/);
       expect(flag('stopped')).toBe(true);
@@ -213,7 +213,7 @@ for (const language of languagesFor('music-school'))
 
     it('chapter 3 — solution: Get-Volume, the biggest files, debug, -WhatIf, the old logs, the level', () => {
       const { c, play, flag, banner, server } = part(['two-locks', 'service-logon']);
-      contains(banner, 'La crue des journaux');
+      contains(banner, 'La Crue des journaux');
       play(['powershell']);
       contains(play([`Get-Content ${N('email_beatriz.txt')}`]), '30 derniers jours');
       expect(play(['Get-Volume'])).toMatch(/D +Data +NTFS +Fixed +Healthy +OK +180 MB +500 GB/);
@@ -281,7 +281,7 @@ for (const language of languagesFor('music-school'))
 
     it('chapter 4 — solution: the result, the expired password, the silent copy, the script, Bank', () => {
       const { c, play, flag, banner, server } = part(BEFORE4);
-      contains(banner, 'La sauvegarde muette');
+      contains(banner, 'La Sauvegarde muette');
       play(['powershell']);
       expect(play(['Get-ScheduledTask'])).toMatch(/\\ +Nightly Backup +Ready/);
       expect(flag('ready')).toBe(true);

@@ -62,7 +62,7 @@ first-plan-event-not-initialised =
     le dossier .terraform. OpenTofu a besoin du fournisseur dns pour comprendre les
     ressources, et c'est tofu init qui l'installe.
 first-plan-event-initialised =
-    Le répertoire de travail est initialisé : le fournisseur hashicorp/dns
+    Le dossier de travail est initialisé : le fournisseur hashicorp/dns
     est venu du miroir local, et .terraform.lock.hcl note sa version et sa
     somme de contrôle. Ce fichier a sa place dans le gestionnaire de
     versions, pour que tout le monde ait le même fournisseur ; .terraform/

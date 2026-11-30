@@ -16,16 +16,16 @@ restic-usage =
     Usage:
       restic [command]
     (Ici : restic -r dépôt --password-file fichier init|snapshots|ls|find|diff|dump|restore|backup|forget|prune|check|stats|key ; voir man restic)
-restic-sftp-init = (Le jeu ne crée pas de dépôt par sftp : lancez restic init sur la machine qui le gardera.)
+restic-sftp-init = (Le jeu ne crée pas de dépôt par sftp : lance restic init sur la machine qui le gardera.)
 
 ## cryptsetup, mkfs.ext4, dd
 
 cryptsetup-usage =
     Usage: cryptsetup [-?vyrqVDIMPTcsdhlwSbo] [OPTION...] <action> <action-specific>
     (Ici : cryptsetup luksFormat|open|close|status|luksDump|luksAddKey|luksRemoveKey|luksKillSlot|isLuks|luksUUID ; voir man cryptsetup)
-cryptsetup-only-luks2 = (Le jeu ne simule que LUKS2, le type par défaut de cryptsetup : omettez --type, ou écrivez --type luks2.)
+cryptsetup-only-luks2 = (Le jeu ne simule que LUKS2, le type par défaut de cryptsetup : omets --type, ou écris --type luks2.)
 mkfs-only-ext4 = (Le jeu ne crée que des systèmes de fichiers ext4 : mkfs.ext4 PÉRIPHÉRIQUE.)
-dd-random-endless = dd: { $file } ne se tarit jamais : donnez count= (et bs=) pour dire combien lire. (Sur un vrai système, dd lirait jusqu'à ce que vous l'arrêtiez avec Ctrl-C.)
+dd-random-endless = dd: { $file } ne se tarit jamais : donne count= (et bs=) pour dire combien lire. (Sur un vrai système, dd lirait jusqu'à ce que tu l'arrêtes avec Ctrl-C.)
 
 ## rsnapshot
 

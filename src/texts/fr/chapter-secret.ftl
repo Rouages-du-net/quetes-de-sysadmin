@@ -1,8 +1,8 @@
-### Histoire « La Coopérative », chapitre « Le secret » : un .env servi par
+### Histoire « La Coopérative », chapitre « Le Secret » : un .env servi par
 ### nginx. Les directives de nginx, les chemins et les sorties des outils ne
 ### se traduisent pas.
 
-chapter-secret = Le secret
+chapter-secret = Le Secret
     .summary = La clé de paiement traîne sur internet : trouver par où elle est sortie, fermer la fuite dans nginx, bloquer qui l'a prise, changer la clé.
 
 ## Fichiers
@@ -58,7 +58,7 @@ secret-event-end =
     Plus de fuite, l'adresse bloquée, et la caisse accepte de nouveau les
     cartes. Awa : « Ouf. On en parlera à la prochaine réunion. »
 
-    Bravo ! Tu as terminé le chapitre « Le secret ».
+    Bravo ! Tu as terminé le chapitre « Le Secret ».
 
     CE QUI S'EST PASSÉ
     Le site était servi depuis le dossier de l'appli : nginx donnait tout ce

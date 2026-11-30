@@ -108,7 +108,7 @@ for (const language of languagesFor('shelter'))
       play(['exit']);
       expect(done('what-we-have')).toBe(false);
       all = edit('nano /srv/drp/plan.md', () => table(GOOD));
-      contains(all, 'Vous avez terminé le chapitre 1 du Refuge');
+      contains(all, 'Tu as terminé le chapitre 1 du Refuge');
       expect(done('what-we-have')).toBe(true);
     });
 
@@ -192,7 +192,7 @@ for (const language of languagesFor('shelter'))
       expect(done('rebuild')).toBe(false);
       all = play(['curl -H "Host: www.hillsideshelters.example" http://localhost/adopt/animals']);
       expect(all).toMatch(/<p>\d+ /);
-      contains(all, 'Vous avez terminé le chapitre 2 du Refuge');
+      contains(all, 'Tu as terminé le chapitre 2 du Refuge');
       expect(done('rebuild')).toBe(true);
     });
 
@@ -284,7 +284,7 @@ for (const language of languagesFor('shelter'))
       expect(done('switch-and-learn')).toBe(false);
       all = edit('sudo crontab -e', (x) => `${x}\n0 4 1 * * /usr/local/sbin/restore-drill\n`);
       expect(flag('drill')).toBe(true);
-      contains(all, 'Vous avez terminé Le Refuge');
+      contains(all, 'Tu as terminé Le Refuge');
       expect(done('switch-and-learn')).toBe(true);
       // The drill's run left meadow as it was.
       expect(play(['ls /tmp'])).not.toContain('drill');

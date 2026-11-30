@@ -1,16 +1,16 @@
-### Histoire « L'École de musique », chapitre « Le service à la porte » : le
+### Histoire « L'École de musique », chapitre « Le Service à la porte » : le
 ### service de l'appli de réservation ne démarre plus après le changement
 ### du mot de passe de son compte et le redémarrage du serveur. Commandes,
 ### cmdlets, chemins, mots de passe et sorties ne sont pas traduits.
 
-chapter-service-logon = Le service à la porte
-    .summary = L'appli de réservation de l'école est en panne depuis le redémarrage du serveur : son service refuse de démarrer. Trouvez pourquoi dans le journal d'événements, puis donnez au service le nouveau mot de passe de son compte, sans lui donner plus de droits qu'il n'en faut.
+chapter-service-logon = Le Service à la porte
+    .summary = L'appli de réservation de l'école est en panne depuis le redémarrage du serveur : son service refuse de démarrer. Trouve pourquoi dans le journal d'événements, puis donne au service le nouveau mot de passe de son compte, sans lui donner plus de droits qu'il n'en faut.
 
 ## Fichiers
 
 service-logon-email-mariam =
     De :   Mariam (directrice)
-    À :    vous
+    À :    toi
 
     Bonjour,
 
@@ -19,12 +19,12 @@ service-logon-email-mariam =
     les familles ne peuvent plus réserver leurs cours d'essai.
 
     Le serveur a redémarré dimanche dans la nuit pour Windows Update.
-    Gabriel, qui s'en occupait, est parti vendredi ; au cas où, je vous
+    Gabriel, qui s'en occupait, est parti vendredi ; au cas où, je te
     ai exporté les entrées du serveur dans le gestionnaire de mots de
-    passe, dans Documents\coffre-comptes-service.txt. Supprimez ce
-    fichier quand vous aurez fini, s'il vous plaît.
+    passe, dans Documents\coffre-comptes-service.txt. Supprime ce
+    fichier quand tu auras fini, s'il te plaît.
 
-    Pouvez-vous remettre l'Agenda en route, sans rien casser d'autre ?
+    Peux-tu remettre l'Agenda en route, sans rien casser d'autre ?
 
     Mariam
 
@@ -57,7 +57,7 @@ service-logon-vault =
 service-logon-event-stopped =
     L'Agenda est arrêté (Stopped), alors que son type de démarrage est
     Automatic : il aurait dû démarrer avec le serveur dimanche dans la
-    nuit. Essayez de le démarrer, et lisez ce que Windows répond.
+    nuit. Essaie de le démarrer, et lis ce que Windows répond.
 service-logon-event-start-failed =
     Refusé. L'erreur elle-même en dit peu ; Windows écrit les détails dans
     son journal d'événements, au nom du Service Control Manager, la partie
@@ -91,23 +91,23 @@ service-logon-event-other-account =
     son StartName : svc_agenda.
 service-logon-event-sc-alias =
     Dans PowerShell, sc n'est pas sc.exe : c'est un alias de Set-Content,
-    qui écrit dans des fichiers, et qui ne sait que faire de obj=. Tapez
+    qui écrit dans des fichiers, et qui ne sait que faire de obj=. Tape
     sc.exe en entier (dans cmd.exe, sc suffit).
 service-logon-event-local-system =
     L'Agenda tourne maintenant en LocalSystem : il démarre, mais avec tous
     les droits sur le serveur, les fichiers du système, les partages, les
     autres services. Une faille dans l'appli de réservation deviendrait
-    une faille de tout le serveur. Remettez-le sur son propre compte,
+    une faille de tout le serveur. Remets-le sur son propre compte,
     svc_agenda, avec son mot de passe (sc.exe config … obj= … password= …).
 service-logon-event-reset =
-    Vous avez encore changé le mot de passe de svc_agenda. Le gestionnaire
+    Tu as encore changé le mot de passe de svc_agenda. Le gestionnaire
     de mots de passe en a maintenant un ancien, et le service un plus
     ancien encore : tout ce qui utilise ce compte doit recevoir le nouveau
     mot de passe (le service, le gestionnaire), sinon le prochain
     démarrage échouera de la même façon.
 service-logon-event-wrong-password =
     Le service a maintenant un mot de passe qui n'est pas celui du compte :
-    son prochain démarrage échouera avec le même 7038. Recopiez-le
+    son prochain démarrage échouera avec le même 7038. Recopie-le
     exactement depuis l'entrée du gestionnaire de mots de passe.
 service-logon-event-start-type =
     L'Agenda ne démarre plus avec le serveur : il serait de nouveau en
@@ -117,11 +117,11 @@ service-logon-event-start-type =
 service-logon-event-admin =
     svc_agenda est maintenant dans Administrators : l'appli de réservation
     aurait tous les droits sur le serveur. Un compte de service reçoit les
-    droits dont son appli a besoin, pas plus. Retirez-le du groupe
+    droits dont son appli a besoin, pas plus. Retire-le du groupe
     (Remove-LocalGroupMember).
 service-logon-event-configured =
-    Le service a maintenant le nouveau mot de passe du compte. Démarrez-le,
-    et vérifiez qu'il tourne.
+    Le service a maintenant le nouveau mot de passe du compte. Démarre-le,
+    et vérifie qu'il tourne.
 service-logon-event-vault-deleted =
     L'entrée exportée est supprimée : le mot de passe reste dans le
     gestionnaire, et nulle part ailleurs sur le serveur. Merci, dit Mariam.
@@ -131,7 +131,7 @@ service-logon-event-end =
     service change, le service le reçoit le jour même, et on le
     redémarre pour vérifier. »
 
-    Bravo ! Vous avez terminé le chapitre « Le service à la porte ».
+    Bravo ! Tu as terminé le chapitre « Le Service à la porte ».
 
     CE QUI S'EST PASSÉ
     Un service Windows démarre sous un compte d'ouverture de session ;
@@ -140,8 +140,8 @@ service-logon-event-end =
     le mot de passe de svc_agenda, mais pas la copie qu'en gardait le
     service. L'Agenda a continué de tourner jusqu'au redémarrage des mises
     à jour de dimanche, puis n'a pas pu ouvrir de session : 7038 et 7000
-    dans le journal System, erreur 1069. Vous avez donné au service le
-    nouveau mot de passe tiré du gestionnaire (sc.exe config), et l'avez
+    dans le journal System, erreur 1069. Tu as donné au service le
+    nouveau mot de passe tiré du gestionnaire (sc.exe config), et l'as
     démarré sous son propre compte.
 
     LA BONNE PRATIQUE
@@ -149,7 +149,7 @@ service-logon-event-end =
       tout ce qui le garde : services (Get-CimInstance Win32_Service,
       StartName), tâches planifiées (Get-ScheduledTask, leur Principal),
       scripts.
-    - Redémarrez le service juste après le changement : un échec se voit
+    - Redémarre le service juste après le changement : un échec se voit
       le jour même, pas au prochain redémarrage, à 3 h du matin.
     - Le journal System dit pourquoi : l'événement 7038 nomme le compte,
       7000 le service.

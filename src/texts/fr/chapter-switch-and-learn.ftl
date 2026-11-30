@@ -6,7 +6,7 @@
 ### Les commandes, options, chemins et sorties ne se traduisent pas.
 
 chapter-switch-and-learn = Basculer et apprendre
-    .summary = Le site tourne de nouveau sur la machine de secours, mais le monde demande encore l'adresse du serveur noyé. Ouvrez le passage, vérifiez-le depuis l'extérieur, pointez le nom vers la nouvelle machine, et regardez l'ancienne réponse s'effacer. Puis les deux lignes du plan que tout le monde saute : le retour d'expérience, et le prochain exercice.
+    .summary = Le site tourne de nouveau sur la machine de secours, mais le monde demande encore l'adresse du serveur noyé. Ouvre le passage, vérifie-le depuis l'extérieur, pointe le nom vers la nouvelle machine, et regarde l'ancienne réponse s'effacer. Puis les deux lignes du plan que tout le monde saute : le retour d'expérience, et le prochain exercice.
 
 ## Fichiers
 
@@ -78,7 +78,7 @@ switch-and-learn-placeholder = (à compléter)
 # Une expression régulière : les mots qui désignent un·e coupable.
 switch-and-learn-blame-words = \b(faute|fautif|fautive|blâme|blâmer|coupable|négligent|négligente|négligence|stupide|incompétent|incompétente|aurait dû savoir)\b
 # Une expression régulière : les personnes qui peuvent porter une action.
-switch-and-learn-owners = \b(Teuila|Mirela|Rahel|Wiremu|vous|moi)\b
+switch-and-learn-owners = \b(Teuila|Mirela|Rahel|Wiremu|vous|toi|moi)\b
 
 ## Événements
 
@@ -88,7 +88,7 @@ switch-and-learn-event-outside-closed =
     ufw ce matin, avec ssh seulement). Basculer le nom maintenant enverrait
     chaque visiteur·se dans ce mur.
 switch-and-learn-event-opened =
-    Le pare-feu d'abri laisse entrer le web (port 80). Vérifiez depuis ici,
+    Le pare-feu d'abri laisse entrer le web (port 80). Vérifie depuis ici,
     par l'adresse publique de la Rivière, avant de toucher au nom.
 switch-and-learn-event-outside =
     Depuis prairie, hors des deux refuges, l'adresse publique de la Rivière
@@ -103,7 +103,7 @@ switch-and-learn-event-serial =
     named a chargé la nouvelle adresse, mais le serveur du registraire sert
     toujours l'ancienne : le numéro de série du SOA n'a pas augmenté, donc
     le secondaire ne recopie pas la zone (journalctl -u named le dit).
-    Augmentez-le, et relancez rndc reload.
+    Augmente-le, et relance rndc reload.
 switch-and-learn-event-zone =
     named, sur prairie, sert la nouvelle adresse de www.
 switch-and-learn-event-switched =
@@ -114,7 +114,7 @@ switch-and-learn-event-switched =
 switch-and-learn-event-cache =
     Toujours l'ancienne adresse : le résolveur répond depuis son cache tant
     que le TTL qu'on lui a donné n'est pas écoulé (dig montre les secondes
-    restantes). Interrogez directement le serveur du registraire (dig
+    restantes). Interroge directement le serveur du registraire (dig
     @ns1.registrar.example) pour voir ce qu'il sert maintenant ; le
     résolveur suit dans les cinq minutes.
 switch-and-learn-event-resolver =
@@ -123,11 +123,11 @@ switch-and-learn-event-resolver =
 switch-and-learn-event-blame =
     Le retour d'expérience désigne quelqu'un. Un retour sans reproche décrit
     ce que le système et l'organisation ont permis, pour que chacun·e
-    raconte tout la prochaine fois : écrivez ce qui s'est passé, pas la
+    raconte tout la prochaine fois : écris ce qui s'est passé, pas la
     faute de qui.
 switch-and-learn-event-no-owners =
     Chaque action a besoin d'un·e responsable (Teuila, Mirela, Rahel,
-    Wiremu, ou vous), une action par ligne : une action que personne ne
+    Wiremu, ou toi), une action par ligne : une action que personne ne
     porte est un vœu.
 switch-and-learn-event-no-timeline =
     La chronologie a besoin des heures des journaux : quand le site est
@@ -142,15 +142,15 @@ switch-and-learn-event-drill-list-only =
     exercice restaure (à côté : --target), puis vérifie ce qui est revenu.
 switch-and-learn-event-drill-over-root =
     L'exercice restaure par-dessus / : sur prairie, il écrirait le /etc
-    d'enclos par-dessus celui de prairie. Restaurez à côté, dans un
-    répertoire de travail.
+    d'enclos par-dessus celui de prairie. Restaure à côté, dans un
+    dossier de travail.
 switch-and-learn-event-drill-unchecked =
     L'exercice restaure, mais ne vérifie pas ce qui est revenu : le SHA-256
     du dump est dans shelter.sha256, à côté de lui (sha256sum -c, depuis ce
-    répertoire).
+    dossier).
 switch-and-learn-event-drill-failed =
-    La tâche tourne, mais restic n'est jamais allé au bout : lisez ce
-    qu'il affiche (lancez le script à la main, en root).
+    La tâche tourne, mais restic n'est jamais allé au bout : lis ce
+    qu'il affiche (lance le script à la main, en root).
 switch-and-learn-event-drill =
     L'exercice, lancé comme cron ou la minuterie le lanceront, restaure le
     dernier instantané à côté et vérifie le dump avec son SHA-256.
@@ -159,11 +159,11 @@ switch-and-learn-event-end =
     du bureau, et le prochain exercice est dans le calendrier. Merci.
     Vraiment. »
 
-    Bravo ! Vous avez terminé Le Refuge, et avec lui la dernière histoire
+    Bravo ! Tu as terminé Le Refuge, et avec lui la dernière histoire
     des Quêtes de Sysadmin.
 
     CE QUI S'EST PASSÉ
-    abri servait le site de l'intérieur ; vous avez ouvert son pare-feu au
+    abri servait le site de l'intérieur ; tu as ouvert son pare-feu au
     web et vérifié depuis l'extérieur avant de toucher au nom. Puis www a
     changé dans la zone, avec un numéro de série augmenté pour que le
     serveur du registraire suive, et le TTL de cinq minutes baissé à
@@ -188,13 +188,13 @@ switch-and-learn-event-end =
     - Le plan est un document vivant : chaque nouveau service, chaque
       exercice, chaque incident le change.
 
-    Depuis la première commande de l'Effaceur, vous avez listé des fichiers,
+    Depuis la première commande de l'Effaceur, tu as listé des fichiers,
     lu des journaux, ouvert des ports et refermé d'autres, signé, chiffré,
     restauré. Cette dernière nuit a tout rassemblé : un plan, les
     sauvegardes qu'il promettait, une reconstruction dans le bon ordre, une
     bascule calme, et les leçons écrites pour la personne d'après. C'est
-    cela, le métier, plus qu'aucune commande. Gardez vos plans vrais,
-    continuez les exercices, et soyez bienveillant·es dans vos retours.
+    cela, le métier, plus qu'aucune commande. Garde tes plans vrais,
+    continue les exercices, et sois bienveillant·e dans tes retours.
     Merci d'avoir joué.
 
     LA DOCUMENTATION

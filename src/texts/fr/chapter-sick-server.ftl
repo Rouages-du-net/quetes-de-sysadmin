@@ -6,7 +6,7 @@
 ### sorties ne se traduisent pas.
 
 chapter-sick-server = Le Serveur malade
-    .summary = Un·e donneur·se sur trois tombe sur une page d'erreur, et un technicien attend à la porte pour réparer un serveur web. Apprenez à HAProxy à distinguer un serveur sain d'un serveur malade, et sortez un serveur du lot sans couper la réservation de personne.
+    .summary = Un·e donneur·se sur trois tombe sur une page d'erreur, et un technicien attend à la porte pour réparer un serveur web. Apprends à HAProxy à distinguer un serveur sain d'un serveur malade, et sors un serveur du lot sans couper la réservation de personne.
 
 ## Fichiers
 
@@ -22,7 +22,7 @@ sick-server-message-zainab =
 
     Autre chose : le technicien de l'hébergeur est là pour remplacer une
     barrette de mémoire de web2 (elle signale des erreurs mémoire). Il
-    attend votre feu vert : il éteindra web2 dès que plus personne ne
+    attend ton feu vert : il éteindra web2 dès que plus personne ne
     l'utilise, et j'aimerais que personne ne perde une réservation à
     moitié faite.
 
@@ -47,7 +47,7 @@ sick-server-event-errors =
     Les erreurs 500 viennent de web3 : HAProxy lui envoie une requête sur
     trois (balance roundrobin), et l'application de web3 répond « Server
     Error (500) » à chacune. Pourquoi HAProxy continue-t-il à lui envoyer
-    des requêtes ? Demandez à HAProxy ce qu'il pense de ses serveurs.
+    des requêtes ? Demande à HAProxy ce qu'il pense de ses serveurs.
 sick-server-event-denied =
     La socket appartient à root et au groupe haproxy (mode 660) : socat a
     besoin de sudo.
@@ -61,7 +61,7 @@ sick-server-event-tcp-only =
     Les serveurs sont vérifiés maintenant, mais web3 est toujours UP :
     « L4OK ». Sans option httpchk, une vérification ouvre seulement une
     connexion TCP vers le port 8080, et l'application de web3 l'accepte.
-    C'est l'application qui est malade, pas son port : vérifiez /health en
+    C'est l'application qui est malade, pas son port : vérifie /health en
     HTTP (option httpchk GET /health, http-check expect status 200).
 sick-server-event-http-check =
     web3 est DOWN : « Layer7 wrong status, code: 500 » dans
@@ -73,8 +73,8 @@ sick-server-event-lb2-synced =
     HAProxy n'enverra pas non plus de donneur·ses vers un serveur malade.
 sick-server-event-wrong-node =
     web2 est sorti du lot sur le répartiteur qui ne tient pas l'adresse :
-    les requêtes des donneur·ses passent par l'autre. Faites-le sur le
-    maître (ip a vous dit lequel).
+    les requêtes des donneur·ses passent par l'autre. Fais-le sur le
+    maître (ip a te dit lequel).
 sick-server-event-removed =
     La ligne server de web2 a disparu d'un haproxy.cfg. Il reviendra après
     la réparation : il faudra la réécrire, recharger, et la garder
@@ -83,7 +83,7 @@ sick-server-event-removed =
 sick-server-event-drained =
     web2 ne reçoit plus de nouvelles requêtes (drain : les sessions déjà
     ouvertes se terminent ; maint : plus de trafic ni de vérifications).
-    Regardez ses sessions baisser (scur dans show stat) avant que le
+    Regarde ses sessions baisser (scur dans show stat) avant que le
     technicien l'éteigne.
 sick-server-event-cut =
     L'application de web2 s'est arrêtée alors que des donneur·ses étaient
@@ -95,20 +95,20 @@ sick-server-event-tech-working =
     échoue, c'est normal.
 sick-server-event-tech-done =
     Zainab : « web2 est revenu, avec sa nouvelle mémoire. » Il tourne, mais
-    HAProxy le garde encore hors du lot (drain ou maint) : remettez-le (set
+    HAProxy le garde encore hors du lot (drain ou maint) : remets-le (set
     server … state ready).
 sick-server-event-end =
     Zainab : « Plus de pages d'erreur, et le technicien dit que web2 se porte
     bien. Teodor répare les connexions de web3 à sa base. »
 
-    Bravo ! Vous avez terminé Le Serveur malade.
+    Bravo ! Tu as terminé Le Serveur malade.
 
     CE QUI S'EST PASSÉ
     L'application de web3 a perdu ses connexions à sa base et répondait 500
     à chaque requête, mais HAProxy n'avait aucune vérification de santé : il
-    continuait d'envoyer à web3 un tiers des donneur·ses. Vous avez ajouté
+    continuait d'envoyer à web3 un tiers des donneur·ses. Tu as ajouté
     une vérification HTTP de /health sur les deux répartiteurs : web3 est
-    passé DOWN et ne reçoit plus de trafic. Puis vous avez sorti web2 du lot
+    passé DOWN et ne reçoit plus de trafic. Puis tu as sorti web2 du lot
     par l'API d'exécution de HAProxy, attendu la fin de ses sessions,
     laissé le technicien travailler, et remis web2, sans toucher à la
     configuration.
@@ -119,7 +119,7 @@ sick-server-event-end =
       l'application a besoin (ici, sa base).
     - fall et rise évitent le yo-yo : un serveur sort du lot après quelques
       échecs et revient après quelques réussites.
-    - Gardez les configurations des répartiteurs identiques (diff, ou mieux :
+    - Garde les configurations des répartiteurs identiques (diff, ou mieux :
       la gestion de configuration).
     - Maintenance : drainer (plus de nouvelles requêtes), attendre que scur
       tombe à 0, puis arrêter. L'API d'exécution change l'état en marche ;

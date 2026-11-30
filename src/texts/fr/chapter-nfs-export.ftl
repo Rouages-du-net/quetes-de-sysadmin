@@ -53,7 +53,7 @@ nfs-export-event-too-open =
     et root sur un client serait root sur les photos. Exporte vers
     l'ordinateur du labo seulement, et garde root_squash (le défaut).
 nfs-export-event-no-mount-point =
-    Un montage a besoin d'un répertoire existant où s'accrocher : crée
+    Un montage a besoin d'un dossier existant où s'accrocher : crée
     d'abord /mnt/photos (sudo mkdir).
 nfs-export-event-firewall =
     Le montage attend, puis abandonne : rien ne répond. Le pare-feu du NAS

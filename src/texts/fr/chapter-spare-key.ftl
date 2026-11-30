@@ -1,11 +1,11 @@
-### Histoire « L'Épicerie solidaire », chapitre « Le double des clés » : le
+### Histoire « L'Épicerie solidaire », chapitre « Le Double des clés » : le
 ### dépôt restic du disque chiffré n'a qu'une clé, dont le mot de passe ne
 ### vit que sur le serveur qu'il sauvegarde. restic key list/add, variables
 ### RESTIC_*, check. Les commandes, options, chemins, variables et sorties
 ### ne sont pas traduits.
 
-chapter-spare-key = Le double des clés
-    .summary = La sauvegarde de nuit écrit maintenant dans un dépôt restic sur le disque chiffré. La trésorière demande si son enveloppe suffirait pour lire les sauvegardes si le serveur brûlait : non. Donnez au dépôt une deuxième clé qui vit hors du serveur, sans casser la sauvegarde de nuit.
+chapter-spare-key = Le Double des clés
+    .summary = La sauvegarde de nuit écrit maintenant dans un dépôt restic sur le disque chiffré. La trésorière demande si son enveloppe suffirait pour lire les sauvegardes si le serveur brûlait : non. Donne au dépôt une deuxième clé qui vit hors du serveur, sans casser la sauvegarde de nuit.
 
 spare-key-script-comment = Sauvegarde de nuit vers le disque externe (Noor). Ouvre le disque avec le fichier de clé, restic, referme.
 
@@ -25,8 +25,8 @@ spare-key-message-fatou =
 
     Mercredi, Mei m'a posé une question à laquelle je n'ai pas su
     répondre : « Si cagette brûlait ce soir, avec ce qu'il y a dans mon
-    enveloppe, pourrait-on lire les sauvegardes ? » Pouvez-vous vérifier,
-    et corriger ce qui doit l'être ? Elle vous a laissé un mot.
+    enveloppe, pourrait-on lire les sauvegardes ? » Peux-tu vérifier,
+    et corriger ce qui doit l'être ? Elle t'a laissé un mot.
 
     Fatou
 
@@ -44,25 +44,25 @@ spare-key-note-mei =
 
         { $password }
 
-    Supprimez ce mot une fois que vous l'avez utilisé.
+    Supprime ce mot une fois que tu l'as utilisé.
 
 ## Événements
 
 spare-key-event-opened =
     Le disque est ouvert et monté. Avant de toucher à quoi que ce soit,
-    lisez comment la sauvegarde de nuit atteint le dépôt : le script est
+    lis comment la sauvegarde de nuit atteint le dépôt : le script est
     dans /usr/local/sbin.
 spare-key-event-job =
     Le script ne donne ni -r ni mot de passe : il exporte deux variables,
     RESTIC_REPOSITORY et RESTIC_PASSWORD_FILE, que restic lit dans son
-    environnement. Le mot de passe est dans /root/.restic-pass. Vous
-    pouvez faire pareil (export), ou donner -r et --password-file (-p)
+    environnement. Le mot de passe est dans /root/.restic-pass. Tu
+    peux faire pareil (export), ou donner -r et --password-file (-p)
     sur la ligne de commande. Et restic doit tourner en root ici : le
     dépôt appartient à root.
 spare-key-event-sudo-env =
-    restic ne voit pas vos variables : sudo le lance avec un
-    environnement vide (env_reset, voir man sudoers). Écrivez-les après
-    sudo (sudo RESTIC_REPOSITORY=… restic …), utilisez sudo -E, ou donnez
+    restic ne voit pas tes variables : sudo le lance avec un
+    environnement vide (env_reset, voir man sudoers). Écris-les après
+    sudo (sudo RESTIC_REPOSITORY=… restic …), utilise sudo -E, ou donne
     -r et -p.
 spare-key-event-snapshots =
     Un instantané par nuit de semaine : la sauvegarde fonctionne.
@@ -70,7 +70,7 @@ spare-key-event-snapshots =
     clé est un accès (man restic, la commande key).
 spare-key-event-one-key =
     La liste des clés : ce que le chiffrement de restic accepte comme
-    accès. Comptez-les, et demandez-vous où vit chaque mot de passe.
+    accès. Compte-les, et demande-toi où vit chaque mot de passe.
 spare-key-event-envelope-fails =
     « wrong password or no key found » : le mot de passe de Mei n'ouvre
     rien aujourd'hui. Son enveloppe lui permettrait d'ouvrir le disque,
@@ -78,36 +78,36 @@ spare-key-event-envelope-fails =
     deuxième clé.
 spare-key-event-init =
     restic init crée un NOUVEAU dépôt : celui-ci existe déjà, et contient
-    les sauvegardes. Gardez-le : c'est une clé qui manque, pas un dépôt.
+    les sauvegardes. Garde-le : c'est une clé qui manque, pas un dépôt.
 spare-key-event-remove-current =
-    restic refuse de retirer la clé avec laquelle vous lui parlez : tant
+    restic refuse de retirer la clé avec laquelle tu lui parles : tant
     mieux, c'est celle de la sauvegarde de nuit.
 spare-key-event-nightly-broken =
     Attention : plus aucune clé n'ouvre le dépôt avec /root/.restic-pass.
     Cette nuit, la sauvegarde échouera sur « wrong password or no key
     found ». La clé de nuit doit rester ; celle de Mei vient en plus
-    (restic key add, pas passwd). Remettez la clé du script (key add avec
+    (restic key add, pas passwd). Remets la clé du script (key add avec
     le contenu de /root/.restic-pass).
 spare-key-event-escrowed =
     Deux clés maintenant : celle du script (son mot de passe sur cagette)
     et celle de Mei (son mot de passe dans le gestionnaire et
     l'enveloppe). Chacune ouvre les mêmes données : restic chiffre les
     données avec une clé maîtresse, et chaque clé ne fait que déverrouiller
-    cette clé maîtresse. Vérifiez maintenant que le dépôt est sain.
+    cette clé maîtresse. Vérifie maintenant que le dépôt est sain.
 spare-key-event-checked =
     restic check : aucune erreur. Le dépôt est sain, et il s'ouvre avec un
     mot de passe qui ne vit pas sur cagette.
 spare-key-event-written-down =
     Le mot de passe de Mei est maintenant dans un fichier sur cagette (ou
-    sur le disque lui-même). C'est justement le piège dont vous vous
-    débarrassez : le mot de passe doit vivre hors de cette machine.
-    Supprimez ce fichier.
+    sur le disque lui-même). C'est justement le piège dont tu te
+    débarrasses : le mot de passe doit vivre hors de cette machine.
+    Supprime ce fichier.
 spare-key-event-note =
     Le mot de Mei a disparu : son mot de passe ne vit plus que dans le
     gestionnaire et dans l'enveloppe.
 spare-key-event-note-early =
-    Vous avez supprimé le mot de Mei avant que sa clé soit dans le dépôt :
-    elle l'a renvoyé (cat du mot). Supprimez-le une fois la clé ajoutée.
+    Tu as supprimé le mot de Mei avant que sa clé soit dans le dépôt :
+    elle l'a renvoyé (cat du mot). Supprime-le une fois la clé ajoutée.
 spare-key-event-closed =
     Le disque est démonté et fermé, prêt à partir vendredi.
 spare-key-event-end =
@@ -115,13 +115,13 @@ spare-key-event-end =
     sauvegardes aussi ? Même si cagette n'est plus qu'un tas de cendres ? »
     Oui. Fatou : « Alors essayons pour de vrai, samedi. »
 
-    Bravo ! Vous avez terminé le chapitre 2 de L'Épicerie solidaire. (La
-    suite vous attend : ssh cagette.)
+    Bravo ! Tu as terminé le chapitre 2 de L'Épicerie solidaire. (La
+    suite t'attend : ssh cagette.)
 
     CE QUI S'EST PASSÉ
     Le dépôt était chiffré, mais sa seule clé était un mot de passe rangé
     sur cagette, la machine qu'il sauvegarde : si cagette mourait, les
-    sauvegardes mouraient avec elle, illisibles. Vous avez lu comment le
+    sauvegardes mouraient avec elle, illisibles. Tu as lu comment le
     script atteint le dépôt (RESTIC_REPOSITORY, RESTIC_PASSWORD_FILE),
     listé les clés, ajouté une deuxième clé dont Mei garde le mot de
     passe hors du serveur (restic key add), vérifié le dépôt, et fermé le
@@ -136,12 +136,12 @@ spare-key-event-end =
     - restic key add ajoute un accès ; key passwd remplace la clé
       courante : le script perdrait la sienne.
     - sudo vide l'environnement : les variables vont après sudo, ou
-      utilisez -E.
+      utilise -E.
     - restic check après un changement ; check --read-data de temps en
       temps relit chaque paquet (plus lent, mais il trouve les données
       abîmées).
     - Un mot de passe laissé « pour l'instant » dans un fichier sur le
-      serveur, c'est exactement le piège : supprimez les mots.
+      serveur, c'est exactement le piège : supprime les mots.
 
     LA DOCUMENTATION
     - restic, clés et chiffrement : https://restic.readthedocs.io/en/stable/070_encryption.html

@@ -1,9 +1,9 @@
-### Histoire « Le Datacenter », chapitre « La nuit du redémarrage » :
+### Histoire « Le Datacenter », chapitre « La Nuit du redémarrage » :
 ### services systemd. Le serveur a redémarré cette nuit et le site est
 ### tombé. Les commandes, les noms de services, les chemins et les messages
 ### de systemd ou de php-fpm (en anglais) ne se traduisent pas.
 
-chapter-reboot-night = La nuit du redémarrage
+chapter-reboot-night = La Nuit du redémarrage
     .summary = Des services qui ne repartent pas : systemctl, journalctl, enable, et vérifier après un redémarrage.
 
 ## Fichiers

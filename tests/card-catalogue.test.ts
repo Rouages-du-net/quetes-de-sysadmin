@@ -175,7 +175,7 @@ for (const language of languagesFor('card-catalogue'))
     // ——— Chapter 2: "The Stale Password" ———
     it('chapter 2 — solution: locked, 4740 names stacks, the task, svc_scans, then unlock', () => {
       const { c, play, flag, banner, dc, ad, user } = part(['comings-and-goings']);
-      contains(banner, 'Le mot de passe périmé');
+      contains(banner, 'Le Mot de passe périmé');
       // The vault lists the service accounts, without naming a task or a machine.
       const vault = play([`Get-Content Documents\\${name(t, 'vault-service-accounts.txt')}`]);
       expect(vault).toContain(SCANS_PASSWORD);
@@ -263,7 +263,7 @@ for (const language of languagesFor('card-catalogue'))
 
     it("chapter 3 — solution: gpresult on the workstations, the link, the filtering, Invoke-GPUpdate", () => {
       const { c, play, flag, banner, dc } = part(AFTER_2);
-      contains(banner, "La stratégie qui ne s'applique pas");
+      contains(banner, "La Stratégie qui ne s'applique pas");
       // register knows only its own logons.
       const none = play(['gpresult /r /user LENDING\\jbaptiste']);
       expect(none).toContain('INFO: The user "LENDING\\jbaptiste" does not have RSoP data.');

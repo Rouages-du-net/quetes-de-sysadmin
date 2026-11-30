@@ -4,13 +4,13 @@
 ### seule. Les commandes, cmdlets, chemins et sorties ne sont pas traduits.
 
 chapter-full-volume = De l'autre côté
-    .summary = Le partage Windows est plein alors que le partage lui-même ne l'est pas : allez voir dans le serveur Windows par son OpenSSH, lisez-le avec quelques cmdlets PowerShell, et notez ce qui remplit le disque pour la personne qui s'en occupe.
+    .summary = Le partage Windows est plein alors que le partage lui-même ne l'est pas : va voir dans le serveur Windows par son OpenSSH, lis-le avec quelques cmdlets PowerShell, et note ce qui remplit le disque pour la personne qui s'en occupe.
 
 ## Fichiers
 
 full-volume-email-ifeoma =
     De :  Ifeoma
-    À :   vous
+    À :   toi
 
     Bonjour,
 
@@ -20,10 +20,10 @@ full-volume-email-ifeoma =
     si gros, et personne n'a rien ajouté cette semaine, que je sache.
 
     Priya vient le premier lundi du mois, et c'est elle qui administre
-    armoire : ne modifiez rien dessus, s'il vous plaît. Mais vous y avez
-    un compte (elle y a mis votre clé), et elle dit que c'est « OpenSSH,
-    intégré à Windows ». Pourriez-vous aller voir ce qui la remplit, et
-    noter ce que vous trouvez dans rapport-armoire.txt ? Je le lui
+    armoire : ne modifie rien dessus, s'il te plaît. Mais tu y as
+    un compte (elle y a mis ta clé), et elle dit que c'est « OpenSSH,
+    intégré à Windows ». Pourrais-tu aller voir ce qui la remplit, et
+    noter ce que tu trouves dans rapport-armoire.txt ? Je le lui
     enverrai.
 
     Ifeoma
@@ -49,10 +49,10 @@ full-volume-event-outside =
     intégré à Windows, ouvre un PowerShell.
 full-volume-event-deleted-drawings =
     Attention : c'étaient les plans de l'Atelier, et faire de la place
-    n'est pas votre décision ici. Le partage n'occupe qu'une fraction du
+    n'est pas ta décision ici. Le partage n'occupe qu'une fraction du
     volume : ce qui le remplit est ailleurs.
 full-volume-event-powershell =
-    « PS C:\Users\vous> » : vous êtes sous Windows, dans PowerShell. Les
+    « PS C:\Users\vous> » : tu es sous Windows, dans PowerShell. Les
     commandes s'appellent des cmdlets, nommées verbe-nom (Get-ChildItem,
     Get-Service), leurs paramètres commencent par un tiret (-Recurse), et
     la casse ne compte pas. Certains noms Linux marchent comme alias (ls,
@@ -75,7 +75,7 @@ full-volume-event-volume =
 full-volume-event-culprit =
     Le voilà : plans-full-2029-11-03.zip, plus de 400 Go, dans D:\Backup,
     hors des partages, écrit le 3 novembre. Une copie complète des plans,
-    zippée et oubliée. Notez-le dans rapport-armoire.txt (le volume, le
+    zippée et oubliée. Note-le dans rapport-armoire.txt (le volume, le
     fichier, depuis quand) ; le journal des événements dira peut-être
     depuis quand Windows se plaint (Get-WinEvent ou Get-EventLog).
 full-volume-event-event-log =
@@ -83,38 +83,38 @@ full-volume-event-event-log =
     or near capacity », toutes les quelques heures depuis le 18 novembre.
     Windows le disait ; personne ne lisait.
 full-volume-event-read-only =
-    Vous êtes là pour lire : armoire, c'est à Priya de la modifier. Notez
-    ce que vous avez trouvé ; elle fera ce qu'il faut.
+    Tu es là pour lire : armoire, c'est à Priya de la modifier. Note
+    ce que tu as trouvé ; elle fera ce qu'il faut.
 full-volume-event-end =
-    Ifeoma : « J'ai envoyé votre rapport à Priya. Elle a compris tout de
+    Ifeoma : « J'ai envoyé ton rapport à Priya. Elle a compris tout de
     suite : le 3 novembre, avant de déplacer le partage, elle avait zippé
     tous les plans par précaution, et oublié le zip. Elle l'a supprimé de
-    chez elle, et Plotter livrera les PDF de demain. Elle demande si vous
-    voulez venir lundi, voir le côté Windows. »
+    chez elle, et Plotter livrera les PDF de demain. Elle demande si tu
+    veux venir lundi, voir le côté Windows. »
 
-    Bravo ! Vous avez terminé le chapitre « De l'autre côté ».
+    Bravo ! Tu as terminé le chapitre « De l'autre côté ».
 
     CE QUI S'EST PASSÉ
     Le partage était plein parce que son volume l'était : df sous Linux
     montre le disque du serveur, du seulement le partage. Le reste était
     hors de vue de Linux. Par l'OpenSSH d'armoire (intégré à Windows
-    depuis 2019), vous êtes arrivé·e dans PowerShell, avez trouvé le volume
+    depuis 2019), tu es arrivé·e dans PowerShell, as trouvé le volume
     (Get-Volume, Get-PSDrive), le fichier (Get-ChildItem -Recurse, trié
     par Length) et les avertissements que Windows avait écrits
-    (Get-WinEvent). Vous avez lu, noté, et laissé la modification à la
+    (Get-WinEvent). Tu as lu, noté, et laissé la modification à la
     personne qui administre le serveur.
 
     LA BONNE PRATIQUE
     - df et du ne mesurent pas la même chose : sur un partage réseau, df
       est le volume du serveur.
-    - PowerShell passe des objets, pas du texte : triez et choisissez sur
+    - PowerShell passe des objets, pas du texte : trie et choisis sur
       les propriétés (Sort-Object Length -Descending, Select-Object -First
-      5), et laissez la mise en forme pour la fin.
+      5), et laisse la mise en forme pour la fin.
     - Get-Help et Get-Command sont le manuel : le réflexe « le manuel
       d'abord » tient aussi sous Windows.
-    - Sur un serveur que vous n'administrez pas, lisez et rapportez : le
+    - Sur un serveur que tu n'administres pas, lis et rapporte : le
       volume, le fichier avec son chemin complet, la date, les événements.
-    - Surveillez les disques des serveurs dont vous dépendez (un partage
+    - Surveille les disques des serveurs dont tu dépends (un partage
       qui se remplit arrête des services de l'autre côté).
 
     UNE AUTRE VOIE

@@ -1,8 +1,8 @@
-### Histoire « La Gazette », chapitre 1 « Le dépôt nu » : déployer un site
+### Histoire « La Gazette », chapitre 1 « Le Dépôt nu » : déployer un site
 ### avec git push, un dépôt nu et un crochet post-receive. Les commandes,
 ### chemins et messages de git, nginx et diff ne se traduisent pas.
 
-chapter-bare-repo = Le dépôt nu
+chapter-bare-repo = Le Dépôt nu
     .summary = Publier le site du journal avec git push : un dépôt nu sur le serveur, un crochet post-receive, et plus de retouche à la main.
 
 ## Fichiers

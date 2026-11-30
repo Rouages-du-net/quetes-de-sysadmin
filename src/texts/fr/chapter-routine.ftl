@@ -86,7 +86,7 @@ routine-event-end =
     UNE AUTRE VOIE
     Au lieu d'un courrier, un rendez-vous hebdomadaire peut aussi être une
     tâche dans un gestionnaire de projet, une alerte dans un outil de
-    supervision (comme les plugins de « La sonde »), ou simplement un
+    supervision (comme les plugins de « La Sonde »), ou simplement un
     rappel dans un agenda partagé par l'équipe : l'important est que
     quelqu'un le voie vraiment, pas la forme exacte du rappel.
 

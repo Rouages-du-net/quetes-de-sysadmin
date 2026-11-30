@@ -1,8 +1,8 @@
-### Histoire « Le Courrier indésirable », chapitre 1 « Le facteur » : SPF.
+### Histoire « Le Courrier indésirable », chapitre 1 « Le Facteur » : SPF.
 ### Les commandes, chemins, enregistrements DNS et messages de Postfix ne se
 ### traduisent pas.
 
-chapter-postman = Le facteur
+chapter-postman = Le Facteur
     .summary = Les courriels de bienvenue des Jardins partagés restent bloqués : le SPF publié est encore celui de l'ancien hébergeur.
 
 ## Fichiers
@@ -69,7 +69,7 @@ postman-event-end =
     courriels de bienvenue. Nour : « Amina vient de me répondre, elle l'a
     reçu ! … dans ses indésirables, mais elle l'a reçu. »
 
-    Bravo ! Tu as terminé le chapitre « Le facteur ».
+    Bravo ! Tu as terminé le chapitre « Le Facteur ».
 
     CE QUI S'EST PASSÉ
     Un serveur qui reçoit du courrier vérifie que l'expéditeur a le droit

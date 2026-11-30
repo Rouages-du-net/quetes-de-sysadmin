@@ -1,9 +1,9 @@
-### Histoire « La Gazette », chapitre 4 « Le canari » : envoyer une petite
+### Histoire « La Gazette », chapitre 4 « Le Canari » : envoyer une petite
 ### part du trafic à la nouvelle version, et regarder les journaux avant
 ### d'aller plus loin. Les commandes, chemins et messages de nginx, curl et
 ### des journaux ne se traduisent pas.
 
-chapter-canary = Le canari
+chapter-canary = Le Canari
     .summary = Une version qui passe ses vérifications de santé mais plante sur une page : un canari (une visite sur dix), les journaux, et la bascule seulement quand tout est propre.
 
 ## Fichiers

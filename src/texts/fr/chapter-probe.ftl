@@ -1,9 +1,9 @@
-### Histoire « L'Astreinte », chapitre 5 « La sonde » : la supervision
+### Histoire « L'Astreinte », chapitre 5 « La Sonde » : la supervision
 ### (plugins de monitoring-plugins, mail -E), un timer systemd (ou cron),
 ### et un exercice de panne la nuit. Les commandes, options, directives et
 ### messages des outils ne se traduisent pas.
 
-chapter-probe = La sonde
+chapter-probe = La Sonde
     .summary = Quatre nuits à réparer après coup : cette fois, Zoé veut être prévenue avant que ça casse. Et cette nuit, elle organise un exercice…
 
 ## Fichiers

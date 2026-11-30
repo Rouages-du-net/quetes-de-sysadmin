@@ -1,8 +1,8 @@
-### Histoire « La Veille », chapitre « Le correctif » : corriger nginx et
+### Histoire « La Veille », chapitre « Le Correctif » : corriger nginx et
 ### rsync sans rien casser. Les commandes, les chemins et les sorties d'apt
 ### (en anglais) ne se traduisent pas.
 
-chapter-fix = Le correctif
+chapter-fix = Le Correctif
     .summary = Corriger nginx et rsync sans rien casser : apt update avant apt upgrade, puis vérifier que le site répond toujours.
 
 ## Fichiers
@@ -43,7 +43,7 @@ fix-event-end =
     Salomé : « Deux corrigées, le site toujours debout. C'est tout ce qu'on
     demande à une mise à jour. »
 
-    Bravo ! Tu as terminé le chapitre « Le correctif ».
+    Bravo ! Tu as terminé le chapitre « Le Correctif ».
 
     CE QUI S'EST PASSÉ
     Les correctifs Debian des deux CVE retenues sont maintenant installés.
@@ -62,7 +62,7 @@ fix-event-end =
       appliquer en attendant, pas à la place d'une vraie veille.
 
     UNE AUTRE VOIE
-    unattended-upgrades (déjà vu dans « Les mises à jour automatiques », à
+    unattended-upgrades (déjà vu dans « Les Mises à jour automatiques », à
     La Coopérative) peut appliquer ce genre de correctif de sécurité tout
     seul, sans attendre qu'on lise le bulletin — ce qui est justement le
     sujet du dernier chapitre de cette histoire.

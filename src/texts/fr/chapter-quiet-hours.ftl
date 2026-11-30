@@ -5,7 +5,7 @@
 ### étiquettes, chemins et sorties ne sont pas traduits.
 
 chapter-quiet-hours = Heures calmes
-    .summary = Les alertes arrivent dans la messagerie, mais aux mauvaises personnes, encore et encore, et une maintenance prévue va réveiller pour rien la personne d'astreinte. Aiguillez les alertes, calmez-les, et faites taire ce que vous savez déjà, sans tout faire taire.
+    .summary = Les alertes arrivent dans la messagerie, mais aux mauvaises personnes, encore et encore, et une maintenance prévue va réveiller pour rien la personne d'astreinte. Aiguille les alertes, calme-les, et fais taire ce que tu sais déjà, sans tout faire taire.
 
 ## Fichiers
 
@@ -24,7 +24,7 @@ quiet-hours-message-ngozi =
        Et mardi soir, selle est tombée quatre minutes : l'alerte est partie
        dans #team, et personne d'astreinte n'a été prévenu. Les pages vont
        dans #on-call, les warnings dans #team, et pas plus d'une fois par
-       heure, s'il vous plaît.
+       heure, s'il te plaît.
 
     2. À 10 h, je change le disque de moyeu. Il sera arrêté jusque vers
        11 h 30. Je ne veux pas que la personne d'astreinte soit réveillée
@@ -45,7 +45,7 @@ quiet-hours-event-repeats =
     souvent qu'il puisse répéter. group_by décide de ce qui va ensemble.
 quiet-hours-event-routes =
     L'arbre d'aiguillage : sous la route par défaut, une seule route, pour
-    severity="critical". Vos règles disent page ou warning : critical ne
+    severity="critical". Tes règles disent page ou warning : critical ne
     correspond à rien, donc tout tombe dans le destinataire par défaut,
     team. (amtool config routes test severity=page montre où irait une
     alerte.)
@@ -71,8 +71,8 @@ quiet-hours-event-repeat-interval =
 quiet-hours-event-stopped =
     Prometheus ou l'Alertmanager est arrêté : plus rien ne sera remarqué,
     ni pendant la maintenance ni après, et selle pourrait tomber sans que
-    personne le voie. Ngozi a demandé l'inverse. Relancez-le, et ne faites
-    taire que ce que vous connaissez.
+    personne le voie. Ngozi a demandé l'inverse. Relance-le, et ne fais
+    taire que ce que tu connais.
 quiet-hours-event-rule-removed =
     La règle NodeDown a disparu : la maintenance de moyeu ne bippera pas,
     mais la prochaine chute de selle non plus, ni moyeu s'il ne revient pas
@@ -81,13 +81,13 @@ quiet-hours-event-rule-removed =
 quiet-hours-event-too-broad =
     Ce silence couvre aussi les alertes d'autres machines (ou toutes les
     pages) : si selle tombe pendant la maintenance, personne ne le saura.
-    Restreignez-le à moyeu (son instance), et faites expirer le trop large
+    Restreins-le à moyeu (son instance), et fais expirer le trop large
     (amtool silence expire avec son ID).
 quiet-hours-event-too-short =
     Ce silence ne couvre pas toute la maintenance, de 10 h à 11 h 30 : il
     commence trop tard, ou sa fin bipperait quelqu'un. --duration compte à
     partir de maintenant (ou de --start). Un silence ne s'allonge pas, mais
-    se remplace : ajoutez-en un nouveau, faites expirer l'ancien.
+    se remplace : ajoutes-en un nouveau, fais expirer l'ancien.
 quiet-hours-event-silenced =
     Les alertes de moyeu sont mises en silence pour la maintenance :
     l'Alertmanager les reçoit toujours (amtool alert query --silenced), mais
@@ -98,10 +98,10 @@ quiet-hours-event-paged =
     l'aurait fait taire.
 quiet-hours-event-end =
     Ngozi : « Parfait. Je descends à la cave avec le disque neuf. Si selle
-    cligne seulement des yeux, je le saurai. » (Vous pouvez regarder la
+    cligne seulement des yeux, je le saurai. » (Tu peux regarder la
     matinée passer : sleep 1800, puis amtool alert query --silenced.)
 
-    Bravo ! Vous avez terminé Heures calmes, et Les Vélos partagés.
+    Bravo ! Tu as terminé Heures calmes, et Les Vélos partagés.
 
     CE QUI S'EST PASSÉ
     Prometheus décide qu'une alerte sonne ; l'Alertmanager décide qui
@@ -109,7 +109,7 @@ quiet-hours-event-end =
     attendait severity="critical", une étiquette qu'aucune règle ne pose :
     toutes les alertes tombaient dans le destinataire par défaut (#team),
     et repeat_interval: 1m les répétait à chaque group_interval, toutes les
-    cinq minutes. Vous avez corrigé la condition (page va à on-call), posé
+    cinq minutes. Tu as corrigé la condition (page va à on-call), posé
     un intervalle de répétition raisonnable, vérifié le fichier (amtool
     check-config), rechargé, et mis moyeu en silence pour sa maintenance
     avec amtool, sans toucher aux règles ni rien arrêter.

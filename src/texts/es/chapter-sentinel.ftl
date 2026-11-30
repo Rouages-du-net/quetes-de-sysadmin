@@ -9,7 +9,7 @@ chapter-sentinel = El centinela
 ## Archivos
 
 sentinel-email-kofi =
-    De:      Kofi (El Hormiguero)
+    De:      Kofi (asociación Las Cartas del Barrio)
     Para:    tú
     Asunto:  Rania ya no puede conectarse
 

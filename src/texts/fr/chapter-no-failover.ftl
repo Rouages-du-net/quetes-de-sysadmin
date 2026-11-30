@@ -5,7 +5,7 @@
 ### sorties ne se traduisent pas.
 
 chapter-no-failover = La Bascule qui n'a pas eu lieu
-    .summary = Deux répartiteurs de charge, une adresse virtuelle, et pourtant le site de rendez-vous des donneur·ses est en panne depuis l'aube. Trouvez pourquoi le second n'a pas pris le relais, apprenez à keepalived ce qu'il doit surveiller, et prouvez que la bascule marche vraiment.
+    .summary = Deux répartiteurs de charge, une adresse virtuelle, et pourtant le site de rendez-vous des donneur·ses est en panne depuis l'aube. Trouve pourquoi le second n'a pas pris le relais, apprends à keepalived ce qu'il doit surveiller, et prouve que la bascule marche vraiment.
 
 ## Fichiers
 
@@ -23,12 +23,12 @@ no-failover-message-zainab =
     Bastien nous a toujours dit que le site ne pouvait pas tomber : il y a
     deux répartiteurs de charge, lb1 et lb2, « et si l'un meurt, l'autre
     prend le relais en une seconde ». Visiblement, quelque chose cloche.
-    Il est parti en mars ; ses notes sont dans votre répertoire.
+    Il est parti en mars ; ses notes sont dans ton dossier.
 
-    Vous êtes sur lb1 ; d'ici, vous joignez lb2 et les serveurs web (web1,
-    web2, web3) en ssh, et sudo marche avec votre mot de passe.
+    Tu es sur lb1 ; d'ici, tu joins lb2 et les serveurs web (web1,
+    web2, web3) en ssh, et sudo marche avec ton mot de passe.
 
-    Remettez les rendez-vous en route, s'il vous plaît, et faites que ça
+    Remets les rendez-vous en route, s'il te plaît, et fais que ça
     ne puisse plus arriver.
 
     Zainab
@@ -57,12 +57,12 @@ no-failover-event-haproxy-dead =
     haproxy est mort sur lb1 : son processus de travail a avorté à 6 h 58,
     systemd l'a relancé quatre fois, et après cinq échecs en dix secondes il
     a abandonné (« Start request repeated too quickly »). Alors pourquoi lb2
-    n'a-t-il pas pris le relais ? Regardez qui tient 192.0.2.108.
+    n'a-t-il pas pris le relais ? Regarde qui tient 192.0.2.108.
 no-failover-event-vip-on-lb1 =
     lb1 tient toujours 192.0.2.108 (l'adresse « secondary » sur eth0), et
     lb1 n'a plus de haproxy : les requêtes des donneur·ses arrivent sur une
-    machine où personne n'écoute le port 80. Comparez avec lb2 (ssh lb2),
-    puis lisez le keepalived.conf de lb1 : que surveille keepalived ?
+    machine où personne n'écoute le port 80. Compare avec lb2 (ssh lb2),
+    puis lis le keepalived.conf de lb1 : que surveille keepalived ?
 no-failover-event-no-tracking =
     keepalived ne surveille que keepalived. Le test de Bastien (débrancher
     le câble) a marché parce que toute la machine se taisait ; mais ici lb1
@@ -74,7 +74,7 @@ no-failover-event-restart-only =
     haproxy tourne de nouveau sur lb1 et les donneur·ses peuvent réserver.
     Mais rien n'a changé dans la conception : la prochaine fois que haproxy
     meurt, l'adresse reste encore sur lb1, et le site tombe avec un lb2 en
-    parfaite santé à côté. Apprenez à keepalived à surveiller haproxy.
+    parfaite santé à côté. Apprends à keepalived à surveiller haproxy.
 no-failover-event-both-master =
     « state MASTER » sur les deux nœuds avec la même priorité ne fait ni
     deux maîtres, ni une meilleure bascule : l'état n'est que celui où une
@@ -82,11 +82,11 @@ no-failover-event-both-master =
     à l'adresse la plus haute. Et cela ne dit toujours rien de haproxy.
 no-failover-event-edited-not-loaded =
     Le fichier contient un track_script, mais le keepalived en marche
-    utilise toujours la configuration lue à son démarrage : rechargez-le
+    utilise toujours la configuration lue à son démarrage : recharge-le
     (systemctl reload keepalived) pour qu'il la relise.
 no-failover-event-tracking =
-    Le keepalived de lb1 lance maintenant votre vérification. Comme haproxy
-    est mort, elle échoue : regardez journalctl -u keepalived sur lb1
+    Le keepalived de lb1 lance maintenant ta vérification. Comme haproxy
+    est mort, elle échoue : regarde journalctl -u keepalived sur lb1
     (« VRRP_Script(…) failed », puis la priorité ou l'état FAULT), et ip a
     sur les deux nœuds.
 no-failover-event-stuck =
@@ -94,26 +94,26 @@ no-failover-event-stuck =
     toujours maître : lb2 entend les annonces de lb1 avec une priorité plus
     basse et ne prend pas le relais. lb2 a-t-il le droit de préempter ?
     Avec nopreempt, un secours ne prend jamais l'adresse à un maître qui
-    annonce encore, quelle que soit sa priorité. Laissez lb2 préempter, ou
-    donnez à la vérification un poids de 0 (un échec met le nœud en FAULT :
+    annonce encore, quelle que soit sa priorité. Laisse lb2 préempter, ou
+    donne à la vérification un poids de 0 (un échec met le nœud en FAULT :
     il cesse d'annoncer).
 no-failover-event-failed-over =
     L'adresse a bougé : lb2 tient 192.0.2.108 et son haproxy sert les
-    donneur·ses (regardez curl sur le site, et le /var/log/haproxy.log de
+    donneur·ses (regarde curl sur le site, et le /var/log/haproxy.log de
     lb2). C'est la bascule que la conception aurait dû faire à 6 h 58.
-    Remettez maintenant haproxy en route sur lb1.
+    Remets maintenant haproxy en route sur lb1.
 no-failover-event-haproxy-back-preempt =
     haproxy tourne de nouveau sur lb1, sa vérification réussit, sa priorité
     repasse au-dessus de celle de lb2, et lb1 a repris l'adresse
     (préemption, le comportement par défaut). Une seconde bascule, quelques
     connexions perdues : certain·es préfèrent nopreempt (state BACKUP sur
     les deux) pour que l'adresse reste où elle est jusqu'à la prochaine
-    panne. Les deux se défendent ; choisissez en connaissance de cause.
+    panne. Les deux se défendent ; choisis en connaissance de cause.
 no-failover-event-haproxy-back-stays =
     haproxy tourne de nouveau sur lb1, mais l'adresse reste sur lb2
     (nopreempt) : pas de seconde bascule, pas de connexions perdues pour
     rien. Elle bougera de nouveau à la prochaine panne. Les deux choix se
-    défendent ; choisissez en connaissance de cause.
+    défendent ; choisis en connaissance de cause.
 no-failover-event-lb2-tracked =
     lb2 surveille aussi son propre haproxy : la bascule marche dans les deux
     sens, quel que soit le nœud maître.
@@ -121,28 +121,28 @@ no-failover-event-end =
     Zainab : « Les rendez-vous affluent, et Teodor dit que les donneur·ses
     de ce matin ont déjà reçu leur courriel de confirmation. Merci ! »
 
-    Bravo ! Vous avez terminé La Bascule qui n'a pas eu lieu.
+    Bravo ! Tu as terminé La Bascule qui n'a pas eu lieu.
 
     CE QUI S'EST PASSÉ
     haproxy est mort sur lb1 à 6 h 58 (un plantage que systemd n'a pas pu
     relancer). lb1 lui-même allait bien, et keepalived ne surveille que la
     vie de son voisin : lb1 a continué d'annoncer, lb2 a continué
     d'attendre, et l'adresse est restée sur une machine qui ne servait
-    rien. Vous avez donné à keepalived un vrrp_script qui vérifie haproxy,
-    suivi par l'instance sur les deux nœuds, vous l'avez rechargé, vous
-    avez vu l'adresse passer sur lb2, remis haproxy en route sur lb1, et
+    rien. Tu as donné à keepalived un vrrp_script qui vérifie haproxy,
+    suivi par l'instance sur les deux nœuds, tu l'as rechargé, tu
+    as vu l'adresse passer sur lb2, remis haproxy en route sur lb1, et
     vérifié que l'ensemble fonctionne.
 
     LA BONNE PRATIQUE
     - La redondance couvre ce qui est surveillé. Une paire VRRP sait
-      seulement que l'autre nœud est vivant : dites à keepalived ce dont le
+      seulement que l'autre nœud est vivant : dis à keepalived ce dont le
       service a besoin (vrrp_script, track_script).
     - Le poids doit changer le résultat : la priorité du maître en panne
-      doit passer sous celle du secours (101 - 20 < 100), ou utilisez un
+      doit passer sous celle du secours (101 - 20 < 100), ou utilise un
       poids de 0 (FAULT).
     - nopreempt sur un secours et une vérification pondérée ne vont pas
       ensemble : un maître qui annonce encore n'est jamais préempté.
-    - Testez la panne que vous craignez (le service qui s'arrête), pas
+    - Teste la panne que tu crains (le service qui s'arrête), pas
       seulement celle qui est facile à simuler (un câble).
     - Relancer le service répare aujourd'hui ; la conception répare la
       prochaine fois.

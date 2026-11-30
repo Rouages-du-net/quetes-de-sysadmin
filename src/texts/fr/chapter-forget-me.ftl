@@ -5,7 +5,7 @@
 ### options, chemins et sorties ne sont pas traduits.
 
 chapter-forget-me = Oubliez-moi
-    .summary = Un ténor quitte la chorale et demande qu'on l'oublie. Effacez-le là où la loi le permet, gardez ce que la loi demande de garder, puis faites que la politique s'applique toute seule : une purge nocturne qui tourne vraiment, et des sauvegardes qui ne se souviennent pas de tout pour toujours.
+    .summary = Un ténor quitte la chorale et demande qu'on l'oublie. Efface-le là où la loi le permet, garde ce que la loi demande de garder, puis fais que la politique s'applique toute seule : une purge nocturne qui tourne vraiment, et des sauvegardes qui ne se souviennent pas de tout pour toujours.
 
 ## Fichiers
 
@@ -16,10 +16,10 @@ forget-me-message-kenji =
     Bonjour,
 
     Tomas Novak nous a quittés samedi, et il demande que nous effacions ses
-    données (son message est dans votre dossier personnel). C'est normal.
+    données (son message est dans ton dossier personnel). C'est normal.
     Une chose, de la part du trésorier : ses cotisations sont dans nos
     comptes, et les comptes doivent être gardés dix ans. La politique le dit
-    aussi. Ne faites pas mentir mes livres, s'il vous plaît.
+    aussi. Ne fais pas mentir mes livres, s'il te plaît.
 
     Au passage, Amara se demande si les « 2 ans après le départ » de la
     politique ont jamais été appliqués. Ruben avait écrit un script de
@@ -57,7 +57,7 @@ forget-me-event-payments-deleted =
     Ses cotisations ont disparu de la table des paiements : ce sont les
     pièces comptables de la chorale, que la politique (et la loi) gardent
     dix ans. L'effacement ne s'applique pas aux données qu'on a
-    l'obligation de garder (RGPD, article 17, 3). Remettez-les : la
+    l'obligation de garder (RGPD, article 17, 3). Remets-les : la
     sauvegarde de la nuit les contient
     (grep SUB-20 /var/backups/choir.sql | grep 041), et INSERT INTO
     payments VALUES (…) les reprend, une ligne par cotisation.
@@ -73,14 +73,14 @@ forget-me-event-purge-broken =
     La purge de Ruben n'a jamais tourné : son minuteur n'a jamais été
     activé, et son service tourne sous www-data, qui n'a pas de rôle dans
     PostgreSQL (« role "www-data" does not exist »). Et son script dit
-    « TODO attendance ». Réparez le service, le script et le minuteur (man
-    systemd.timer, systemctl enable --now), ou planifiez la tâche
+    « TODO attendance ». Répare le service, le script et le minuteur (man
+    systemd.timer, systemctl enable --now), ou planifie la tâche
     autrement.
 forget-me-event-purge-too-much =
     Attention : la purge, telle qu'elle tournera cette nuit, supprimerait
     des données que la politique garde (choristes actuel·les, personnes
     parties depuis moins de deux ans, présences récentes, les paiements ou
-    la lettre d'information). Vérifiez ses clauses WHERE avant de laisser un
+    la lettre d'information). Vérifie ses clauses WHERE avant de laisser un
     minuteur les exécuter chaque nuit.
 forget-me-event-purge-partial =
     La purge, telle qu'elle tournera, fait la moitié du travail : la
@@ -89,7 +89,7 @@ forget-me-event-purge-partial =
     lignes ont leur place dans la tâche.
 forget-me-event-purge-idle =
     Une purge est planifiée, mais exécutée comme elle le sera, elle ne
-    supprime rien : regardez ce qu'elle dit quand elle tourne (systemctl
+    supprime rien : regarde ce qu'elle dit quand elle tourne (systemctl
     start, puis journalctl -u), sous quel compte elle tourne, et si ce
     compte peut atteindre la base.
 forget-me-event-purge =
@@ -108,8 +108,8 @@ forget-me-event-too-few =
     sauvegardes hebdomadaires, pour qu'une mauvaise sauvegarde cette nuit
     puisse encore être rattrapée par une plus ancienne. Des instantanés
     oubliés et purgés ne reviennent pas : sur un vrai serveur, ils seraient
-    perdus ; ici, recommencez le chapitre (ou revenez à l'instantané de
-    secours) et choisissez une politique qui garde environ trois mois.
+    perdus ; ici, recommence le chapitre (ou reviens à l'instantané de
+    secours) et choisis une politique qui garde environ trois mois.
 forget-me-event-no-prune =
     Les vieux instantanés sont oubliés, mais leurs données sont toujours
     dans le dépôt : forget ne retire que les instantanés, prune supprime les
@@ -119,7 +119,7 @@ forget-me-event-trimmed =
     hebdomadaires, purgées. Dimanche prochain, la sauvegarde en ajoute une :
     quelque chose fera-t-il partir la plus ancienne ?
 forget-me-event-script-unchanged =
-    Vous avez taillé le dépôt à la main, mais le script de sauvegarde
+    Tu as taillé le dépôt à la main, mais le script de sauvegarde
     hebdomadaire n'oublie rien : dans un an, il y aura cinquante instantanés
     de plus. La politique a sa place dans le script
     (/usr/local/sbin/choir-backup), après la sauvegarde.
@@ -131,13 +131,13 @@ forget-me-event-end =
     Kenji : « Mes livres sont intacts, Tomas a sa réponse, et Amara dit que
     la politique tourne enfin toute seule. Je dormirai mieux. »
 
-    Bravo ! Vous avez terminé Oubliez-moi.
+    Bravo ! Tu as terminé Oubliez-moi.
 
     CE QUI S'EST PASSÉ
-    Tomas a demandé l'effacement. Vous avez supprimé sa fiche, ses
+    Tomas a demandé l'effacement. Tu as supprimé sa fiche, ses
     présences, son inscription à la lettre d'information et ses fichiers, et
     gardé ses cotisations, des pièces comptables que la chorale doit
-    conserver. Puis vous avez fait tourner la politique toute seule : la
+    conserver. Puis tu as fait tourner la politique toute seule : la
     purge de Ruben n'avait jamais tourné (un minuteur jamais activé, un
     compte sans rôle dans la base, les présences oubliées), et la
     sauvegarde hebdomadaire gardait tout depuis 2029. La purge tourne
@@ -150,9 +150,9 @@ forget-me-event-end =
       restent, et la réponse dit à la personne lesquelles et pourquoi.
     - Effacer partout où la personne se trouve : chaque table qui pointe
       vers elle, les fichiers, puis les copies.
-    - Une purge qui n'est pas planifiée est un vœu pieux. Testez-la comme
+    - Une purge qui n'est pas planifiée est un vœu pieux. Teste-la comme
       elle tournera (son compte, son minuteur : systemctl start,
-      journalctl -u), et vérifiez qu'elle supprime ce que dit la politique,
+      journalctl -u), et vérifie qu'elle supprime ce que dit la politique,
       et rien d'autre.
     - Les sauvegardes ne se modifient pas personne par personne : elles
       doivent vieillir à un rythme connu (restic forget avec une politique,

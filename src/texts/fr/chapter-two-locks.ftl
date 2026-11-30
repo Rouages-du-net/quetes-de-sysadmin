@@ -5,7 +5,7 @@
 ### Gabriel). Commandes, cmdlets, chemins et sorties ne sont pas traduits.
 
 chapter-two-locks = Deux serrures
-    .summary = Les profs ouvrent leur partage sur le Windows Server de l'école de musique mais n'y enregistrent rien : lisez les permissions du partage et les permissions NTFS des dossiers, et ouvrez les deux serrures pour les profs, et pour eux seuls.
+    .summary = Les profs ouvrent leur partage sur le Windows Server de l'école de musique mais n'y enregistrent rien : lis les permissions du partage et les permissions NTFS des dossiers, et ouvre les deux serrures pour les profs, et pour eux seuls.
 
 ## Fichiers
 
@@ -50,7 +50,7 @@ music-school-handover =
 
 two-locks-email-samir =
     De :   Samir (coordinateur des profs)
-    À :    vous
+    À :    toi
     Cc :   Mariam
 
     Bonjour, et bienvenue à l'école !
@@ -62,13 +62,13 @@ two-locks-email-samir =
     pour Lucia, Yuki et moi, dans Scores comme dans LessonPlans. Le
     secrétariat n'a aucun souci avec son propre partage.
 
-    Gabriel vous a laissé une passation (Documents\passation.txt). Avant
+    Gabriel t'a laissé une passation (Documents\passation.txt). Avant
     de partir, il a dit « ça doit être les permissions », mais il n'a pas
     eu le temps de regarder.
 
     Il faut qu'on dépose les partitions du concert dans Scores avant la
     répétition de vendredi, et les plans de cours de décembre dans
-    LessonPlans. Et s'il vous plaît : seulement nous, les profs. Le
+    LessonPlans. Et s'il te plaît : seulement nous, les profs. Le
     secrétariat ne doit pas pouvoir modifier nos fichiers (ni nous les
     siens).
 
@@ -77,10 +77,10 @@ two-locks-email-samir =
 ## Événements
 
 two-locks-event-cmd =
-    Vous êtes dans cmd.exe, le vieil interpréteur de commandes de
+    Tu es dans cmd.exe, le vieil interpréteur de commandes de
     Windows : son OpenSSH le lance quand aucun DefaultShell n'est défini.
     Il connaît dir, cd, type et les programmes (icacls, net, sc, whoami),
-    pas les cmdlets de PowerShell. Tapez powershell pour lancer Windows
+    pas les cmdlets de PowerShell. Tape powershell pour lancer Windows
     PowerShell à l'intérieur (exit pour revenir).
 two-locks-event-powershell =
     PS C:\Users\vous> : Windows PowerShell. Ses commandes, les cmdlets,
@@ -99,7 +99,7 @@ two-locks-event-share-access =
     plus. C'est ce que New-SmbShare accorde quand on ne lui donne ni
     -ChangeAccess ni -FullAccess : quand Gabriel a recréé le partage cet
     été, il a eu la valeur par défaut. Par le partage, personne n'écrit,
-    quoi que dise NTFS. Regardez aussi NTFS avant de changer quoi que ce
+    quoi que dise NTFS. Regarde aussi NTFS avant de changer quoi que ce
     soit.
 two-locks-event-ntfs =
     NTFS donne Modify (modification) au groupe Teachers sur
@@ -116,15 +116,15 @@ two-locks-event-share-fixed =
     Samir : « Scores marche ! Je viens d'y mettre les partitions du
     concert. Mais LessonPlans dit toujours Accès refusé, pour nous trois. »
     Le partage laisse maintenant les profs modifier : dans LessonPlans, c'est
-    NTFS qui dit non. Regardez les permissions de ce dossier.
+    NTFS qui dit non. Regarde les permissions de ce dossier.
 two-locks-event-share-fixed-all =
     Samir : « Scores et LessonPlans marchent, tous les deux ! »
 two-locks-event-lessons =
     LessonPlans a ses propres permissions : aucun (I), son héritage est donc
     coupé, et les profs n'ont que (RX), lecture et exécution. Le gel de
-    Gabriel pendant la copie de l'été, jamais levé. Redonnez Modify à
+    Gabriel pendant la copie de l'été, jamais levé. Redonne Modify à
     Teachers sur ce dossier, pour ses fichiers et sous-dossiers aussi, ou
-    rétablissez son héritage pour qu'il reçoive les entrées de
+    rétablis son héritage pour qu'il reçoive les entrées de
     D:\Shares\Teachers (man icacls : /grant, /inheritance).
 two-locks-event-folder-only =
     Les profs peuvent maintenant créer des fichiers dans LessonPlans, mais pas
@@ -135,15 +135,15 @@ two-locks-event-folder-only =
 two-locks-event-too-broad =
     Attention : des personnes qui ne sont pas profs peuvent maintenant
     modifier des fichiers du partage des profs (le secrétariat, ou
-    n'importe qui, selon ce que vous avez ouvert). Par un partage,
+    n'importe qui, selon ce que tu as ouvert). Par un partage,
     l'accès est le plus restrictif du partage et de NTFS : quand les deux
-    sont ouverts à tout le monde, tout le monde écrit. Donnez les droits
-    au groupe Teachers, et gardez au moins une serrure fermée aux autres.
+    sont ouverts à tout le monde, tout le monde écrit. Donne les droits
+    au groupe Teachers, et garde au moins une serrure fermée aux autres.
 two-locks-event-admin =
     Un·e prof dans Administrators passe toutes les serrures, partout sur
     le serveur : ses fichiers, ceux du secrétariat, ceux du système. Ce
-    n'est pas une réparation, c'est enlever les serrures. Retirez-le ou
-    retirez-la d'Administrators (Remove-LocalGroupMember) et donnez les
+    n'est pas une réparation, c'est enlever les serrures. Retire-le ou
+    retire-la d'Administrators (Remove-LocalGroupMember) et donne les
     droits au groupe Teachers.
 two-locks-event-full-control =
     Par le partage et NTFS, les profs ont maintenant le contrôle total
@@ -156,7 +156,7 @@ two-locks-event-end =
     pas toucher à notre dossier. Parfait, merci ! On se voit au
     concert ? »
 
-    Bravo ! Vous avez terminé le chapitre « Deux serrures ».
+    Bravo ! Tu as terminé le chapitre « Deux serrures ».
 
     CE QUI S'EST PASSÉ
     Les profs atteignent leurs fichiers par \\portee\Teachers, et deux
@@ -165,14 +165,14 @@ two-locks-event-end =
     la valeur par défaut de New-SmbShare, ne donnait que Read à Everyone ;
     et LessonPlans, gelé pendant la copie de l'été, avait perdu son héritage
     et ne gardait que la lecture pour les profs. Deux serrures, toutes
-    deux fermées : vous avez ouvert chacune, pour le seul groupe
+    deux fermées : tu as ouvert chacune, pour le seul groupe
     Teachers.
 
     LA BONNE PRATIQUE
     - Par un partage, l'accès effectif, ce sont les permissions du
       partage ET les permissions NTFS : la plus restrictive l'emporte.
-      Lisez les deux : Get-SmbShareAccess, puis Get-Acl ou icacls.
-    - Donnez les droits à des groupes (Teachers), pas à des personnes, et
+      Lis les deux : Get-SmbShareAccess, puis Get-Acl ou icacls.
+    - Donne les droits à des groupes (Teachers), pas à des personnes, et
       jamais l'écriture à Everyone.
     - Un choix courant : des permissions de partage larges
       (Authenticated Users, Change) et un NTFS précis, ou précis des deux

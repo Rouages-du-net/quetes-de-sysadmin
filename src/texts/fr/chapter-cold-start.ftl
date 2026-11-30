@@ -6,7 +6,7 @@
 ### autostart. Les commandes, options, chemins et sorties ne se traduisent pas.
 
 chapter-cold-start = Le Démarrage à froid
-    .summary = Samedi soir, un orage a coupé le courant dans la vallée. Lundi, l'agenda de l'accueil est revenu, mais pas le serveur de la comptabilité, et Priya a les salaires à envoyer. Trouvez pourquoi une machine virtuelle est restée éteinte, pourquoi elle se fige dès qu'elle démarre, et faites de la place sur l'hyperviseur sans perdre un an de comptes.
+    .summary = Samedi soir, un orage a coupé le courant dans la vallée. Lundi, l'agenda de l'accueil est revenu, mais pas le serveur de la comptabilité, et Priya a les salaires à envoyer. Trouve pourquoi une machine virtuelle est restée éteinte, pourquoi elle se fige dès qu'elle démarre, et fais de la place sur l'hyperviseur sans perdre un an de comptes.
 
 ## Fichiers
 
@@ -24,11 +24,11 @@ cold-start-message-grace =
     mercredi.
 
     Tous nos serveurs sont des machines virtuelles sur foyer (KVM, avec
-    libvirt) : vous êtes dans le groupe libvirt, et sudo marche avec votre
+    libvirt) : tu es dans le groupe libvirt, et sudo marche avec ton
     mot de passe. Ilse, qui a tout installé, est partie vivre sur la
-    côte ; elle vous a laissé un mot dans votre répertoire. Priya aussi.
+    côte ; elle t'a laissé un mot dans ton dossier. Priya aussi.
 
-    S'il vous plaît, ne perdez pas les comptes de Priya.
+    S'il te plaît, ne perds pas les comptes de Priya.
 
     Grace
 
@@ -65,7 +65,7 @@ cold-start-message-priya =
 cold-start-event-list =
     ledger est « shut off » : agenda et records sont revenus avec foyer,
     pas ledger. Un domaine ne démarre avec son hôte que s'il est marqué
-    autostart (virsh dominfo le montre). Avant de le démarrer, regardez-le :
+    autostart (virsh dominfo le montre). Avant de le démarrer, regarde-le :
     virsh dominfo ledger.
 cold-start-event-autostart-off =
     Autostart: disable. ledger n'est jamais revenu tout seul après un
@@ -87,8 +87,8 @@ cold-start-event-no-space =
     puis qemu-img info sur son disque (sudo).
 cold-start-event-lock =
     qemu-img refuse : l'image est utilisée, et QEMU la verrouille pour que
-    personne n'écrive dans son dos. Pour seulement la lire, demandez une
-    ouverture partagée : qemu-img info -U (--force-share). N'écrivez jamais
+    personne n'écrive dans son dos. Pour seulement la lire, demande une
+    ouverture partagée : qemu-img info -U (--force-share). N'écris jamais
     dans une image qu'un invité allumé utilise.
 cold-start-event-chain =
     Le disque de ledger est une chaîne : before-upgrade repose sur
@@ -97,7 +97,7 @@ cold-start-event-chain =
     créé un nouveau fichier par-dessus, où sont allées toutes les
     écritures depuis. Quatre fichiers pour un seul disque de 200 Gio
     (virtual : ce que voit l'invité ; disk size : ce que l'hôte lui
-    donne). Regardez aussi les instantanés : virsh snapshot-list ledger.
+    donne). Regarde aussi les instantanés : virsh snapshot-list ledger.
 cold-start-event-acpi-paused =
     virsh shutdown appuie sur le bouton d'alimentation virtuel (ACPI) : le
     système de l'invité doit l'entendre et s'éteindre de lui-même. Un
@@ -118,28 +118,28 @@ cold-start-event-undefine =
     instantanés, et il a raison : cela ne réparerait pas le disque de
     ledger, et avec --remove-all-storage, cela le supprimerait.
 cold-start-event-rm-held =
-    Vous avez supprimé une image que ledger utilise. Regardez df : aucune
+    Tu as supprimé une image que ledger utilise. Regarde df : aucune
     place n'est revenue. QEMU garde le fichier ouvert (sudo lsof le montre
     « (deleted) ») : ses blocs ne seront libérés qu'à l'arrêt de l'invité.
     Et à cet arrêt, la chaîne pointera vers un fichier qui n'existe plus.
-    N'arrêtez pas ledger : tant que QEMU tient le fichier, une fusion
+    N'arrête pas ledger : tant que QEMU tient le fichier, une fusion
     (block commit) peut encore le lire et tout ramener dans la base.
 cold-start-event-broken =
     La chaîne de ledger est cassée : une image dont il a besoin a disparu,
     et QEMU ne la tient plus. libvirt ne peut plus démarrer le domaine
     (« Cannot access backing file »). Ce qui avait été écrit dans cette
-    image est perdu. Recommencez le chapitre (ou utilisez l'instantané de
-    secours) : ne supprimez jamais une image sans vérifier ce qui s'en sert
+    image est perdu. Recommence le chapitre (ou utilise l'instantané de
+    secours) : ne supprime jamais une image sans vérifier ce qui s'en sert
     (virsh domblklist, qemu-img info --backing-chain).
 cold-start-event-commit-failed =
     La fusion a échoué : fusionner une image dans sa base fait grossir la
-    base de ce qu'elle reçoit, et /var n'a plus de place. Faites d'abord de
+    base de ce qu'elle reçoit, et /var n'a plus de place. Fais d'abord de
     la place, avec ce dont rien ne se sert (le mot d'Ilse, le message de
-    Priya), puis fusionnez.
+    Priya), puis fusionne.
 cold-start-event-room =
     Le clone de test est parti : environ 12 Gio libres sur /var. C'est peu :
     la chaîne contient encore un an d'écritures au-dessus de la base.
-    Fusionnez-la : virsh blockcommit avec --active --pivot ramène toute la
+    Fusionne-la : virsh blockcommit avec --active --pivot ramène toute la
     chaîne dans la base pendant que l'invité tourne (ou est en pause) ;
     virsh snapshot-delete fusionne un instantané externe à la fois (man
     virsh).
@@ -152,7 +152,7 @@ cold-start-event-merged-leftovers =
     seul. Mais les fichiers intermédiaires sont toujours sur /var
     (blockcommit ne les supprime pas sans --delete), et libvirt liste
     encore les instantanés, qui désignent des images qui ne sont plus dans
-    la chaîne. Supprimez les fichiers dont plus rien ne se sert (vérifiez
+    la chaîne. Supprime les fichiers dont plus rien ne se sert (vérifie
     avec virsh domblklist ledger), et les métadonnées périmées : virsh
     snapshot-delete --metadata.
 cold-start-event-paused-again =
@@ -166,19 +166,19 @@ cold-start-event-cleaned =
     correspondent au disque.
 cold-start-event-resumed =
     ledger tourne de nouveau (virsh resume réveille un invité en pause ;
-    il reprend là où il s'était figé). Laissez-lui quelques secondes pour
+    il reprend là où il s'était figé). Laisse-lui quelques secondes pour
     finir de démarrer.
 cold-start-event-autostart =
     ledger est marqué autostart : /etc/libvirt/qemu/autostart/ledger.xml
     pointe vers sa définition, et le prochain orage ne l'oubliera pas.
 cold-start-event-ssh =
-    Vous êtes sur ledger : les comptes de Priya sont dans
-    /srv/ledger/books. Revenez sur foyer avec exit.
+    Tu es sur ledger : les comptes de Priya sont dans
+    /srv/ledger/books. Reviens sur foyer avec exit.
 cold-start-event-end =
     Grace : « Priya dit que les comptes sont tous là, salaires mercredi
     comme prévu. Merci ! »
 
-    Bravo ! Vous avez terminé Le Démarrage à froid.
+    Bravo ! Tu as terminé Le Démarrage à froid.
 
     CE QUI S'EST PASSÉ
     La coupure de samedi a fait redémarrer foyer. agenda et records étaient
@@ -186,24 +186,24 @@ cold-start-event-end =
     pause aussitôt : en un an, Ilse avait pris trois instantanés externes
     de son disque sans jamais les fusionner. Chacun avait créé une nouvelle
     image par-dessus, où allaient toutes les écritures, et la chaîne de
-    quatre images avait rempli /var. Vous avez fait de la place avec ce
+    quatre images avait rempli /var. Tu as fait de la place avec ce
     dont rien ne se servait (le clone de test), fusionné la chaîne dans sa
     base, supprimé les restes et les métadonnées périmées, réveillé ledger,
-    l'avez marqué autostart et vérifié de l'intérieur.
+    l'as marqué autostart et vérifié de l'intérieur.
 
     LA BONNE PRATIQUE
     - virsh list --all, pas virsh list : sinon un domaine arrêté
       n'apparaît pas. virsh autostart pour chaque invité qui doit revenir
       avec son hôte.
-    - « paused (I/O error) » avec « no space » : regardez le système de
+    - « paused (I/O error) » avec « no space » : regarde le système de
       fichiers de l'hôte avant de toucher à l'invité.
     - Une image fine (qcow2) peut grossir jusqu'à sa taille virtuelle : la
-      somme des tailles virtuelles peut bien dépasser le disque. Surveillez
+      somme des tailles virtuelles peut bien dépasser le disque. Surveille
       df sur l'hôte.
     - Un instantané externe est un nouveau fichier posé sur l'ancien :
-      refusionnez-le (blockcommit, ou snapshot-delete depuis libvirt 9) dès
-      qu'il ne sert plus. Ne faites jamais rm d'une image d'une chaîne.
-    - qemu-img info -U pour lire une image utilisée ; n'y écrivez jamais.
+      refusionne-le (blockcommit, ou snapshot-delete depuis libvirt 9) dès
+      qu'il ne sert plus. Ne fais jamais rm d'une image d'une chaîne.
+    - qemu-img info -U pour lire une image utilisée ; n'y écris jamais.
     - Un instantané est un point où revenir, sur le même disque : ce n'est
       pas une sauvegarde.
 

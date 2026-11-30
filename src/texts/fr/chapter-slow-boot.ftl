@@ -1,9 +1,9 @@
-### Histoire « La Cantine », chapitre 3 « Le démarrage lent » :
+### Histoire « La Cantine », chapitre 3 « Le Démarrage lent » :
 ### network-online.target, systemd-networkd-wait-online, systemd-analyze.
 ### Les noms d'unités, les chemins et les messages de systemd ne se
 ### traduisent pas.
 
-chapter-slow-boot = Le démarrage lent
+chapter-slow-boot = Le Démarrage lent
     .summary = Depuis la deuxième carte réseau, le serveur met deux minutes à revenir après un redémarrage. Trouve qui il attend.
 
 ## Fichiers
@@ -63,7 +63,7 @@ slow-boot-event-end =
     branchée, eth1 montera tout seul ? » Oui : sa configuration est toujours
     là.
 
-    Bravo ! Tu as terminé le chapitre « Le démarrage lent ».
+    Bravo ! Tu as terminé le chapitre « Le Démarrage lent ».
 
     CE QUI S'EST PASSÉ
     nginx (l'unité de Debian) et l'appli attendent network-online.target.

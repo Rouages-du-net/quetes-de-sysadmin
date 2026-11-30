@@ -1,17 +1,17 @@
-### Histoire « Le Catalogue », chapitre « Le mot de passe périmé » : un
+### Histoire « Le Catalogue », chapitre « Le Mot de passe périmé » : un
 ### compte se verrouille tous les matins ; les événements du contrôleur
 ### de domaine désignent le serveur de fichiers, où une tâche planifiée
 ### garde l'ancien mot de passe. Commandes, cmdlets, noms de comptes,
 ### chemins, mots de passe et sorties ne sont pas traduits.
 
-chapter-stale-password = Le mot de passe périmé
-    .summary = Le compte de Rafael se verrouille tous les matins, et le déverrouiller ne tient qu'une heure. Trouvez quel ordinateur essaie encore son ancien mot de passe, corrigez ce qui l'a gardé, puis déverrouillez-le, sans affaiblir la stratégie de verrouillage.
+chapter-stale-password = Le Mot de passe périmé
+    .summary = Le compte de Rafael se verrouille tous les matins, et le déverrouiller ne tient qu'une heure. Trouve quel ordinateur essaie encore son ancien mot de passe, corrige ce qui l'a gardé, puis déverrouille-le, sans affaiblir la stratégie de verrouillage.
 
 ## Fichiers
 
 stale-password-email-nandini =
     De :   Nandini Mukherjee (directrice du réseau)
-    À :    vous
+    À :    toi
 
     Bonjour,
 
@@ -24,10 +24,10 @@ stale-password-email-nandini =
     Il jure qu'il tape le bon mot de passe, seulement sur son PC de la
     banque d'accueil de Central, et qu'il n'a noté l'ancien nulle part.
 
-    Pouvez-vous trouver ce qui se passe ? Tomas m'a dit que les mots de
+    Peux-tu trouver ce qui se passe ? Tomas m'a dit que les mots de
     passe des comptes de service pourraient servir, alors j'ai exporté
     leurs entrées du coffre : Documents\coffre-comptes-service.txt.
-    Supprimez-le quand vous aurez fini.
+    Supprime-le quand tu auras fini.
 
     Nandini
 
@@ -80,7 +80,7 @@ stale-password-event-caller =
     connecte en tant que Rafael. Depuis registre, le client OpenSSH de
     Windows y va : ssh suivi de son nom.
 stale-password-event-on-stacks =
-    Vous êtes sur le serveur de fichiers, en Domain Admin. Son propre
+    Tu es sur le serveur de fichiers, en Domain Admin. Son propre
     journal Security a les connexions échouées (4625), avec leur type de
     connexion (Logon Type) : 2 au clavier, 3 depuis le réseau, 4 un
     traitement par lots, 5 un service.
@@ -99,10 +99,10 @@ stale-password-event-policy =
     La stratégie de verrouillage est plus faible maintenant. Elle
     cacherait le symptôme pour tous les comptes du domaine, et laisserait
     libre le devinement de mots de passe sur tous ; la tâche échouerait
-    toujours. Remettez-la comme elle était (5 essais, 30 minutes) :
+    toujours. Remets-la comme elle était (5 essais, 30 minutes) :
     Set-ADDefaultDomainPasswordPolicy.
 stale-password-event-reset =
-    Vous avez réinitialisé le mot de passe de Rafael : il ne connaît pas
+    Tu as réinitialisé le mot de passe de Rafael : il ne connaît pas
     le nouveau, une réinitialisation ne déverrouille pas le compte, et la
     tâche garde toujours l'ancien, qui a maintenant deux mots de passe de
     retard. Ce qui garde un mot de passe doit être mis à jour, pas la
@@ -127,7 +127,7 @@ stale-password-event-read-only =
 stale-password-event-task-off =
     L'import des scans ne tourne plus : Rafael ne sera plus verrouillé,
     mais les PDF du scanner des archives s'entassent dans D:\Scans sans
-    jamais arriver dans Archives. Réparez la tâche plutôt que de
+    jamais arriver dans Archives. Répare la tâche plutôt que de
     l'arrêter : sous svc_scans.
 stale-password-event-fixed =
     L'import tourne en svc_scans maintenant, avec son propre mot de
@@ -144,7 +144,7 @@ stale-password-event-end =
     Rafael : « Une demi-heure, et toujours connecté ! Et mes scans sont
     dans Archives. Merci ! »
 
-    Bravo ! Vous avez terminé le chapitre « Le mot de passe périmé ».
+    Bravo ! Tu as terminé le chapitre « Le Mot de passe périmé ».
 
     CE QUI S'EST PASSÉ
     En septembre, Tomas a mis en place l'import des scans sur rayons,
@@ -155,8 +155,8 @@ stale-password-event-end =
     un compte pour 30 minutes : déverrouillé ou non, Rafael l'était de
     nouveau dans l'heure. L'événement 4740 du contrôleur de domaine a
     nommé l'ordinateur (RAYONS), les 4625 de celui-ci le type de
-    connexion (4, par lots), et la tâche a montré son principal. Vous
-    avez donné à la tâche son propre compte de service, puis déverrouillé
+    connexion (4, par lots), et la tâche a montré son principal. Tu
+    as donné à la tâche son propre compte de service, puis déverrouillé
     Rafael.
 
     LA BONNE PRATIQUE

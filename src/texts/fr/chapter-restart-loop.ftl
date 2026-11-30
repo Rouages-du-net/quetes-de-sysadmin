@@ -1,8 +1,8 @@
-### Histoire « La Cantine », chapitre 2 « La boucle » : Restart=,
+### Histoire « La Cantine », chapitre 2 « La Boucle » : Restart=,
 ### RestartSec=, la limite de démarrages, PartOf=. Les noms d'unités, les
 ### chemins et les messages de systemd ne se traduisent pas.
 
-chapter-restart-loop = La boucle
+chapter-restart-loop = La Boucle
     .summary = Restart=always devait relancer l'appli toute seule : cette nuit, il a abandonné au bout d'une demi-seconde. Fais-la survivre aux redémarrages de PostgreSQL.
 
 ## Fichiers
@@ -63,7 +63,7 @@ restart-loop-event-end =
     Ibrahim : « La cuisine ne s'est même rendu compte de rien. Je laisse
     tourner les mises à jour cette nuit. »
 
-    Bravo ! Tu as terminé le chapitre « La boucle ».
+    Bravo ! Tu as terminé le chapitre « La Boucle ».
 
     CE QUI S'EST PASSÉ
     Quand PostgreSQL redémarre, l'appli perd sa connexion et s'arrête en

@@ -6,7 +6,7 @@
 ### ne se traduisent pas.
 
 chapter-new-printer = La Nouvelle Imprimante
-    .summary = Le nouveau multifonction de la salle des profs est arrivé, et la vieille LaserJet de l'accueil veut une seconde vie. Ajoutez les deux à CUPS, à la manière moderne quand c'est possible, à l'ancienne quand il le faut, et veillez à ce que les Chromebooks des élèves restent de leur côté.
+    .summary = Le nouveau multifonction de la salle des profs est arrivé, et la vieille LaserJet de l'accueil veut une seconde vie. Ajoute les deux à CUPS, à la manière moderne quand c'est possible, à l'ancienne quand il le faut, et veille à ce que les Chromebooks des élèves restent de leur côté.
 
 ## Fichiers
 
@@ -17,7 +17,7 @@ new-printer-message-ines =
     Bonjour !
 
     Le nouveau multifonction de la salle des profs est branché (le bon de
-    livraison est dans votre dossier). Pourriez-vous l'ajouter sur craie,
+    livraison est dans ton dossier). Pourrais-tu l'ajouter sur craie,
     et en faire l'imprimante par défaut pour tout le monde ? Le personnel
     doit pouvoir y imprimer depuis ses PC et ses Mac, comme sur celle du
     secrétariat.
@@ -96,7 +96,7 @@ new-printer-event-staff-blocked =
 new-printer-event-library-broken =
     Les Chromebooks de la bibliothèque ne peuvent plus imprimer sur
     l'imprimante de la bibliothèque : la restriction est trop large.
-    Restreignez la file de la salle des profs, pas tout le serveur.
+    Restreins la file de la salle des profs, pas tout le serveur.
 new-printer-event-printers-conf =
     printers.conf modifié pendant que cupsd tourne : cupsd l'écrasera, et
     une file sans son PPD dans /etc/cups/ppd imprime en brut. L'outil des
@@ -127,14 +127,14 @@ new-printer-event-end =
     Ines : « La salle des profs imprime, l'accueil imprime, et les
     Chromebooks de la bibliothèque ne voient que la bibliothèque. Parfait ! »
 
-    Bravo ! Vous avez terminé La Nouvelle Imprimante.
+    Bravo ! Tu as terminé La Nouvelle Imprimante.
 
     CE QUI S'EST PASSÉ
     Le multifonction parle IPP Everywhere : la file { $queue } est sans
     pilote (-m everywhere), activée à la création (-E après -p), et c'est la
     destination par défaut du serveur (lpadmin -d). cupsd.conf partageait
     tout avec « Allow @LOCAL », et @LOCAL inclut le VLAN des élèves, où
-    craie sert la bibliothèque : vous avez réservé le multifonction au
+    craie sert la bibliothèque : tu as réservé le multifonction au
     personnel, par réseau ou par groupe, et vérifié qui entrait grâce à
     l'access_log. La LaserJet ne parle que le port 9100 : la file { $old }
     utilise un PPD, celui de HP (printer-driver-hpcups) ou un générique.
@@ -144,7 +144,7 @@ new-printer-event-end =
       pilote à maintenir, et la seule façon dont CUPS 3 imprimera.
     - lpadmin -p NOM -E -v URI -m everywhere : -E après -p.
     - @LOCAL veut dire tous les réseaux sur lesquels le serveur a une
-      interface : listez-les (ip -br addr) avant de lui faire confiance.
+      interface : liste-les (ip -br addr) avant de lui faire confiance.
     - Restreindre par réseau dans un <Location /printers/NOM> (qui peut se
       connecter), par utilisateur·rice avec lpadmin -u (qui peut imprimer ;
       le nom vient du client, sauf si le serveur authentifie).

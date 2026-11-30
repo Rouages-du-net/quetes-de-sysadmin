@@ -1,33 +1,33 @@
-### Histoire « L'École de musique », chapitre « La sauvegarde muette » : la
+### Histoire « L'École de musique », chapitre « La Sauvegarde muette » : la
 ### tâche de sauvegarde de nuit affiche Ready mais ne copie plus rien
 ### depuis des semaines, et son script cachait déjà ses erreurs avant.
 ### Commandes, cmdlets, chemins, mots de passe et sorties ne sont pas
 ### traduits.
 
-chapter-silent-backup = La sauvegarde muette
-    .summary = Un fichier à restaurer, et la sauvegarde n'a rien de récent : la tâche de nuit dit Ready, pourtant elle échoue chaque nuit. Trouvez pourquoi dans son résultat et les journaux, réparez son compte, puis faites que son script signale ses échecs au lieu de les cacher.
+chapter-silent-backup = La Sauvegarde muette
+    .summary = Un fichier à restaurer, et la sauvegarde n'a rien de récent : la tâche de nuit dit Ready, pourtant elle échoue chaque nuit. Trouve pourquoi dans son résultat et les journaux, répare son compte, puis fais que son script signale ses échecs au lieu de les cacher.
 
 ## Fichiers
 
 silent-backup-email-mariam =
     De :   Mariam (directrice)
-    À :    vous
+    À :    toi
 
     Bonjour,
 
     Vendredi, Beatriz a supprimé par erreur le relevé bancaire de
-    novembre, dans le partage Office (Office\Bank). Pouvez-vous le
+    novembre, dans le partage Office (Office\Bank). Peux-tu le
     récupérer dans la sauvegarde ? La passation de Gabriel dit que la
     tâche « Nightly Backup » copie les partages dans D:\Backup chaque
     nuit à 1 h 30, et écrit ce qu'elle a fait dans
     D:\Logs\Backup\backup.log.
 
-    Et tant que vous y êtes, pouvez-vous vérifier que la sauvegarde
+    Et tant que tu y es, peux-tu vérifier que la sauvegarde
     marche vraiment ? Je dormirais mieux.
 
     L'entrée du gestionnaire de mots de passe du compte de sauvegarde est
-    exportée dans Documents\coffre-svc_backup.txt (supprimez-la quand
-    vous aurez fini).
+    exportée dans Documents\coffre-svc_backup.txt (supprime-la quand
+    tu auras fini).
 
     Mariam
 
@@ -50,7 +50,7 @@ silent-backup-vault =
 silent-backup-event-ready =
     State : Ready. Cela veut seulement dire que la tâche est activée et
     attend son prochain déclencheur ; cela ne dit rien de sa dernière
-    exécution. Demandez-le au planificateur (Get-ScheduledTaskInfo).
+    exécution. Demande-le au planificateur (Get-ScheduledTaskInfo).
 silent-backup-event-result =
     LastTaskResult : 2147943730, soit 0x80070532 en hexadécimal
     ('{"{"}0:X{"}"}' -f 2147943730) : « The password for this account has
@@ -64,7 +64,7 @@ silent-backup-event-own-log =
     bruit.
 silent-backup-event-history-off =
     L'historique du planificateur de tâches est désactivé, comme sur tout
-    Windows Server par défaut : rien n'a été enregistré. Activez-le
+    Windows Server par défaut : rien n'a été enregistré. Active-le
     (wevtutil sl Microsoft-Windows-TaskScheduler/Operational /e:true), et
     les prochaines exécutions le seront. En attendant, les ouvertures de
     session ratées sont dans le journal Security (4625).
@@ -75,7 +75,7 @@ silent-backup-event-history-on =
     son code de retour).
 silent-backup-event-events =
     « The specified account's password has expired. » : le compte sous
-    lequel tourne la tâche ne peut pas ouvrir de session. Regardez
+    lequel tourne la tâche ne peut pas ouvrir de session. Regarde
     svc_backup lui-même (Get-LocalUser, ou net user).
 silent-backup-event-expired =
     PasswordExpires : 20 décembre 2029. Le mot de passe a été défini le
@@ -90,13 +90,13 @@ silent-backup-event-account-expires =
 silent-backup-event-task-password =
     Le mot de passe de svc_backup a changé, mais la tâche garde
     l'ancien : cette nuit, elle échouerait avec 0x8007052E (« The user
-    name or password is incorrect »). Donnez aussi le nouveau à la tâche
+    name or password is incorrect »). Donne aussi le nouveau à la tâche
     (Set-ScheduledTask -User -Password, ou schtasks /change /ru /rp).
 silent-backup-event-logon-fixed =
     Le compte de la tâche peut de nouveau ouvrir une session, et son mot
-    de passe n'expirera plus, comme le veut la règle de l'école. Lancez
+    de passe n'expirera plus, comme le veut la règle de l'école. Lance
     la tâche maintenant plutôt que d'attendre 1 h 30
-    (Start-ScheduledTask), et vérifiez ce qu'elle a fait.
+    (Start-ScheduledTask), et vérifie ce qu'elle a fait.
 silent-backup-event-will-expire =
     Le compte de la tâche peut de nouveau ouvrir une session, mais son
     mot de passe expire toujours au bout de 42 jours : la même panne
@@ -106,43 +106,43 @@ silent-backup-event-system =
     La tâche tourne maintenant en SYSTEM : elle peut tout lire, donc elle
     « marche ». Mais un script que n'importe qui ayant l'écriture sur
     C:\Scripts peut modifier tournerait avec tous les droits sur le
-    serveur. Rendez-la à svc_backup.
+    serveur. Rends-la à svc_backup.
 silent-backup-event-admin-task =
     La tâche tourne maintenant en administrateur·rice : tous les droits
-    sur le serveur pour un script de copie, et votre propre mot de passe
-    à tenir à jour. Rendez-la à svc_backup.
+    sur le serveur pour un script de copie, et ton propre mot de passe
+    à tenir à jour. Rends-la à svc_backup.
 silent-backup-event-admin =
     svc_backup est maintenant dans Administrators : un compte de
     sauvegarde a besoin de lire les partages et d'écrire la sauvegarde,
-    pas plus. Retirez-le du groupe.
+    pas plus. Retire-le du groupe.
 silent-backup-event-disabled =
     La tâche ne se lance plus toute seule : plus d'échec, et plus de
     sauvegarde non plus. Elle doit tourner chaque nuit
     (Enable-ScheduledTask, et son déclencheur quotidien).
 silent-backup-event-ran =
     LastTaskResult : 0, et backup.log dit « copy done ». Maintenant, le
-    relevé de Beatriz : cherchez-le dans D:\Backup\Shares\Office.
+    relevé de Beatriz : cherche-le dans D:\Backup\Shares\Office.
 silent-backup-event-missing =
     Pas de dossier Bank dans la sauvegarde, pas même un ancien. Pourtant
     la tâche a dit 0 et « copy done », chaque nuit jusqu'au 20 décembre.
     Quelque chose a échoué dans la copie, et le script n'a rien dit.
-    Lisez-le : C:\Scripts\backup.ps1.
+    Lis-le : C:\Scripts\backup.ps1.
 silent-backup-event-by-hand =
-    Vous avez lancé le script vous-même : en administrateur·rice, vous
-    pouvez tout lire, il peut donc réussir là où la tâche échoue. La
+    Tu as lancé le script toi-même : en administrateur·rice, tu
+    peux tout lire, il peut donc réussir là où la tâche échoue. La
     tâche tourne sous svc_backup : ce qui compte, c'est ce que svc_backup
     peut faire (Start-ScheduledTask la lance sous son compte).
 silent-backup-event-loud =
     Cette fois, le résultat de la tâche n'est pas 0 : le script a
     rencontré une erreur et l'a dit. C'est ce qu'une supervision, ou
-    vous, peut voir. Alors, qu'est-ce qui a échoué ?
+    toi, peut voir. Alors, qu'est-ce qui a échoué ?
 silent-backup-event-bank-acl =
     Bank n'hérite pas des autorisations de son parent : Beatriz l'a
     donné au groupe Office et aux administrateur·rices seulement.
     svc_backup ne peut pas le lire, donc Copy-Item l'a sauté, avec une
     erreur que personne n'a vue.
 silent-backup-event-readable =
-    svc_backup peut lire Bank maintenant. Relancez la tâche et vérifiez
+    svc_backup peut lire Bank maintenant. Relance la tâche et vérifie
     son résultat.
 silent-backup-event-too-open =
     Maintenant les profs peuvent lire les relevés bancaires de l'école.
@@ -150,7 +150,7 @@ silent-backup-event-too-open =
     sauvegarde, pas par tout le monde.
 silent-backup-event-quiet-script =
     La sauvegarde a tout copié cette fois. Mais si un dossier échoue
-    demain, le script répondra encore 0. Faites-lui signaler les erreurs
+    demain, le script répondra encore 0. Fais-lui signaler les erreurs
     ($ErrorActionPreference = 'Stop', ou try/catch avec exit 1), pour que
     LastTaskResult dise la vérité.
 silent-backup-event-end =
@@ -158,7 +158,7 @@ silent-backup-event-end =
     sauvegarde… La banque va nous en envoyer une copie. Mais maintenant
     je sais que si la sauvegarde échoue, on le verra. Merci ! »
 
-    Bravo ! Vous avez terminé le chapitre « La sauvegarde muette ». Et
+    Bravo ! Tu as terminé le chapitre « La Sauvegarde muette ». Et
     l'histoire « L'École de musique » est complète.
 
     CE QUI S'EST PASSÉ
@@ -174,20 +174,20 @@ silent-backup-event-end =
     chaque nuit.
 
     LA BONNE PRATIQUE
-    - Ready n'est pas un résultat : lisez LastRunTime et LastTaskResult
-      (Get-ScheduledTaskInfo), et activez l'historique du planificateur.
+    - Ready n'est pas un résultat : lis LastRunTime et LastTaskResult
+      (Get-ScheduledTaskInfo), et active l'historique du planificateur.
     - Le mot de passe d'un compte de service : soit il n'expire jamais
       et on le change à la main, à date fixe, partout où il est gardé ;
-      soit il expire, et quelque chose vous prévient avant. Une
+      soit il expire, et quelque chose te prévient avant. Une
       expiration que personne ne connaît, c'est une panne muette.
     - Un script lancé par une tâche doit échouer bruyamment :
       $ErrorActionPreference = 'Stop' ou -ErrorAction Stop, try/catch,
       et exit 1 en cas d'erreur ; sinon les erreurs ne sont que des
       lignes que personne ne lit.
-    - Testez sous le compte de la tâche (Start-ScheduledTask), pas en
-      administrateur·rice ; donnez à ce compte ce qu'il doit lire, pas
+    - Teste sous le compte de la tâche (Start-ScheduledTask), pas en
+      administrateur·rice ; donne à ce compte ce qu'il doit lire, pas
       plus : ni SYSTEM, ni Administrators.
-    - Une sauvegarde n'est vérifiée que par une restauration : cherchez-y
+    - Une sauvegarde n'est vérifiée que par une restauration : cherches-y
       de temps en temps un fichier récent.
 
     UNE AUTRE VOIE

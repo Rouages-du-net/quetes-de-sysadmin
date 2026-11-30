@@ -7,7 +7,7 @@
 ### sorties ne sont pas traduits.
 
 chapter-front-desk = L'Accueil
-    .summary = Le site de réservation doit maintenant être servi par le cluster lui-même, via son contrôleur d'Ingress. Kemal, de l'informatique de la mairie, a tout installé vendredi, et l'adresse répond « 404 page not found ». Suivez la requête d'un visiteur, de la porte d'entrée jusqu'aux pods.
+    .summary = Le site de réservation doit maintenant être servi par le cluster lui-même, via son contrôleur d'Ingress. Kemal, de l'informatique de la mairie, a tout installé vendredi, et l'adresse répond « 404 page not found ». Suis la requête d'un visiteur, de la porte d'entrée jusqu'aux pods.
 
 ## Fichiers
 
@@ -24,7 +24,7 @@ front-desk-message-folake =
     page not found ». La piscine ouvre à 9 h et les gens réservent de chez
     eux dès le matin.
 
-    Pouvez-vous regarder ? Sans ouvrir ce qu'il ne faut pas : la
+    Peux-tu regarder ? Sans ouvrir ce qu'il ne faut pas : la
     responsable de la sécurité de la mairie nous a déjà grondé·es une fois.
 
     Folake
@@ -66,12 +66,12 @@ front-desk-event-port-fixed =
     où envoyer le trafic ? kubectl get endpoints booking -n swim.
 front-desk-event-no-endpoints =
     Pas d'endpoints : le Service n'envoie à personne. Un Service choisit
-    ses pods par leurs étiquettes (son selector) ; comparez avec les
+    ses pods par leurs étiquettes (son selector) ; compare avec les
     étiquettes des pods (kubectl get pods -n swim --show-labels).
 front-desk-event-labels-changed =
     Le serveur d'API refuse : le selector d'un Deployment ne peut pas
     changer, et les étiquettes du modèle de pod doivent lui correspondre.
-    Laissez les étiquettes des pods tranquilles : c'est le selector du
+    Laisse les étiquettes des pods tranquilles : c'est le selector du
     Service qui doit les trouver.
 front-desk-event-selector-fixed =
     Le Service choisit maintenant les pods de booking. kubectl get
@@ -87,11 +87,11 @@ front-desk-event-node-port =
     Un NodePort ouvre le port { $port } sur couloir lui-même, à tout
     internet, à côté de Traefik : sans hôte, sans TLS, sans porte d'entrée
     unique. La responsable de la sécurité de la mairie ne va pas aimer.
-    Remettez le Service en ClusterIP : l'Ingress est la porte d'entrée.
+    Remets le Service en ClusterIP : l'Ingress est la porte d'entrée.
 front-desk-event-port-forward =
     kubectl port-forward atteint bien l'appli (il saute même la
     vérification de disponibilité), mais seulement depuis couloir,
-    seulement tant que la commande tourne, et seulement pour vous. Un bon
+    seulement tant que la commande tourne, et seulement pour toi. Un bon
     outil de test ; pas une façon de servir des visiteurs. Ctrl-C pour
     l'arrêter.
 front-desk-event-probe-removed =
@@ -105,13 +105,13 @@ front-desk-event-probe-fixed =
 front-desk-event-drift =
     Le site répond, mais les fichiers de ~/manifests ne décrivent pas ce
     qui tourne : le prochain kubectl apply -f ~/manifests/ le casserait de
-    nouveau. Corrigez les fichiers et appliquez-les.
+    nouveau. Corrige les fichiers et applique-les.
 front-desk-event-end =
     Folake : « Ça marche ! Et la première réservation est arrivée à
     8 h 58, depuis un téléphone. Kemal dit merci, et qu'il lira la doc la
     prochaine fois. »
 
-    Bravo ! Vous avez terminé L'Accueil.
+    Bravo ! Tu as terminé L'Accueil.
 
     CE QUI S'EST PASSÉ
     La requête d'un visiteur passe trois portes. Traefik, le contrôleur

@@ -1,9 +1,9 @@
-### Histoire « La Ludothèque », chapitre 1 « La rançon » : un rançongiciel,
+### Histoire « La Ludothèque », chapitre 1 « La Rançon » : un rançongiciel,
 ### l'arrêter, retrouver une sauvegarde hors ligne et restaurer. Les
 ### commandes, chemins et messages de ps, mount, restic, crontab ne se
 ### traduisent pas. Les adresses et le portefeuille sont fictifs.
 
-chapter-ransom = La rançon
+chapter-ransom = La Rançon
     .summary = Lundi matin, tous les fichiers de la ludothèque sont chiffrés : arrêter l'attaque, comprendre pourquoi la copie du NAS ne sert à rien, et restaurer depuis le disque hors ligne.
 
 ## Fichiers

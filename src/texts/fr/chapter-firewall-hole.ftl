@@ -1,8 +1,8 @@
-### Histoire « La Fabrique », chapitre 3 « Le trou dans le pare-feu » :
+### Histoire « La Fabrique », chapitre 3 « Le Trou dans le pare-feu » :
 ### Docker et ufw, et la place que prend Docker. Les commandes, chemins et
 ### messages de docker, ufw, ss et nc ne se traduisent pas.
 
-chapter-firewall-hole = Le trou dans le pare-feu
+chapter-firewall-hole = Le Trou dans le pare-feu
     .summary = La base du fablab ouverte au monde malgré ufw : les ports publiés par Docker, puis faire de la place sans jeter ce qui compte.
 
 ## Fichiers

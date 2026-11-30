@@ -1,8 +1,8 @@
-### Histoire « La Ludothèque », chapitre 2 « Les instantanés » : rsnapshot,
+### Histoire « La Ludothèque », chapitre 2 « Les Instantanés » : rsnapshot,
 ### liens physiques, rotation quotidienne et hebdomadaire, cron. Les
 ### commandes, chemins, directives et messages de rsnapshot ne se traduisent pas.
 
-chapter-snapshots = Les instantanés
+chapter-snapshots = Les Instantanés
     .summary = Pouvoir revenir à n'importe quel jour des deux dernières semaines : rsnapshot, ses tabulations, ses liens physiques, et cron.
 
 ## Fichiers
@@ -111,7 +111,7 @@ snapshots-event-end =
     - S'exercer à restaurer un fichier, avant d'en avoir besoin.
 
     UNE AUTRE VOIE
-    restic (« Les versions », Les Archives) ou borg : déduplication (un
+    restic (« Les Versions », Les Archives) ou borg : déduplication (un
     fichier modifié ne recopie que ses morceaux), chiffrement, dépôt
     distant (sftp, stockage objet) ; mais on restaure avec l'outil (restic
     restore), pas avec cp. rsnapshot : de simples dossiers qu'on lit avec

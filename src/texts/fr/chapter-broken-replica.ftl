@@ -1,11 +1,11 @@
-### Histoire « Les Jardins », chapitre « Le réplica en panne » : le réplica
+### Histoire « Les Jardins », chapitre « Le Réplica en panne » : le réplica
 ### s'est arrêté sur une clé en double. SHOW REPLICA STATUS, read_only,
 ### START/STOP REPLICA, sql_slave_skip_counter, GTID, CHECKSUM TABLE,
 ### mariadb-dump --single-transaction, un test de restauration. Les
 ### commandes, options, chemins, le SQL et les sorties ne se traduisent pas.
 
-chapter-broken-replica = Le réplica en panne
-    .summary = La copie de consultation de la base des jardins a cessé de suivre la vraie samedi soir, et personne ne l'a vu : la liste d'attente qu'Moana imprime date de deux jours, et chaque sauvegarde nocturne aussi. Réparez le réplica proprement, puis prouvez que les sauvegardes se restaurent.
+chapter-broken-replica = Le Réplica en panne
+    .summary = La copie de consultation de la base des jardins a cessé de suivre la vraie samedi soir, et personne ne l'a vu : la liste d'attente qu'Moana imprime date de deux jours, et chaque sauvegarde nocturne aussi. Répare le réplica proprement, puis prouve que les sauvegardes se restaurent.
 
 ## Fichiers
 
@@ -24,7 +24,7 @@ broken-replica-message-moana =
 
     Lwazi dit que rake est un « réplica » de truelle et que les
     sauvegardes nocturnes sont prises dessus aussi. J'aimerais qu'Esi
-    reste sur la liste, s'il vous plaît !
+    reste sur la liste, s'il te plaît !
 
     Moana
 
@@ -39,7 +39,7 @@ broken-replica-note-lwazi =
     - Sauvegardes : /usr/local/sbin/plots-backup sur rake, chaque nuit à
       2 h 30 (/etc/cron.d/plots-backup), dans /var/backups/mariadb. Je n'ai
       jamais essayé d'en restaurer une.
-    - ssh rake depuis truelle ; sudo y marche avec votre mot de passe.
+    - ssh rake depuis truelle ; sudo y marche avec ton mot de passe.
 
 ## Événements
 
@@ -48,7 +48,7 @@ broken-replica-event-stopped =
     toujours ce que truelle écrit, mais le thread SQL, qui l'applique,
     s'est arrêté samedi à 18 h 12 et Seconds_Behind_Master vaut NULL.
     Last_SQL_Error dit pourquoi : une ligne que truelle a insérée dans
-    plots.waitlist, id 1043, existe déjà sur rake. Comparez cette ligne sur
+    plots.waitlist, id 1043, existe déjà sur rake. Compare cette ligne sur
     les deux serveurs.
 broken-replica-event-cause =
     Sur rake, la ligne 1043 de la liste d'attente est Esi, écrite à la main
@@ -61,7 +61,7 @@ broken-replica-event-skipped =
     Le thread SQL repart, après l'événement fautif : la ligne de Wairimu a
     été sautée, pas appliquée. Le 1043 de rake est toujours Esi, et Wairimu
     n'existe que sur truelle. Le réplica garde maintenant une base
-    différente, en silence. Comparez les tables sur les deux serveurs
+    différente, en silence. Compare les tables sur les deux serveurs
     (CHECKSUM TABLE plots.waitlist; sur chacun).
 broken-replica-event-skip-again =
     { $count } événements sautés maintenant. Chaque saut jette un
@@ -82,7 +82,7 @@ broken-replica-event-diverged =
     Le réplica tourne, mais les sommes de contrôle diffèrent : rake n'a pas
     les mêmes lignes que truelle. La réplication ne fait qu'appliquer des
     changements ; elle ne compare ni ne corrige ce qui diffère déjà.
-    Trouvez les lignes qui diffèrent, ou reconstruisez rake depuis un
+    Trouve les lignes qui diffèrent, ou reconstruis rake depuis un
     dump cohérent de truelle (mariadb-dump --single-transaction
     --master-data --gtid).
 broken-replica-event-identical =
@@ -94,7 +94,7 @@ broken-replica-event-jun =
 broken-replica-event-locking-dump =
     Sans --single-transaction, mariadb-dump a verrouillé les tables pendant
     qu'il les lisait (LOCK TABLES) : pendant tout le dump, le thread SQL de
-    rake a attendu derrière lui (regardez Seconds_Behind_Master), et sur
+    rake a attendu derrière lui (regarde Seconds_Behind_Master), et sur
     truelle, le site aurait attendu. Pour des tables InnoDB,
     --single-transaction lit un instantané cohérent sans rien verrouiller.
 broken-replica-event-inconsistent-dump =
@@ -112,31 +112,31 @@ broken-replica-event-backup =
     sauvegarde ne compte qu'une fois restaurée, cela dit.
 broken-replica-event-restored =
     Le dump restauré dans une autre base, avec les mêmes lignes : cette
-    sauvegarde est prouvée. Supprimez la base de travail une fois fini.
+    sauvegarde est prouvée. Supprime la base de travail une fois fini.
 broken-replica-event-end =
     Moana : « Esi et les inscrit·es d'hier sont toutes et tous sur mon rapport. Je
     n'écrirai plus sur rake, et de toute façon il ne me laisserait plus
     faire ! »
 
-    Bravo ! Vous avez terminé Le réplica en panne.
+    Bravo ! Tu as terminé Le Réplica en panne.
 
     CE QUI S'EST PASSÉ
     Une ligne écrite à la main sur le réplica a pris un identifiant que le
     primaire a donné à quelqu'un d'autre quelques minutes plus tard ; quand
     cette ligne est arrivée, le thread SQL de rake s'est arrêté sur une clé
     en double et le réplica a pris deux jours de retard, emportant les
-    sauvegardes nocturnes avec lui. Vous avez mis rake en lecture seule,
+    sauvegardes nocturnes avec lui. Tu as mis rake en lecture seule,
     retiré la ligne égarée et ajouté Esi sur truelle, relancé la
     réplication et vérifié que les deux serveurs ont les mêmes lignes ;
-    puis vous avez rendu la sauvegarde cohérente et l'avez prouvée en la
+    puis tu as rendu la sauvegarde cohérente et l'as prouvée en la
     restaurant.
 
     LA BONNE PRATIQUE
     - Un réplica est en read_only (dans sa configuration) : les écritures
-      vont au primaire seul. Surveillez Slave_SQL_Running et
+      vont au primaire seul. Surveille Slave_SQL_Running et
       Seconds_Behind_Master, pas seulement si le serveur répond.
     - sql_slave_skip_counter jette un changement : le réplica repart mais
-      diffère de son primaire. Réparez les données, ou reconstruisez le
+      diffère de son primaire. Répare les données, ou reconstruis le
       réplica depuis un dump cohérent avec sa position GTID.
     - Comparer plutôt qu'espérer : CHECKSUM TABLE des deux côtés
       (pt-table-checksum, ou mariadb-dump et diff, sur une grosse base).

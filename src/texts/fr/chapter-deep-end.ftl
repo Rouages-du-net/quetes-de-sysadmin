@@ -6,7 +6,7 @@
 ### ressources, champs et sorties ne sont pas traduits.
 
 chapter-deep-end = Le Grand Bain
-    .summary = Samedi, c'est le meeting régional de natation, et tout le monde suit les horaires et les résultats sur l'appli de réservation. Depuis ce matin, ses pods n'arrêtent pas de redémarrer. Mesurez ce que l'appli utilise vraiment, trouvez pourquoi elle est tuée, et donnez-lui la place qu'il lui faut, pas plus.
+    .summary = Samedi, c'est le meeting régional de natation, et tout le monde suit les horaires et les résultats sur l'appli de réservation. Depuis ce matin, ses pods n'arrêtent pas de redémarrer. Mesure ce que l'appli utilise vraiment, trouve pourquoi elle est tuée, et donne-lui la place qu'il lui faut, pas plus.
 
 ## Fichiers
 
@@ -14,7 +14,7 @@ deep-end-message-folake =
     De : Folake (piscine des Berges, accueil)
     Samedi 23 juin, 9 h 15
 
-    Bonjour, désolée de vous appeler un samedi !
+    Bonjour, désolée de t'appeler un samedi !
 
     C'est le meeting régional de natation aujourd'hui : deux cents
     nageur·ses, leurs clubs, leurs familles, et tout le monde regarde les
@@ -47,9 +47,9 @@ deep-end-event-oom =
     d'en prendre ?
 deep-end-event-top =
     kubectl top demande au metrics-server ce que chaque pod utilise en ce
-    moment (kubectl top node pour toute la machine). Comparez avec la limite
+    moment (kubectl top node pour toute la machine). Compare avec la limite
     du Deployment ; sous la charge du meeting, ça bouge d'une minute à
-    l'autre : regardez plus d'une fois, c'est le pic qui compte.
+    l'autre : regarde plus d'une fois, c'est le pic qui compte.
 deep-end-event-history =
     kubectl rollout history liste les révisions du Deployment, avec leur
     CHANGE-CAUSE : la 2.4.0 a apporté hier un nouveau cache. Un Deployment
@@ -65,7 +65,7 @@ deep-end-event-pending =
     place un pod que là où ses requests tiennent dans ce que le nœud peut
     encore donner (kubectl describe node : Allocatable, Allocated
     resources). Il reste Pending, et la mise à jour progressive attend. Les
-    requests, c'est ce que le pod est sûr d'avoir : demandez ce qu'il
+    requests, c'est ce que le pod est sûr d'avoir : demande ce qu'il
     utilise, pas tout le nœud.
 deep-end-event-whole-node =
     Une limite de plus d'un gigaoctet, sur un nœud de 4 Gio pour tout
@@ -77,14 +77,14 @@ deep-end-event-no-limits =
     Plus de limite de mémoire : un conteneur peut maintenant prendre toute
     la mémoire du nœud. Avec une fuite, le kubelet du nœud commencerait à
     expulser des pods, ou l'OOM killer du noyau choisirait un processus,
-    peut-être k3s lui-même. Gardez une limite, au-dessus du pic mesuré.
+    peut-être k3s lui-même. Garde une limite, au-dessus du pic mesuré.
 deep-end-event-pods-deleted =
     Supprimer les pods n'en ramène que des nouveaux, avec la même limite
     et la même image : ils sont tués de la même façon. Le remède est dans
     le modèle du Deployment.
 deep-end-event-leak-fills =
     Même avec plus de place, la 2.4.0 a de nouveau été OOMKilled : sa
-    mémoire a grossi jusqu'à atteindre la nouvelle limite. Regardez ce
+    mémoire a grossi jusqu'à atteindre la nouvelle limite. Regarde ce
     qu'elle écrit dans son journal (kubectl logs), et l'historique du
     Deployment.
 deep-end-event-undo-leaky =
@@ -97,21 +97,21 @@ deep-end-event-rolled-back =
     a-t-il assez de place pour le pic du meeting ?
 deep-end-event-below-peak =
     Cette limite est sous ce que la 2.3.1 utilise aux minutes les plus
-    chargées du meeting : au pic, elle serait de nouveau tuée. Mesurez-le
-    (kubectl top pod, plus d'une fois) et mettez la limite au-dessus du pic,
+    chargées du meeting : au pic, elle serait de nouveau tuée. Mesure-le
+    (kubectl top pod, plus d'une fois) et mets la limite au-dessus du pic,
     avec une marge.
 deep-end-event-too-generous =
     Cette limite dépasse le double de ce dont la 2.3.1 a jamais eu besoin
     au meeting : c'est une estimation au jugé, pas une mesure. Avec autant
     de place, une fuite grossirait longtemps avant d'être arrêtée.
-    Mesurez les pods sous la charge du meeting (kubectl top pod, plus d'une
-    fois) et mettez la limite un peu au-dessus du pic observé.
+    Mesure les pods sous la charge du meeting (kubectl top pod, plus d'une
+    fois) et mets la limite un peu au-dessus du pic observé.
 deep-end-event-limit-raised =
     La limite de mémoire est maintenant au-dessus du pic du meeting.
 deep-end-event-requests-low =
     Les requests sont bien en dessous de ce que l'appli utilise sous
     charge : l'ordonnanceur ne réserve que ça, et pourrait placer d'autres
-    pods là où l'appli aura ensuite besoin de place. Demandez ce qu'elle
+    pods là où l'appli aura ensuite besoin de place. Demande ce qu'elle
     utilise d'habitude (kubectl top pod).
 deep-end-event-requests =
     Des requests qui réservent ce que l'appli utilise, une limite
@@ -120,14 +120,14 @@ deep-end-event-requests =
 deep-end-event-drift =
     Les pods tournent comme il faut, mais ~/manifests/booking.yaml dit
     toujours autre chose : le prochain kubectl apply -f ~/manifests/
-    remettrait la 2.4.0 ou les anciennes limites. Écrivez-le dans le
-    fichier et appliquez-le.
+    remettrait la 2.4.0 ou les anciennes limites. Écris-le dans le
+    fichier et applique-le.
 deep-end-event-end =
     Folake : « Les résultats sont sur les écrans et sur tous les
     téléphones ! Rui dit, entre deux courses, qu'il essaiera son cache un
     jour de semaine tranquille la prochaine fois. »
 
-    Bravo ! Vous avez terminé Le Grand Bain.
+    Bravo ! Tu as terminé Le Grand Bain.
 
     CE QUI S'EST PASSÉ
     Les limites de Rui, copiées d'un tutoriel (128Mi), allaient bien un
@@ -135,8 +135,8 @@ deep-end-event-end =
     230Mi, alors le noyau tuait chaque conteneur dès qu'il travaillait
     (OOMKilled, code de sortie 137) et le site a perdu ses pods l'un après
     l'autre. Et le cache des résultats de la 2.4.0 n'oublie jamais rien :
-    avec plus de place, il la remplit aussi. Vous êtes revenu·e à la 2.3.1,
-    et avez fixé requests et limits d'après ce qui a été mesuré, dans le
+    avec plus de place, il la remplit aussi. Tu es revenu·e à la 2.3.1,
+    et as fixé requests et limits d'après ce qui a été mesuré, dans le
     fichier.
 
     LA BONNE PRATIQUE
@@ -153,7 +153,7 @@ deep-end-event-end =
     - Des requests plus grandes que le nœud : le pod reste Pending
       (FailedScheduling: Insufficient memory). Aucune limite : une seule
       fuite peut prendre tout le nœud.
-    - kubectl rollout undo change ce qui tourne, pas les fichiers : écrivez
+    - kubectl rollout undo change ce qui tourne, pas les fichiers : écris
       le remède dans le manifeste aussi.
 
     LA DOCUMENTATION

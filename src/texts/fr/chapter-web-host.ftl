@@ -1,9 +1,9 @@
-### Histoire « La Maison des associations », chapitre « L'hébergeur » :
+### Histoire « La Maison des associations », chapitre « L'Hébergeur » :
 ### sftp, puis publier un site chez un hébergeur mutualisé en FTPS avec lftp.
 ### Les commandes, les noms de machines, les chemins et le HTML ne se
 ### traduisent pas (le texte des pages, si).
 
-chapter-web-host = L'hébergeur
+chapter-web-host = L'Hébergeur
     .summary = Le nouveau site est prêt sur le wiki : le rapatrier par sftp, puis le publier chez l'hébergeur, qui n'accepte plus le FTP en clair. FTPS, le bon nom de serveur, et rien de vieux qui traîne.
 
 ## Fichiers
@@ -135,7 +135,7 @@ web-host-event-end =
     Yasmine : « Gaspard demande si tu peux lui montrer, pour la prochaine
     fois. »
 
-    Bravo ! Tu as terminé le chapitre « L'hébergeur ».
+    Bravo ! Tu as terminé le chapitre « L'Hébergeur ».
 
     CE QUI S'EST PASSÉ
     sftp transfère des fichiers par SSH, comme scp, mais en dialoguant : on

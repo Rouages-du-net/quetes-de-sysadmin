@@ -4,7 +4,7 @@
 ### sorties ne se traduisent pas.
 
 chapter-who-can-push = Qui peut pousser
-    .summary = Quelqu'un a réécrit en pleine nuit la branche main de Lendshed, le logiciel de prêt de quarante outilthèques, avec les accès d'un mainteneur parti en mars. Trouvez ce qui s'est passé, fermez les portes qu'il a laissées ouvertes, et faites de main une branche que personne ne peut réécrire.
+    .summary = Quelqu'un a réécrit en pleine nuit la branche main de Lendshed, le logiciel de prêt de quarante outilthèques, avec les accès d'un mainteneur parti en mars. Trouve ce qui s'est passé, ferme les portes qu'il a laissées ouvertes, et fais de main une branche que personne ne peut réécrire.
 
 ## Fichiers
 
@@ -60,14 +60,14 @@ who-can-push-event-history =
     Les deux commits de Rosa ont été laissés de côté (toujours dans la base
     d'objets, accessibles par leur identifiant), et le 16, un autre push
     forcé les a remis. Qu'a changé le commit de cette nuit-là ? git show
-    vous le dira.
+    te le dira.
 who-can-push-event-typosquat =
     Le commit ajoutait une dépendance dans requirements.txt : requets, à
     une lettre de la célèbre bibliothèque requests. Un paquet au nom piégé
     (typosquatting), publié pour être installé par erreur, est une façon
     classique d'entrer dans la chaîne d'approvisionnement d'un projet :
     toutes les outilthèques qui ont installé Lendshed entre le 14 et le 16
-    ont lancé pip install dessus. Qui pouvait pousser sur main ? Demandez à
+    ont lancé pip install dessus. Qui pouvait pousser sur main ? Demande à
     la forge qui collabore sur le dépôt.
 who-can-push-event-collaborator =
     Tomasz est toujours collaborateur direct de lendshed/lendshed, avec le
@@ -84,7 +84,7 @@ who-can-push-event-delete-refused =
     Forgejo refuse : Tomasz possède encore un dépôt (ses vieux scripts).
     Supprimer un compte, c'est la manière forte, et Wanjiru a demandé de
     garder son nom sur ses tickets et ses revues. Pour qu'un compte ne
-    serve plus, interdisez-lui la connexion (prohibit_login), ou retirez
+    serve plus, interdis-lui la connexion (prohibit_login), ou retire
     ce qui lui donne accès.
 who-can-push-event-purged =
     Le compte a disparu, et avec --purge tout ce qu'il possédait aussi : son
@@ -110,12 +110,12 @@ who-can-push-event-private =
     Le dépôt est maintenant privé : Kwame et les quarante outilthèques qui
     l'installent ne le voient plus. Et ça ne change rien à qui peut pousser :
     l'accès en écriture et le jeton de Tomasz marchent aussi sur un dépôt
-    privé. Rendez-le public (PATCH du dépôt avec "private": false).
+    privé. Rends-le public (PATCH du dépôt avec "private": false).
 who-can-push-event-rewritten =
     main ne mène plus au dernier commit de Rosa : un push forcé a réécrit
-    son historique, cette fois depuis ici. Remettez-la : le reflog de votre
+    son historique, cette fois depuis ici. Remets-la : le reflog de ton
     clone se souvient d'où était main (git reflog), git reset --hard vers
-    ce point, puis un push. Et protégez la branche avant de tenter quoi que
+    ce point, puis un push. Et protège la branche avant de tenter quoi que
     ce soit d'autre.
 who-can-push-event-weak =
     Il y a une règle pour main, mais elle ne fait pas encore tout. Forgejo
@@ -128,13 +128,13 @@ who-can-push-event-weak =
 who-can-push-event-bad-context =
     Le contrôle requis nomme un contexte que l'intégration continue ne
     publie jamais : aucune demande de fusion ne pourrait être fusionnée.
-    Les contextes s'écrivent « workflow / job (événement) » : regardez ce
+    Les contextes s'écrivent « workflow / job (événement) » : regarde ce
     que la forge a enregistré pour un commit (GET …/commits/REF/statuses).
 who-can-push-event-protected =
     main est protégée : pas de push forcé, des pushs directs réservés aux
     mainteneur·ses, une approbation et une intégration continue au vert
-    avant une fusion. Vérifiez-le là où ça a cassé : essayez de réécrire
-    main vous-même, et regardez la forge refuser.
+    avant une fusion. Vérifie-le là où ça a cassé : essaie de réécrire
+    main toi-même, et regarde la forge refuser.
 who-can-push-event-refused =
     « branch main is protected from force push » : le crochet pre-receive
     de la forge a refusé, avant que rien ne soit écrit. C'est ce qui
@@ -144,7 +144,7 @@ who-can-push-event-end =
     l'équipe. Et maintenant main ne peut plus être réécrite, même par un
     administrateur. Merci. J'écris aux outilthèques au sujet de requets. »
 
-    Bravo ! Vous avez terminé Qui peut pousser.
+    Bravo ! Tu as terminé Qui peut pousser.
 
     CE QUI S'EST PASSÉ
     Tomasz a quitté l'équipe des mainteneurs en mars, mais il avait aussi
@@ -152,25 +152,25 @@ who-can-push-event-end =
     personnel aux portées complètes dormait dans un script de publication,
     sur un portable qu'il a vendu. Dans la nuit du 14 octobre, quelqu'un
     s'en est servi pour pousser main de force, remplaçant deux commits par
-    un seul qui ajoutait une dépendance piégée. Vous avez trouvé le push
+    un seul qui ajoutait une dépendance piégée. Tu as trouvé le push
     forcé dans le reflog du dépôt nu et dans le journal de Forgejo, retiré
     le collaborateur direct, rendu le jeton inutilisable, et protégé main :
     pas de push forcé, des pushs directs pour les mainteneur·ses, revue et
-    intégration continue avant fusion ; puis vous avez vu un push forcé
+    intégration continue avant fusion ; puis tu as vu un push forcé
     refusé.
 
     LA BONNE PRATIQUE
-    - Quand quelqu'un part, listez tous les accès : équipes, collaborations
-      directes, clés SSH, clés de déploiement, jetons. Bloquez le compte
+    - Quand quelqu'un part, liste tous les accès : équipes, collaborations
+      directes, clés SSH, clés de déploiement, jetons. Bloque le compte
       (prohibit_login) plutôt que de le supprimer, pour garder son
       historique.
     - Jetons : les portées minimales, une expiration, jamais dans la
-      configuration d'un script sur un portable ; révoquez ce qui ne sert
+      configuration d'un script sur un portable ; révoque ce qui ne sert
       plus.
-    - Protégez la branche par défaut : pas de push forcé, pushs restreints,
-      revues et contrôles requis ; gardez un reflog sur le serveur.
+    - Protège la branche par défaut : pas de push forcé, pushs restreints,
+      revues et contrôles requis ; garde un reflog sur le serveur.
     - Une dépendance ajoutée dans un commit que personne n'a relu, c'est un
-      incident de chaîne d'approvisionnement : prévenez qui a installé.
+      incident de chaîne d'approvisionnement : préviens qui a installé.
 
     LA DOCUMENTATION
     - Forgejo, branches protégées : https://forgejo.org/docs/latest/user/protection/
@@ -182,24 +182,24 @@ who-can-push-event-end-purged =
     disparu de quatre ans de tickets. Je vais essayer de les restaurer
     depuis la sauvegarde de la semaine dernière. »
 
-    Bravo ! Vous avez terminé Qui peut pousser, mais à un prix.
+    Bravo ! Tu as terminé Qui peut pousser, mais à un prix.
 
     CE QUI S'EST PASSÉ
     Tomasz a quitté l'équipe des mainteneurs en mars, mais il était aussi
     collaborateur direct, et son jeton d'accès personnel aux portées
     complètes dormait dans un script sur un portable qu'il a vendu.
-    Quelqu'un s'en est servi pour pousser main de force le 14 octobre. Vous
-    avez trouvé le push forcé dans le reflog, fermé ses accès et protégé
+    Quelqu'un s'en est servi pour pousser main de force le 14 octobre. Tu
+    as trouvé le push forcé dans le reflog, fermé ses accès et protégé
     main. Mais supprimer son compte avec --purge a emporté la paternité de
     ses contributions : prohibit_login aurait bloqué le compte en gardant la
     mémoire du projet.
 
     LA BONNE PRATIQUE
-    - Quand quelqu'un part, listez tous les accès : équipes, collaborations
-      directes, clés SSH, jetons. Bloquez (prohibit_login), ne purgez pas.
+    - Quand quelqu'un part, liste tous les accès : équipes, collaborations
+      directes, clés SSH, jetons. Bloque (prohibit_login), ne purge pas.
     - Jetons : les portées minimales, une expiration, jamais dans un script
       sur un portable.
-    - Protégez la branche par défaut : pas de push forcé, pushs restreints,
+    - Protège la branche par défaut : pas de push forcé, pushs restreints,
       revues et contrôles requis.
 
     LA DOCUMENTATION

@@ -1,11 +1,11 @@
-### Histoire « Le Bac », chapitre « Les deux voies » : nginx n'écoute qu'en
+### Histoire « Le Bac », chapitre « Les Deux Voies » : nginx n'écoute qu'en
 ### IPv4, et l'appli de réservation mise à jour écoute sur ::1 alors que
 ### nginx demande 127.0.0.1. curl -4/-6 -v, ss, listen [::]:80, proxy_pass
 ### et localhost. Les commandes, options, adresses, chemins et sorties ne
 ### sont pas traduits.
 
-chapter-both-ways = Les deux voies
-    .summary = Premier samedi de la saison : en données mobiles, le site du bac hésite ou échoue, et depuis la mise à jour d'hier soir la page de réservation répond « 502 Bad Gateway » à tout le monde. Une panne par famille d'adresses : trouvez les deux depuis l'extérieur et corrigez-les avant l'ouverture des réservations.
+chapter-both-ways = Les Deux Voies
+    .summary = Premier samedi de la saison : en données mobiles, le site du bac hésite ou échoue, et depuis la mise à jour d'hier soir la page de réservation répond « 502 Bad Gateway » à tout le monde. Une panne par famille d'adresses : trouve les deux depuis l'extérieur et corrige-les avant l'ouverture des réservations.
 
 ## Fichiers
 
@@ -59,7 +59,7 @@ both-ways-event-error-log =
     donne les adresses dans l'ordre du système, ::1 d'abord, et l'appli
     n'écoute que sur la première. Soit nginx demande [::1]
     (proxy_pass http://[::1]:3000/;), soit l'appli écoute de nouveau sur
-    127.0.0.1 (HOST dans /etc/default/booking, puis redémarrez-la).
+    127.0.0.1 (HOST dans /etc/default/booking, puis redémarre-la).
 both-ways-event-not-reloaded =
     Le fichier est bon et nginx -t est d'accord, mais nginx sert toujours la
     configuration lue au démarrage : systemctl reload nginx.
@@ -80,10 +80,10 @@ both-ways-event-upstream-ok =
     La page de réservation répond de nouveau à travers nginx.
 both-ways-event-end =
     8 h 58. Amaru : « Mon téléphone affiche tout, les réservations
-    marchent, et les premier·es passager·es réservent. Allez prendre un café
+    marchent, et les premier·es passager·es réservent. Va prendre un café
     sur le quai ! »
 
-    Bravo ! Vous avez terminé Le Bac.
+    Bravo ! Tu as terminé Le Bac.
 
     CE QUI S'EST PASSÉ
     Deux pannes, une par famille. nginx n'écoutait qu'en IPv4 (listen 80) :
@@ -91,7 +91,7 @@ both-ways-event-end =
     capables de se rabattre sur l'IPv4 ({ $v4 }) obtenaient la page, en
     retard. Et l'appli mise à jour écoutait sur « localhost », dont Node.js
     a fait ::1, alors que nginx demandait 127.0.0.1 : 502 pour tout le
-    monde. Vous avez ajouté l'écoute IPv6, mis nginx et l'appli d'accord
+    monde. Tu as ajouté l'écoute IPv6, mis nginx et l'appli d'accord
     sur la même boucle locale, vérifié (nginx -t), rechargé, et contrôlé
     depuis l'extérieur dans les deux familles.
 
@@ -100,8 +100,8 @@ both-ways-event-end =
       nom doit aussi répondre en IPv6 (listen [::]:80 à côté de listen 80).
     - nginx : listen [::]:80 est IPv6 seulement par défaut (ipv6only=on) ;
       avec ipv6only=off il prend les deux, et ne doit pas côtoyer listen 80.
-    - « localhost », c'est deux adresses : écrivez 127.0.0.1 ou [::1] là
-      où vous en voulez une (proxy_pass, HOST).
+    - « localhost », c'est deux adresses : écris 127.0.0.1 ou [::1] là
+      où tu en veux une (proxy_pass, HOST).
     - curl -4 et curl -6 -v testent chaque route séparément ; une page qui
       marche dans un navigateur peut cacher un IPv6 cassé (happy eyeballs).
     - ss -tlnp : 0.0.0.0, c'est l'IPv4, [::] l'IPv6, * les deux.

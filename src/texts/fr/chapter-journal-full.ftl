@@ -33,7 +33,7 @@ journal-full-message-lou =
 ## Événements
 
 journal-full-event-disk =
-    93 % occupés. Où va la place ? du -sh sur les gros répertoires le dira
+    93 % occupés. Où va la place ? du -sh sur les gros dossiers le dira
     (sudo du -sh /var/log/*, /var/lib/*).
 journal-full-event-journal =
     Le journal de systemd, dans /var/log/journal, prend des gigaoctets :

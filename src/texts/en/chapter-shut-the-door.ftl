@@ -9,9 +9,12 @@ chapter-shut-the-door = Shut the Door
 ## Files
 
 door-email-kofi =
-    From:    Kofi (The Anthill)
+    From:    Kofi (The Neighbourhood Letters association)
     To:      you
     Subject: The Letters' new server
+
+    It's Kofi, the same one as at The Anthill: I now also look after the
+    association's server.
 
     Thanks to you, the Neighbourhood Letters website works again! So the
     association has rented a small server just for it. The hosting company

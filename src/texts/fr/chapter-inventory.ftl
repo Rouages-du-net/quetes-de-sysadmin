@@ -1,8 +1,8 @@
-### Histoire « La Flotte », chapitre 1 « L'inventaire » : Ansible joint-il les
+### Histoire « La Flotte », chapitre 1 « L'Inventaire » : Ansible joint-il les
 ### trois maisons de quartier ? Les commandes, chemins et sorties d'Ansible ne
 ### se traduisent pas.
 
-chapter-inventory = L'inventaire
+chapter-inventory = L'Inventaire
     .summary = Trois serveurs à gérer d'un coup : un inventaire Ansible, les clés d'hôte, le bon compte, puis ansible -m ping.
 
 ## Fichiers
@@ -59,7 +59,7 @@ inventory-event-end =
     trois, avec le bon compte et des clés d'hôte vérifiées. Théo : « Une
     commande pour trois serveurs, on y est ! »
 
-    Bravo ! Tu as terminé le chapitre « L'inventaire ».
+    Bravo ! Tu as terminé le chapitre « L'Inventaire ».
 
     CE QUI S'EST PASSÉ
     Ansible n'installe rien sur les serveurs : il s'y connecte en ssh,

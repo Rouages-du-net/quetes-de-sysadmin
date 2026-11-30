@@ -1,8 +1,8 @@
-### Histoire « Les Archives », chapitre 2 « Les versions » : restic.
+### Histoire « Les Archives », chapitre 2 « Les Versions » : restic.
 ### Les commandes, chemins, identifiants d'instantanés et messages de
 ### restic (en anglais) ne se traduisent pas.
 
-chapter-versions = Les versions
+chapter-versions = Les Versions
     .summary = Une sauvegarde qui garde l'erreur : retrouver la bonne version avec restic, puis faire de la place sans la perdre.
 
 ## Fichiers
@@ -134,7 +134,7 @@ versions-event-end =
       de passe (fichier en 600, et une copie hors de la machine).
 
     UNE AUTRE VOIE
-    rsnapshot (« Les instantanés », La Ludothèque) : chaque instantané est
+    rsnapshot (« Les Instantanés », La Ludothèque) : chaque instantané est
     un simple dossier qu'on lit avec ls et qu'on recopie avec cp, sans
     outil pour restaurer ; mais pas de chiffrement, et une déduplication
     par fichier entier seulement. restic : chiffré, dédupliqué par

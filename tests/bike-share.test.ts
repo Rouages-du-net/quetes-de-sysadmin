@@ -192,7 +192,7 @@ for (const language of languagesFor('bike-share'))
       expect(all).toContain(`${H}.internal:9100 up`);
       expect(all).toContain(`${S}.internal:3000 up`);
       expect(done('blind-spot')).toBe(true);
-      contains(all, 'Vous avez terminé L\'Angle mort');
+      contains(all, 'Tu as terminé L\'Angle mort');
       all = play(["promtool query instant http://localhost:9090 'up == 0'"]);
       expect(all.trim()).toBe('');
     });
@@ -278,7 +278,7 @@ for (const language of languagesFor('bike-share'))
       all = play(['sleep 600', 'tail -n 4 /var/log/alert-relay/relay.log']);
       expect(all).toContain('#team RESOLVED HighErrorRate');
       expect(done('threshold')).toBe(true);
-      contains(all, 'Vous avez terminé Le Seuil');
+      contains(all, 'Tu as terminé Le Seuil');
     });
 
     it('chapter 2 — another solution: percentages, a sum without by, two files, SIGHUP', () => {
@@ -350,7 +350,7 @@ for (const language of languagesFor('bike-share'))
       expect(all).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/m);
       expect(all).toContain(`instance="${H}.internal:9100"`);
       expect(done('quiet-hours')).toBe(true);
-      contains(all, 'Vous avez terminé Heures calmes');
+      contains(all, 'Tu as terminé Heures calmes');
       all = play(['sleep 1800', 'amtool alert query --silenced', 'tail -n 3 /var/log/alert-relay/relay.log']);
       expect(all).toMatch(/NodeDown +2029-05-19 10:0\d:\d\d UTC .* suppressed/);
       expect(all).not.toContain('#on-call FIRING NodeDown');

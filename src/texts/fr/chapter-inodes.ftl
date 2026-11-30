@@ -1,9 +1,9 @@
-### Histoire « L'Astreinte », chapitre 3 « Les inodes » : un volume plein
+### Histoire « L'Astreinte », chapitre 3 « Les Inodes » : un volume plein
 ### d'inodes et presque vide d'octets (df -i, du --inodes), « Liste
 ### d'arguments trop longue », find -mtime -delete et cron. Les commandes,
 ### options et messages des outils ne se traduisent pas.
 
-chapter-inodes = Les inodes
+chapter-inodes = Les Inodes
     .summary = 3 h 20, « No space left on device »… sur un disque presque vide. Qu'est-ce qui manque, si ce n'est pas la place ?
 
 ## Fichiers

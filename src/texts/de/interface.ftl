@@ -388,13 +388,13 @@ on-call-already = Heute erledigt: { $percent } % des Budgets erhalten.
 # { $date }: today's date, spelled out
 on-call-title = Bereitschaft, { $date }
 on-call-intro = Das Bereitschaftstelefon klingelt: ein Vorfall, der behoben werden muss. Heute für alle derselbe, morgen ein anderer.
-on-call-rules = Du hast ein Fehlerbudget von 30 Minuten, wie das Verfügbarkeitsziel eines Dienstes (SLA): Es schmilzt mit der Zeit, jeder Hinweis kostet 3 Minuten, jeder fehlgeschlagene Befehl 20 Sekunden. Kein Prüfungsmodus; der Wiederherstellungspunkt bleibt erlaubt (die Zeit kommt allerdings nicht zurück).
+on-call-rules = Du hast ein Fehlerbudget von 30 Minuten, wie das Verfügbarkeitsziel eines Dienstes (SLO): Es schmilzt mit der Zeit, jeder Hinweis kostet 3 Minuten, jeder fehlgeschlagene Befehl 20 Sekunden. Kein Prüfungsmodus; der Wiederherstellungspunkt bleibt erlaubt (die Zeit kommt allerdings nicht zurück).
 on-call-take = Den Anruf annehmen
 on-call-cancel = Nicht jetzt
 on-call-start = 🚨 Bereitschaft: Das Fehlerbudget beginnt zu schmelzen.
 # { $time }: "24:10"; { $percent }: a number
 on-call-gauge = Budget: { $time } ({ $percent } %)
-on-call-exhausted = Budget aufgebraucht: SLA verletzt. Mach trotzdem fertig, der Vorfall muss behoben werden.
+on-call-exhausted = Budget aufgebraucht: SLO verfehlt. Mach trotzdem fertig, der Vorfall muss behoben werden.
 on-call-abandon = Bereitschaft abgebrochen: Du hast den Vorfall verlassen.
 on-call-end-title = Ende der Bereitschaft
 on-call-end-intro = Der Vorfall ist behoben. Hier ist deine Ergebniskarte zum Teilen (nichts wird gesendet: Du kopierst sie, wohin du willst).

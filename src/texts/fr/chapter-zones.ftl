@@ -1,8 +1,8 @@
-### Histoire « La Ruche », chapitre « Les zones » : le routage, le NAT et un
+### Histoire « La Ruche », chapitre « Les Zones » : le routage, le NAT et un
 ### pare-feu entre les VLAN, avec sysctl et nftables. Les commandes, les
 ### mots-clés de nft, les noms d'interfaces et les chemins ne se traduisent pas.
 
-chapter-zones = Les zones
+chapter-zones = Les Zones
     .summary = Rien ne sort sur internet, et tout le monde voit tout : le routage, la traduction d'adresses (NAT) et un pare-feu entre les VLAN, avec nftables, et qui tiennent au redémarrage.
 
 ## Fichiers
@@ -89,7 +89,7 @@ zones-event-end =
     prochain redémarrage. Malik : « Sacha dit que c'est la première fois
     que le pare-feu est écrit quelque part. »
 
-    Bravo ! Tu as terminé le chapitre « Les zones ».
+    Bravo ! Tu as terminé le chapitre « Les Zones ».
 
     CE QUI S'EST PASSÉ
     Un routeur Linux ne transmet les paquets d'un réseau à l'autre que si

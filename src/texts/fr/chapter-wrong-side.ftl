@@ -6,7 +6,7 @@
 ### options, chemins et sorties ne se traduisent pas.
 
 chapter-wrong-side = Le Mauvais Côté
-    .summary = Le nouveau portail des patient·es marche sur l'hyperviseur, et nulle part ailleurs. Et depuis hier, l'agenda de l'accueil montre parfois une copie d'entraînement au lieu des vrais rendez-vous. Trouvez de quel côté du pont est chaque machine virtuelle, et donnez à une copie faite main une identité à elle.
+    .summary = Le nouveau portail des patient·es marche sur l'hyperviseur, et nulle part ailleurs. Et depuis hier, l'agenda de l'accueil montre parfois une copie d'entraînement au lieu des vrais rendez-vous. Trouve de quel côté du pont est chaque machine virtuelle, et donne à une copie faite main une identité à elle.
 
 ## Fichiers
 
@@ -51,7 +51,7 @@ wrong-side-event-nat-seen =
     NAT de libvirt, un pont privé (virbr0, 192.168.122.0/24) qui n'existe
     qu'à l'intérieur de foyer. Ses invités peuvent sortir (foyer les
     masque), mais aucune machine du bureau ne peut entrer : il n'y a de
-    route vers 192.168.122.0/24 que sur foyer. Vérifiez-le depuis le PC de
+    route vers 192.168.122.0/24 que sur foyer. Vérifie-le depuis le PC de
     l'accueil : ssh reception.
 wrong-side-event-unreachable =
     Vu de l'accueil : rien. Ses paquets pour 192.168.122.47 partent vers le
@@ -84,7 +84,7 @@ wrong-side-event-reboot-only =
     avec detach-interface et attach-interface --live --config.
 wrong-side-event-bridged =
     portal est sur br0, et le DHCP du bureau lui a donné une adresse :
-    { $address }. Essayez maintenant depuis là où ça compte : le PC de
+    { $address }. Essaie maintenant depuis là où ça compte : le PC de
     l'accueil.
 wrong-side-event-reception-ok =
     L'accueil joint portal : sur le réseau du bureau, c'est une machine
@@ -98,19 +98,19 @@ wrong-side-event-clash-seen =
     clone une nouvelle MAC et un nouvel uuid ; à l'intérieur, la copie a
     encore besoin d'une identité à elle.
 wrong-side-event-original-changed =
-    C'est agenda que vous avez modifié, le vrai agenda des rendez-vous : sa
+    C'est agenda que tu as modifié, le vrai agenda des rendez-vous : sa
     MAC ou son machine-id. L'accueil et le DHCP du bureau connaissent agenda
     par eux (192.0.2.90). C'est la copie qui doit changer, pas l'original :
-    remettez agenda comme il était.
+    remets agenda comme il était.
 wrong-side-event-new-mac =
     agenda-training a une adresse MAC à lui dans sa définition. Reste une
     identité à corriger : celle qui est dans le disque. Attention : ssh
-    tombe sur celle des deux machines qui répond, regardez l'invite.
+    tombe sur celle des deux machines qui répond, regarde l'invite.
 wrong-side-event-same-ip =
     Une nouvelle MAC, et toujours la même adresse : 192.0.2.90 pour les
     deux. Le DHCP du bureau reconnaît un client à son identifiant client,
     et systemd-networkd le calcule à partir de /etc/machine-id, que le
-    disque copié partage avec agenda. Donnez à la copie son propre
+    disque copié partage avec agenda. Donne à la copie son propre
     machine-id (man machine-id, man systemd-machine-id-setup), puis un
     redémarrage.
 wrong-side-event-new-id =
@@ -123,16 +123,16 @@ wrong-side-event-end =
     Grace : « L'accueil peut prendre les rendez-vous sur le portail, et
     l'agenda reste l'agenda. Hamid veut apprendre virt-clone maintenant ! »
 
-    Bravo ! Vous avez terminé Le Mauvais Côté.
+    Bravo ! Tu as terminé Le Mauvais Côté.
 
     CE QUI S'EST PASSÉ
     portal avait été installé avec le réseau par défaut de virt-install :
-    le réseau NAT de libvirt, qui n'existe qu'à l'intérieur de foyer. Vous
-    avez mis son interface sur le pont de l'hôte, br0, l'avez arrêté et
+    le réseau NAT de libvirt, qui n'existe qu'à l'intérieur de foyer. Tu
+    as mis son interface sur le pont de l'hôte, br0, l'as arrêté et
     redémarré, et le DHCP du bureau lui a donné une adresse que tout le
     monde peut joindre. agenda-training, copié à la main, avait l'adresse
     MAC d'agenda et, dans son disque, le machine-id d'agenda : la même MAC
-    sur le pont, le même identifiant client DHCP, la même adresse. Vous avez
+    sur le pont, le même identifiant client DHCP, la même adresse. Tu as
     donné à la copie sa propre MAC et son propre machine-id, sans toucher à
     l'original.
 
@@ -143,12 +143,12 @@ wrong-side-event-end =
     - Un changement dans la définition d'un domaine s'applique à son
       prochain démarrage, pas à un redémarrage de l'invité. virsh dumpxml
       montre ce qui tourne, --inactive ce qui tournera.
-    - Clonez avec virt-clone (nouvel uuid, nouvelle MAC, disque copié),
-      source éteinte ; puis préparez l'intérieur : virt-sysprep, ou au
+    - Clone avec virt-clone (nouvel uuid, nouvelle MAC, disque copié),
+      source éteinte ; puis prépare l'intérieur : virt-sysprep, ou au
       moins un /etc/machine-id vide et un nouveau nom d'hôte.
     - Deux machines avec une même MAC ou un même machine-id : des symptômes
-      qui vont et viennent. Cherchez d'abord les doublons.
-    - Ne percez pas de trous dans l'hyperviseur (DNAT) pour joindre un
+      qui vont et viennent. Cherche d'abord les doublons.
+    - Ne perce pas de trous dans l'hyperviseur (DNAT) pour joindre un
       invité dont la place est sur le réseau local.
 
     LA DOCUMENTATION

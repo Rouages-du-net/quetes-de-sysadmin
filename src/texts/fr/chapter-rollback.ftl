@@ -1,9 +1,9 @@
-### Histoire « La Gazette », chapitre 2 « Le retour arrière » : une version
+### Histoire « La Gazette », chapitre 2 « Le Retour arrière » : une version
 ### par dossier, un lien current, revenir en arrière avec ln -sfn, et des
 ### tests avant de mettre en ligne. Les commandes, chemins et messages de
 ### git, ln, nginx et sh ne se traduisent pas.
 
-chapter-rollback = Le retour arrière
+chapter-rollback = Le Retour arrière
     .summary = Une mise en ligne qui casse le site : revenir à la version d'avant en un instant, puis faire passer des tests avant chaque publication.
 
 ## Fichiers

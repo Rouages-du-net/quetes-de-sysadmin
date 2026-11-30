@@ -97,7 +97,7 @@ for (const language of languagesFor('photo-club'))
       contains(all, 'Côté client');
       all = run('ssh darkroom', 'yes', 'sudo mount -t nfs nas.internal:/srv/photos /mnt/photos');
       expect(all).toContain('mount.nfs: mount point /mnt/photos does not exist');
-      contains(all, 'répertoire existant');
+      contains(all, 'dossier existant');
       all = run('sudo mkdir /mnt/photos', 'sudo mount -t nfs nas.internal:/srv/photos /mnt/photos');
       expect(all).toContain('mount.nfs: Connection timed out');
       contains(all, 'port 2049');

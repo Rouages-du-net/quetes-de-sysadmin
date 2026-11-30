@@ -6,7 +6,7 @@
 ### options, chemins et sorties ne se traduisent pas.
 
 chapter-paper-trail = Les Traces sur papier
-    .summary = Le serveur d'impression se souvient de trop de choses : des semaines de journaux de débogage sur un disque plein, le titre de chaque bulletin, chaque document. Remettez les journaux à leur place, apprenez à CUPS à oublier, et fermez ce qui était resté ouvert.
+    .summary = Le serveur d'impression se souvient de trop de choses : des semaines de journaux de débogage sur un disque plein, le titre de chaque bulletin, chaque document. Remets les journaux à leur place, apprends à CUPS à oublier, et ferme ce qui était resté ouvert.
 
 ## Fichiers
 
@@ -19,18 +19,18 @@ paper-trail-message-ines =
     Deux choses, et la seconde m'inquiète.
 
     craie a envoyé une alerte ce matin : /var est presque plein. Darius,
-    qui s'en occupait avant vous, a « débogué le multifonction » en
+    qui s'en occupait avant toi, a « débogué le multifonction » en
     novembre ; je ne sais pas ce qu'il a laissé derrière lui.
 
     Et notre déléguée à la protection des données est passée (sa demande
-    est dans votre dossier). Elle a vu, sur la page web de l'imprimante,
+    est dans ton dossier). Elle a vu, sur la page web de l'imprimante,
     la liste de tout ce qui a été imprimé ce trimestre : bulletins, plans
     d'accompagnement, fiches médicales, avec les noms des élèves dans les
     titres. N'importe qui à l'école peut la voir. Et la semaine dernière,
     Sven a annulé les bulletins d'Amara pour faire passer les siens : il
     paraît que n'importe qui peut annuler le travail de n'importe qui.
 
-    Pouvez-vous mettre de l'ordre dans tout ça ? Le personnel doit
+    Peux-tu mettre de l'ordre dans tout ça ? Le personnel doit
     continuer à imprimer, bien sûr.
 
     Ines
@@ -73,8 +73,8 @@ paper-trail-event-history =
     demande une semaine, et aucun.
 paper-trail-event-not-applied =
     cupsd.conf a changé, mais cupsd tourne avec ce qu'il a lu au
-    démarrage : redémarrez-le (cupsd -t vérifie d'abord le fichier), ou
-    utilisez cupsctl, qui le redémarre.
+    démarrage : redémarre-le (cupsd -t vérifie d'abord le fichier), ou
+    utilise cupsctl, qui le redémarre.
 paper-trail-event-stopped =
     cupsd ne tourne plus : personne ne peut imprimer. systemctl status cups
     et journalctl -u cups disent pourquoi (une erreur de syntaxe dans
@@ -120,7 +120,7 @@ paper-trail-event-end =
     Ines : « La déléguée est contente, le disque est content, et les
     bulletins d'Amara sont sortis les premiers. Bon week-end ! »
 
-    Bravo ! Vous avez terminé Les Traces sur papier.
+    Bravo ! Tu as terminé Les Traces sur papier.
 
     CE QUI S'EST PASSÉ
     Darius avait laissé LogLevel debug2 et MaxLogSize 0 : 3,9 Go
@@ -129,18 +129,18 @@ paper-trail-event-end =
     travail du trimestre (PreserveJobHistory et PreserveJobFiles Yes),
     montrait les titres à tout le monde (JobPrivateValues none), laissait
     n'importe qui annuler n'importe quoi, et servait /admin à toute
-    l'école. Vous avez remis LogLevel à warn avec une rotation, supprimé
+    l'école. Tu as remis LogLevel à warn avec une rotation, supprimé
     l'ancien journal, limité l'historique à une semaine et les documents
     à un jour ou rien, caché les valeurs privées, exigé le propriétaire
     pour annuler, et fermé /admin, le tout appliqué par un redémarrage.
 
     LA BONNE PRATIQUE
-    - Le débogage, c'est pour un moment : remettez LogLevel (cupsctl
-      --no-debug-logging), et gardez une rotation (MaxLogSize ou logrotate).
-    - Ce qu'un serveur imprime, ce sont des données : décidez combien de
-      temps vous les gardez (PreserveJobHistory, PreserveJobFiles,
-      page_log), et écrivez-le.
-    - Gardez la politique par défaut de CUPS : JobPrivateValues default,
+    - Le débogage, c'est pour un moment : remets LogLevel (cupsctl
+      --no-debug-logging), et garde une rotation (MaxLogSize ou logrotate).
+    - Ce qu'un serveur imprime, ce sont des données : décide combien de
+      temps tu les gardes (PreserveJobHistory, PreserveJobFiles,
+      page_log), et écris-le.
+    - Garde la politique par défaut de CUPS : JobPrivateValues default,
       Cancel-Job pour @OWNER @SYSTEM.
     - L'administration depuis localhost (cupsctl --no-remote-admin), ou
       par ssh avec un tunnel quand il faut les pages web.

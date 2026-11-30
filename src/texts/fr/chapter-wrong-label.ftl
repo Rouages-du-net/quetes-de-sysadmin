@@ -1,11 +1,11 @@
 ### Histoire « Le Café des langues », chapitre « Permission refusée,
 ### mais… » : un site déplacé avec mv garde l'étiquette SELinux du
-### répertoire personnel ; httpd n'a pas le droit de le lire. ls -Z, le
+### dossier personnel ; httpd n'a pas le droit de le lire. ls -Z, le
 ### journal d'audit (ausearch, audit2why), semanage fcontext et restorecon.
 ### Commandes, options, chemins, étiquettes et sorties ne sont pas traduits.
 
 chapter-wrong-label = Permission refusée, mais…
-    .summary = Le nouveau site est en place, les droits sont parfaits, et l'écran du café affiche une page de test. Quelque chose refuse à httpd ce que les droits Unix permettent : trouvez qui refuse, lisez pourquoi, et corrigez pour que ça tienne au prochain réétiquetage, sans éteindre SELinux.
+    .summary = Le nouveau site est en place, les droits sont parfaits, et l'écran du café affiche une page de test. Quelque chose refuse à httpd ce que les droits Unix permettent : trouve qui refuse, lis pourquoi, et corrige pour que ça tienne au prochain réétiquetage, sans éteindre SELinux.
 
 ## Fichiers
 
@@ -32,7 +32,7 @@ wrong-label-message-itzel =
     De : Itzel
     Samedi 12 décembre, 9 h 45
 
-    J'ai construit le nouveau site dans mon répertoire sur bouilloire
+    J'ai construit le nouveau site dans mon dossier sur bouilloire
     (~/site), puis je l'ai déplacé dans /srv/site, là où vont les sites
     web, j'ai lu. Exactement ce que j'ai fait :
 
@@ -61,9 +61,9 @@ wrong-label-event-error-log =
     processus la sienne (ps -Z) : celle de httpd est httpd_t.
 
 wrong-label-event-labels =
-    user_home_t : l'étiquette des fichiers d'un répertoire personnel. mv ne
+    user_home_t : l'étiquette des fichiers d'un dossier personnel. mv ne
     réétiquette pas : les fichiers ont gardé l'étiquette qu'ils avaient chez
-    Itzel, et httpd_t n'a pas le droit de lire user_home_t. Comparez avec
+    Itzel, et httpd_t n'a pas le droit de lire user_home_t. Compare avec
     /var/www/html (ls -Zd). Qui a refusé, et quand, est dans le journal
     d'audit.
 
@@ -86,31 +86,31 @@ wrong-label-event-tools =
 wrong-label-event-permissive =
     Permissive : SELinux ne refuse plus rien, donc le site s'affiche ; ça
     prouve que SELinux est en cause, mais tous les services confinés de
-    bouilloire ont perdu leur protection, pas seulement httpd. Remettez
-    enforcing (setenforce 1) et corrigez plutôt les étiquettes.
+    bouilloire ont perdu leur protection, pas seulement httpd. Remets
+    enforcing (setenforce 1) et corrige plutôt les étiquettes.
 
 wrong-label-event-config-off =
     /etc/selinux/config ne dit plus SELINUX=enforcing : au prochain démarrage
     (ce soir, avec Kaveh), bouilloire démarrerait sans la protection de
-    SELinux. Remettez enforcing dans le fichier.
+    SELinux. Remets enforcing dans le fichier.
 
 wrong-label-event-chmod =
     Un fichier du site est maintenant modifiable par tout le monde (chmod 777
     ou o+w) : les droits Unix suffisaient déjà à httpd, ils n'étaient pas le
-    problème. Remettez-les (644 pour les fichiers, 755 pour les
-    répertoires) ; c'est l'étiquette qui manque à httpd.
+    problème. Remets-les (644 pour les fichiers, 755 pour les
+    dossiers) ; c'est l'étiquette qui manque à httpd.
 
 wrong-label-event-home-boolean =
     httpd_read_user_content laisse httpd lire les fichiers de tous les
-    répertoires personnels : le site s'afficherait, mais aussi tout ce qu'un
-    compte laisse chez lui. Éteignez-le ; le site ne devrait pas ressembler
-    à un répertoire personnel.
+    dossiers personnels : le site s'afficherait, mais aussi tout ce qu'un
+    compte laisse chez lui. Éteins-le ; le site ne devrait pas ressembler
+    à un dossier personnel.
 
 wrong-label-event-module =
     Un module fait par audit2allow est chargé : httpd_t peut maintenant lire
     tout ce qui porte cette étiquette, dans /srv/site et dans chaque
-    répertoire personnel. Il autorise ce qui a été refusé, pas ce que vous
-    vouliez. Retirez-le (semodule -r) et donnez aux fichiers la bonne
+    dossier personnel. Il autorise ce qui a été refusé, pas ce que tu
+    voulais. Retire-le (semodule -r) et donne aux fichiers la bonne
     étiquette.
 
 wrong-label-event-var-t =
@@ -123,7 +123,7 @@ wrong-label-event-var-t =
 wrong-label-event-rule =
     La politique étiquette maintenant le site comme du contenu web. Les
     fichiers gardent leur étiquette actuelle jusqu'à ce que quelque chose les
-    réétiquette : restorecon -Rv, puis vérifiez depuis le panneau.
+    réétiquette : restorecon -Rv, puis vérifie depuis le panneau.
 
 wrong-label-event-relabelled =
     22 h. Kaveh : « J'ai redémarré bouilloire pour la mise à jour du noyau.
@@ -133,7 +133,7 @@ wrong-label-event-relabelled =
     Seun avait laissé /.autorelabel : au démarrage, tout le disque a été
     réétiqueté d'après la politique. Les étiquettes posées avec chcon ne sont
     pas dans la politique : elles ont disparu, et /srv/site est de nouveau
-    var_t. Apprenez-le à la politique (semanage fcontext), puis restorecon.
+    var_t. Apprends-le à la politique (semanage fcontext), puis restorecon.
 
 wrong-label-event-rebooted =
     22 h. Kaveh : « J'ai redémarré bouilloire pour la mise à jour du noyau.
@@ -142,28 +142,28 @@ wrong-label-event-rebooted =
     Cette fois, aucun réétiquetage n'a eu lieu (/.autorelabel avait
     disparu), donc les étiquettes posées à la main ont survécu. Elles ne sont
     toujours pas dans la politique : le prochain restorecon ou réétiquetage
-    remettra var_t. Apprenez-le à la politique (semanage fcontext).
+    remettra var_t. Apprends-le à la politique (semanage fcontext).
 
 wrong-label-event-end =
     Thuy : « Les tables sont à l'écran, en sept langues. Itzel danse dans la
     cuisine. »
 
-    Bravo ! Vous avez terminé Permission refusée, mais….
+    Bravo ! Tu as terminé Permission refusée, mais….
 
     CE QUI S'EST PASSÉ
-    Itzel a déplacé le site depuis son répertoire avec mv, et mv garde
+    Itzel a déplacé le site depuis son dossier avec mv, et mv garde
     l'étiquette SELinux d'un fichier : les fichiers sont restés user_home_t,
     que httpd_t n'a pas le droit de lire, donc httpd recevait « Permission
     denied » du noyau alors que les droits Unix le permettaient (AH00132
     dans son journal d'erreurs, un AVC dans le journal d'audit). La
-    politique elle-même étiquette /srv/site en var_t. Vous avez appris à la
+    politique elle-même étiquette /srv/site en var_t. Tu as appris à la
     politique que /srv/site est du contenu web (semanage fcontext), puis
     réétiqueté les fichiers d'après elle (restorecon), si bien que les
     étiquettes tiennent aussi au prochain réétiquetage.
 
     LA BONNE PRATIQUE
     - Un « Permission denied » que les droits Unix n'expliquent pas :
-      regardez les étiquettes (ls -Z, ps -Z) et le journal d'audit (ausearch
+      regarde les étiquettes (ls -Z, ps -Z) et le journal d'audit (ausearch
       -m avc -ts recent).
     - Copier en place (cp, qui donne au nouveau fichier l'étiquette de
       l'endroit) ou réétiqueter après un déplacement : mv garde l'ancienne
@@ -175,9 +175,9 @@ wrong-label-event-end =
       réparation ; chmod 777 ne corrige rien de ce que SELinux refuse, et
       ouvre les fichiers à tout le monde.
     - audit2allow écrit une règle pour ce qui a été refusé : ici, httpd qui
-      lit les répertoires personnels. Lisez d'abord audit2why : le plus
+      lit les dossiers personnels. Lis d'abord audit2why : le plus
       souvent, la réponse est une étiquette, un type de port ou un booléen.
-    - Ou utilisez ce que la politique connaît déjà : /var/www, ou /srv/www
+    - Ou utilise ce que la politique connaît déjà : /var/www, ou /srv/www
       (la politique étiquette /srv/www, et /srv/nimportequoi/www, comme du
       contenu web).
 

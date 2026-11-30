@@ -1,8 +1,8 @@
-### Histoire « La Coopérative », chapitre « Le départ » : retirer tous ses
+### Histoire « La Coopérative », chapitre « Le Départ » : retirer tous ses
 ### accès à un bénévole qui part, sans rien casser. Les commandes, les
 ### chemins et les noms de comptes ne se traduisent pas.
 
-chapter-departure = Le départ
+chapter-departure = Le Départ
     .summary = Marc s'en va : fermer son compte (vraiment), retirer sa clé partout, son sudo, sa session, et garder la sauvegarde qu'il faisait tourner.
 
 ## Fichiers
@@ -76,7 +76,7 @@ departure-event-end =
     Tout est fermé, rien n'est cassé. Awa : « Marc te dit merci… et
     bienvenue dans l'équipe ! »
 
-    Bravo ! Tu as terminé le chapitre « Le départ ».
+    Bravo ! Tu as terminé le chapitre « Le Départ ».
 
     CE QUI S'EST PASSÉ
     Fermer un compte, ce n'est pas un seul geste. usermod -L ne verrouille
