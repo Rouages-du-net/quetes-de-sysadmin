@@ -8,7 +8,7 @@ chapter-firewall = El cortafuegos
 ## Archivos
 
 firewall-email-kofi =
-    De:      Kofi (El Hormiguero)
+    De:      Kofi (asociación Las Cartas del Barrio)
     Para:    tú
     Asunto:  ¿Una puerta de más?
 

@@ -9,7 +9,7 @@ chapter-sentinel = La sentinelle
 ## Fichiers
 
 sentinel-email-kofi =
-    De :     Kofi (La Fourmilière)
+    De :     Kofi (association Les Lettres du quartier)
     À :      toi
     Objet :  Rania n'arrive plus à se connecter
 

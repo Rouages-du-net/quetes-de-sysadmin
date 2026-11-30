@@ -8,7 +8,7 @@ chapter-firewall = Die Firewall
 ## Dateien
 
 firewall-email-kofi =
-    Von:     Kofi (Der Ameisenhaufen)
+    Von:     Kofi (Verein Die Nachbarschaftsbriefe)
     An:      dich
     Betreff: Eine Tür zu viel?
 

@@ -9,9 +9,12 @@ chapter-shut-the-door = Fermer la porte
 ## Fichiers
 
 door-email-kofi =
-    De :     Kofi (La Fourmilière)
+    De :     Kofi (association Les Lettres du quartier)
     À :      toi
     Objet :  Le nouveau serveur des Lettres
+
+    C'est Kofi, le même qu'à La Fourmilière : je m'occupe maintenant aussi
+    du serveur de l'association.
 
     Grâce à toi, le site des Lettres du quartier remarche ! Du coup,
     l'association a loué un petit serveur rien que pour lui. L'hébergeur l'a

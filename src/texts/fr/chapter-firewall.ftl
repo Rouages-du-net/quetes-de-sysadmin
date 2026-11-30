@@ -8,7 +8,7 @@ chapter-firewall = Le pare-feu
 ## Fichiers
 
 firewall-email-kofi =
-    De :     Kofi (La Fourmilière)
+    De :     Kofi (association Les Lettres du quartier)
     À :      toi
     Objet :  Une porte de trop ?
 

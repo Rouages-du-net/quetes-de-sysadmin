@@ -9,9 +9,12 @@ chapter-shut-the-door = Cerrar la puerta
 ## Archivos
 
 door-email-kofi =
-    De:      Kofi (El Hormiguero)
+    De:      Kofi (asociación Las Cartas del Barrio)
     Para:    tú
     Asunto:  El nuevo servidor de Las Cartas
+
+    Soy Kofi, el mismo de El Hormiguero: ahora también me ocupo del
+    servidor de la asociación.
 
     ¡Gracias a ti, el sitio de Las Cartas del Barrio vuelve a funcionar!
     Así que la asociación ha alquilado un pequeño servidor solo para él.
