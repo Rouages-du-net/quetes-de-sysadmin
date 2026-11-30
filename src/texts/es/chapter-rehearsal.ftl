@@ -125,6 +125,6 @@ rehearsal-event-end =
       sesión abierta.
 
     DOCUMENTACIÓN
-    - El modo check: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
-    - Los handlers: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html
-    - lineinfile: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html
+    - El modo check: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html
+    - Los handlers: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html
+    - lineinfile: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html

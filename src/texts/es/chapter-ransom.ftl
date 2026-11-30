@@ -132,7 +132,7 @@ ransom-event-end =
       internet, y fail2ban.
 
     DOCUMENTACIÓN
-    - Guía de la ANSSI (en francés): https://cyber.gouv.fr/publications/attaques-par-rancongiciels-tous-concernes
+    - Guía de la ANSSI (en francés): https://messervices.cyber.gouv.fr/guides/attaques-par-rancongiciels-tous-concernes
     - Guía de la CISA (en inglés): https://www.cisa.gov/stopransomware/ransomware-guide
     - Restaurar con restic: https://restic.readthedocs.io/en/stable/050_restore.html
     - mount: https://man7.org/linux/man-pages/man8/mount.8.html

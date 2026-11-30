@@ -152,6 +152,6 @@ no-failover-event-end =
       vez.
 
     DOCUMENTACIÓN
-    - keepalived.conf(5): https://www.keepalived.org/manpage.html
+    - keepalived.conf(5): https://www.keepalived.org/documentation/keepalived-conf/
     - La documentación de keepalived: https://keepalived.readthedocs.io/en/latest/
     - VRRP (RFC 3768): https://www.rfc-editor.org/rfc/rfc3768

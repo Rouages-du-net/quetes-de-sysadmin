@@ -129,8 +129,8 @@ full-powers-event-end =
     - Para ir más allá: userns-remap, o Docker en modo rootless.
 
     DOCUMENTACIÓN
-    - docker run --user: https://docs.docker.com/reference/cli/docker/container/run/#user
-    - user: en Compose: https://docs.docker.com/reference/compose-file/services/#user
+    - docker run --user: https://docs.docker.com/engine/containers/run/#user
+    - user: en Compose: https://docs.docker.com/reference/compose-file/container-spec/#user
     - Seguridad de Docker: https://docs.docker.com/engine/security/
     - userns-remap: https://docs.docker.com/engine/security/userns-remap/
     - Docker rootless: https://docs.docker.com/engine/security/rootless/

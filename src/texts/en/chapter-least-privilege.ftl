@@ -154,9 +154,9 @@ least-privilege-event-end =
       app only (chmod 640, owner root, group of the app).
 
     DOCUMENTATION
-    - CREATE USER and account names: https://mariadb.com/kb/en/create-user/
-    - GRANT: https://mariadb.com/kb/en/grant/
-    - Authentication with unix_socket: https://mariadb.com/kb/en/authentication-plugin-unix-socket/
-    - mariadb-secure-installation: https://mariadb.com/kb/en/mariadb-secure-installation/
-    - Configuring MariaDB for remote access: https://mariadb.com/kb/en/configuring-mariadb-for-remote-client-access/
-    - The mariadb.sys account: https://mariadb.com/kb/en/mariadbsys-user/
+    - CREATE USER and account names: https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user
+    - GRANT: https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
+    - Authentication with unix_socket: https://mariadb.com/docs/server/reference/plugins/authentication-plugins/authentication-plugin-unix-socket
+    - mariadb-secure-installation: https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-secure-installation
+    - Configuring MariaDB for remote access: https://mariadb.com/docs/server/mariadb-quickstart-guides/mariadb-remote-connection-guide
+    - The mariadb.sys account: https://mariadb.com/docs/server/security/user-account-management/roles/system-users-roles-and-privileges

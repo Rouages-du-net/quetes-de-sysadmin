@@ -97,6 +97,7 @@ npm test                   # rejoue toutes les quêtes (Vitest)
 npm run build              # dist/ : le site, et dist/integration/ : le fichier à intégrer
 npm run preview &          # http://localhost:4340
 npm run test:browser    # vérifie le jeu dans Chromium (1000 et 375 px, CSP, intégration)
+npm run links              # ouvre chaque lien externe que montrent le jeu et le site
 ```
 
 | Dossier | Contenu |

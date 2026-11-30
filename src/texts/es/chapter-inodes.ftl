@@ -138,5 +138,5 @@ inodes-event-end =
 
     DOCUMENTACIÓN
     - df (-i): https://www.gnu.org/software/coreutils/manual/html_node/df-invocation.html
-    - find (-mtime, -delete): https://www.gnu.org/software/findutils/manual/html_mono/find.html
+    - find (-mtime, -delete): https://www.gnu.org/software/findutils/manual/find.html
     - ARG_MAX y «Argument list too long»: https://man7.org/linux/man-pages/man2/execve.2.html

@@ -141,7 +141,7 @@ unapplied-policy-event-end =
 
     DOCUMENTATION
     - gpresult: https://learn.microsoft.com/windows-server/administration/windows-commands/gpresult
-    - Security filtering: https://learn.microsoft.com/troubleshoot/windows-server/group-policy/apply-group-policy-objects-users-computers
+    - Security filtering: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc752992(v=ws.10)
     - New-GPLink: https://learn.microsoft.com/powershell/module/grouppolicy/new-gplink
     - Set-GPPermission: https://learn.microsoft.com/powershell/module/grouppolicy/set-gppermission
     - Invoke-GPUpdate: https://learn.microsoft.com/powershell/module/grouppolicy/invoke-gpupdate

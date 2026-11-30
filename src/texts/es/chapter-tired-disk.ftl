@@ -132,6 +132,6 @@ tired-disk-event-end =
       disco, no de un borrado, de un ransomware ni de un incendio.
 
     DOCUMENTACIÓN
-    - smartctl: https://www.smartmontools.org/browser/trunk/smartmontools/smartctl.8.in
+    - smartctl: https://www.smartmontools.org/browser/src/smartctl.8.in
     - mdadm: https://man7.org/linux/man-pages/man8/mdadm.8.html
     - RAID por software de Linux (md): https://docs.kernel.org/admin-guide/md.html

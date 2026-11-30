@@ -86,7 +86,7 @@ spooled-event-end =
       del sistema antiguos al cabo de unos días.
 
     DOCUMENTACIÓN
-    - DLTSPLF: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dltsplf.html
-    - CLROUTQ: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/clroutq.html
-    - Archivos en spool y colas de salida: https://www.ibm.com/docs/en/i/7.5?topic=concepts-spooled-files-output-queues
-    - Limpieza automática: https://www.ibm.com/docs/en/i/7.5?topic=cleanup-starting-automatic
+    - DLTSPLF: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dltsplf.html
+    - CLROUTQ: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/clroutq.html
+    - Archivos en spool y colas de salida: https://www.ibm.com/docs/en/i/7.5.0?topic=concepts-spooled-files-output-queues
+    - Limpieza automática: https://www.ibm.com/docs/en/i/7.5.0?topic=s-start-cleanup

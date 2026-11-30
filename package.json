@@ -15,7 +15,8 @@
     "budget": "node tests/budget.mjs",
     "coverage:texts": "node scripts/text-coverage.mjs",
     "unused": "node scripts/unused.mjs",
-    "differential:record": "node scripts/differential-record.mjs"
+    "differential:record": "node scripts/differential-record.mjs",
+    "links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "@fluent/syntax": "^0.19.0",

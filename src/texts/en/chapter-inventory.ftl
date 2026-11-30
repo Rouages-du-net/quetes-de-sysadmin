@@ -79,6 +79,6 @@ inventory-event-end =
       inventory.
 
     DOCUMENTATION
-    - The inventory: https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html
-    - Connections: https://docs.ansible.com/ansible/latest/inventory_guide/connection_details.html
-    - The ping module: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/ping_module.html
+    - The inventory: https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html
+    - Connections: https://docs.ansible.com/projects/ansible/latest/inventory_guide/connection_details.html
+    - The ping module: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/ping_module.html

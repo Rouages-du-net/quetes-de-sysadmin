@@ -87,6 +87,6 @@ central-logs-event-end =
       senders), with a queue, is better for logs that matter.
 
     DOCUMENTATION
-    - imudp: https://www.rsyslog.com/doc/configuration/modules/imudp.html
-    - Templates: https://www.rsyslog.com/doc/configuration/templates.html
-    - Filters: https://www.rsyslog.com/doc/configuration/filters.html
+    - imudp: https://docs.rsyslog.com/doc/configuration/modules/imudp.html
+    - Templates: https://docs.rsyslog.com/doc/configuration/templates.html
+    - Filters: https://docs.rsyslog.com/doc/configuration/filters.html

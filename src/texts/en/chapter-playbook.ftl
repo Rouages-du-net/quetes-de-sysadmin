@@ -89,6 +89,6 @@ playbook-event-end =
       exists) or changed_when.
 
     DOCUMENTATION
-    - Playbooks: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html
-    - Idempotence: https://docs.ansible.com/ansible/latest/reference_appendices/glossary.html#term-Idempotency
-    - The builtin modules: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/index.html
+    - Playbooks: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html
+    - Idempotence: https://docs.ansible.com/projects/ansible/latest/reference_appendices/glossary.html#term-Idempotency
+    - The builtin modules: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/index.html

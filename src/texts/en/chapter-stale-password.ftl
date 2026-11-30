@@ -167,10 +167,10 @@ stale-password-event-end =
     Get-ADUser -LDAPFilter '(lockoutTime>=1)'.
 
     DOCUMENTATION
-    - Event 4740: https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4740
-    - Event 4625 and the logon types: https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625
+    - Event 4740: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4740
+    - Event 4625 and the logon types: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
     - Search-ADAccount: https://learn.microsoft.com/powershell/module/activedirectory/search-adaccount
     - Unlock-ADAccount: https://learn.microsoft.com/powershell/module/activedirectory/unlock-adaccount
     - Set-ScheduledTask: https://learn.microsoft.com/powershell/module/scheduledtasks/set-scheduledtask
-    - Account lockout threshold: https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/account-lockout-threshold
+    - Account lockout threshold: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/account-lockout-threshold
     - Group managed service accounts: https://learn.microsoft.com/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview

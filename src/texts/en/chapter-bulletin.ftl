@@ -149,4 +149,4 @@ bulletin-event-end =
     DOCUMENTATION
     - Debian security advisories: https://www.debian.org/security/
     - CVE: https://www.cve.org/
-    - CVSS (the score calculator): https://www.first.org/cvss/calculator/4-0
+    - CVSS (the score calculator): https://www.first.org/cvss/calculator/4.0

@@ -161,7 +161,7 @@ kept-forever-event-end =
 
     LA DOCUMENTATION
     - RGPD, article 5 : https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - La CNIL : https://www.cnil.fr/
+    - La CNIL : https://www.cnil.fr/fr
     - Le module de journalisation de nginx : https://nginx.org/en/docs/http/ngx_http_log_module.html
     - Le module map de nginx : https://nginx.org/en/docs/http/ngx_http_map_module.html
     - logrotate(8) : https://man7.org/linux/man-pages/man8/logrotate.8.html

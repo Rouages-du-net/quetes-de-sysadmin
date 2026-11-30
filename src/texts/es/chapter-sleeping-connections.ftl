@@ -146,12 +146,12 @@ sleeping-connections-event-end =
       privilegio.
 
     DOCUMENTACIÓN
-    - Variables de sistema del servidor (wait_timeout, max_connections): https://mariadb.com/kb/en/server-system-variables/
-    - SHOW PROCESSLIST: https://mariadb.com/kb/en/show-processlist/
-    - KILL: https://mariadb.com/kb/en/kill/
-    - El registro de consultas lentas: https://mariadb.com/kb/en/slow-query-log-overview/
-    - EXPLAIN: https://mariadb.com/kb/en/explain/
-    - CREATE INDEX: https://mariadb.com/kb/en/create-index/
+    - Variables de sistema del servidor (wait_timeout, max_connections): https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables
+    - SHOW PROCESSLIST: https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-processlist
+    - KILL: https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/kill
+    - El registro de consultas lentas: https://mariadb.com/docs/server/server-management/server-monitoring-logs/slow-query-log/slow-query-log-overview
+    - EXPLAIN: https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/analyze-and-explain-statements/explain
+    - CREATE INDEX: https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-index
 
 ## Lo que comparten los tres capítulos de la historia: guardado aquí para que se cargue con la historia.
 

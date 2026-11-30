@@ -163,9 +163,9 @@ least-privilege-event-end =
       l'appli).
 
     LA DOCUMENTATION
-    - CREATE USER et les noms de comptes : https://mariadb.com/kb/en/create-user/
-    - GRANT : https://mariadb.com/kb/en/grant/
-    - L'authentification unix_socket : https://mariadb.com/kb/en/authentication-plugin-unix-socket/
-    - mariadb-secure-installation : https://mariadb.com/kb/en/mariadb-secure-installation/
-    - Configurer MariaDB pour l'accès à distance : https://mariadb.com/kb/en/configuring-mariadb-for-remote-client-access/
-    - Le compte mariadb.sys : https://mariadb.com/kb/en/mariadbsys-user/
+    - CREATE USER et les noms de comptes : https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/create-user
+    - GRANT : https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
+    - L'authentification unix_socket : https://mariadb.com/docs/server/reference/plugins/authentication-plugins/authentication-plugin-unix-socket
+    - mariadb-secure-installation : https://mariadb.com/docs/server/clients-and-utilities/deployment-tools/mariadb-secure-installation
+    - Configurer MariaDB pour l'accès à distance : https://mariadb.com/docs/server/mariadb-quickstart-guides/mariadb-remote-connection-guide
+    - Le compte mariadb.sys : https://mariadb.com/docs/server/security/user-account-management/roles/system-users-roles-and-privileges

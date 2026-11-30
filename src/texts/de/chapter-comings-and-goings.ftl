@@ -287,6 +287,6 @@ comings-and-goings-event-end =
     DOKUMENTATION
     - New-ADUser: https://learn.microsoft.com/powershell/module/activedirectory/new-aduser
     - Sicherheitsgruppen und ihr Bereich: https://learn.microsoft.com/windows-server/identity/ad-ds/manage/understand-security-groups
-    - Kennwort muss Komplexitätsvoraussetzungen entsprechen: https://learn.microsoft.com/windows-server/security/group-policy/password-must-meet-complexity-requirements
+    - Kennwort muss Komplexitätsvoraussetzungen entsprechen: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements
     - Disable-ADAccount: https://learn.microsoft.com/powershell/module/activedirectory/disable-adaccount
     - Move-ADObject: https://learn.microsoft.com/powershell/module/activedirectory/move-adobject

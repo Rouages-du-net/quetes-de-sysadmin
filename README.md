@@ -82,6 +82,7 @@ npm test                   # replays every quest (Vitest)
 npm run build              # dist/: the site, and dist/integration/: the file to embed
 npm run preview &          # http://localhost:4340
 npm run test:browser    # checks the game in Chromium (1000 and 375 px, CSP, embedding)
+npm run links              # fetches every external link the game and the site show
 ```
 
 | Directory | Contents |

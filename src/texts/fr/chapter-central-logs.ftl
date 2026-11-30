@@ -94,6 +94,6 @@ central-logs-event-end =
       journaux qui comptent.
 
     LA DOCUMENTATION
-    - imudp : https://www.rsyslog.com/doc/configuration/modules/imudp.html
-    - Les modèles : https://www.rsyslog.com/doc/configuration/templates.html
-    - Les filtres : https://www.rsyslog.com/doc/configuration/filters.html
+    - imudp : https://docs.rsyslog.com/doc/configuration/modules/imudp.html
+    - Les modèles : https://docs.rsyslog.com/doc/configuration/templates.html
+    - Les filtres : https://docs.rsyslog.com/doc/configuration/filters.html

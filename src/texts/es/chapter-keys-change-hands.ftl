@@ -148,7 +148,7 @@ keys-change-hands-event-end =
     archivo puede exigir las claves de varias personas a la vez.
 
     DOCUMENTACIÓN
-    - sops updatekeys: https://getsops.io/docs/#updatekeys-command
-    - La rotación de claves: https://getsops.io/docs/#key-rotation
-    - Añadir y quitar claves: https://getsops.io/docs/#adding-and-removing-keys
+    - sops updatekeys: https://getsops.io/docs/usage/key-management/#updatekeys-command
+    - La rotación de claves: https://getsops.io/docs/usage/key-management/#key-rotation
+    - Añadir y quitar claves: https://getsops.io/docs/usage/key-management/#adding-and-removing-keys
     - age-keygen: https://github.com/FiloSottile/age#readme

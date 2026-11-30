@@ -140,7 +140,7 @@ keys-change-hands-event-end =
     require keys from several people at once.
 
     DOCUMENTATION
-    - sops updatekeys: https://getsops.io/docs/#updatekeys-command
-    - Key rotation: https://getsops.io/docs/#key-rotation
-    - Adding and removing keys: https://getsops.io/docs/#adding-and-removing-keys
+    - sops updatekeys: https://getsops.io/docs/usage/key-management/#updatekeys-command
+    - Key rotation: https://getsops.io/docs/usage/key-management/#key-rotation
+    - Adding and removing keys: https://getsops.io/docs/usage/key-management/#adding-and-removing-keys
     - age-keygen: https://github.com/FiloSottile/age#readme

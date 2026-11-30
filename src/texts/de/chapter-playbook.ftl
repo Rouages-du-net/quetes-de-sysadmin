@@ -94,6 +94,6 @@ playbook-event-end =
       wenn eine Datei existiert) oder changed_when.
 
     DOKUMENTATION
-    - Playbooks: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html
-    - Idempotenz: https://docs.ansible.com/ansible/latest/reference_appendices/glossary.html#term-Idempotency
-    - Die eingebauten Module: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/index.html
+    - Playbooks: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html
+    - Idempotenz: https://docs.ansible.com/projects/ansible/latest/reference_appendices/glossary.html#term-Idempotency
+    - Die eingebauten Module: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/index.html
