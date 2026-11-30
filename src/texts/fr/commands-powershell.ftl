@@ -3,7 +3,7 @@
 ### restent en anglais, comme sur un Windows Server en anglais.
 
 # Une cmdlet qui change quelque chose (Remove-Item, Restart-Service…). { $command } : son nom.
-powershell-read-only = { $command } : le PowerShell du jeu ne fait que lire (ce serveur Windows, c'est à quelqu'un d'autre de le modifier). Regardez, puis notez ce que vous avez trouvé.
+powershell-read-only = { $command } : le PowerShell du jeu ne fait que lire (ce serveur Windows, c'est à quelqu'un d'autre de le modifier). Regarde, puis note ce que tu as trouvé.
 # Where-Object avec un bloc de script que le jeu ne lit pas.
 powershell-filter-simple = Le Where-Object du jeu lit une seule comparaison sur $_ : {"{"} $_.Length -gt 1GB {"}"}, ou Where-Object Length -gt 1GB.
 # Les titres de Get-Help (la mise en page de l'aide de PowerShell).
@@ -63,9 +63,9 @@ unix2dos-usage =
 # Get-Help sur un programme plutôt qu'une cmdlet. { $name } : le programme.
 powershell-help-native = { $name } est un programme, pas une cmdlet : son aide est « { $name } /? », et le manuel du jeu a sa page (man sous Linux).
 # Get-WinEvent sans journal.
-powershell-winevent-which = Nommez un journal : Get-WinEvent -LogName System, ou -ListLog * pour les voir tous.
+powershell-winevent-which = Nomme un journal : Get-WinEvent -LogName System, ou -ListLog * pour les voir tous.
 # net user NOM * (un mot de passe tapé à une invite : non simulé).
-net-password-prompt = Le net user du jeu ne demande pas le mot de passe : donnez-le sur la ligne, ou utilisez Set-LocalUser avec Read-Host -AsSecureString.
+net-password-prompt = Le net user du jeu ne demande pas le mot de passe : donne-le sur la ligne, ou utilise Set-LocalUser avec Read-Host -AsSecureString.
 icacls-usage =
     ICACLS name /save aclfile [/T] [/C] [/L] [/Q]
     ICACLS name [/grant[:r] Sid:perm[...]] [/deny Sid:perm [...]] [/remove[:g|:d]] Sid[...]] [/T] [/C] [/L] [/Q] [/setintegritylevel Level:policy[...]]

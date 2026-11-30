@@ -8,4 +8,4 @@ haproxy-usage = Usage : haproxy -c -f /etc/haproxy/haproxy.cfg [-q] | haproxy -v
 haproxy-not-by-hand = HAProxy tourne ici comme service : systemctl start, stop ou reload haproxy. Pour vérifier une configuration : haproxy -c -f /etc/haproxy/haproxy.cfg.
 socat-only-stdio = Le socat du jeu relie son entrée et sa sortie standard (STDIO, ou -) à une socket UNIX : echo "show stat" | sudo socat stdio /run/haproxy/admin.sock
 tcpdump-usage = Usage : tcpdump [-envv] [-c nombre] [-i interface] [expression] (man tcpdump)
-tcpdump-stopped = (Le jeu arrête la capture au bout de dix secondes, comme si vous aviez appuyé sur Ctrl-C ; -c NOMBRE l'arrête après NOMBRE paquets.)
+tcpdump-stopped = (Le jeu arrête la capture au bout de dix secondes, comme si tu avais appuyé sur Ctrl-C ; -c NOMBRE l'arrête après NOMBRE paquets.)

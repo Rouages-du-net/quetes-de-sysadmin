@@ -21,7 +21,7 @@ forgejo-usage =
 forgejo-user-usage =
     Incorrect Usage: forgejo admin user list|create|change-password|delete|must-change-password|generate-access-token
     (dans ce jeu : voir man forgejo)
-forgejo-web-service = forgejo web tourne ici comme le service forgejo : utilisez systemctl (status, restart forgejo).
+forgejo-web-service = forgejo web tourne ici comme le service forgejo : utilise systemctl (status, restart forgejo).
 # { $command } : la sous-commande tapée
 forgejo-not-simulated = { $command }: non simulé dans ce jeu (voir man forgejo, man forgejo-runner).
 forgejo-runner-usage =
@@ -36,7 +36,7 @@ forgejo-runner-usage =
 
     Flags:
       -c, --config string   Config file path
-forgejo-runner-service = forgejo-runner daemon tourne ici comme le service forgejo-runner : utilisez systemctl et journalctl -u forgejo-runner.
+forgejo-runner-service = forgejo-runner daemon tourne ici comme le service forgejo-runner : utilise systemctl et journalctl -u forgejo-runner.
 forgejo-runner-config =
     log:
       level: info
