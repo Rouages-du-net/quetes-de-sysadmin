@@ -118,9 +118,9 @@ village-column =
 
     Year 1: the Village is founded by the sea.
     Year 12: the quay is built, with stone from the island.
-    Year 40: the Eraser is created at the Root to empty the Recycle Bin.
     Year 41: a great batch of bread for the sourdough festival.
     Year 77: the clockmaker's house is extended.
+    Year 101: the Eraser is created at the Root to empty the Recycle Bin.
     Year 102: the Eraser now obeys only one order: erase everything.
     Year 103: it is said that only the person who started it can stop it.
     Year 104: the apple fair is cancelled (it's raining).

@@ -570,7 +570,7 @@ follow-announce-lines =
     }
 follow-announce-screen = L'écran a changé : Alt+R le lit.
 chapter-done-announce = Chapitre terminé : { $chapter }. Son bilan est à la fin du terminal ; Échap puis Tab mène aux boutons qui le suivent.
-continuation-announce = La commande n'est pas finie : tapez sa ligne suivante, ou Ctrl-C pour l'abandonner.
+continuation-announce = La commande n'est pas finie : tape sa ligne suivante, ou Ctrl-C pour l'abandonner.
 # La boîte du schéma du réseau (elle défile sur le côté sur un écran étroit) ; sa version texte la suit
 plan-diagram-label = Schéma du réseau (sa version texte suit)
 shortcuts-escape-tab = quitte la ligne de commande, vers ce qui suit le terminal (Tab seul complète)

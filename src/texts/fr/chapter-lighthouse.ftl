@@ -29,7 +29,7 @@ lighthouse-message =
     entrer au Port, et personne ne peut quitter l'île pour rejoindre le Bourg,
     où l'on a besoin d'aide.
 
-    Monte d'abord à l'École des signaux, sur la Colline : on t'y apprendra les
+    Monte d'abord à l'École des signaux (EcoleDesSignaux), sur la Colline : on t'y apprendra les
     commandes. Puis viens me trouver au Phare, au bout de la Jetee.
 
                                   — Maëlle, gardienne du phare »
@@ -62,7 +62,7 @@ lighthouse-headteacher =
 
       mv objet Lieu
 
-    Va t'entraîner dans la SalleDExercice. Les Cours sont ouverts à tous, et
+    Va t'entraîner dans la SalleDExercice. Les Cours sont ouverts à tout le monde, et
     la Bibliotheque garde le Livre des commandes.
 
     Et retiens la devise de l'École : « Dans le doute, lis le manuel. »

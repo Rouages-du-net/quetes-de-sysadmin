@@ -116,9 +116,9 @@ village-column =
 
     An 1 : fondation du Bourg au bord de la mer.
     An 12 : construction du quai, en pierre de l'île.
-    An 40 : l'Effaceur est créé à la Racine pour vider la Corbeille.
     An 41 : grande fournée de pain pour la fête du levain.
     An 77 : la maison de l'horloger est agrandie.
+    An 101 : l'Effaceur est créé à la Racine pour vider la Corbeille.
     An 102 : l'Effaceur n'obéit plus qu'à un seul ordre : tout effacer.
     An 103 : on raconte que seule la personne qui l'a lancé peut l'arrêter.
     An 104 : la foire aux pommes est annulée (il pleut).

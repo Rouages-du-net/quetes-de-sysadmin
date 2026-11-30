@@ -59,8 +59,8 @@ backup-night-ok =
     without you typing anything. That's an automatic backup.
 backup-morning =
     But Maëlle arrives, distraught: "I wanted to tidy up… and I deleted
-    ~/memories/{ $file }!" On Linux, rm doesn't go through a trash
-    can. Luckily, you have a backup. Restore this memory.
+    ~/memories/{ $file }!" On Linux, rm doesn't go through a
+    bin. Luckily, you have a backup. Restore this memory.
 backup-night-nothing =
     In the morning, nothing has changed: none of your crontab's jobs fell
     during the night, between midnight and 6 am. Read the five time fields
