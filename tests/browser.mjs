@@ -126,7 +126,7 @@ for (const width of [1000, 375]) {
   check((await game.locator('.prompt').textContent()).startsWith('Are you sure'), `${width} px: ssh asks to confirm the fingerprint`);
   await tape('yes');
   check((await game.locator('.prompt').textContent()) === 'vous@royaume:~$', `${width} px: connected to kingdom`);
-  check((await game.locator('.output').textContent()).includes('L’Effaceur — chapitre 1'), `${width} px: chapter 1 opens`);
+  check((await game.locator('.output').textContent()).includes("L'Effaceur — chapitre 1"), `${width} px: chapter 1 opens`);
   await tape('man ls');
   check((await game.locator('.output').textContent()).includes('VOIR AUSSI'), `${width} px: man ls is displayed`);
   // Regression: the up arrow browses THIS machine's history (like the
@@ -348,7 +348,7 @@ for (const width of [1000, 375]) {
   await page.keyboard.press('Space');
   const result = window.locator('.start-result');
   const text = await result.textContent();
-  check(text.includes('Protéger un serveur') && text.includes('L’Île du Phare') && text.includes("Autres portes d'entrée"), `start ${width} px: the answers give a path, a chapter that opens now, and other ways in`);
+  check(text.includes('Protéger un serveur') && text.includes("L'Île du Phare") && text.includes("Autres portes d'entrée"), `start ${width} px: the answers give a path, a chapter that opens now, and other ways in`);
   check(text.includes("s'ouvre après encore") && (await result.locator('.main .difficulty').count()) === 1, `start ${width} px: what opens the path's chapter, and the difficulty stars`);
   check((await window.locator('[role="status"]').textContent()).includes('Suggestion'), `start ${width} px: the suggestion is announced`);
   const box = await window.boundingBox();

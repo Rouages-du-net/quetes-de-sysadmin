@@ -5,7 +5,7 @@
 ### traduisent (les identifiants des commits changent alors avec la langue).
 
 chapter-manuscript = La Machine à remonter le temps
-    .summary = Voyager dans les versions d’un texte avec git : log, diff, restore, add, commit, init.
+    .summary = Voyager dans les versions d'un texte avec git : log, diff, restore, add, commit, init.
 
 # Autrice des commits (git log) : nom et adresse, au format de git
 manuscript-author = Inès Haddad <ines@example.org>
@@ -50,7 +50,7 @@ manuscript-commit-4 = Sauvegarde du matin
 manuscript-poem-sea =
     La mer recoud
     les bords du monde
-    avec du fil d’écume.
+    avec du fil d'écume.
 manuscript-poem-lighthouse =
     Un œil qui tourne
     dans la nuit des marins :
@@ -58,7 +58,7 @@ manuscript-poem-lighthouse =
 manuscript-poem-zohra =
     Ma grand-mère parlait
     trois langues et demie,
-    la demie, c’était le silence.
+    la demie, c'était le silence.
 
 ## Fichiers
 

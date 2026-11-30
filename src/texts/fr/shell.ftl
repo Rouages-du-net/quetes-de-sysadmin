@@ -24,7 +24,7 @@ sudo-lecture =
 sudo-prompt = [sudo] Mot de passe de { $user } :
 sudo-bad-password = Désolé, essayez de nouveau.
 sudo-three-failures = sudo: 3 saisies de mots de passe incorrectes
-sudo-not-still = sudo: tu n’as pas encore cette commande dans ce chapitre.
+sudo-not-still = sudo: tu n'as pas encore cette commande dans ce chapitre.
 sudo-cd =
     sudo: cd : commande introuvable
     (cd fait partie du shell lui-même, sudo ne peut pas le lancer. Avec sudo, on regarde et on agit à distance : sudo ls lieu, sudo cat fichier…)
@@ -45,7 +45,7 @@ chapter-place-gone = Quelque chose dont ce chapitre a besoin a disparu : { $plac
 redirection-is-one-directory = { $target }: est un dossier
 redirection-permission = { $target }: Permission non accordée
 redirection-sudo = (La redirection > est faite par ton propre shell, pas par sudo. Astuce : envoie le texte dans « sudo tee -a fichier », qui écrit en tant que root.)
-command-not-still = { $command }: tu n’as pas encore cette commande dans ce chapitre. Tape « aide » pour la liste.
+command-not-still = { $command }: tu n'as pas encore cette commande dans ce chapitre. Tape « aide » pour la liste.
 command-missing = { $command }: commande introuvable. Tape « aide » pour la liste.
 command-replaced = { $command }: commande introuvable. (Debian 13 n'a plus { $command } : essaie { $replacement }.)
 # { $commands } : liste des commandes, séparées par des virgules
@@ -73,7 +73,7 @@ bash-eof-matching = fin de fichier (EOF) prématurée lors de la recherche du «
 
 ## man, apropos, whatis (messages de man-db)
 
-manual-not-still = (Tu n’as pas encore cette commande dans ce chapitre.)
+manual-not-still = (Tu n'as pas encore cette commande dans ce chapitre.)
 manual-what-search = { $command } comment ?
 manual-nothing = { $word } : rien d'adéquat
 manual-which-page =

@@ -1,18 +1,18 @@
 ### Les histoires : titre et résumé (affichés dans le menu du jeu). Le titre
 ### et le résumé de chaque chapitre sont dans le fichier de son histoire.
 
-story-eraser = L’Effaceur
+story-eraser = L'Effaceur
     .summary = Une créature efface tout dans le royaume. Se déplacer, créer, chercher, les permissions et sudo, puis les sauvegardes.
 story-datacenter = Le Datacenter
     .summary = Un site en panne, une nouvelle recrue, une nuit de redémarrage, un incendie, un certificat expiré : journaux, tubes |, comptes et groupes, systemd, apt, nginx, sauvegardes, TLS.
 story-packet = Le Paquet perdu
     .summary = « Internet ne marche plus » : enquête de proche en proche avec ping, dig, traceroute et curl.
 story-time-machine = La Machine à remonter le temps
-    .summary = Le manuscrit d’Inès est abîmé : voyager dans ses versions avec git.
+    .summary = Le manuscrit d'Inès est abîmé : voyager dans ses versions avec git.
 story-archives = Les Archives
-    .summary = Sauver le fonds d’une bibliothèque sur une petite clé, puis retrouver la bonne version d’un manuscrit : du, df, find, tar, restic.
+    .summary = Sauver le fonds d'une bibliothèque sur une petite clé, puis retrouver la bonne version d'un manuscrit : du, df, find, tar, restic.
 story-letters = Les Lettres du quartier
-    .summary = Un serveur tout neuf, déjà attaqué : durcir SSH, le pare-feu, fail2ban ; puis héberger deux sites, le DNS, et tenir le soir du concert, déplacer SSH sans s’enfermer dehors, chasser les récidivistes, et accueillir un site sous Apache.
+    .summary = Un serveur tout neuf, déjà attaqué : durcir SSH, le pare-feu, fail2ban ; puis héberger deux sites, le DNS, et tenir le soir du concert, déplacer SSH sans s'enfermer dehors, chasser les récidivistes, et accueillir un site sous Apache.
 story-fablab = La Fabrique
     .summary = Le fablab du quartier passe aux conteneurs : docker, volumes, docker compose, le pare-feu que Docker contourne, et des conteneurs qui ne tournent plus en root.
 story-gazette = La Gazette

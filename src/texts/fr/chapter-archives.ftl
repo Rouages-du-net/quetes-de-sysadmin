@@ -42,7 +42,7 @@ archives-notes-rosa =
       tar -tzf /media/cle/fonds.tar.gz
 archives-readme = Fonds de la bibliothèque du quartier. Dons des habitant·es, 1890-2026.
 archives-journal-marie = Journal de Marie, couturière, 1931-1940 (transcription).
-archives-letters-1914 = Lettres d’Ahmed à sa sœur, 1914-1918 (transcription).
+archives-letters-1914 = Lettres d'Ahmed à sa sœur, 1914-1918 (transcription).
 archives-recipes-neighbourhood = Recettes collectées au marché, 1975-2020.
 # Contenu affiché par cat pour les fichiers qui ne sont pas du texte
 archives-image-png = (image PNG)

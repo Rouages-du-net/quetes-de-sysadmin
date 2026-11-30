@@ -1,8 +1,8 @@
-### L’Effaceur, chapitre 1 — L’Île du Phare. Se repérer et se déplacer :
+### L'Effaceur, chapitre 1 — L'Île du Phare. Se repérer et se déplacer :
 ### ls, cd, pwd, cat, less, mv, les fichiers cachés. Les noms de lieux et
 ### de fichiers (Cabane, Jetee, .ampoule_de_secours…) restent dans le code.
 
-chapter-lighthouse = L’Île du Phare
+chapter-lighthouse = L'Île du Phare
     .summary = Se repérer et se déplacer : ls, cd, pwd, cat, mv, les fichiers cachés.
 lighthouse-welcome =
     Tu te réveilles dans une cabane de pêcheur, sur une petite île. Devant toi,
@@ -193,7 +193,7 @@ lighthouse-lantern =
 lighthouse-lighthouse-blocked = Un énorme filet emmêlé bloque la porte du Phare. Il faudrait le déplacer (mv) ailleurs…
 lighthouse-event-crab = Le crabe retrouve son seau. La directrice applaudit : tu sais déplacer un objet avec mv.
 lighthouse-event-net = Le filet est rangé. La porte du Phare est libre.
-lighthouse-event-bad-name = L’ampoule est bien dans la Lanterne… mais le support refuse un objet qui ne s’appelle pas exactement ampoule. Renomme-la avec mv.
+lighthouse-event-bad-name = L'ampoule est bien dans la Lanterne… mais le support refuse un objet qui ne s'appelle pas exactement ampoule. Renomme-la avec mv.
 lighthouse-event-light =
     Le Phare s'allume ! Un faisceau balaie la mer, et au Port, la capitaine
     Ana hisse la voile.
