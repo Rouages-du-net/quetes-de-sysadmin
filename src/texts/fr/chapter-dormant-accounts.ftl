@@ -136,7 +136,7 @@ dormant-accounts-event-closed =
     l'une ou l'un revient, Enable-ADAccount, un groupe GG_ et un
     Move-ADObject les ramènent.
 dormant-accounts-event-leftover-seen =
-    Olu est parti en mai 2029. Désactivé, dans Leavers... mais toujours
+    Olu est parti en mai 2029. Désactivé, dans Leavers… mais toujours
     dans GG_Lending et DL_Staff_RW. Désactivé, il ne peut pas se
     connecter ; mais quiconque réactive son compte (par erreur, ou
     « pour vérifier un truc ») lui rend d'un coup tous ses accès, et

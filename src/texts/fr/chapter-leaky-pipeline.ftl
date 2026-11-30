@@ -69,7 +69,7 @@ leaky-pipeline-event-old-key-gone =
     ne peut plus être publiée tant qu'une nouvelle clé n'est pas en place.
 leaky-pipeline-event-unrestricted =
     Une clé sans aucune option dans authorized_keys peut tout ce que peut
-    le compte deploy : un shell, des redirections de ports... Pour la clé
+    le compte deploy : un shell, des redirections de ports… Pour la clé
     d'une intégration continue, restreignez-la : restrict, from="192.0.2.80"
     (l'adresse de l'exécuteur) et command="rrsync /srv/www/docs", qui
     n'autorise que rsync vers ce répertoire (man sshd, AUTHORIZED_KEYS ;
@@ -134,7 +134,7 @@ leaky-pipeline-event-deployed =
     Le dernier push sur main a déployé la documentation avec la nouvelle
     clé, la seule que le compte deploy accepte.
 leaky-pipeline-event-end =
-    Rosa : « Donc la clé a traîné dehors pendant neuf mois... et elle ne
+    Rosa : « Donc la clé a traîné dehors pendant neuf mois… et elle ne
     vaut plus rien. Les exécutions de Kwame sont au vert, et aucun code
     autre que le nôtre ne voit jamais un secret. Merci ! »
 

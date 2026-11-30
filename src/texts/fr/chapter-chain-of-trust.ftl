@@ -51,7 +51,7 @@ chain-of-trust-event-red =
     que sur les PC des stations. D'où Debian tire-t-il les autorités
     auxquelles il fait confiance ? (man update-ca-certificates)
 chain-of-trust-event-insecure =
-    -k (--insecure) dans la supervision la rendrait verte... et aveugle :
+    -k (--insecure) dans la supervision la rendrait verte… et aveugle :
     elle ne verrait plus un certificat expiré, un mauvais nom, ni un
     serveur qui n'est pas le nôtre. Une vérification qui ne peut pas
     échouer ne vérifie rien. Fais plutôt confiance à notre racine sur

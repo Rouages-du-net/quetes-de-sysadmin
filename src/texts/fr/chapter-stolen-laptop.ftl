@@ -15,7 +15,7 @@ stolen-laptop-message-adaeze =
 
     Mauvaise nouvelle : le portable de Lindiwe a été volé dans sa voiture
     dimanche soir, après le festival. Son disque n'est pas chiffré (je
-    sais...).
+    sais…).
 
     Dessus, le logiciel qui envoie ses enregistrements au portail des
     contributions, https://contrib.airwaves.internal/. Le portail ne

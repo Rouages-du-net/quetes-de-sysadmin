@@ -15,7 +15,7 @@ order-book-notes-margit =
       - l'écran vert : tn5250 moulin depuis votre poste de travail ;
         ouvrez la session avec votre profil et votre mot de passe, puis
         tapez les commandes CL après ===> ;
-      - ssh moulin : PASE, un shell Unix (bash, ls, cat, grep...). De là,
+      - ssh moulin : PASE, un shell Unix (bash, ls, cat, grep…). De là,
         system "WRKACTJOB" lance une commande CL, db2 "SELECT ..." du SQL.
     Une question d'un travail (un message d'interrogation, une « demande »)
     se répond sur l'écran vert : DSPMSG QSYSOPR.

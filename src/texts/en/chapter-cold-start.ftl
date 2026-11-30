@@ -40,7 +40,7 @@ cold-start-note-ilse =
     - Before anything risky on ledger I took a snapshot (virsh
       snapshot-create-as --disk-only): before the software update, before
       the year-end closing, before the upgrade to Debian 13. I meant to
-      clean them up afterwards...
+      clean them up afterwards…
     - ledger-test-clone.qcow2 is a copy I made in January to test the new
       accounting version with Priya. Nothing uses it; it can go once she
       says the test is over.
@@ -70,7 +70,7 @@ cold-start-event-autostart-off =
     someone always started it by hand. That can be fixed (man virsh,
     autostart), but first, does it start at all? virsh start ledger.
 cold-start-event-paused =
-    ledger started... and froze a few seconds later: it is "paused" now
+    ledger started… and froze a few seconds later: it is "paused" now
     (virsh list). A guest that
     can't write to its disk is paused by QEMU rather than left to corrupt
     its file system (its default werror=enospc policy). Why? virsh domstate

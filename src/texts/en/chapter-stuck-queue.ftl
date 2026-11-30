@@ -103,7 +103,7 @@ stuck-queue-event-enabled =
     documents are printing (lpstat -p, lpq).
 stuck-queue-event-end =
     Ines: "It's printing! The trip letters are coming out. Thank you!
-    Next week the new printer for the staff room arrives..."
+    Next week the new printer for the staff room arrives…"
 
     Well done! You finished The Stuck Queue.
 

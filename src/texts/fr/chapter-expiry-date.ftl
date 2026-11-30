@@ -16,7 +16,7 @@ expiry-date-message-adaeze =
 
     Depuis ce matin, chaque station a un grand avertissement rouge sur
     l'intranet : « Votre connexion n'est pas privée ». Les animateur·rices
-    passent outre (je leur ai demandé de ne pas le faire...), et Mateo dit
+    passent outre (je leur ai demandé de ne pas le faire…), et Mateo dit
     que son navigateur parle d'une date dépassée et d'un nom incorrect
     pour board.airwaves.internal.
 
@@ -122,7 +122,7 @@ expiry-date-event-renewed =
 expiry-date-event-end =
     Adaeze : « Plus d'avertissement rouge, dans aucune station. Et board
     remarche pour Mateo ! Merci. J'ai mis un rappel dans l'agenda pour
-    février prochain... »
+    février prochain… »
 
     Bravo ! Tu as terminé La Date de péremption.
 

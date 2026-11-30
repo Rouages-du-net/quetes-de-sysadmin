@@ -27,7 +27,7 @@ save-file-email-kwame =
     les commandes ouvertes (la table ORDHDR) en fichier CSV, dans sa boîte
     de réception, /srv/reports/inbox/. L'outil de rapports lit l'UTF-8, et
     nos boulangeries ont des accents : Pâtisserie Müller, Boulangerie
-    Éloïse... Chaque commande une seule fois, s'il vous plaît. Votre clé
+    Éloïse… Chaque commande une seule fois, s'il vous plaît. Votre clé
     sur moulin (PASE) ouvre tamis : scp fonctionne.
 
     Kwame
