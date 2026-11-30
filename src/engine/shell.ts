@@ -95,6 +95,8 @@ const OTHER_EDITORS = ['vi', 'vim', 'vim.tiny', 'vim.basic', 'nvim', 'view', 'em
 
 // The room for a program's arguments (getconf ARG_MAX), and the shell's built-in commands, which are not subject to it.
 const ARG_MAX = 2_097_152;
+// The tools whose bad usage (an unknown option) exits with 2, not 1.
+const USAGE_TROUBLE = ['ls', 'dir', 'vdir', 'grep', 'egrep', 'fgrep', 'zgrep', 'sort', 'tar', 'diff', 'cmp', 'test', '['];
 const BUILT_IN = ['cd', 'echo', 'pwd', 'test', 'printf', 'export', 'unset'];
 // The tools that read a file's bytes themselves (its charset matters to them, see charset.ts).
 const RAW_READERS = ['psql', 'iconv', 'file'];
@@ -257,6 +259,10 @@ export class Shell implements Game {
   // The terminal shows colours (the interface, if the setting is on): ls,
   // grep… then colour what goes to the screen (see colours.ts).
   colours = false;
+  // The command running reads its input from a file (< file), not a pipe.
+  inputIsFile = false;
+  // test was typed as [ … ] (bash names it so in its errors).
+  bracket = false;
   // The terminal's width, in characters ($COLUMNS): ls fits its columns into it.
   columns = 80;
   who: string;
@@ -687,11 +693,14 @@ export class Shell implements Game {
   readFor(cmd: string, target: string): string | null {
     const n = this.find(target);
     const v = { command: cmd, target: target };
-    if (!n) return this.error(this.t('error-missing', v)), null;
-    if (n.type === 'directory') return this.error(this.t('error-is-one-directory', v)), null;
+    // head and tail say "cannot open 'x' for reading", sort "cannot read: x" (and exits with 2), like coreutils.
+    const own = cmd === 'head' || cmd === 'tail' ? 'error-open' : cmd === 'sort' ? 'sort-read' : null;
+    const code = cmd === 'sort' ? 2 : undefined;
+    if (!n) return this.error(this.t(own ? `${own}-missing` : 'error-missing', v), code), null;
+    if (n.type === 'directory') return this.error(this.t(own ? `${own}-directory` : 'error-is-one-directory', v), code), null;
     const reason = this.block(target);
     if (reason) return this.error(reason), null;
-    if (!this.traverses(target) || !this.can(n, 'r')) return this.error(this.t('error-permission', v)), null;
+    if (!this.traverses(target) || !this.can(n, 'r')) return this.error(this.t(own ? `${own}-permission` : 'error-permission', v), code), null;
     if (n.archive) return this.error(this.t('error-binary', v)), null;
     // A LATIN1 file read by a tool that only passes bytes on to a UTF-8 terminal: � for each accent.
     if (n.charset === 'latin1' && !RAW_READERS.includes(cmd)) return onUtf8Terminal(content(n, this));
@@ -713,15 +722,17 @@ export class Shell implements Game {
   // For a redirection (cmd = "bash"), the refusal has bash's short form.
   place(cmd: string, path: string, n: Node): string | null {
     const v = { command: cmd, target: path };
+    // touch, mkdir and cp name what they could not do, like coreutils ("cannot touch 'x': …").
+    const own = cmd === 'touch' || cmd === 'mkdir' || (cmd === 'cp' && n.type === 'file') ? `place-${cmd}` : null;
     const parent = this.find(path + '/..');
-    if (parent?.type !== 'directory') return this.t('error-missing', v);
+    if (parent?.type !== 'directory') return this.t(own ? `${own}-missing` : 'error-missing', v);
     const reason = this.block(path + '/..');
     if (reason) return reason;
     if (this.onlyRead(path)) return this.t('error-read-only', v);
     // chattr +i on the place, or on what is there: even root may not.
     if (immutable(parent) || immutable(parent.children[this.name(path)]) || appendOnly(parent.children[this.name(path)]))
       return `${cmd === 'bash' ? '-bash' : cmd}: ${path}: Operation not permitted`;
-    if (!this.writtenIn(path)) return this.t(cmd === 'bash' ? 'redirection-permission' : 'error-creation-permission', v);
+    if (!this.writtenIn(path)) return this.t(cmd === 'bash' ? 'redirection-permission' : own ? `${own}-permission` : 'error-creation-permission', v);
     const name = this.name(path);
     const old = parent.children[name];
     // Writing to a link is writing to the file it points to.
@@ -2242,6 +2253,7 @@ export class Shell implements Game {
           return;
         }
         args = ['test', ...args.slice(1, -1)];
+        this.bracket = true;
       }
       const exportedEnv = Object.fromEntries([...this.exported].filter((n) => n in this.vars).map((n) => [n, this.vars[n]]));
       this.environment = root && !keepEnv ? assigned : { ...exportedEnv, ...assigned };
@@ -2262,7 +2274,10 @@ export class Shell implements Game {
         input = text;
       } else if (r.input) input = r.input.text;
       this.outputTo = r.out && this.resolve(r.out.file) !== '/dev/null' ? this.resolve(r.out.file) : null;
+      // wc sizes its columns from a regular file it reads, as the real one fstat()s its input.
+      this.inputIsFile = !!r.input && 'file' in r.input;
       let produced = this.launch(args, input, root, last);
+      this.inputIsFile = false;
       this.outputTo = null;
       this.pipeStatus[i] = this.status ?? (this.errors.length > before ? 1 : 0);
       // This command's errors, sent where its redirections say.
@@ -2491,7 +2506,8 @@ export class Shell implements Game {
     // BSD tools have no --help: their own option parsing answers (illegal option -- -).
     if (rest.includes('--help') && !(isBsd(this) && (BSD_TOOLS.includes(cmd) || bsdCheck)) && !(isSolaris(this) && bsdCheck)) return help(cmd, command, this.t);
     const invalid = bsdCheck ? null : invalidOption(cmd, command, rest, this.t);
-    if (invalid) return this.error(invalid);
+    // usage(): EXIT_FAILURE (1), but 2 for the tools whose "trouble" is 2 (ls's LS_FAILURE, grep, sort, tar, diff, cmp).
+    if (invalid) return this.error(invalid, USAGE_TROUBLE.includes(cmd) ? 2 : 1);
     // --all → -a: the command only reads its short options.
     const options = command.ownOptions || bsdCheck ? rest : shorten(command, rest);
     const before = this.who;

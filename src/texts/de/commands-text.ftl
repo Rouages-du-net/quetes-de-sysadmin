@@ -3,11 +3,19 @@
 
 # { $command }: der Befehl (grep, wc…)
 text-without-input = { $command }: Es braucht eine Datei (oder Text, der durch eine Pipe | kommt)
-grep-usage = Aufruf: grep muster datei (z. B. grep pfeffer buch.txt)
+# Die letzte Zeile von wc bei mehreren Dateien (coreutils' „total“).
+wc-total = insgesamt
+grep-usage =
+    Aufruf: grep [OPTION]… MUSTER [DATEI]…
+    „grep --help“ liefert weitere Informationen.
 # Bewusster Unterschied: Das echte grep sagt nichts, wenn es nichts findet.
 grep-nothing = (keine Zeile enthält „{ $pattern }“)
-cut-fields = cut: Du musst mit -f eine Liste von Feldern angeben (z. B. cut -d " " -f 1)
-cut-separator = cut: Das Trennzeichen muss ein einzelnes Zeichen sein
+cut-fields =
+    cut: Sie müssen eine Liste von Bytes, Zeichen oder Feldern angeben
+    „cut --help“ liefert weitere Informationen.
+cut-separator =
+    cut: Trenner muss ein einzelnes Zeichen sein
+    „cut --help“ liefert weitere Informationen.
 
 awk-usage =
     usage: awk [-F value] [-v var=value] [--] 'program text' [file ...]

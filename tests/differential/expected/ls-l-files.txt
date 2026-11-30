@@ -1,0 +1,12 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: ls -l notes.txt big.dat run.sh
+status: 0
+=== stdout
+-rw-r--r-- 1 you you 6400 Jan 10  2024 big.dat
+-rw-r--r-- 1 you you   42 Dec 20 09:30 notes.txt
+-rwxr-xr-x 1 you you   21 Mar  3  2024 run.sh
+=== stderr
+=== terminal
+-rw-r--r-- 1 you you 6400 Jan 10  2024 big.dat
+-rw-r--r-- 1 you you   42 Dec 20 09:30 notes.txt
+-rwxr-xr-x 1 you you   21 Mar  3  2024 run.sh

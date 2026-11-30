@@ -8,8 +8,22 @@
 error-missing = { $command }: { $target }: Datei oder Verzeichnis nicht gefunden
 error-is-one-directory = { $command }: { $target }: Ist ein Verzeichnis
 error-permission = { $command }: { $target }: Keine Berechtigung
+# head und tail (coreutils: „%s kann nicht zum Lesen geöffnet werden“, „Fehler beim Lesen von %s“).
+error-open-missing = { $command }: '{ $target }' kann nicht zum Lesen geöffnet werden: Datei oder Verzeichnis nicht gefunden
+error-open-permission = { $command }: '{ $target }' kann nicht zum Lesen geöffnet werden: Keine Berechtigung
+error-open-directory = { $command }: Fehler beim Lesen von '{ $target }': Ist ein Verzeichnis
+# sort (coreutils: „Lesen unmöglich“, „Öffnen fehlgeschlagen“, „Lesen fehlgeschlagen“).
+sort-read-missing = sort: Lesen unmöglich: { $target }: Datei oder Verzeichnis nicht gefunden
+sort-read-permission = sort: Öffnen fehlgeschlagen: { $target }: Keine Berechtigung
+sort-read-directory = sort: Lesen fehlgeschlagen: { $target }: Ist ein Verzeichnis
 error-binary = { $command }: { $target }: Binärdatei (ein Archiv: Um zu sehen, was es enthält, tar -tf { $target })
 error-creation-permission = { $command }: '{ $target }' kann nicht angelegt werden: Keine Berechtigung
+place-touch-missing = touch: '{ $target }' kann nicht berührt werden: Datei oder Verzeichnis nicht gefunden
+place-touch-permission = touch: '{ $target }' kann nicht berührt werden: Keine Berechtigung
+place-mkdir-missing = mkdir: das Verzeichnis '{ $target }' kann nicht angelegt werden: Datei oder Verzeichnis nicht gefunden
+place-mkdir-permission = mkdir: das Verzeichnis '{ $target }' kann nicht angelegt werden: Keine Berechtigung
+place-cp-missing = cp: reguläre Datei '{ $target }' kann nicht angelegt werden: Datei oder Verzeichnis nicht gefunden
+place-cp-permission = cp: reguläre Datei '{ $target }' kann nicht angelegt werden: Keine Berechtigung
 error-space = { $command }: Schreibfehler: Auf dem Gerät ist kein Speicherplatz mehr verfügbar
 
 ## sudo
@@ -90,6 +104,7 @@ manual-not-page = Kein Handbucheintrag für { $command } vorhanden
 # { $operator }: was test bekommen hat (dash ist nicht übersetzt)
 test-operator = { $operator }: unexpected operator
 test-too-arguments = too many arguments
+test-integer = { $value }: integer expression expected
 # { $file }: das verlangte Skript
 sh-missing = sh: 0: cannot open { $file }: No such file
 sh-interactive = (In diesem Spiel führt sh ein Skript aus: sh datei. Die interaktive Shell ist die, in der du schon tippst.)

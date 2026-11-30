@@ -23,10 +23,16 @@ mv-missing = mv: no se puede efectuar `stat' sobre '{ $target }': No existe el f
 # Simplificación del juego: los lugares no se mueven.
 mv-place = mv: no se puede mover '{ $target }': dentro hay un lugar de la historia, y el juego deja los lugares de la historia donde están
 mv-permission = mv: no se puede mover '{ $target }': Permiso denegado
-cp-usage = Uso: cp origen destino
+cp-usage =
+    cp: falta un fichero como operando
+    Pruebe 'cp --help' para más información.
+cp-destination-missing =
+    cp: falta el fichero de destino después de '{ $target }'
+    Pruebe 'cp --help' para más información.
 cp-missing = cp: no se puede efectuar `stat' sobre '{ $target }': No existe el fichero o el directorio
 cp-directory = cp: no se ha especificado -r; se omite el directorio '{ $target }'
 cp-same-file = cp: '{ $source }' y '{ $destination }' son el mismo fichero
+mv-same-file = mv: '{ $source }' y '{ $destination }' son el mismo fichero
 cp-read-permission = cp: no se puede abrir '{ $target }' para lectura: Permiso denegado
 rm-usage = Uso: rm archivo
 # ln (mensajes de coreutils)
@@ -43,18 +49,30 @@ ln-physical-directory = ln: { $target }: no se permiten enlaces fuertes para dir
 rm-missing = rm: no se puede borrar '{ $target }': No existe el fichero o el directorio
 rm-directory = rm: no se puede borrar '{ $target }': Es un directorio
 rm-permission = rm: no se puede borrar '{ $target }': Permiso denegado
-touch-usage = Uso: touch archivo
-mkdir-usage = Uso: mkdir lugar
+touch-usage =
+    touch: falta un fichero como operando
+    Pruebe 'touch --help' para más información.
+touch-date-invalid = touch: formato de fecha inválido '{ $date }'
+mkdir-usage =
+    mkdir: falta un operando
+    Pruebe 'mkdir --help' para más información.
 mkdir-exists = mkdir: no se puede crear el directorio '{ $target }': El fichero ya existe
 
 ## chmod
 
-chmod-usage = Uso: chmod modo archivo (p. ej. chmod o-w recuerdos, chmod 755 recuerdos)
+chmod-usage =
+    chmod: falta un operando
+    Pruebe 'chmod --help' para más información.
+chmod-operand-missing =
+    chmod: falta un operando después de '{ $mode }'
+    Pruebe 'chmod --help' para más información.
 chmod-access-missing = chmod: no se puede acceder a '{ $target }': No existe el fichero o el directorio
 chmod-access-permission = chmod: no se puede acceder a '{ $target }': Permiso denegado
 chmod-not-allowed = chmod: cambiando los permisos de '{ $target }': Operación no permitida
 # { $permissions }: lo que se escribió (p. ej. o-w)
-chmod-mode-incorrect = chmod: modo inválido: '{ $permissions }' (mira man chmod)
+chmod-mode-incorrect =
+    chmod: modo inválido: '{ $permissions }'
+    Pruebe 'chmod --help' para más información.
 
 ## find
 
@@ -71,10 +89,20 @@ find-remove-permission = find: no se puede borrar '{ $target }': Permiso denegad
 ## du, df
 
 missing = du: no se puede acceder a '{ $target }': No existe el fichero o el directorio
-# Cabeceras de las columnas de df (coreutils en español): los anchos deben
-# quedar alineados con las columnas (18, 6, 7, 6 y 4 caracteres).
-df-header = S.ficheros         Tamaño  Usados   Disp Uso% Montado en
-df-header-inodes = S.ficheros         Nodos-i NUsados NLibres NUso% Montado en
+# Los títulos de las columnas de df (coreutils en español), uno por columna:
+# la tabla ensancha cada columna hasta su celda más ancha.
+df-filesystem = S.ficheros
+df-blocks = bloques de 1K
+df-size = Tamaño
+df-used = Usados
+df-available = Disponibles
+df-avail = Disp
+df-use = Uso%
+df-mounted = Montado en
+df-inodes = Nodos-i
+df-iused = NUsados
+df-ifree = NLibres
+df-iuse = NUso%
 # df -T: el título de la columna del tipo.
 df-type = Tipo
 depth = du: profundidad máxima inválida
@@ -82,15 +110,20 @@ depth = du: profundidad máxima inválida
 ## tar
 
 tar-usage = Uso: tar -czf archivo.tar.gz lugar  |  tar -tzf archivo.tar.gz  |  tar -xzf archivo.tar.gz [-C lugar]
-tar-archive-empty = tar: Rechazo cobarde a crear un archivo vacío
+tar-archive-empty =
+    tar: Rechazo cobarde a crear un archivo vacío
+    Pruebe 'tar --help' o 'tar --usage' para más información.
 tar-open-impossible = tar: { $target }: No se puede efectuar open: No existe el fichero o el directorio
-tar-not-one-archive = tar: { $target }: Esto no parece un archivo tar
+tar-fatal = tar: Error is not recoverable: exiting now
+tar-child-status = tar: Child returned status { $status }
+tar-not-one-archive =
+    tar: Esto no parece un archivo tar
+    tar: Se sale con estado de fallo debido a errores anteriores
 # Un archivo cortado mientras se escribía (gzip, luego tar, como GNU tar).
 tar-truncated =
     gzip: stdin: unexpected end of file
     tar: Fin de fichero inesperado en el archivo
     tar: Error is not recoverable: exiting now
-tar-place-missing = tar: { $target }: No se puede efectuar chdir: No existe el fichero o el directorio
 tar-option-missing = tar: Debe especificar una de las opciones `-Acdtrux', '--delete' o '--test-label'
 
 ## cp, mv, rm y rmdir: opciones (mensajes de coreutils)

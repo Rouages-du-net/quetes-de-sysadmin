@@ -1,0 +1,16 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: sed '1d;$d' fruits.txt
+status: 0
+=== stdout
+apple
+banana
+apple
+cherry
+banana
+=== stderr
+=== terminal
+apple
+banana
+apple
+cherry
+banana

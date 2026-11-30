@@ -160,6 +160,11 @@ function evaluate(game: Shell, a: string[]): boolean | string {
     const [x, op, y] = a;
     const nx = Number(x);
     const ny = Number(y);
+    // The arithmetic comparisons take integers only (bash's test.c, integer_expected_error).
+    if (['-eq', '-ne', '-lt', '-le', '-gt', '-ge'].includes(op)) {
+      const bad = [x, y].find((v) => !/^\s*[+-]?\d+\s*$/.test(v));
+      if (bad !== undefined) return game.t('test-integer', { value: bad });
+    }
     switch (op) {
       case '=':
       case '==':
@@ -186,8 +191,11 @@ function evaluate(game: Shell, a: string[]): boolean | string {
 
 // "[ … ]" is the same command: script.ts rewrites it as test.
 const test = ({ args, game }: { args: string[]; game: Shell }) => {
+  const name = game.bracket ? '[' : 'test';
+  game.bracket = false;
   const r = evaluate(game, args);
-  if (typeof r === 'string') return game.error(`test: ${r}`);
+  // A built-in's error, with exit code 2 (an expression it can't read).
+  if (typeof r === 'string') return game.error(`-bash: ${name}: ${r}`, 2);
   return r ? '' : game.error('');
 };
 

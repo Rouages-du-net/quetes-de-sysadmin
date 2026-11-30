@@ -1193,7 +1193,12 @@ man-top = the processes using the most resources, with the machine's state at th
     .example-1 = the most memory-hungry processes
     .example-2 = a snapshot, for a script
 man-touch = creates an empty file (or updates its date if it already exists).
-    .synopsis = touch file
+    .synopsis = touch [-c] [-d date | -t stamp] file...
+    .option-c = do not create a file that is not there.
+    .option-d = the date to give instead of now: "2025-05-05" or "2025-05-05 08:15".
+    .option-t = the date as [[CC]YY]MMDDhhmm[.ss]: 202505050815 for 5 May 2025 at 08:15.
+    .option-a = change only the access time (the game keeps one date).
+    .option-m = change only the modification time.
     .example-1 = create an empty file
 man-traceroute = shows the path of packets, router by router ("hop" by "hop"), with each one's response time. "* * *": that hop didn't answer.
     .synopsis = traceroute machine
@@ -1760,6 +1765,9 @@ manual-option-invalid =
 # An unknown long option (--frobnicate), as getopt prints it in coreutils. { $option }: the option typed
 manual-option-long-unknown =
     { $command }: unrecognized option '{ $option }'
+    Try '{ $command } --help' for more information.
+manual-option-argument =
+    { $command }: option requires an argument -- '{ $letter }'
     Try '{ $command } --help' for more information.
 
 man-nmap = the network explorer: it sends packets to a machine (or a whole range of addresses) and says, for each TCP port, whether it is open (a program answers), closed (the machine answers "nobody here") or filtered (a firewall drops the packet: no answer at all). The ports are "seen from the internet": that is what an attacker, or an auditor, sees. -sV also asks the version of the service that answers (useful to spot outdated software); -p chooses the ports (-p 22,80; -p 1-1024; -p- for all of them); -sn only says which machines answer; -Pn ignores a missing answer to ping; -oN keeps the result in a file (evidence to attach to the report); -F looks only at the most common ports; -n does not look up names. Use nmap only on what is in your letter of engagement: probing a machine you have no right to probe is a fault, sometimes a crime. 127.0.0.1 is the machine itself, seen from the inside (the firewall does not apply there). -6 scans in IPv6 (a name's AAAA record, or an IPv6 address, which nmap only accepts with -6): a machine can be closed in IPv4 and open in IPv6.

@@ -7,8 +7,22 @@
 error-missing = { $command }: { $target }: No such file or directory
 error-is-one-directory = { $command }: { $target }: Is a directory
 error-permission = { $command }: { $target }: Permission denied
+# head and tail (coreutils: "cannot open %s for reading", "error reading %s").
+error-open-missing = { $command }: cannot open '{ $target }' for reading: No such file or directory
+error-open-permission = { $command }: cannot open '{ $target }' for reading: Permission denied
+error-open-directory = { $command }: error reading '{ $target }': Is a directory
+# sort (coreutils: "cannot read", "open failed", "read failed").
+sort-read-missing = sort: cannot read: { $target }: No such file or directory
+sort-read-permission = sort: open failed: { $target }: Permission denied
+sort-read-directory = sort: read failed: { $target }: Is a directory
 error-binary = { $command }: { $target }: binary file (an archive: to see what it contains, tar -tf { $target })
 error-creation-permission = { $command }: cannot create '{ $target }': Permission denied
+place-touch-missing = touch: cannot touch '{ $target }': No such file or directory
+place-touch-permission = touch: cannot touch '{ $target }': Permission denied
+place-mkdir-missing = mkdir: cannot create directory '{ $target }': No such file or directory
+place-mkdir-permission = mkdir: cannot create directory '{ $target }': Permission denied
+place-cp-missing = cp: cannot create regular file '{ $target }': No such file or directory
+place-cp-permission = cp: cannot create regular file '{ $target }': Permission denied
 error-space = { $command }: write error: No space left on device
 
 ## sudo
@@ -89,6 +103,7 @@ manual-not-page = No manual entry for { $command }
 # { $operator }: what was given to test
 test-operator = { $operator }: unexpected operator
 test-too-arguments = too many arguments
+test-integer = { $value }: integer expression expected
 # { $file }: the requested script
 sh-missing = sh: 0: cannot open { $file }: No such file
 sh-interactive = (In this game, sh runs a script: sh file. The interactive shell is the one you are already typing in.)

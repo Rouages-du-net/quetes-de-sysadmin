@@ -1206,7 +1206,12 @@ man-top = die Prozesse, die die meisten Ressourcen verbrauchen, mit dem Zustand 
     .example-1 = die speicherhungrigsten Prozesse
     .example-2 = eine Momentaufnahme, für ein Skript
 man-touch = legt eine leere Datei an (oder aktualisiert ihr Datum, wenn sie schon existiert).
-    .synopsis = touch datei
+    .synopsis = touch [-c] [-d datum | -t stempel] datei...
+    .option-c = legt keine Datei an, die nicht existiert.
+    .option-d = das Datum statt jetzt: „2025-05-05“ oder „2025-05-05 08:15“.
+    .option-t = das Datum als [[JH]JJ]MMTThhmm[.ss]: 202505050815 für den 5. Mai 2025 um 08:15.
+    .option-a = ändert nur die Zugriffszeit (das Spiel kennt nur ein Datum).
+    .option-m = ändert nur die Änderungszeit.
     .example-1 = eine leere Datei anlegen
     .command-1 = touch zahnrad
 man-traceroute = zeigt den Weg der Pakete, Router für Router („Hop“ für „Hop“), mit der Antwortzeit jedes Routers. „* * *“: Dieser Hop hat nicht geantwortet.
@@ -3714,6 +3719,9 @@ manual-option-invalid =
 # Eine unbekannte lange Option (--frobnicate), wie getopt sie in coreutils ausgibt. { $option }: die getippte Option
 manual-option-long-unknown =
     { $command }: Unbekannte Option '{ $option }'
+    „{ $command } --help“ liefert weitere Informationen.
+manual-option-argument =
+    { $command }: die Option erfordert ein Argument -- „{ $letter }“
     „{ $command } --help“ liefert weitere Informationen.
 
 man-Remove-GPO = löscht ein GPO und seine Verknüpfungen.

@@ -180,7 +180,8 @@ function compressNode(game: Shell, tool: Tool, n: File, name: string, level: num
   const size = packedSize(tool.format, raw, { name: tool.format === 'gzip' ? name : undefined, level, already: alreadyCompressed(name) });
   if (n.archive) return { ...n, read: undefined, archive: { ...n.archive, compressed: true, format: tool.format === 'gzip' ? undefined : tool.format }, size, mtime };
   const text = bytesOf(n, game);
-  const isize = n.size ?? textBytes(text, n.charset).length;
+  // The file's size: a text's final newline included (see sizeFor).
+  const isize = n.size ?? textBytes(text, n.charset).length + (text && n.charset !== 'binary' ? 1 : 0);
   return {
     type: 'file',
     content: pack(tool.format, text, { name: tool.format === 'gzip' ? name : undefined, mtime, level, charset: n.charset, isize }),
@@ -203,7 +204,7 @@ function decompressNode(game: Shell, n: File, u: Unpacked | null): File {
     const files = Object.values(n.archive.files);
     return { ...n, read: undefined, archive: { ...n.archive, compressed: false, format: undefined }, size: files.reduce((t, f) => t + 512 + sizeFor(f, game), 1024) };
   }
-  const real = textBytes(u!.text, u!.charset).length;
+  const real = textBytes(u!.text, u!.charset).length + (u!.text && u!.charset !== 'binary' ? 1 : 0);
   return {
     type: 'file',
     content: u!.text,

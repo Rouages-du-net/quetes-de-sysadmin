@@ -50,15 +50,15 @@ describe('gzip, gunzip, zcat', () => {
     const s = shell();
     expect(s.execute('gzip a.txt')).toBe('');
     expect(s.execute('ls')).toBe('a.txt.gz  d/');
-    expect(s.execute('gzip -l a.txt.gz')).toBe('         compressed        uncompressed  ratio uncompressed_name\n                 46                  20 -10.0% a.txt');
-    expect(s.execute('file a.txt.gz')).toMatch(/^a\.txt\.gz: gzip compressed data, was "a\.txt", last modified: .*, from Unix, original size modulo 2\^32 20$/);
+    expect(s.execute('gzip -l a.txt.gz')).toBe('         compressed        uncompressed  ratio uncompressed_name\n                 47                  21  -9.5% a.txt');
+    expect(s.execute('file a.txt.gz')).toMatch(/^a\.txt\.gz: gzip compressed data, was "a\.txt", last modified: .*, from Unix, original size modulo 2\^32 21$/);
     // cat shows bytes, not the text.
     expect(s.execute('cat a.txt.gz')).not.toContain('hello');
     expect(s.execute('zcat a.txt.gz')).toBe('hello world\nline two');
     expect(s.execute('zcat a.txt')).toBe('hello world\nline two');
     expect(s.execute('gzip a.txt.gz')).toBe('gzip: a.txt.gz already has .gz suffix -- unchanged');
     expect(s.lastStatus).toBe(2);
-    expect(s.execute('gunzip -v a.txt.gz')).toBe('a.txt.gz:\t-10.0% -- replaced with a.txt');
+    expect(s.execute('gunzip -v a.txt.gz')).toBe('a.txt.gz:\t -9.5% -- replaced with a.txt');
     expect(s.lastStatus).toBe(0);
     expect(s.execute('cat a.txt')).toBe('hello world\nline two');
     expect(s.execute('gunzip a.txt')).toBe('gzip: a.txt: unknown suffix -- ignored');
@@ -133,7 +133,7 @@ describe('tar', () => {
     s.execute('tar cJf d.txz d');
     expect(s.execute('file d.txz')).toBe('d.txz: XZ compressed data, checksum CRC64');
     expect(s.execute('tar tf d.txz')).toBe('d/\nd/a\nd/b');
-    expect(s.execute('tar tvf d.txz')).toMatch(/^drwxr-xr-x you\/you {11}0 \d{4}-\d\d-\d\d \d\d:\d\d d\/\n-rw-r--r-- you\/you {11}2 .* d\/a\n/);
+    expect(s.execute('tar tvf d.txz')).toMatch(/^drwxr-xr-x you\/you {11}0 \d{4}-\d\d-\d\d \d\d:\d\d d\/\n-rw-r--r-- you\/you {11}3 .* d\/a\n/);
     expect(s.execute('tar tzf d.txz')).toBe('\ngzip: stdin: not in gzip format\ntar: Child returned status 1\ntar: Error is not recoverable: exiting now');
     expect(s.lastStatus).toBe(2);
     s.execute('tar caf d.tar.bz2 d');
