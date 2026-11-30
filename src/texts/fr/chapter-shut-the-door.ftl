@@ -15,7 +15,7 @@ door-email-kofi =
 
     Grâce à toi, le site des Lettres du quartier remarche ! Du coup,
     l'association a loué un petit serveur rien que pour lui. L'hébergeur l'a
-    installé hier soir et t'a créé un compte (vous), avec ta clé SSH : c'est
+    installé hier soir et t'a créé un compte (nom d'utilisateur : vous), avec ta clé SSH : c'est
     comme ça que tu viens d'entrer.
 
     Mais une amie m'a dit qu'un serveur neuf se fait attaquer dans l'heure.
