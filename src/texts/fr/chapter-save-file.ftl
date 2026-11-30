@@ -1,4 +1,4 @@
-### Histoire « Le carnet de commandes », chapitre « Tout sauvegardé, sauf
+### Histoire « Le Carnet de commandes », chapitre « Tout sauvegardé, sauf
 ### un » : la sauvegarde de nuit d'une bibliothèque IBM i a laissé un fichier
 ### de côté (utilisé) ; puis les commandes exportées en CSV vers un serveur
 ### Linux, dans le bon jeu de caractères. Les commandes CL, les identifiants

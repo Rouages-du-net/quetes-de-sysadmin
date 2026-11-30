@@ -1,4 +1,4 @@
-### Histoire « Le vieux Soleil », chapitre « Vérifier, puis basculer » :
+### Histoire « Le Vieux Soleil », chapitre « Vérifier, puis basculer » :
 ### pointer le catalogue vers le nouveau serveur, et garder l'ancien figé.
 ### Les commandes, chemins et réglages ne sont pas traduits.
 
@@ -63,7 +63,7 @@ switch-over-event-end =
     Zoë. Et le Sun est toujours dans le placard, tranquille, au cas où. »
 
     Bravo ! Tu as terminé le chapitre « Vérifier, puis basculer » et
-    l'histoire « Le vieux Soleil ».
+    l'histoire « Le Vieux Soleil ».
 
     CE QUI S'EST PASSÉ
     Tu as vérifié que les deux bases sont d'accord, pointé le catalogue vers

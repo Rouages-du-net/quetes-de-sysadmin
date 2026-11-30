@@ -1,4 +1,4 @@
-### Histoire « Le traitement de nuit », chapitre « Le fichier en retard » :
+### Histoire « Le Traitement de nuit », chapitre « Le fichier en retard » :
 ### le minuteur a lancé le traitement avant l'arrivée du fichier du centre.
 ### Attendre que le fichier soit complet, ne jamais le traiter deux fois, et
 ### rendre un échec visible. Les commandes, chemins, fichiers d'unités et
@@ -78,7 +78,7 @@ late-file-event-end =
     que le traitement prévient quelqu'un quand quelque chose ne va pas. »
 
     Bravo ! Tu as terminé le chapitre « Le fichier en retard », et l'histoire
-    « Le traitement de nuit ».
+    « Le Traitement de nuit ».
 
     CE QUI S'EST PASSÉ
     Le minuteur lançait le traitement à heure fixe, que le fichier soit là

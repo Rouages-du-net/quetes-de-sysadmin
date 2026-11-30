@@ -1,4 +1,4 @@
-### Histoire « Le carnet de commandes », chapitre « Du papier que personne
+### Histoire « Le Carnet de commandes », chapitre « Du papier que personne
 ### n'imprime » : l'ASP système d'un IBM i rempli par des fichiers spoule.
 ### Les commandes CL, les identifiants de messages, les noms d'objets ne sont
 ### pas traduits.

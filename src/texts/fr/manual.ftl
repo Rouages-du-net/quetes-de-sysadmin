@@ -2134,7 +2134,7 @@ man-du-bsd = mesure la place occupée, lieu par lieu (le du de BSD) : en blocs d
     .command-2 = du -d 1 -h /var
     .example-2 = ce qui prend de la place dans /var, sur un niveau
 
-## Solaris (l'histoire « Le vieux Soleil ») : SMF, ZFS, zones, paquets, et les vieux outils de /usr/bin
+## Solaris (l'histoire « Le Vieux Soleil ») : SMF, ZFS, zones, paquets, et les vieux outils de /usr/bin
 
 man-svcs = liste les services gérés par SMF, le Service Management Facility de Solaris. Chaque service se nomme par un FMRI (svc:/application/database/postgresql_84:default_64bit) et a un état : online (en marche), disabled, maintenance (il a échoué : svcs -x dit pourquoi), legacy_run (un vieux script rc). Sans option, les services qui ne sont pas désactivés ; -a tous. -x explique ce qui ne tourne pas alors qu'il devrait ; -l donne les détails d'un service (son journal, son contrat) ; -p ses processus. Un motif peut être la fin d'un FMRI (postgresql_84, seed-catalogue).
     .synopsis = svcs [-aHpv] [service ...] ; svcs -l service ... ; svcs -x [service ...]
@@ -2283,7 +2283,7 @@ man-ps-solaris = liste les processus (le /usr/bin/ps de Solaris, celui de System
     .command-3 = /usr/ucb/ps aux
     .example-3 = le format BSD, depuis /usr/ucb
 
-## IBM i (Le carnet de commandes) : le client 5250, system et db2 de PASE, les commandes CL
+## IBM i (Le Carnet de commandes) : le client 5250, system et db2 de PASE, les commandes CL
 
 man-tn5250 = ouvre une session 5250 (l'« écran vert » d'IBM i) sur une machine, par telnet : l'écran d'ouverture de session (utilisateur et mot de passe), puis le menu principal et sa ligne de commande, « ===> », où l'on tape les commandes CL (WRKACTJOB, DSPMSG QSYSOPR…). SIGNOFF (ou l'option 90) termine la session. Dans le jeu, les touches de fonction sont remplacées par des commandes : CMD ? affiche l'aide d'une commande, et à l'invite de réponse d'un message, ? affiche son texte de second niveau (F1).
     .synopsis = tn5250 HÔTE
@@ -2486,7 +2486,7 @@ man-CPYTOIMPF = copie un fichier de base de données vers un fichier d'import. I
     .example-1 = les commandes en UTF-8, une par ligne (LF)
     .example-2 = avec les noms des colonnes, fins de ligne CRLF
 
-## Les voisins Windows : fins de ligne, partage Windows, cmdlets PowerShell
+## Les Voisins Windows : fins de ligne, partage Windows, cmdlets PowerShell
 
 man-dos2unix = convertit les fins de ligne d'un fichier texte de DOS/Windows (CR LF, \r\n) en Unix (LF, \n), sur place. Un script écrit sous Windows a un \r au bout de chaque ligne : bash le prend pour un morceau du dernier mot de la ligne (« /bin/bash^M: bad interpreter », « $'\r': command not found »). Sans fichier, convertit ce qui arrive par un tube. Ses messages : « dos2unix: converting file NOM to Unix format... ». unix2dos fait l'inverse.
     .synopsis = dos2unix [-ikq] [fichier...] ; dos2unix -n entrée sortie

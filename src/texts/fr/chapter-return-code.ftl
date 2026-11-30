@@ -1,4 +1,4 @@
-### Histoire « Le traitement de nuit », chapitre « Code retour » :
+### Histoire « Le Traitement de nuit », chapitre « Code retour » :
 ### recompiler le traitement avec GnuCOBOL (copybooks, colonnes du format de
 ### référence, -x), le lancer et lire son code retour. Les commandes, chemins,
 ### messages du compilateur et sorties des programmes ne sont pas traduits.

@@ -1,4 +1,4 @@
-### Histoire « Le vieux Soleil », chapitre « Lire avant de toucher » : lire un
+### Histoire « Le Vieux Soleil », chapitre « Lire avant de toucher » : lire un
 ### système Solaris 10 inconnu avant d'en déménager quoi que ce soit. Les
 ### commandes, FMRI, chemins et sorties ne sont pas traduits.
 

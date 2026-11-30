@@ -1,4 +1,4 @@
-### Histoire « Les voisins Windows », chapitre « De l'autre côté » : le
+### Histoire « Les Voisins Windows », chapitre « De l'autre côté » : le
 ### volume du partage est plein, mais pas à cause du partage ; un coup
 ### d'œil dans le serveur Windows par son OpenSSH et PowerShell, en lecture
 ### seule. Les commandes, cmdlets, chemins et sorties ne sont pas traduits.

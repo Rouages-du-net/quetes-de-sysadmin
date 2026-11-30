@@ -1,4 +1,4 @@
-### Histoire « La flotte », chapitre 3 « La répétition » : --check, --diff,
+### Histoire « La Flotte », chapitre 3 « La répétition » : --check, --diff,
 ### --limit et handlers. Les commandes, modules, chemins et sorties d'Ansible
 ### ne se traduisent pas ; les noms des tâches et des handlers, si.
 
@@ -107,7 +107,7 @@ rehearsal-event-end =
     enfermé dehors. »
 
     Bravo ! Tu as terminé le chapitre « La répétition », et l'histoire
-    « La flotte ».
+    « La Flotte ».
 
     CE QUI S'EST PASSÉ
     --check joue le playbook sans rien changer, --diff montre les

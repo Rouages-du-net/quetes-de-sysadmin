@@ -1,4 +1,4 @@
-### IBM i (Le carnet de commandes) : ce que le jeu ajoute à la session 5250,
+### IBM i (Le Carnet de commandes) : ce que le jeu ajoute à la session 5250,
 ### qui n'a pas de touches de fonction. Les écrans et les messages du système
 ### restent en anglais, comme le système.
 

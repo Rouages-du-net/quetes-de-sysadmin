@@ -1,4 +1,4 @@
-### Histoire « Les voisins Windows », chapitre « Caractères invisibles » :
+### Histoire « Les Voisins Windows », chapitre « Caractères invisibles » :
 ### un script écrit sous Windows (fins de ligne CR LF) que bash ne sait pas
 ### lancer, comment le voir, le convertir et empêcher git de le ramener.
 ### Les commandes, contenus de fichiers et sorties d'outils ne sont pas

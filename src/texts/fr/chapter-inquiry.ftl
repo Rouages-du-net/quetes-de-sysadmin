@@ -1,4 +1,4 @@
-### Histoire « Le carnet de commandes », chapitre « En attente de réponse » :
+### Histoire « Le Carnet de commandes », chapitre « En attente de réponse » :
 ### un travail de nuit en MSGW sur un IBM i, la demande dans QSYSOPR, le
 ### verrou d'enregistrement derrière. Les commandes CL, les identifiants de
 ### messages, les noms de travaux et d'objets ne sont pas traduits.

@@ -1,4 +1,4 @@
-### Histoire « Le courrier indésirable », chapitre 3 « La politique » : DMARC
+### Histoire « Le Courrier indésirable », chapitre 3 « La politique » : DMARC
 ### (rapports agrégés, alignement, p=quarantine). Les commandes, chemins,
 ### enregistrements DNS et balises ne se traduisent pas.
 
@@ -97,7 +97,7 @@ policy-event-end =
     semaine. »
 
     Bravo ! Tu as terminé le chapitre « La politique », et l'histoire
-    « Le courrier indésirable ».
+    « Le Courrier indésirable ».
 
     CE QUI S'EST PASSÉ
     DMARC relie SPF et DKIM à l'adresse que lit la personne (From:) : un

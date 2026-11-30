@@ -1,4 +1,4 @@
-### Histoire « Les voisins Windows », chapitre « Le partage d'à côté » :
+### Histoire « Les Voisins Windows », chapitre « Le partage d'à côté » :
 ### le partage SMB d'un serveur Windows monté sous Linux (mount -t cifs),
 ### ses identifiants, ses propriétaires et sa ligne dans /etc/fstab. Les
 ### commandes, options, chemins et sorties d'outils ne sont pas traduits.

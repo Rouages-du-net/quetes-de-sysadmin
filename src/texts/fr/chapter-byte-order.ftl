@@ -1,4 +1,4 @@
-### Histoire « Le vieux Soleil », chapitre « Les octets à l'envers » :
+### Histoire « Le Vieux Soleil », chapitre « Les octets à l'envers » :
 ### déménager la base vers greenhouse avec une sauvegarde logique, pas ses
 ### fichiers de données, en faisant attention au jeu de caractères. Les
 ### commandes, chemins et messages ne sont pas traduits.

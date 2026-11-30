@@ -1,4 +1,4 @@
-### Histoire « Le traitement de nuit », chapitre « Largeur fixe » : le
+### Histoire « Le Traitement de nuit », chapitre « Largeur fixe » : le
 ### fichier EBCDIC du centre de traitement, ses enregistrements de largeur fixe
 ### décrits par un copybook, et pourquoi ses montants condensés ne supportent
 ### pas une conversion de texte. Les commandes, chemins, descriptions
