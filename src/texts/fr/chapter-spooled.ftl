@@ -10,7 +10,7 @@ chapter-spooled = Du papier que personne n'imprime
 
 spooled-email-kwame =
     De :  Kwame
-    À :   vous
+    À :   toi
 
     Re-bonjour ! Ce matin, il y a pour l'opérateur un message qui
     m'inquiète, une histoire de « storage » (dans QSYSOPR, dit Soraya). Le
@@ -21,7 +21,7 @@ spooled-email-kwame =
     attendent, Soraya les imprime à 8 h 30 et elles partent avec les
     livraisons.
 
-    Pourriez-vous trouver ce qui prend la place, faire le ménage, et faire
+    Pourrais-tu trouver ce qui prend la place, faire le ménage, et faire
     en sorte que ça ne se remplisse plus ?
 
     Kwame
@@ -31,7 +31,7 @@ spooled-email-kwame =
 spooled-event-storage =
     L'ASP système (les disques de l'IBM i, en un seul pool) a dépassé son
     seuil de 90 % : QSYSOPR a reçu CPF0907. À 100 %, le système s'arrête.
-    Sous Linux, vous chercheriez un gros fichier avec du ; ici, regardez
+    Sous Linux, tu chercherais un gros fichier avec du ; ici, regarde
     les objets qui s'accumulent sans que personne ne les voie : les sorties
     imprimées qui attendent dans les files de sortie (WRKOUTQ, WRKSPLF).
 spooled-event-culprit =
@@ -60,7 +60,7 @@ spooled-event-end =
     Kwame : « Sous les 85 %, et les factures s'impriment. Margit a ri au
     téléphone : elle avait oublié cet interrupteur depuis 2027 ! »
 
-    Bravo ! Vous avez terminé le chapitre « Du papier que personne n'imprime ».
+    Bravo ! Tu as terminé le chapitre « Du papier que personne n'imprime ».
 
     CE QUI S'EST PASSÉ
     Le disque n'était pas rempli par des données, mais par des sorties
@@ -68,7 +68,7 @@ spooled-event-end =
     débogage (la zone de données ORDERS/ORDDEBUG) faisait écrire à ORDPICK
     un listing par commande, par un fichier d'impression qui les suspend et
     les conserve (HOLD, SAVE) : 18 000 fichiers spoule dans QPRINT, la file
-    par où passent aussi les factures. Vous les avez trouvés (WRKSYSSTS,
+    par où passent aussi les factures. Tu les as trouvés (WRKSYSSTS,
     WRKOUTQ, WRKSPLF), supprimé eux seuls (DLTSPLF FILE(*SELECT) avec les
     données utilisateur, ou travail par travail), et éteint
     l'interrupteur.
@@ -76,14 +76,14 @@ spooled-event-end =
     LA BONNE PRATIQUE
     - Les fichiers spoule sont des objets : ils prennent du disque, ont
       des propriétaires, survivent aux travaux qui les ont faits.
-      Surveillez WRKSYSSTS et les files.
-    - Supprimez avec la sélection la plus étroite : utilisateur, file,
+      Surveille WRKSYSSTS et les files.
+    - Supprime avec la sélection la plus étroite : utilisateur, file,
       données utilisateur. CLROUTQ sur une file partagée, ou tous les
       fichiers d'un utilisateur, supprime ce qui doit encore être imprimé.
-    - Supprimez la cause, pas seulement le symptôme : l'interrupteur, ou
+    - Supprime la cause, pas seulement le symptôme : l'interrupteur, ou
       le fichier d'impression (CHGPRTF ... HOLD(*NO) SAVE(*NO), ou une file
       à lui).
-    - Laissez le système faire le ménage : le nettoyage automatique
+    - Laisse le système faire le ménage : le nettoyage automatique
       d'Operational Assistant (GO CLEANUP) supprime les anciens historiques
       et sorties du système après un nombre de jours.
 

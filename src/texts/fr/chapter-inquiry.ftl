@@ -12,9 +12,9 @@ order-book-notes-margit =
     Notes de Margit - moulin, l'IBM i (pour qui s'en occupera après moi)
 
     POUR ENTRER. Deux portes vers la même machine :
-      - l'écran vert : tn5250 moulin depuis votre poste de travail ;
-        ouvrez la session avec votre profil et votre mot de passe, puis
-        tapez les commandes CL après ===> ;
+      - l'écran vert : tn5250 moulin depuis ton poste de travail ;
+        ouvre la session avec ton profil et ton mot de passe, puis
+        tape les commandes CL après ===> ;
       - ssh moulin : PASE, un shell Unix (bash, ls, cat, grep…). De là,
         system "WRKACTJOB" lance une commande CL, db2 "SELECT ..." du SQL.
     Une question d'un travail (un message d'interrogation, une « demande »)
@@ -31,7 +31,7 @@ order-book-notes-margit =
 
     LA NUIT (file de travaux QBATCH : un travail à la fois)
       02:00  ORDIMPORT  importe les commandes du web (programme
-                        ORDERS/ORDIMP). S'il s'arrête, soumettez-le de
+                        ORDERS/ORDIMP). S'il s'arrête, soumets-le de
                         nouveau, il saute ce qui est déjà importé :
                         SBMJOB CMD(CALL PGM(ORDERS/ORDIMP)) JOB(ORDIMPORT)
       puis   ORDPICK    les listes de préparation de l'équipe du matin
@@ -54,7 +54,7 @@ order-book-notes-margit =
 
 inquiry-email-kwame =
     De :  Kwame
-    À :   vous
+    À :   toi
 
     Bonjour, et bienvenue au moulin ! Il est 7 h 40, les chauffeur·ses
     attendent, et il n'y a pas de listes de préparation ce matin.
@@ -62,18 +62,18 @@ inquiry-email-kwame =
     Nos commandes vivent sur l'IBM i du bureau depuis 1996 (un AS/400 à
     l'époque). C'est Margit qui a tout mis en place ; elle est à la
     retraite et ne passe plus que le jeudi, mais elle a laissé ses notes
-    dans votre dossier : notes-de-margit.txt.
+    dans ton dossier : notes-de-margit.txt.
 
-    Pourriez-vous trouver pourquoi le travail de la nuit s'est arrêté, et
+    Pourrais-tu trouver pourquoi le travail de la nuit s'est arrêté, et
     le relancer, sans perdre les commandes web d'hier soir ? Les listes
     s'impriment toutes seules une fois les travaux de la nuit passés.
 
     Le bureau a ouvert à sept heures : les commandes par téléphone sont
-    prises sur l'écran vert comme d'habitude, alors ne coupez personne,
-    s'il vous plaît.
+    prises sur l'écran vert comme d'habitude, alors ne coupe personne,
+    s'il te plaît.
 
-    Votre profil est VOUS, mot de passe meule-2029 : tn5250 moulin depuis
-    votre poste de travail pour l'écran vert, ou ssh moulin pour le côté
+    Ton profil est VOUS, mot de passe meule-2029 : tn5250 moulin depuis
+    ton poste de travail pour l'écran vert, ou ssh moulin pour le côté
     Unix.
 
     Kwame
@@ -100,7 +100,7 @@ inquiry-event-inquiry =
     La question : RNQ1218, « Unable to allocate a record in file ORDHDR (R
     C G D F) » (impossible d'obtenir un enregistrement du fichier ORDHDR).
     Les lettres entre parenthèses sont les réponses valides. Avant de
-    choisir, lisez l'aide du message (? à l'invite de réponse, F1 sur un
+    choisir, lis l'aide du message (? à l'invite de réponse, F1 sur un
     vrai écran) : ce que fait chaque réponse, et pourquoi l'enregistrement
     n'a pas pu être obtenu.
 inquiry-event-cause =
@@ -113,7 +113,7 @@ inquiry-event-cause =
 inquiry-event-retry-locked =
     R a réessayé, mais l'enregistrement est toujours tenu : le travail a
     attendu de nouveau, et la même question est revenue. Réessayer n'aide
-    qu'une fois la cause supprimée : libérez d'abord l'enregistrement.
+    qu'une fois la cause supprimée : libère d'abord l'enregistrement.
 inquiry-event-killed =
     L'import a été arrêté au milieu de son travail : les commandes après la
     1847 n'ont pas été importées, et la file a continué sans elles. Les
@@ -127,19 +127,19 @@ inquiry-event-cancelled =
 inquiry-event-skipped =
     G a sauté l'enregistrement : l'import a continué, mais la modification
     de la commande 1847 a été laissée de côté, sans bruit. La boulangerie
-    recevra l'ancienne quantité. Libérez l'enregistrement, puis soumettez
+    recevra l'ancienne quantité. Libère l'enregistrement, puis soumets
     l'import de nouveau : il applique ce qu'il a sauté.
 inquiry-event-wrong-session =
-    Vous avez arrêté la session de Diego : il saisissait la commande d'une
+    Tu as arrêté la session de Diego : il saisissait la commande d'une
     boulangerie au téléphone, et elle est perdue. Sa session tenait
     ORDHDR ouvert, comme tout écran de saisie, mais aucun
     enregistrement : le verrou d'enregistrement (DSPRCDLCK, ou
     l'historique du travail de l'import) nomme le travail qui tient la
     commande 1847. « Annuler la dernière saisie » (Instantané de secours)
-    vous ramène avant cette commande.
+    te ramène avant cette commande.
 inquiry-event-web-ended =
     ORDWEB a été arrêté : les commandes web des boulangeries n'arrivent
-    plus. Il appartient au sous-système ORDSBS : redémarrez-le (ENDSBS
+    plus. Il appartient au sous-système ORDSBS : redémarre-le (ENDSBS
     puis STRSBS ORDERS/ORDSBS, man STRSBS).
 inquiry-event-released =
     La session de Soraya est partie, et son verrou avec : l'enregistrement
@@ -148,14 +148,14 @@ inquiry-event-end =
     Kwame : « Les listes sortent de l'imprimante ! Et Soraya fermera sa
     session avant de partir, promis. »
 
-    Bravo ! Vous avez terminé le chapitre « En attente de réponse ».
+    Bravo ! Tu as terminé le chapitre « En attente de réponse ».
 
     CE QUI S'EST PASSÉ
     À 2 h 14, l'import (ORDIMPORT) avait besoin de la commande 1847, que
     la session de Soraya gardait verrouillée depuis la veille. Il a
     attendu, puis posé une question à l'opérateur, la demande RNQ1218, et
     il est passé en MSGW. Personne ne répond à QSYSOPR la nuit : le
-    travail a attendu, et la file de QBATCH derrière lui. Vous avez trouvé
+    travail a attendu, et la file de QBATCH derrière lui. Tu as trouvé
     le travail (WRKACTJOB), la question (DSPMSG QSYSOPR), son aide et
     l'historique du travail (CPF5027 : le travail qui tient
     l'enregistrement), libéré l'enregistrement en arrêtant la session
@@ -163,17 +163,17 @@ inquiry-event-end =
     normalement, et les travaux de la nuit sont passés.
 
     LA BONNE PRATIQUE
-    - Une demande, c'est une décision : lisez son texte de second niveau
+    - Une demande, c'est une décision : lis son texte de second niveau
       (F1) et l'historique du travail avant de répondre. R n'aide qu'une
       fois la cause supprimée ; C ou ENDJOB perdent le traitement ; G saute
       des données sans bruit.
-    - Trouvez qui tient un verrou : DSPRCDLCK, WRKOBJLCK, le message
+    - Trouve qui tient un verrou : DSPRCDLCK, WRKOBJLCK, le message
       CPF5027.
     - Quelqu'un doit surveiller QSYSOPR la nuit, ou les réponses doivent
       être connues d'avance : la liste de réponses du système (WRKRPYLE)
       répond seule aux messages choisis, et un moniteur de messages peut
       prévenir quelqu'un.
-    - Fermez la session en fin de journée (ou laissez QINACTITV arrêter
+    - Ferme la session en fin de journée (ou laisse QINACTITV arrêter
       les sessions inactives).
 
     LA DOCUMENTATION
@@ -184,7 +184,7 @@ inquiry-event-end =
 
 ## Partagé par l'histoire : une commande CL (ou tn5250) tapée dans PASE
 order-book-event-cl-in-pase =
-    Vous êtes dans PASE, le côté Unix de l'IBM i : les commandes CL n'y
+    Tu es dans PASE, le côté Unix de l'IBM i : les commandes CL n'y
     sont pas des programmes. D'ici, system en lance une (system
     "WRKACTJOB"). Pour l'écran vert, où l'on peut aussi répondre à un
-    message, revenez à votre poste de travail (exit), puis tn5250 moulin.
+    message, reviens à ton poste de travail (exit), puis tn5250 moulin.
