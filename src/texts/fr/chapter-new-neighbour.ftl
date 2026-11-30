@@ -5,7 +5,7 @@
 ### configuration et sorties ne sont pas traduits.
 
 chapter-new-neighbour = Nouveau voisin
-    .summary = Le petit serveur du café tourne sous Rocky Linux, pas Debian : pas d'apt, pas de ufw. Trouvez le gestionnaire de paquets et le pare-feu de l'autre famille, montez un serveur web, et ouvrez-le pour qu'il reste ouvert après un rechargement.
+    .summary = Le petit serveur du café tourne sous Rocky Linux, pas Debian : pas d'apt, pas de ufw. Trouve le gestionnaire de paquets et le pare-feu de l'autre famille, monte un serveur web, et ouvre-le pour qu'il reste ouvert après un rechargement.
 
 ## Fichiers
 
@@ -23,13 +23,13 @@ new-neighbour-message-dilnoza =
 
     Seun, notre dernier informaticien, a installé bouilloire avant de partir
     trois mois travailler à l'étranger. Il dit que c'est « du Rocky Linux,
-    comme au boulot », ce qui ne me dit rien, et il dit que vous connaissez
+    comme au boulot », ce qui ne me dit rien, et il dit que tu connais
     Debian. C'est pareil ?
 
-    Pourriez-vous mettre un serveur web sur bouilloire ce soir, et vérifier
+    Pourrais-tu mettre un serveur web sur bouilloire ce soir, et vérifier
     que le panneau peut le joindre ? Itzel finit le site ; elle le mettra en
-    place cette semaine. Seun vous a laissé des notes. sudo fonctionne avec
-    votre mot de passe.
+    place cette semaine. Seun t'a laissé des notes. sudo fonctionne avec
+    ton mot de passe.
 
     Merci !
     Dilnoza
@@ -39,14 +39,14 @@ new-neighbour-notes-seun =
 
     - bouilloire tourne sous Rocky Linux 10, une recompilation de Red Hat
       Enterprise Linux. Même Linux, même systemd et journalctl, même bash,
-      mais ce n'est pas Debian : regardez /etc/os-release.
-    - Les paquets : pas apt. J'ai installé nano pour vous, rien d'autre.
+      mais ce n'est pas Debian : regarde /etc/os-release.
+    - Les paquets : pas apt. J'ai installé nano pour toi, rien d'autre.
     - Le pare-feu est firewalld, pas ufw. Il tourne, avec les réglages par
       défaut d'une installation neuve.
-    - SELinux est actif (enforcing). Laissez-le actif, s'il vous plaît. Au
+    - SELinux est actif (enforcing). Laisse-le actif, s'il te plaît. Au
       boulot on ne l'éteint jamais, on corrige ce dont il se plaint.
     - Le panneau (l'écran près de la porte) est un petit boîtier Debian sur
-      le réseau du café : ssh panneau depuis bouilloire, votre clé est en
+      le réseau du café : ssh panneau depuis bouilloire, ta clé est en
       place. Son navigateur charge http://www.commontongue.example/ toutes
       les cinq minutes ; sur le réseau du café, ce nom désigne bouilloire.
 
@@ -89,7 +89,7 @@ new-neighbour-event-runtime-only =
     La règle marche maintenant : elle est dans la configuration d'exécution
     de firewalld. Elle n'est pas dans la permanente : le prochain
     firewall-cmd --reload, ou le prochain redémarrage, chargera la
-    configuration permanente et l'oubliera. Comparez firewall-cmd --list-all
+    configuration permanente et l'oubliera. Compare firewall-cmd --list-all
     et firewall-cmd --permanent --list-all.
 
 new-neighbour-event-permanent-only =
@@ -107,12 +107,12 @@ new-neighbour-event-lost =
 new-neighbour-event-firewall-off =
     firewalld ne tourne pas (ou ne démarrera pas au boot) : tous les ports de
     bouilloire sont ouverts au réseau du café et à internet. Ouvrir un
-    service suffit ; redémarrez firewalld (et activez-le).
+    service suffit ; redémarre firewalld (et active-le).
 
 new-neighbour-event-selinux-off =
     SELinux n'est plus en mode enforcing (setenforce, ou /etc/selinux/config).
     Ce n'est pas lui qui se dresse entre le panneau et httpd : c'est le
-    pare-feu. Seun a demandé de le garder actif : remettez-le.
+    pare-feu. Seun a demandé de le garder actif : remets-le.
 
 new-neighbour-event-reached =
     Le panneau a joint httpd : ce qu'il affiche, c'est la page de test de
@@ -124,22 +124,22 @@ new-neighbour-event-end =
     Dilnoza : « Thuy dit que l'écran affiche une page avec "Test Page" en
     grosses lettres. On me dit que c'est une bonne nouvelle ! »
 
-    Bravo ! Vous avez terminé Nouveau voisin.
+    Bravo ! Tu as terminé Nouveau voisin.
 
     CE QUI S'EST PASSÉ
     bouilloire tourne sous Rocky Linux 10, de la famille Red Hat : dnf au
-    lieu d'apt, httpd au lieu d'apache2, firewalld au lieu de ufw. Vous avez
-    installé httpd avec dnf, l'avez démarré et activé avec systemctl, et
-    avez autorisé http et https dans la zone public de firewalld, à
+    lieu d'apt, httpd au lieu d'apache2, firewalld au lieu de ufw. Tu as
+    installé httpd avec dnf, l'as démarré et activé avec systemctl, et
+    as autorisé http et https dans la zone public de firewalld, à
     l'exécution et dans la configuration permanente, pour que le panneau le
     joigne maintenant et après un rechargement ou un redémarrage.
 
     LA BONNE PRATIQUE
     - Regarder avant de taper : /etc/os-release (ou hostnamectl) dit sur
-      quel système vous êtes, donc quels outils il a.
+      quel système tu es, donc quels outils il a.
     - firewalld a deux configurations : celle d'exécution (ce qui filtre
       maintenant) et la permanente (ce que --reload et le prochain démarrage
-      chargent). Changez les deux : la commande avec et sans --permanent, ou
+      chargent). Change les deux : la commande avec et sans --permanent, ou
       la permanente puis --reload, ou celle d'exécution puis
       --runtime-to-permanent.
     - Autoriser un service par son nom (http, https : firewall-cmd
@@ -154,7 +154,7 @@ new-neighbour-event-end =
     nftables est sous ufw comme sous firewalld (nft list ruleset montre ce
     que firewalld a construit). Écrire des règles nftables à la main marche
     aussi, mais sur une machine Rocky, c'est firewalld qui les gère :
-    tenez-vous-en à un seul outil.
+    tiens-t'en à un seul outil.
 
     LA DOCUMENTATION
     - Rocky Linux, firewalld pour débutant·es : https://docs.rockylinux.org/fr/guides/security/firewalld-beginners/
