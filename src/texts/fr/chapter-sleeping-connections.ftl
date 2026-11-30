@@ -5,7 +5,7 @@
 ### options, chemins, le SQL et les sorties ne se traduisent pas.
 
 chapter-sleeping-connections = Connexions endormies
-    .summary = Un samedi de printemps, le site de réservation des jardins familiaux répond « Too many connections » juste quand tout le monde veut un créneau d'arrosage. Trouvez qui tient les connexions de la base, pourquoi elles ne partent jamais, et pourquoi chaque page met quarante secondes.
+    .summary = Un samedi de printemps, le site de réservation des jardins familiaux répond « Too many connections » juste quand tout le monde veut un créneau d'arrosage. Trouve qui tient les connexions de la base, pourquoi elles ne partent jamais, et pourquoi chaque page met quarante secondes.
 
 ## Fichiers
 
@@ -20,10 +20,10 @@ sleeping-connections-message-halima =
     www.greenholme.example. La moitié tombe sur une page qui dit « Too many
     connections », l'autre moitié attend sans fin. Lwazi, qui a écrit
     Plotline (notre appli de réservation), est dans un train jusqu'à ce
-    soir ; il dit que c'est « la base de données » et vous a laissé un mot.
+    soir ; il dit que c'est « la base de données » et t'a laissé un mot.
 
-    La base vit sur truelle, là où vous êtes. sudo marche avec votre mot de
-    passe. Vous pourriez regarder ? Et s'il vous plaît, ne faites pas juste
+    La base vit sur truelle, là où tu es. sudo marche avec ton mot de
+    passe. Tu pourrais regarder ? Et s'il te plaît, ne fais pas juste
     disparaître le problème pour une heure : samedi prochain, ce sera pareil.
 
     Halima
@@ -47,12 +47,12 @@ sleeping-connections-note-lwazi =
 ## Événements
 
 sleeping-connections-event-crowd =
-    Regardez la colonne Command : presque toutes les connexions sont en
+    Regarde la colonne Command : presque toutes les connexions sont en
     Sleep. Elles viennent toutes de shed (198.51.100.133), en tant que
     plotline, et leur Time grandit sans cesse : des milliers de secondes de
     sommeil. Chacune tient une des 151 places (max_connections) ; quand
     elles sont toutes prises, le visiteur suivant reçoit « Too many
-    connections » (vous n'êtes entré·e que parce que root garde une place
+    connections » (tu n'es entré·e que parce que root garde une place
     de plus). Combien de temps MariaDB laisse-t-il dormir une connexion
     avant de la fermer ? (SHOW VARIABLES LIKE '%timeout%' ; man mariadb.)
 sleeping-connections-event-too-big =
@@ -60,7 +60,7 @@ sleeping-connections-event-too-big =
     remplirait dix mille places comme elle remplit les 151, et chaque
     connexion coûte de la mémoire (des tampons, un thread) jusqu'à ce que le
     serveur en manque. La limite est un garde-fou ; ce qui ne va pas, c'est
-    que rien ne ferme jamais les connexions endormies. Revenez à une valeur
+    que rien ne ferme jamais les connexions endormies. Reviens à une valeur
     raisonnable (151 par défaut).
 sleeping-connections-event-restart-only =
     Le redémarrage a fermé toutes les connexions, et le site respire de
@@ -76,7 +76,7 @@ sleeping-connections-event-timeout =
     packets » dans le journal). Et celles qui sont déjà là ?
 sleeping-connections-event-old-sessions =
     { $count } connexions endormies sont toujours là, et leur Time dépasse
-    votre nouvelle limite. SET GLOBAL ne change que la valeur par défaut que
+    ta nouvelle limite. SET GLOBAL ne change que la valeur par défaut que
     les nouvelles sessions copient en se connectant : chaque session
     existante garde le wait_timeout qu'elle a reçu, huit heures. Il faut les
     fermer (KILL id;, ou mariadb-admin kill id,id,… ; SELECT id FROM
@@ -92,7 +92,7 @@ sleeping-connections-event-persisted =
 sleeping-connections-event-slow-log =
     Le journal des requêtes lentes est actif : chaque requête plus longue
     que long_query_time y est écrite, avec sa durée et les lignes qu'elle a
-    examinées. Lisez-le (le fichier est slow_query_log_file ; SHOW VARIABLES
+    examinées. Lis-le (le fichier est slow_query_log_file ; SHOW VARIABLES
     LIKE 'slow_query%') : quelle requête est lente, et combien de lignes
     lit-elle pour répondre ?
 sleeping-connections-event-explain =
@@ -113,9 +113,9 @@ sleeping-connections-event-index =
 sleeping-connections-event-end =
     Halima : « Ça marche ! Quelqu'un a déjà réservé le motoculteur pour
     14 h. Lwazi dit qu'il corrige les connexions de l'appli ce soir, et
-    vous remercie pour l'index. »
+    te remercie pour l'index. »
 
-    Bravo ! Vous avez terminé Connexions endormies.
+    Bravo ! Tu as terminé Connexions endormies.
 
     CE QUI S'EST PASSÉ
     Plotline ouvrait des connexions à MariaDB sans jamais les fermer. Avec
@@ -123,17 +123,17 @@ sleeping-connections-event-end =
     chacune endormie pendant huit heures, jusqu'à ce que les 151 places de
     max_connections soient toutes prises et que les visiteurs reçoivent
     « Too many connections ». En même temps, chaque page de parcelle lisait
-    les 1,8 million de lignes de bookings, faute d'index sur plot_id. Vous
-    avez raccourci wait_timeout pour le serveur en marche et dans sa
+    les 1,8 million de lignes de bookings, faute d'index sur plot_id. Tu
+    as raccourci wait_timeout pour le serveur en marche et dans sa
     configuration, fermé les sessions qui gardaient leur ancien délai,
-    trouvé la requête lente et lui avez donné son index.
+    trouvé la requête lente et lui as donné son index.
 
     LA BONNE PRATIQUE
     - SHOW PROCESSLIST d'abord : qui est connecté, d'où, pour faire quoi
       (Sleep, ou une requête et depuis combien de temps).
     - SET GLOBAL change le serveur en marche et seules les nouvelles
       sessions le copient ; le fichier de configuration est ce que le
-      prochain démarrage lit. Faites les deux.
+      prochain démarrage lit. Fais les deux.
     - max_connections est un garde-fou : le monter cache une fuite jusqu'à
       ce que la mémoire manque. La vraie correction est dans l'appli (fermer
       ses connexions, ou un pool de connexions), et wait_timeout nettoie
@@ -141,7 +141,7 @@ sleeping-connections-event-end =
     - Le journal des requêtes lentes et EXPLAIN disent quelle requête fait
       mal et pourquoi ; un index sur la colonne de la clause WHERE est
       souvent toute la réponse.
-    - root garde une connexion de plus (extra_max_connections) : ne laissez
+    - root garde une connexion de plus (extra_max_connections) : ne laisse
       jamais une appli se connecter avec un compte qui a ce privilège.
 
     LA DOCUMENTATION

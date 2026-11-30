@@ -5,7 +5,7 @@
 ### commandes, options, chemins, le SQL et les sorties ne se traduisent pas.
 
 chapter-least-privilege = Le moindre privilège
-    .summary = L'appli de réservation a déménagé sur un nouveau serveur et, pour la remettre en route, quelqu'un lui a donné les clés de tout : le compte root de la base, joignable depuis tout internet. Donnez à l'appli ce dont elle a besoin, et rien de plus.
+    .summary = L'appli de réservation a déménagé sur un nouveau serveur et, pour la remettre en route, quelqu'un lui a donné les clés de tout : le compte root de la base, joignable depuis tout internet. Donne à l'appli ce dont elle a besoin, et rien de plus.
 
 ## Fichiers
 
@@ -16,12 +16,12 @@ least-privilege-message-halima =
     Bonjour,
 
     Selin, qui nous aide pour l'informatique, a scanné nos adresses depuis
-    chez elle hier soir (on le lui avait demandé) et elle s'inquiète : voyez
+    chez elle hier soir (on le lui avait demandé) et elle s'inquiète : vois
     son rapport, je l'ai copié à côté de ce message. Lwazi a déménagé
     l'appli sur un nouveau serveur, barrow, dimanche, et avoue avoir « tout
     ouvert » pour que ça marche. Son mot est là aussi.
 
-    Vous pourriez fermer ce qui doit l'être, sans casser le site ? Les
+    Tu pourrais fermer ce qui doit l'être, sans casser le site ? Les
     membres réservent leurs parcelles d'été cette semaine.
 
     Halima
@@ -64,7 +64,7 @@ least-privilege-event-scan =
     mariadb ; SELECT user, host, plugin FROM mysql.user ; SHOW GRANTS
     FOR …)
 least-privilege-event-accounts =
-    Lisez les comptes comme 'user'@'host' : un compte, c'est un nom ET
+    Lis les comptes comme 'user'@'host' : un compte, c'est un nom ET
     l'adresse d'où il peut venir. root@'%', c'est root depuis n'importe où,
     avec tous les privilèges ; les comptes au nom vide sont anonymes
     (n'importe qui, n'importe quel nom) ; plotline@198.51.100.133 appartient
@@ -75,13 +75,13 @@ least-privilege-event-all-on-all =
     ON *.* donne à ce compte des droits sur toutes les bases, tables
     système mysql comprises, et certains privilèges globaux lui permettent
     de lire des fichiers, de tuer des connexions ou de changer les réglages
-    du serveur. Une appli piratée livre tout cela. Accordez sur plots.*
+    du serveur. Une appli piratée livre tout cela. Accorde sur plots.*
     seulement, et seulement ce que l'appli fait (man mariadb : GRANT,
     REVOKE).
 least-privilege-event-any-host =
     '%' comme hôte veut dire « depuis n'importe quelle adresse » : avec
     truelle qui écoute sur internet, n'importe qui peut essayer le mot de
-    passe de ce compte. L'appli vient toujours de barrow : nommez son
+    passe de ce compte. L'appli vient toujours de barrow : nomme son
     adresse (ou le réseau arrière, '198.51.100.%').
 least-privilege-event-app-account =
     Ce compte va à l'appli : son hôte est celui de barrow, ses droits sont
@@ -94,7 +94,7 @@ least-privilege-event-env-not-loaded =
 least-privilege-event-app-denied =
     L'appli ne peut pas travailler avec ses nouveaux réglages : { $error }.
     Son journal dit la même chose (barrow : /var/log/plotline/app.log).
-    Vérifiez l'hôte du compte, son mot de passe (IDENTIFIED BY) par rapport
+    Vérifie l'hôte du compte, son mot de passe (IDENTIFIED BY) par rapport
     au .env, et ses droits (SHOW GRANTS FOR …).
 least-privilege-event-app-switched =
     Plotline se connecte maintenant avec son propre compte (le journal de
@@ -104,12 +104,12 @@ least-privilege-event-locked-out =
     root@localhost ne peut plus entrer par la socket. Si rien d'autre n'a
     les privilèges, plus personne ne peut administrer le serveur. Debian
     garde une deuxième porte : mysql@localhost, en unix_socket, pour le
-    compte mysql du système (sudo -u mysql mariadb). Remettez root :
+    compte mysql du système (sudo -u mysql mariadb). Remets root :
     ALTER USER root@localhost IDENTIFIED VIA unix_socket;
 least-privilege-event-sys-dropped =
     mariadb.sys n'est pas un reste : c'est un compte verrouillé qui possède
     les vues système, dont mysql.user. Sans lui, elles échouent avec « The
-    user specified as a definer does not exist ». Recréez-le :
+    user specified as a definer does not exist ». Recrée-le :
     CREATE USER 'mariadb.sys'@'localhost' ACCOUNT LOCK;
 least-privilege-event-root-local =
     root ne sert plus qu'à cette machine, par unix_socket : seul le root du
@@ -134,13 +134,13 @@ least-privilege-event-end =
     Halima : « Selin a refait son scan : seul ssh répond. Et les
     réservations ne se sont pas arrêtées une seconde. Merci ! »
 
-    Bravo ! Vous avez terminé Le moindre privilège.
+    Bravo ! Tu as terminé Le moindre privilège.
 
     CE QUI S'EST PASSÉ
     Pour remettre l'appli en route sur son nouveau serveur, on lui avait
     donné le compte root, depuis n'importe quelle adresse, avec un mot de
     passe écrit dans un fichier, et MariaDB écoutait sur toutes les
-    adresses, internet compris. Vous avez donné à l'appli un compte à elle,
+    adresses, internet compris. Tu as donné à l'appli un compte à elle,
     depuis barrow seulement, avec les quatre instructions dont elle a
     besoin sur sa base ; gardé root pour la machine elle-même, par la
     socket ; retiré ce qu'une vieille installation avait laissé (comptes
@@ -152,13 +152,13 @@ least-privilege-event-end =
       les privilèges que ses instructions demandent sur sa base, rien
       ON *.*.
     - Sur Debian, root@localhost utilise unix_socket : le root du système
-      entre sans mot de passe, et personne ne peut en deviner un. Gardez-le
+      entre sans mot de passe, et personne ne peut en deviner un. Garde-le
       ainsi.
     - mariadb-secure-installation retire d'un coup les comptes anonymes, la
       base test et root à distance, sur un nouveau serveur.
     - N'écouter que là où sont les clients (bind-address), et filtrer devant
       (ufw) : deux verrous plutôt qu'un.
-    - Un mot de passe dans un fichier reste un secret : rendez ce fichier
+    - Un mot de passe dans un fichier reste un secret : rends ce fichier
       lisible par l'appli seule (chmod 640, propriétaire root, groupe de
       l'appli).
 
