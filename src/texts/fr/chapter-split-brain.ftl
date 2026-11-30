@@ -6,7 +6,7 @@
 ### traduisent pas.
 
 chapter-split-brain = Le Cerveau coupé en deux
-    .summary = Après une nuit de travaux réseau, la moitié des connexions des donneur·ses se coupent. Les deux répartiteurs se croient chacun aux commandes : trouvez pourquoi ils ne s'entendent plus, et rendez-leur une seule voix.
+    .summary = Après une nuit de travaux réseau, la moitié des connexions des donneur·ses se coupent. Les deux répartiteurs se croient chacun aux commandes : trouve pourquoi ils ne s'entendent plus, et rends-leur une seule voix.
 
 ## Fichiers
 
@@ -34,8 +34,8 @@ split-brain-message-zainab =
     De : Zainab (service des donneur·ses)
 
     Des donneur·ses écrivent que le site « plante une fois sur deux » : la
-    page s'affiche, puis le clic suivant échoue, puis ça remarche. Vous
-    pouvez regarder ?
+    page s'affiche, puis le clic suivant échoue, puis ça remarche. Tu
+    peux regarder ?
 
     Zainab
 
@@ -45,7 +45,7 @@ split-brain-event-two-masters =
     lb2 tient aussi 192.0.2.108 : deux maîtres. La passerelle apprend
     l'adresse MAC de celui qui a répondu en dernier, et chaque bascule coupe
     les connexions qui étaient sur l'autre. Cerveau coupé en deux (split
-    brain) : chaque nœud croit l'autre disparu. Demandez pourquoi à
+    brain) : chaque nœud croit l'autre disparu. Demande pourquoi à
     keepalived sur chacun (journalctl -u keepalived).
 split-brain-event-lower-priority =
     lb1 entend les annonces de lb2 (priorité 100, plus basse que ses 101)
@@ -56,12 +56,12 @@ split-brain-event-lower-priority =
 split-brain-event-on-the-wire =
     Les annonces de lb1 arrivent à la carte réseau de lb2 : tcpdump les
     voit. Mais tcpdump regarde les paquets avant le pare-feu, keepalived
-    après. Quelque chose les jette à l'entrée de lb2 : regardez son
+    après. Quelque chose les jette à l'entrée de lb2 : regarde son
     pare-feu (nft list ruleset).
 split-brain-event-ruleset =
     La chaîne input du socle jette tout ce qu'elle n'autorise pas (policy
     drop), et rien n'autorise VRRP : le protocole 112, envoyé à 224.0.0.18.
-    lb2 n'entend jamais lb1, alors il a pris l'adresse. Laissez entrer VRRP
+    lb2 n'entend jamais lb1, alors il a pris l'adresse. Laisse entrer VRRP
     (man nft : ip protocol, ip daddr), maintenant et dans /etc/nftables.conf.
 split-brain-event-stopped =
     Avec keepalived arrêté sur un nœud, il n'y a plus qu'un maître, mais
@@ -78,12 +78,12 @@ split-brain-event-single-master =
 split-brain-event-persisted =
     Et le /etc/nftables.conf de lb2 laisse entrer VRRP lui aussi : le
     prochain redémarrage, de la machine ou de nftables, ne ramènera pas le
-    cerveau coupé. Prévenez Kirsi, pour que le socle v4 l'inclue pour lb1.
+    cerveau coupé. Préviens Kirsi, pour que le socle v4 l'inclue pour lb1.
 split-brain-event-clash =
     Un autre groupe VRRP partage le lien : edge-a annonce le VRID 51
     (priorité 120, adresse 192.0.2.254), le même virtual_router_id que
-    votre paire. keepalived jette ses annonces comme « bogus » (une autre
-    liste d'adresses), et les routeurs notent les vôtres. Le même VRID pour
+    ta paire. keepalived jette ses annonces comme « bogus » (une autre
+    liste d'adresses), et les routeurs notent les tiennes. Le même VRID pour
     deux groupes sur un lien, c'est chercher les ennuis : l'un des deux
     doit changer, et le VRID des routeurs appartient à l'équipe réseau.
 split-brain-event-vrid-half =
@@ -91,7 +91,7 @@ split-brain-event-vrid-half =
     dans deux groupes VRRP différents, et chacun est maître du sien. Les
     deux nœuds doivent utiliser le même VRID.
 split-brain-event-vrid =
-    Votre paire ne croise plus le groupe des routeurs : son propre
+    Ta paire ne croise plus le groupe des routeurs : son propre
     virtual_router_id sur les deux nœuds (ou des annonces en unicast entre
     les deux).
 split-brain-event-end =
@@ -99,7 +99,7 @@ split-brain-event-end =
     VRRP sur les deux répartiteurs. Désolée pour lb2 ! » Zainab : « Les
     donneur·ses ont arrêté d'écrire. Merci ! »
 
-    Bravo ! Vous avez terminé Le Cerveau coupé en deux.
+    Bravo ! Tu as terminé Le Cerveau coupé en deux.
 
     CE QUI S'EST PASSÉ
     Mardi soir, le socle de durcissement a donné à lb2 une chaîne input qui
@@ -107,21 +107,21 @@ split-brain-event-end =
     d'entendre lb1 et a pris l'adresse lui aussi : deux maîtres, une
     passerelle dont l'entrée ARP basculait de l'un à l'autre, une connexion
     de donneur·se sur deux coupée. La même nuit, les nouveaux routeurs de
-    bordure ont lancé un groupe VRRP avec le même VRID, 51. Vous avez
+    bordure ont lancé un groupe VRRP avec le même VRID, 51. Tu as
     trouvé les deux maîtres (ip a), vu que les annonces de lb1 arrivaient
     à la carte de lb2 (tcpdump) mais pas à son keepalived (nft), laissé
-    entrer VRRP pour de bon, et sorti votre paire du VRID 51.
+    entrer VRRP pour de bon, et sorti ta paire du VRID 51.
 
     LA BONNE PRATIQUE
-    - Deux maîtres, c'est deux nœuds qui ne s'entendent pas : suivez le
+    - Deux maîtres, c'est deux nœuds qui ne s'entendent pas : suis le
       chemin des annonces (tcpdump côté récepteur, puis son pare-feu), pas
       les priorités.
     - Le pare-feu d'un nœud VRRP doit laisser entrer le protocole 112 (du
       voisin, vers 224.0.0.18 ou vers l'adresse du voisin avec
-      unicast_peer). Rendez-le persistant.
-    - Un VRID par groupe sur un lien. Convenez des numéros avec l'équipe
-      réseau, ou utilisez unicast_peer.
-    - Surveillez « deux maîtres » (l'adresse sur les deux nœuds) comme une
+      unicast_peer). Rends-le persistant.
+    - Un VRID par groupe sur un lien. Conviens des numéros avec l'équipe
+      réseau, ou utilise unicast_peer.
+    - Surveille « deux maîtres » (l'adresse sur les deux nœuds) comme une
       alerte à part entière : un cerveau coupé n'arrête pas un site, il le
       rend peu fiable.
 
