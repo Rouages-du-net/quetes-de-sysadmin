@@ -6,7 +6,7 @@
 ### traduits.
 
 chapter-old-battery = Vieille Batterie
-    .summary = Deux mois après la tempête, l'onduleur promet dix minutes de batterie au lieu de cinquante, et la boîte de l'accueil se noie sous les « UPS: ONBATT » chaque fois que les ventilateurs démarrent. Testez la batterie sans la vider, faites-en poser une neuve, et apprenez aux alertes à distinguer un clignement d'une coupure.
+    .summary = Deux mois après la tempête, l'onduleur promet dix minutes de batterie au lieu de cinquante, et la boîte de l'accueil se noie sous les « UPS: ONBATT » chaque fois que les ventilateurs démarrent. Teste la batterie sans la vider, fais-en poser une neuve, et apprends aux alertes à distinguer un clignement d'une coupure.
 
 ## Fichiers
 
@@ -34,7 +34,7 @@ old-battery-message-thandiwe =
        ce soit.
 
     La salle est ouverte (le cours de 10 h est sur les murs), donc rien qui
-    coupe le courant, s'il vous plaît ! Haruto a laissé un compte admin dans
+    coupe le courant, s'il te plaît ! Haruto a laissé un compte admin dans
     upsd.users pour ce genre de choses ; son mot de passe est dans le
     fichier.
 
@@ -66,7 +66,7 @@ old-battery-event-deep =
     Un test profond est un étalonnage : l'onduleur fait tourner la salle sur
     sa batterie jusqu'à ce qu'elle soit presque vide. Salle ouverte et
     batterie usée, une vraie coupure pendant ce temps ne laisserait rien.
-    Arrêtez-le (test.battery.stop) et gardez les tests profonds pour les
+    Arrête-le (test.battery.stop) et garde les tests profonds pour les
     heures de fermeture, avec une batterie saine.
 
 old-battery-event-warning =
@@ -111,14 +111,14 @@ old-battery-event-end =
     Thandiwe : « Pas un seul mail depuis midi, et Ikaika a mis la vieille
     cartouche dans le bac de recyclage avec le sourire. Merci ! »
 
-    Bravo ! Vous avez terminé Vieille Batterie.
+    Bravo ! Tu as terminé Vieille Batterie.
 
     CE QUI S'EST PASSÉ
     La batterie, de 2028 et entièrement vidée par la coupure de novembre,
     avait perdu l'essentiel de sa capacité. Un test rapide (upscmd, une fois
     que le compte admin avait instcmds dans upsd.users) a donné le verdict
     de l'onduleur, « Done and warning », et le drapeau RB. Après le
-    changement, vous avez écrit la date de la batterie neuve avec upsrw et
+    changement, tu as écrit la date de la batterie neuve avec upsrw et
     refait le test. Pendant ce temps, le NOTIFYCMD d'upsmon envoyait un
     mail à chaque clignement ; avec upssched, ONBATT lance une minuterie
     qu'ONLINE annule, et seule une coupure qui dure envoie un mail.

@@ -6,7 +6,7 @@
 ### sorties ne sont pas traduits.
 
 chapter-down-in-order = Chacun son tour
-    .summary = Le NAS qui garde les photos de la salle et les décharges signées partage désormais l'onduleur du serveur, mais personne ne lui dit quand s'arrêter. Faites-en le secondaire de l'onduleur par le réseau, sans ouvrir l'onduleur à tout internet, et assurez-vous qu'il est arrêté avant que l'onduleur coupe le courant.
+    .summary = Le NAS qui garde les photos de la salle et les décharges signées partage désormais l'onduleur du serveur, mais personne ne lui dit quand s'arrêter. Fais-en le secondaire de l'onduleur par le réseau, sans ouvrir l'onduleur à tout internet, et assure-toi qu'il est arrêté avant que l'onduleur coupe le courant.
 
 ## Fichiers
 
@@ -26,13 +26,13 @@ down-in-order-message-akosua =
     Haruto disait que le NAS pourrait écouter relais : relais parle à
     l'onduleur en USB et pourrait transmettre les nouvelles par le réseau.
     Je ne sais pas comment. nut-client est installé sur harness, rien n'est
-    configuré. Vous pouvez faire ssh de relais vers harness avec votre clé ;
+    configuré. Tu peux faire ssh de relais vers harness avec ta clé ;
     sudo marche là-bas aussi.
 
     Une chose que je sais : harness est lent à s'arrêter. Samba d'abord,
-    puis il vide le cache de ses disques. Comptez deux minutes et demie.
+    puis il vide le cache de ses disques. Compte deux minutes et demie.
 
-    La salle est fermée : vous pouvez refaire un exercice ce soir.
+    La salle est fermée : tu peux refaire un exercice ce soir.
 
     Akosua
 
@@ -41,7 +41,7 @@ down-in-order-message-akosua =
 down-in-order-event-listen-restart =
     upsd.conf a sa nouvelle ligne LISTEN, mais upsd écoute toujours au même
     endroit (ss -tlnp) : upsd ne lit LISTEN qu'à son démarrage. Un reload
-    relit upsd.users et ups.conf, pas ceci : redémarrez nut-server.
+    relit upsd.users et ups.conf, pas ceci : redémarre nut-server.
 
 down-in-order-event-listen =
     upsd écoute maintenant aussi sur le réseau du bureau : harness peut le
@@ -51,7 +51,7 @@ down-in-order-event-exposed =
     Attention : depuis internet, le port 3493 de l'adresse publique de
     relais répond maintenant. upsd donne l'état de l'onduleur à qui le
     demande, et avec un mot de passe deviné, quelqu'un pourrait demander un
-    arrêt forcé. N'écoutez que sur l'adresse du bureau, ou ne laissez
+    arrêt forcé. N'écoute que sur l'adresse du bureau, ou ne laisse
     passer que harness dans le pare-feu.
 
 down-in-order-event-secondary-user =
@@ -70,7 +70,7 @@ down-in-order-event-firewall =
 
 down-in-order-event-blocked =
     La connexion expire : le ufw de relais jette ce qu'il n'autorise pas.
-    Autorisez le 3493/tcp depuis harness (man ufw : allow from ADRESSE to
+    Autorise le 3493/tcp depuis harness (man ufw : allow from ADRESSE to
     any port PORT).
 
 down-in-order-event-secondary =
@@ -86,7 +86,7 @@ down-in-order-event-drill-crash =
     Il s'est déconnecté tout de suite, donc relais a continué ; relais
     s'est arrêté en une demi-minute, puis a dit à l'onduleur de couper ses
     prises offdelay secondes plus tard : 20 par défaut, alors que harness en
-    a besoin de 150. Donnez à l'onduleur un délai plus long avant la coupure
+    a besoin de 150. Donne à l'onduleur un délai plus long avant la coupure
     (man usbhid-ups : offdelay, ondelay).
 
 down-in-order-event-ondelay =
@@ -102,12 +102,12 @@ down-in-order-event-not-enabled =
 down-in-order-event-end =
     Akosua : « J'ai regardé les voyants du NAS pendant l'exercice : il
     s'est éteint une bonne minute avant le clic de l'onduleur, et tous deux
-    sont revenus seuls. Les décharges vous remercient. »
+    sont revenus seuls. Les décharges te remercient. »
 
-    Bravo ! Vous avez terminé Chacun son tour.
+    Bravo ! Tu as terminé Chacun son tour.
 
     CE QUI S'EST PASSÉ
-    harness partageait l'onduleur de relais sans le savoir. Vous avez fait
+    harness partageait l'onduleur de relais sans le savoir. Tu as fait
     écouter l'upsd de relais sur le réseau du bureau (LISTEN, lu seulement
     au démarrage), donné à harness un compte de secondaire et sa propre
     ligne MONITOR, ouvert le 3493 à harness seul, et activé son nut-monitor.
