@@ -95,7 +95,7 @@ line-endings-event-carriage-return =
     « $'\r' : commande introuvable » : bash écrit le retour chariot entre $'…',
     sa façon de montrer les caractères qu'on ne voit pas. Pour bash, la
     ligne 5, vide, est une commande nommée \r, et SRC contient
-    « /srv/projects\r » : ce répertoire n'existe pas. Chaque ligne porte
+    « /srv/projects\r » : ce dossier n'existe pas. Chaque ligne porte
     un \r à sa fin.
 line-endings-event-chmod =
     Le script était déjà exécutable (rwx dans ls -l) : les droits n'ont

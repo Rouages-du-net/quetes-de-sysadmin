@@ -18,7 +18,7 @@ bike-share-saddle-readme =
 bike-share-hub-readme =
     moyeu — la passerelle des stations (docks-gateway, port 8443)
 
-    Les photos des stations sont dans /srv/docks/photos (un répertoire par
+    Les photos des stations sont dans /srv/docks/photos (un dossier par
     mois). Les métriques de la machine : le node exporter, sur le 9100.
 
     Aroha
