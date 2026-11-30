@@ -6,7 +6,7 @@
 ### Les commandes, options, chemins et sorties ne se traduisent pas.
 
 chapter-what-we-have = Qu'avons-nous ?
-    .summary = Les refuges pour animaux ont un plan de reprise écrit. Il était vrai en 2029. Avant que quoi que ce soit n'arrive, comparez-le à ce que le serveur fait vraiment tourner, donnez à chaque service une perte de données et une durée d'arrêt qu'il peut vraiment tenir, et vérifiez que chacun a une sauvegarde assez récente.
+    .summary = Les refuges pour animaux ont un plan de reprise écrit. Il était vrai en 2029. Avant que quoi que ce soit n'arrive, compare-le à ce que le serveur fait vraiment tourner, donne à chaque service une perte de données et une durée d'arrêt qu'il peut vraiment tenir, et vérifie que chacun a une sauvegarde assez récente.
 
 ## Partagés par l'histoire : les données et les fichiers du monde
 
@@ -178,7 +178,7 @@ shelter-plan-2031 =
     2. Les paquets dont les services ont besoin (le tableau du plan), depuis
        Debian.
     3. Le dernier instantané, restauré À CÔTÉ du nouveau système. /etc
-       appartient à la nouvelle machine : ne prenez de la sauvegarde que ce
+       appartient à la nouvelle machine : ne prends de la sauvegarde que ce
        qui est à nous (le site, l'appli, les unités), jamais ses disques,
        son identité ou ses clés.
     4. La base, recréée depuis le dump, vérifiée avec le SHA-256 et les
@@ -203,13 +203,13 @@ what-we-have-message-teuila =
     de reprise de Dariusz, /srv/drp/plan.md ici sur prairie. Mais Dariusz
     est parti sur la côte en 2030, et le plan n'a pas bougé depuis 2029.
 
-    Pourriez-vous le rendre vrai à nouveau ? Regardez ce que fait vraiment
-    tourner enclos (ssh enclos depuis ici), comparez avec le plan, et
-    corrigez le tableau : une ligne par service, avec un RPO et un RTO que
+    Pourrais-tu le rendre vrai à nouveau ? Regarde ce que fait vraiment
+    tourner enclos (ssh enclos depuis ici), compare avec le plan, et
+    corrige le tableau : une ligne par service, avec un RPO et un RTO que
     nous pouvons vraiment tenir, sa sauvegarde, et quelqu'un qui est encore
-    là pour en répondre (moi, Mirela, Rahel, Wiremu, ou vous).
+    là pour en répondre (moi, Mirela, Rahel, Wiremu, ou toi).
 
-    Et vérifiez que chaque service du tableau a vraiment une sauvegarde
+    Et vérifie que chaque service du tableau a vraiment une sauvegarde
     assez récente. Le dépôt est ici sur prairie, dans /srv/restic ; la
     tâche nocturne d'enclos a le mot de passe.
 
@@ -222,9 +222,9 @@ what-we-have-event-plan =
     Le tableau de Dariusz : trois services, leur RPO (combien de données on
     peut perdre) et leur RTO (combien de temps ils peuvent être arrêtés).
     Est-ce encore ce que fait tourner enclos ? Les mots du plan sont le
-    point de départ, pas la réponse : regardez la machine.
+    point de départ, pas la réponse : regarde la machine.
 what-we-have-event-paddock =
-    Vous êtes sur enclos, dans la cave des Coteaux. Un inventaire part de
+    Tu es sur enclos, dans la cave des Coteaux. Un inventaire part de
     ce qui tourne, pas de ce qui a été écrit : les services (systemctl
     list-units --type=service), ce qui est programmé (systemctl
     list-timers, crontab -l), ce qui écoute (ss -tlnp).
@@ -244,7 +244,7 @@ what-we-have-event-sockets =
 what-we-have-event-no-phplist =
     Pas de phpList sur enclos : il a été retiré en 2030 (la lettre
     d'information est partie chez un service d'envoi). Un plan qui
-    restaure ce qui n'existe plus vous fait le chercher la pire nuit de
+    restaure ce qui n'existe plus te fait le chercher la pire nuit de
     l'année : sa ligne s'en va.
 what-we-have-event-script =
     La tâche nocturne sauvegarde /etc, /var/www, /srv/adopt et /var/backups.
@@ -263,10 +263,10 @@ what-we-have-event-rpo-unmet =
 what-we-have-event-old-owner =
     Dariusz est encore dans le tableau. Un·e responsable, c'est la personne
     qu'on appelle à 3 h du matin, et Dariusz est parti il y a deux ans :
-    Teuila, Mirela, Rahel, Wiremu, ou vous.
+    Teuila, Mirela, Rahel, Wiremu, ou toi.
 what-we-have-event-stale-row =
     La ligne de phpList est toujours là : le plan restaurerait un service
-    qu'enclos ne fait plus tourner depuis 2030. Retirez-la.
+    qu'enclos ne fait plus tourner depuis 2030. Retire-la.
 what-we-have-event-rows =
     Le tableau est vrai : le site, l'appli et sa base, vetlink, chacun avec
     un RPO que la tâche peut tenir, un RTO, une sauvegarde, un·e
@@ -278,8 +278,8 @@ what-we-have-event-unsaved =
     restic backup de la tâche, sur enclos, décide de ce qui y entre.
 what-we-have-event-fixed =
     La tâche nocturne prend les fiches de vetlink dès cette nuit. D'ici là,
-    il n'en existe toujours aucune copie : une sauvegarde maintenant (lancez
-    la tâche, ou restic backup vous-même) referme le trou aujourd'hui.
+    il n'en existe toujours aucune copie : une sauvegarde maintenant (lance
+    la tâche, ou restic backup toi-même) referme le trou aujourd'hui.
 what-we-have-event-saved =
     Un instantané contient les fiches de vetlink : le travail de Mirela
     survit désormais à enclos.
@@ -288,7 +288,7 @@ what-we-have-event-end =
     bureau, et j'en donne une copie à Rahel pour le coffre, avec
     l'enveloppe. »
 
-    Bravo ! Vous avez terminé le chapitre 1 du Refuge.
+    Bravo ! Tu as terminé le chapitre 1 du Refuge.
 
     CE QUI S'EST PASSÉ
     Le plan décrivait enclos tel qu'il était en 2029. L'inventaire (les
@@ -307,7 +307,7 @@ what-we-have-event-end =
     - RPO et RTO sont des décisions de l'association, écrites : le rythme
       des sauvegardes doit tenir le RPO, la restauration tenir dans le RTO.
     - Chaque service a un·e responsable qui est encore là.
-    - Gardez le plan hors du serveur qu'il décrit, et sur papier quelque part.
+    - Garde le plan hors du serveur qu'il décrit, et sur papier quelque part.
     - Chaque nouveau service (une minuterie ajoutée un après-midi) entre
       dans le plan et dans les sauvegardes le jour même.
 
