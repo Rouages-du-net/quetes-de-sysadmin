@@ -92,6 +92,6 @@ central-logs-event-end =
       die es ankommt.
 
     DOKUMENTATION
-    - imudp: https://www.rsyslog.com/doc/configuration/modules/imudp.html
-    - Vorlagen: https://www.rsyslog.com/doc/configuration/templates.html
-    - Filter: https://www.rsyslog.com/doc/configuration/filters.html
+    - imudp: https://docs.rsyslog.com/doc/configuration/modules/imudp.html
+    - Vorlagen: https://docs.rsyslog.com/doc/configuration/templates.html
+    - Filter: https://docs.rsyslog.com/doc/configuration/filters.html

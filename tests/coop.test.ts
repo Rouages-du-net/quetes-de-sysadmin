@@ -219,7 +219,7 @@ for (const language of languagesFor('coop'))
       edit('sudo nano /srv/till/app/.env', trust('loopback'));
       all = play(['sudo nginx -t', 'sudo systemctl reload nginx', 'sudo systemctl restart till', 'sudo tail -2 /var/log/till/app.log']);
       expect(all).toContain('login ok for lina from 192.0.2.44');
-      contains(all, 'https://expressjs.com/en/guide/behind-proxies.html');
+      contains(all, 'https://expressjs.com/en/guide/behind-proxies/');
       expect(c.finished).toContain('proxy');
     });
 

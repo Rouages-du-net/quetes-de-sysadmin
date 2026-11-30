@@ -148,4 +148,4 @@ other-door-event-end =
     - Familias de nftables: https://wiki.nftables.org/wiki-nftables/index.php/Nftables_families
     - Un conjunto de reglas sencillo para un servidor: https://wiki.nftables.org/wiki-nftables/index.php/Simple_ruleset_for_a_server
     - Filtrar ICMPv6 (RFC 4890): https://www.rfc-editor.org/rfc/rfc4890
-    - nmap e IPv6: https://nmap.org/book/man-ipv6.html
+    - nmap e IPv6: https://nmap.org/book/man-misc-options.html

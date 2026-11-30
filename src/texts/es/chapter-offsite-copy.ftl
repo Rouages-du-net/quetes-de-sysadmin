@@ -177,7 +177,7 @@ offsite-copy-event-end =
 
     DOCUMENTACIÓN
     - rclone sync: https://rclone.org/commands/rclone_sync/
-    - --backup-dir: https://rclone.org/docs/#backup-dir-dir
+    - --backup-dir: https://rclone.org/docs/#backup-dir-string
     - rclone check: https://rclone.org/commands/rclone_check/
     - rclone y S3: https://rclone.org/s3/
     - Garage con rclone y la AWS CLI: https://garagehq.deuxfleurs.fr/documentation/connect/cli/

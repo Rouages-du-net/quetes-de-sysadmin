@@ -80,7 +80,7 @@ spooled-event-end =
       of days.
 
     DOCUMENTATION
-    - DLTSPLF: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dltsplf.html
-    - CLROUTQ: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/clroutq.html
-    - Spooled files and output queues: https://www.ibm.com/docs/en/i/7.5?topic=concepts-spooled-files-output-queues
-    - Automatic cleanup: https://www.ibm.com/docs/en/i/7.5?topic=cleanup-starting-automatic
+    - DLTSPLF: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dltsplf.html
+    - CLROUTQ: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/clroutq.html
+    - Spooled files and output queues: https://www.ibm.com/docs/en/i/7.5.0?topic=concepts-spooled-files-output-queues
+    - Automatic cleanup: https://www.ibm.com/docs/en/i/7.5.0?topic=s-start-cleanup

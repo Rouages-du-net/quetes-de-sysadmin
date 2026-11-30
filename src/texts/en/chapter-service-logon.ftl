@@ -158,6 +158,6 @@ service-logon-event-end =
     DOCUMENTATION
     - Service user accounts: https://learn.microsoft.com/windows/win32/services/service-user-accounts
     - sc.exe config: https://learn.microsoft.com/windows-server/administration/windows-commands/sc-config
-    - Events 7000, 7011, 7009: https://learn.microsoft.com/troubleshoot/windows-server/system-management-components/event-id-7000-7011-7009
+    - Events 7000, 7011, 7009: https://learn.microsoft.com/troubleshoot/windows-server/system-management-components/service-not-start-events-7000-7011-time-out-error
     - Get-WinEvent: https://learn.microsoft.com/powershell/module/microsoft.powershell.diagnostics/get-winevent?view=powershell-5.1
     - Group managed service accounts: https://learn.microsoft.com/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview

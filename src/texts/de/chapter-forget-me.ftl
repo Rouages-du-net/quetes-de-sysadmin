@@ -164,6 +164,6 @@ forget-me-event-end =
     
     DOKUMENTATION
     - DSGVO, Artikel 5, 17 und Erwägungsgrund 26: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - Die CNIL: https://www.cnil.fr/
+    - Die CNIL: https://www.cnil.fr/en
     - systemd.timer(5): https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
     - restic, Snapshots entfernen: https://restic.readthedocs.io/en/stable/060_forget.html

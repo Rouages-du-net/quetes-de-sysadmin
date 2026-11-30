@@ -91,6 +91,6 @@ central-logs-event-end =
       remitentes), con una cola, es mejor para los registros que importan.
 
     DOCUMENTACIÓN
-    - imudp: https://www.rsyslog.com/doc/configuration/modules/imudp.html
-    - Las plantillas: https://www.rsyslog.com/doc/configuration/templates.html
-    - Los filtros: https://www.rsyslog.com/doc/configuration/filters.html
+    - imudp: https://docs.rsyslog.com/doc/configuration/modules/imudp.html
+    - Las plantillas: https://docs.rsyslog.com/doc/configuration/templates.html
+    - Los filtros: https://docs.rsyslog.com/doc/configuration/filters.html

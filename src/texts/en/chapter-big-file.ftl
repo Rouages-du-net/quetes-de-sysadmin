@@ -148,7 +148,7 @@ big-file-event-end =
     MinIO also have bucket policies, which Garage doesn't implement.
 
     DOCUMENTATION
-    - aws s3 presign: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html
+    - aws s3 presign: https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html
     - Presigned URLs and their seven days: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
     - Garage, recovering from failures: https://garagehq.deuxfleurs.fr/documentation/operations/recovering/
     - Garage, the cluster layout: https://garagehq.deuxfleurs.fr/documentation/operations/layout/

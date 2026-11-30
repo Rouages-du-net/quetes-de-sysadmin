@@ -153,7 +153,7 @@ keys-change-hands-event-end =
     personnes à la fois.
 
     DOCUMENTATION
-    - sops updatekeys : https://getsops.io/docs/#updatekeys-command
-    - La rotation des clés : https://getsops.io/docs/#key-rotation
-    - Ajouter et retirer des clés : https://getsops.io/docs/#adding-and-removing-keys
+    - sops updatekeys : https://getsops.io/docs/usage/key-management/#updatekeys-command
+    - La rotation des clés : https://getsops.io/docs/usage/key-management/#key-rotation
+    - Ajouter et retirer des clés : https://getsops.io/docs/usage/key-management/#adding-and-removing-keys
     - age-keygen : https://github.com/FiloSottile/age#readme

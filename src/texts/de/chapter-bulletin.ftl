@@ -158,4 +158,4 @@ bulletin-event-end =
     DOKUMENTATION
     - Sicherheitsankündigungen von Debian: https://www.debian.org/security/
     - CVE: https://www.cve.org/
-    - CVSS (der Rechner für die Bewertung): https://www.first.org/cvss/calculator/4-0
+    - CVSS (der Rechner für die Bewertung): https://www.first.org/cvss/calculator/4.0

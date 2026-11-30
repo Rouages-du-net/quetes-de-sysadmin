@@ -118,7 +118,7 @@ split-brain-event-end =
       own: split brain doesn't stop a site, it makes it unreliable.
 
     DOCUMENTATION
-    - keepalived.conf(5): https://www.keepalived.org/manpage.html
+    - keepalived.conf(5): https://www.keepalived.org/documentation/keepalived-conf/
     - nft(8): https://www.netfilter.org/projects/nftables/manpage.html
     - tcpdump(1): https://www.tcpdump.org/manpages/tcpdump.1.html
     - VRRP (RFC 3768): https://www.rfc-editor.org/rfc/rfc3768

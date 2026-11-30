@@ -134,9 +134,9 @@ broken-replica-event-end =
     - A backup is proven by a restore: into a scratch database, then compare.
 
     DOCUMENTATION
-    - SHOW REPLICA STATUS: https://mariadb.com/kb/en/show-replica-status/
-    - Global transaction IDs: https://mariadb.com/kb/en/gtid/
-    - read_only: https://mariadb.com/kb/en/server-system-variables/#read_only
-    - sql_slave_skip_counter: https://mariadb.com/kb/en/replication-and-binary-log-system-variables/#sql_slave_skip_counter
-    - CHECKSUM TABLE: https://mariadb.com/kb/en/checksum-table/
-    - mariadb-dump: https://mariadb.com/kb/en/mariadb-dump/
+    - SHOW REPLICA STATUS: https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-replica-status
+    - Global transaction IDs: https://mariadb.com/docs/server/ha-and-performance/standard-replication/gtid
+    - read_only: https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables#read_only
+    - sql_slave_skip_counter: https://mariadb.com/docs/server/ha-and-performance/standard-replication/replication-and-binary-log-system-variables#sql_slave_skip_counter
+    - CHECKSUM TABLE: https://mariadb.com/docs/server/reference/sql-statements/table-statements/checksum-table
+    - mariadb-dump: https://mariadb.com/docs/server/clients-and-utilities/backup-restore-and-import-clients/mariadb-dump

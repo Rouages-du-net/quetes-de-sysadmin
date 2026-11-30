@@ -137,6 +137,6 @@ no-failover-event-end =
     - Restarting the service fixes today; the design fixes the next time.
 
     DOCUMENTATION
-    - keepalived.conf(5): https://www.keepalived.org/manpage.html
+    - keepalived.conf(5): https://www.keepalived.org/documentation/keepalived-conf/
     - keepalived's documentation: https://keepalived.readthedocs.io/en/latest/
     - VRRP (RFC 3768): https://www.rfc-editor.org/rfc/rfc3768

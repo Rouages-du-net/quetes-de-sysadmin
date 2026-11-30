@@ -2184,7 +2184,7 @@ prove, look for traces of an exploitation already tried, and automate what
 can be without losing the human decision. Documentation: Debian Security
 (https://www.debian.org/security/), the CVE glossary
 (https://www.cve.org/), the CVSS calculator
-(https://www.first.org/cvss/calculator/4-0), `unattended-upgrades`
+(https://www.first.org/cvss/calculator/4.0), `unattended-upgrades`
 (https://wiki.debian.org/UnattendedUpgrades), `systemd.timer`
 (https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html).
 

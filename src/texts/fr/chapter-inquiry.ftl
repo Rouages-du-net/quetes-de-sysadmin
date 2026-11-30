@@ -177,10 +177,10 @@ inquiry-event-end =
       les sessions inactives).
 
     DOCUMENTATION
-    - Les messages d'interrogation : https://www.ibm.com/docs/en/i/7.5?topic=types-inquiry-messages
-    - DSPMSG : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dspmsg.html
-    - DSPRCDLCK : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dsprcdlck.html
-    - La liste de réponses du système : https://www.ibm.com/docs/en/i/7.5?topic=messages-using-system-reply-list
+    - Les messages d'interrogation : https://www.ibm.com/docs/en/i/7.5.0?topic=messages-types
+    - DSPMSG : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dspmsg.html
+    - DSPRCDLCK : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dsprcdlck.html
+    - La liste de réponses du système : https://www.ibm.com/docs/en/i/7.5.0?topic=messages-using-system-reply-list
 
 ## Partagé par l'histoire : une commande CL (ou tn5250) tapée dans PASE
 order-book-event-cl-in-pase =

@@ -187,7 +187,7 @@ out-of-the-open-event-end =
 
     DOCUMENTATION
     - SOPS : https://getsops.io/docs/
-    - Chiffrer avec age : https://getsops.io/docs/#encrypting-using-age
-    - Les règles de création de .sops.yaml : https://getsops.io/docs/#using-sops-yaml-conf-to-select-kms-pgp-and-age-for-new-files
+    - Chiffrer avec age : https://getsops.io/docs/usage/identities/age/#encrypting-using-age
+    - Les règles de création de .sops.yaml : https://getsops.io/docs/usage/identities/config-file/#using-sopsyaml-conf-to-select-kms-pgp-and-age-for-new-files
     - age : https://age-encryption.org/
     - gitignore : https://git-scm.com/docs/gitignore

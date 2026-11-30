@@ -129,6 +129,6 @@ rehearsal-event-end =
       offene Sitzung schließt.
 
     DOKUMENTATION
-    - Check-Modus: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
-    - Handler: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html
-    - lineinfile: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html
+    - Check-Modus: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html
+    - Handler: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html
+    - lineinfile: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html

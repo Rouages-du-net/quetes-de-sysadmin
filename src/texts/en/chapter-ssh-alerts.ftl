@@ -75,5 +75,5 @@ ssh-alerts-event-end =
     - Against password guessing itself: keys only, and fail2ban.
 
     DOCUMENTATION
-    - RainerScript conditions: https://www.rsyslog.com/doc/rainerscript/control_structures.html
-    - The properties: https://www.rsyslog.com/doc/configuration/properties.html
+    - RainerScript conditions: https://docs.rsyslog.com/doc/rainerscript/control_structures.html
+    - The properties: https://docs.rsyslog.com/doc/configuration/properties.html

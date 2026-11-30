@@ -179,10 +179,10 @@ inquiry-event-end =
       beenden lassen).
 
     DOKUMENTATION
-    - Abfragenachrichten: https://www.ibm.com/docs/en/i/7.5?topic=types-inquiry-messages
-    - DSPMSG: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dspmsg.html
-    - DSPRCDLCK: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dsprcdlck.html
-    - Die Systemantwortliste: https://www.ibm.com/docs/en/i/7.5?topic=messages-using-system-reply-list
+    - Abfragenachrichten: https://www.ibm.com/docs/en/i/7.5.0?topic=messages-types
+    - DSPMSG: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dspmsg.html
+    - DSPRCDLCK: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dsprcdlck.html
+    - Die Systemantwortliste: https://www.ibm.com/docs/en/i/7.5.0?topic=messages-using-system-reply-list
 
 ## Shared by the story: a CL command (or tn5250) typed in PASE
 order-book-event-cl-in-pase =

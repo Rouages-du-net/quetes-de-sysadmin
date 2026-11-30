@@ -164,6 +164,6 @@ forget-me-event-end =
 
     DOCUMENTACIÓN
     - RGPD, artículos 5, 17 y considerando 26: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - La CNIL: https://www.cnil.fr/
+    - La CNIL: https://www.cnil.fr/en
     - systemd.timer(5): https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
     - restic, quitar instantáneas: https://restic.readthedocs.io/en/stable/060_forget.html

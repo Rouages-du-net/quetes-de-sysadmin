@@ -80,5 +80,5 @@ ssh-alerts-event-end =
     - Contra la adivinación de contraseñas en sí: solo claves, y fail2ban.
 
     DOCUMENTACIÓN
-    - Las condiciones de RainerScript: https://www.rsyslog.com/doc/rainerscript/control_structures.html
-    - Las propiedades: https://www.rsyslog.com/doc/configuration/properties.html
+    - Las condiciones de RainerScript: https://docs.rsyslog.com/doc/rainerscript/control_structures.html
+    - Las propiedades: https://docs.rsyslog.com/doc/configuration/properties.html

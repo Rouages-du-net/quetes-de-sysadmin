@@ -111,7 +111,7 @@ save-file-event-end =
       espoir.
 
     DOCUMENTATION
-    - SAVLIB : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/savlib.html
-    - La sauvegarde en cours d'activité : https://www.ibm.com/docs/en/i/7.5?topic=system-save-while-active
-    - CPYTOIMPF : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/cpytoimpf.html
-    - Les CCSID : https://www.ibm.com/docs/en/i/7.5?topic=information-ccsid-values-defined-i
+    - SAVLIB : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/savlib.html
+    - La sauvegarde en cours d'activité : https://www.ibm.com/docs/en/i/7.5.0?topic=system-save-while-active-function
+    - CPYTOIMPF : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/cpytoimpf.html
+    - Les CCSID : https://www.ibm.com/docs/en/i/7.5.0?topic=information-ccsid-values-defined-i

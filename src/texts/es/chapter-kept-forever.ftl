@@ -159,7 +159,7 @@ kept-forever-event-end =
 
     DOCUMENTACIÓN
     - RGPD, artículo 5: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - La CNIL (la autoridad francesa de protección de datos): https://www.cnil.fr/
+    - La CNIL (la autoridad francesa de protección de datos): https://www.cnil.fr/en
     - El módulo de registro de nginx: https://nginx.org/en/docs/http/ngx_http_log_module.html
     - El módulo map de nginx: https://nginx.org/en/docs/http/ngx_http_map_module.html
     - logrotate(8): https://man7.org/linux/man-pages/man8/logrotate.8.html

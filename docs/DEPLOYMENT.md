@@ -183,6 +183,14 @@ log says which check fails.
   on `/fr/`, 960 to 588, then 482 for the embeddable file.
 - **Rolling back**: revert the faulty commit (`git revert`) and push to
   `main`; the workflow uploads the previous version again.
+- **External links**: `.github/workflows/links.yml` runs `npm run links`
+  (`scripts/check-links.mjs`) on the 3rd of each month and on demand. It
+  fetches every external address of the texts (debriefs, manual pages),
+  the site's pages, the links the interface builds and the repository's
+  documentation, and fails on a broken one; permanent redirects, missing
+  anchors and servers that refuse automated clients are warnings. The
+  fictional addresses (`.example`, `.internal`, documentation IPs, the
+  stories' machines, simulated outputs) are skipped.
 
 ## Statistics
 

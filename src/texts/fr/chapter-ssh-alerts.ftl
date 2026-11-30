@@ -85,5 +85,5 @@ ssh-alerts-event-end =
       et fail2ban.
 
     DOCUMENTATION
-    - Les conditions de RainerScript : https://www.rsyslog.com/doc/rainerscript/control_structures.html
-    - Les propriétés : https://www.rsyslog.com/doc/configuration/properties.html
+    - Les conditions de RainerScript : https://docs.rsyslog.com/doc/rainerscript/control_structures.html
+    - Les propriétés : https://docs.rsyslog.com/doc/configuration/properties.html

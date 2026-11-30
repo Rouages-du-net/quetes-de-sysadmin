@@ -195,7 +195,7 @@ two-locks-event-end =
     HKLM:\SOFTWARE\OpenSSH (New-ItemProperty).
 
     DOCUMENTATION
-    - Permissions de partage et NTFS : https://learn.microsoft.com/troubleshoot/windows-server/networking/permissions-on-shared-folders-and-ntfs
+    - Permissions de partage et NTFS : https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754178(v=ws.11)
     - Grant-SmbShareAccess : https://learn.microsoft.com/powershell/module/smbshare/grant-smbshareaccess
     - icacls : https://learn.microsoft.com/windows-server/administration/windows-commands/icacls
     - Get-Acl : https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl?view=powershell-5.1

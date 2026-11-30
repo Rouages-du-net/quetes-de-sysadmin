@@ -88,7 +88,7 @@ spooled-event-end =
       et sorties du système après un nombre de jours.
 
     DOCUMENTATION
-    - DLTSPLF : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dltsplf.html
-    - CLROUTQ : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/clroutq.html
-    - Fichiers spoule et files de sortie : https://www.ibm.com/docs/en/i/7.5?topic=concepts-spooled-files-output-queues
-    - Le nettoyage automatique : https://www.ibm.com/docs/en/i/7.5?topic=cleanup-starting-automatic
+    - DLTSPLF : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dltsplf.html
+    - CLROUTQ : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/clroutq.html
+    - Fichiers spoule et files de sortie : https://www.ibm.com/docs/en/i/7.5.0?topic=concepts-spooled-files-output-queues
+    - Le nettoyage automatique : https://www.ibm.com/docs/en/i/7.5.0?topic=s-start-cleanup
