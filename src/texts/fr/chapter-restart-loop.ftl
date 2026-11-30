@@ -81,7 +81,7 @@ restart-loop-event-end =
       attend assez longtemps pour que PostgreSQL revienne avant de réessayer.
     - BindsTo= arrête l'appli avec PostgreSQL mais ne la ramène pas.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Restart=on-failure plutôt que always (un arrêt propre n'est pas un
       échec), et un RestartSec= de quelques secondes : une boucle de
       relances instantanées ne fait que remplir le journal.
@@ -90,6 +90,6 @@ restart-loop-event-end =
     - Tester ce qui se passera la nuit en le faisant de jour :
       sudo systemctl restart postgresql, puis systemctl status menu.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Restart=, RestartSec= : https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#Restart=
     - StartLimitIntervalSec=, StartLimitBurst=, PartOf=, BindsTo= : https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html

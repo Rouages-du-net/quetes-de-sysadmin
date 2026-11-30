@@ -134,7 +134,7 @@ paper-trail-event-end =
     à un jour ou rien, caché les valeurs privées, exigé le propriétaire
     pour annuler, et fermé /admin, le tout appliqué par un redémarrage.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le débogage, c'est pour un moment : remettez LogLevel (cupsctl
       --no-debug-logging), et gardez une rotation (MaxLogSize ou logrotate).
     - Ce qu'un serveur imprime, ce sont des données : décidez combien de
@@ -149,7 +149,7 @@ paper-trail-event-end =
     - Un journal qui a tourné prend toujours sa place tant qu'il n'est pas
       supprimé.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - cupsd.conf : https://www.cups.org/doc/man-cupsd.conf.html
     - cupsctl : https://www.cups.org/doc/man-cupsctl.html
     - Gérer les politiques d'opérations : https://www.cups.org/doc/policies.html

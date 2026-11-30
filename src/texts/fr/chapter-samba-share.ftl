@@ -98,13 +98,13 @@ samba-share-event-end =
       liste.
     - smbclient //serveur/partage -U NOM -c "ls" pour l'essayer.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Pas de guest ok sur un partage de fichiers personnels.
     - Les droits Linux s'appliquent toujours sous Samba : les masques et
       le groupe décident qui peut modifier quoi.
     - SMB seulement sur le réseau local (445), jamais ouvert sur Internet.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - smb.conf(5) : https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html
     - smbpasswd(8) : https://www.samba.org/samba/docs/current/man-html/smbpasswd.8.html
     - Debian : https://wiki.debian.org/Samba/ServerSimple

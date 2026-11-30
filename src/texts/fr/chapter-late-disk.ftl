@@ -106,7 +106,7 @@ late-disk-event-end =
       tout le démarrage, et l'arrête en mode de secours si le disque n'est
       pas là.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - RequiresMountsFor= : https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html#RequiresMountsFor=
     - nofail et les montages au démarrage : https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html
     - mount, umount : https://man7.org/linux/man-pages/man8/mount.8.html

@@ -86,12 +86,12 @@ nfs-owners-event-end =
       pour que chaque machine ait les mêmes uid, ou NFSv4 avec Kerberos et
       idmapd (des noms au lieu des numéros).
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Garder root_squash ; no_root_squash seulement pour une machine de
       totale confiance, pour un besoin précis (un serveur de sauvegarde,
       des postes sans disque).
     - Prévoir les uid avant le premier compte de chaque machine.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - exports(5), User ID Mapping : https://man7.org/linux/man-pages/man5/exports.5.html
     - usermod(8) : https://man7.org/linux/man-pages/man8/usermod.8.html

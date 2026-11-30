@@ -99,7 +99,7 @@ too-many-files-event-end =
     - prlimit change les limites d'un processus en marche, jusqu'à son
       redémarrage.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Regarder le vrai processus : cat /proc/PID/limits, sudo ls
       /proc/PID/fd | wc -l (ce qu'il tient), lsof -p PID.
     - sudo systemctl edit gallery : {"["}Service] LimitNOFILE=4096, puis sudo
@@ -107,7 +107,7 @@ too-many-files-event-end =
     - Monter raisonnablement : un programme qui garde des milliers de
       fichiers ouverts a peut-être aussi une fuite à corriger.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - LimitNOFILE= : https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#LimitCPU=
     - /proc/PID/limits : https://man7.org/linux/man-pages/man5/proc_pid_limits.5.html
     - prlimit : https://man7.org/linux/man-pages/man1/prlimit.1.html

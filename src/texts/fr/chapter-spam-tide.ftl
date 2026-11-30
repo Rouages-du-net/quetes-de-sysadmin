@@ -133,7 +133,7 @@ spam-tide-event-end =
     plateforme, et entraîné Bayes avec le spam que Leilani avait déjà trié
     et les réservations qu'elle a archivées.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Regarde les symboles avant de toucher aux seuils : rspamc symbols sur
       un message enregistré, ou la ligne de rspamd.log.
     - Les seuils : rejeter ce qui est sûrement du spam, marquer (add header)
@@ -148,7 +148,7 @@ spam-tide-event-end =
     - Les changements locaux dans local.d/ ou override.d/, vérifiés avec
       rspamadm configtest avant un reload.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Actions et scores : https://docs.rspamd.com/configuration/metrics/
     - Le module multimap : https://docs.rspamd.com/modules/multimap/
     - Settings : https://docs.rspamd.com/configuration/settings/

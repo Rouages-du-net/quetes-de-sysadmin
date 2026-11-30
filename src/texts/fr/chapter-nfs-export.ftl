@@ -92,14 +92,14 @@ nfs-export-event-end =
       /etc/fstab : serveur:/dossier /point nfs defaults,_netdev 0 0.
     - NFSv4 n'a besoin que du port 2049 (TCP).
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Exporter vers des clients nommés ou un petit réseau, jamais vers *.
     - Garder root_squash : root sur un client devient nobody sur le
       serveur.
     - NFS en sec=sys croit le client sur qui est qui : seulement des
       machines que tu gères. Pour plus, Kerberos (sec=krb5).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - exports(5) : https://man7.org/linux/man-pages/man5/exports.5.html
     - nfs(5) : https://man7.org/linux/man-pages/man5/nfs.5.html
     - Debian : https://wiki.debian.org/NFSServerSetup

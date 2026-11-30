@@ -153,7 +153,7 @@ leaky-pipeline-event-end =
     seulement sur un push vers main, la clé dans sa seule étape), et
     vérifié les exécutions suivantes.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Du code non fiable (la demande de fusion d'un fork) ne tourne jamais
       là où il y a un secret : pull_request, pas pull_request_target avec
       le code de la demande.
@@ -165,7 +165,7 @@ leaky-pipeline-event-end =
       le serveur : restrict, from=, command= (rrsync pour rsync).
     - Les contrôles requis suivent les contextes du workflow.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Forgejo Actions, événements : https://forgejo.org/docs/latest/user/actions/reference/
     - Forgejo Actions, sécurité : https://forgejo.org/docs/latest/user/actions/security/
     - GitHub Security Lab, éviter les pwn requests : https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/

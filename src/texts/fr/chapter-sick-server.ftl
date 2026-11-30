@@ -113,7 +113,7 @@ sick-server-event-end =
     laissé le technicien travailler, et remis web2, sans toucher à la
     configuration.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une vérification de santé doit interroger l'application, pas
       seulement son port : option httpchk sur une page qui vérifie ce dont
       l'application a besoin (ici, sa base).
@@ -125,7 +125,7 @@ sick-server-event-end =
       tombe à 0, puis arrêter. L'API d'exécution change l'état en marche ;
       le fichier reste la référence. Un rechargement repart du fichier.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Manuel de configuration de HAProxy (option httpchk, http-check,
       server) : https://docs.haproxy.org/3.0/configuration.html
     - Guide d'administration de HAProxy (l'API d'exécution) : https://docs.haproxy.org/3.0/management.html

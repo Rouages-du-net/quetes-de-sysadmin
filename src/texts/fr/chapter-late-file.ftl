@@ -89,7 +89,7 @@ late-file-event-end =
     fichier traité, réessaie pendant la nuit, et transmet le code retour du
     programme, pour qu'un échec se voie.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Lancer un travail sur un événement (le fichier est complet : un .done,
       une taille qui ne bouge plus), pas seulement à une heure.
     - Rendre un travail idempotent : le même fichier ne doit jamais être
@@ -100,14 +100,14 @@ late-file-event-end =
     - Prévenir un humain, et fixer une heure limite : un fichier qui ne
       vient jamais est aussi un incident.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Une unité path de systemd (PathExists=/srv/drop/contrib.ebc.done) lance
     le service dès que le .done apparaît, sans réessayer toutes les dix
     minutes ; OnFailure= lance une autre unité (un courriel) quand le
     service échoue. Sur un mainframe, l'ordonnanceur (et le COND du JCL)
     faisait tout cela : c'est la partie à déménager avec le plus de soin.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - systemd.timer : https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
     - systemd.path : https://www.freedesktop.org/software/systemd/man/latest/systemd.path.html
     - sh, set -e et exit : https://manpages.debian.org/bookworm/dash/sh.1.en.html

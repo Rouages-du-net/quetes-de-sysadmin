@@ -138,7 +138,7 @@ expiry-date-event-end =
     --cacert. Et la clé de la racine, lisible par tous, n'est plus qu'à
     root.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Chaque nom qu'utilise un client va dans subjectAltName ; le CN est
       ignoré.
     - x509 -req ne garde par défaut aucune extension de la demande :
@@ -154,7 +154,7 @@ expiry-date-event-end =
     - La clé privée d'une autorité n'est lisible que par root, et sa
       racine idéalement hors ligne.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - openssl-x509 : https://docs.openssl.org/3.0/man1/openssl-x509/
     - openssl-req : https://docs.openssl.org/3.0/man1/openssl-req/
     - subjectAltName (RFC 5280, 4.2.1.6) : https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.6

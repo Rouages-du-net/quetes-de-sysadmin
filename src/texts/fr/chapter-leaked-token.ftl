@@ -124,7 +124,7 @@ leaked-token-event-end =
     et l'ancienne clé a pu être révoquée chez le prestataire. Le mot de
     passe de la base, jamais lu, est resté tel quel.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Un secret divulgué se révoque d'abord, et s'examine ensuite : le
       journal d'audit dit ce qu'il faut renouveler, et ce qui peut rester.
     - Garde des périphériques d'audit (deux en production), envoyés vers une
@@ -138,13 +138,13 @@ leaked-token-event-end =
       fichier d'environnement, et laisse un détecteur de secrets surveiller
       tes messages et tes commits.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Les secrets dynamiques : le moteur database d'OpenBao crée un compte par
     bail et le supprime à son expiration, si bien qu'un identifiant divulgué
     meurt tout seul. L'emballage des réponses (response wrapping) remet un
     secret par un jeton à usage unique.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - bao token : https://openbao.org/docs/commands/token/
     - Les périphériques d'audit : https://openbao.org/docs/audit/
     - /sys/audit-hash : https://openbao.org/docs/api/system/audit-hash/

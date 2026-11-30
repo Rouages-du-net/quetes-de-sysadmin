@@ -133,7 +133,7 @@ no-failover-event-end =
     avez vu l'adresse passer sur lb2, remis haproxy en route sur lb1, et
     vérifié que l'ensemble fonctionne.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - La redondance couvre ce qui est surveillé. Une paire VRRP sait
       seulement que l'autre nœud est vivant : dites à keepalived ce dont le
       service a besoin (vrrp_script, track_script).
@@ -147,7 +147,7 @@ no-failover-event-end =
     - Relancer le service répare aujourd'hui ; la conception répare la
       prochaine fois.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - keepalived.conf(5) : https://www.keepalived.org/manpage.html
     - La documentation de keepalived : https://keepalived.readthedocs.io/en/latest/
     - VRRP (RFC 3768) : https://www.rfc-editor.org/rfc/rfc3768

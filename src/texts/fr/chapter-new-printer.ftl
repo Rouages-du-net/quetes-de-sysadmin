@@ -139,7 +139,7 @@ new-printer-event-end =
     l'access_log. La LaserJet ne parle que le port 9100 : la file { $old }
     utilise un PPD, celui de HP (printer-driver-hpcups) ou un générique.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Sans pilote d'abord (IPP Everywhere, AirPrint, Mopria) : aucun
       pilote à maintenir, et la seule façon dont CUPS 3 imprimera.
     - lpadmin -p NOM -E -v URI -m everywhere : -E après -p.
@@ -153,7 +153,7 @@ new-printer-event-end =
     - Les vieilles imprimantes : le paquet de pilotes du fabricant, ou un
       PPD générique, en attendant qu'une Printer Application le remplace.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - lpadmin : https://www.cups.org/doc/man-lpadmin.html
     - lpinfo : https://www.cups.org/doc/man-lpinfo.html
     - Partager des imprimantes : https://www.cups.org/doc/sharing.html

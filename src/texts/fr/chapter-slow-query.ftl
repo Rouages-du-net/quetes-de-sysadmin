@@ -69,7 +69,7 @@ slow-query-event-end =
     INSERT : on indexe les colonnes sur lesquelles les requêtes filtrent,
     pas toutes.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Trouver les requêtes lentes : log_min_duration_statement (ou
       l'extension pg_stat_statements).
     - EXPLAIN montre le plan ; EXPLAIN ANALYZE l'exécute et ajoute les
@@ -77,7 +77,7 @@ slow-query-event-end =
     - Sur une table de production très sollicitée, CREATE INDEX
       CONCURRENTLY ne bloque pas les écritures pendant sa construction.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - EXPLAIN : https://www.postgresql.org/docs/16/using-explain.html
     - Les index : https://www.postgresql.org/docs/16/indexes-intro.html
     - CREATE INDEX : https://www.postgresql.org/docs/16/sql-createindex.html

@@ -159,7 +159,7 @@ stale-password-event-end =
     avez donné à la tâche son propre compte de service, puis déverrouillé
     Rafael.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un verrouillage qui revient a une source : Search-ADAccount
       -LockedOut, Get-ADUser -Properties BadLogonCount,
       LastBadPasswordAttempt, puis l'événement 4740 sur le contrôleur
@@ -184,7 +184,7 @@ stale-password-event-end =
     filtre LDAP sait chercher, comme avec ldapsearch :
     Get-ADUser -LDAPFilter '(lockoutTime>=1)'.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Événement 4740 : https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4740
     - Événement 4625 et les types de connexion : https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625
     - Search-ADAccount : https://learn.microsoft.com/powershell/module/activedirectory/search-adaccount

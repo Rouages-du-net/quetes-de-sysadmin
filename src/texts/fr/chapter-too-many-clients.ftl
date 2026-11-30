@@ -99,7 +99,7 @@ too-many-clients-event-end =
     - max_connections demande un redémarrage, et plus de place ne fait
       que retarder une fuite.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Ne jamais garder une transaction ouverte en attendant une personne :
       bloquer une place avec une ligne et une date d'expiration, pas avec
       un verrou.
@@ -109,7 +109,7 @@ too-many-clients-event-end =
       d'entrer pendant l'incident : ne donne pas le rôle superutilisateur à
       l'appli.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les réglages de connexion : https://www.postgresql.org/docs/16/runtime-config-connection.html
     - idle_in_transaction_session_timeout : https://www.postgresql.org/docs/16/runtime-config-client.html
     - pg_stat_activity : https://www.postgresql.org/docs/16/monitoring-stats.html

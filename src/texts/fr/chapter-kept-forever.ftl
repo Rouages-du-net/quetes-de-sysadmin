@@ -141,7 +141,7 @@ kept-forever-event-end =
     gardant le journal de sécurité de l'espace choristes, qui était déjà
     juste.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Limitation de la conservation (RGPD, article 5, 1, e) : une donnée
       personnelle n'est pas gardée plus longtemps que son but ne l'exige.
       Une adresse IP est une donnée personnelle.
@@ -159,7 +159,7 @@ kept-forever-event-end =
       derniers mois reste, pour répondre à « qui s'est connecté ? » après un
       incident.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - RGPD, article 5 : https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - La CNIL : https://www.cnil.fr/
     - Le module de journalisation de nginx : https://nginx.org/en/docs/http/ngx_http_log_module.html

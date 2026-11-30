@@ -79,13 +79,13 @@ journal-full-event-end =
       journald.conf.d) : la limite durable, appliquée au démarrage de
       journald.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Jamais de rm dans /var/log/journal : journalctl --vacuum-….
     - Une limite adaptée au disque, et une surveillance du disque (df)
       avec une alerte.
     - Un programme en debug est un programme qui remplira un disque : le
       couper une fois le problème compris.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - journald.conf : https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html
     - journalctl --vacuum-size : https://www.freedesktop.org/software/systemd/man/latest/journalctl.html

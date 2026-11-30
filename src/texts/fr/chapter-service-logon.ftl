@@ -144,7 +144,7 @@ service-logon-event-end =
     nouveau mot de passe tiré du gestionnaire (sc.exe config), et l'avez
     démarré sous son propre compte.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Changer le mot de passe d'un compte de service, c'est mettre à jour
       tout ce qui le garde : services (Get-CimInstance Win32_Service,
       StartName), tâches planifiées (Get-ScheduledTask, leur Principal),
@@ -158,7 +158,7 @@ service-logon-event-end =
     - Les mots de passe vivent dans le gestionnaire ; un export se
       supprime une fois utilisé.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Dans un domaine, un compte de service géré de groupe (gMSA) change
     son mot de passe lui-même et les services suivent, sans rien
     retaper. Sur un serveur seul, un compte virtuel (NT SERVICE\Agenda)
@@ -166,7 +166,7 @@ service-logon-event-end =
     droits locaux. La console Services (services.msc), onglet Connexion,
     fait ce que fait sc.exe config.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Comptes des services : https://learn.microsoft.com/windows/win32/services/service-user-accounts
     - sc.exe config : https://learn.microsoft.com/windows-server/administration/windows-commands/sc-config
     - Événements 7000, 7011, 7009 : https://learn.microsoft.com/troubleshoot/windows-server/system-management-components/event-id-7000-7011-7009

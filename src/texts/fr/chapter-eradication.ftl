@@ -96,7 +96,7 @@ eradication-event-end =
     restauré l'appli depuis une version dont tu as d'abord vérifié la
     signature, pas depuis la copie laissée à côté.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Chercher la persistance partout où un compte peut écrire : sa crontab,
       ses clés, ses fichiers, ce que ses services exécutent. L'historique de
       deploy en disait long, mais une intrusion peut l'effacer : ne pas
@@ -107,7 +107,7 @@ eradication-event-end =
       signée, une sauvegarde antérieure à l'intrusion), jamais depuis une
       copie que l'intrus·e a pu toucher.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     En cas de doute sur ce qui a pu changer d'autre, réinstaller : un
     nouveau serveur construit depuis des sources connues (paquets, version
     signée, sauvegarde des données), puis les données vérifiées avant de
@@ -115,7 +115,7 @@ eradication-event-end =
     l'intrus·e n'a jamais eu root, ce qui rendait un nettoyage ciblé
     raisonnable.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - crontab : https://man7.org/linux/man-pages/man5/crontab.5.html
     - ssh-keygen (-l) : https://man.openbsd.org/ssh-keygen
     - gpg --verify : https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html

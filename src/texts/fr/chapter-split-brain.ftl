@@ -112,7 +112,7 @@ split-brain-event-end =
     à la carte de lb2 (tcpdump) mais pas à son keepalived (nft), laissé
     entrer VRRP pour de bon, et sorti votre paire du VRID 51.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Deux maîtres, c'est deux nœuds qui ne s'entendent pas : suivez le
       chemin des annonces (tcpdump côté récepteur, puis son pare-feu), pas
       les priorités.
@@ -125,7 +125,7 @@ split-brain-event-end =
       alerte à part entière : un cerveau coupé n'arrête pas un site, il le
       rend peu fiable.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - keepalived.conf(5) : https://www.keepalived.org/manpage.html
     - nft(8) : https://www.netfilter.org/projects/nftables/manpage.html
     - tcpdump(1) : https://www.tcpdump.org/manpages/tcpdump.1.html

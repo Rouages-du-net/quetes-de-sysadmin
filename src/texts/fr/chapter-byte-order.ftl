@@ -88,7 +88,7 @@ byte-order-event-end =
     tout ; restaurée avec psql, son SET client_encoding = 'LATIN1' a dit à
     PostgreSQL comment lire les accents, et il les a rangés en UTF-8.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Déménager une base entre versions ou machines avec une sauvegarde
       logique (pg_dump), jamais en copiant ses fichiers.
     - Arrêter ce qui écrit avant la sauvegarde sur laquelle on va basculer.
@@ -98,14 +98,14 @@ byte-order-event-end =
     - Vérifier après la restauration : les nombres de lignes, et quelques
       lignes avec des accents.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     pg_dump -E UTF8 convertit pendant la sauvegarde. Pour une grosse base,
     pg_dump -Fc (format personnalisé) avec pg_restore -j restaure en
     parallèle. Entre deux machines de même version et même architecture, la
     réplication (streaming, ou pg_upgrade pour les versions) évite un long
     arrêt.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Mettre à jour un cluster PostgreSQL : https://www.postgresql.org/docs/16/upgrading.html
     - pg_dump : https://www.postgresql.org/docs/16/app-pgdump.html
     - Les jeux de caractères : https://www.postgresql.org/docs/16/multibyte.html

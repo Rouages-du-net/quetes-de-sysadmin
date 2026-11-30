@@ -99,7 +99,7 @@ return-code-event-end =
     Fabriqué avec -x, c'est un exécutable ; lancé sur les deux fichiers, il
     a dit comment chacun s'est passé par son code retour : 0, puis 8.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Respecter le format dans lequel un source est écrit : en format fixe,
       les colonnes font partie du langage. Ne pas passer tout le fichier en
       -free pour contourner une ligne.
@@ -110,13 +110,13 @@ return-code-event-end =
       ou 16 pire (la convention du mainframe). Toujours le lire : echo $? à
       la main, et dans les scripts.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     cobc -x -I ../copybooks -o /opt/batch/bin/contrib contrib.cob l'installe
     là où le traitement le cherche. Un module (cobc -m, par défaut) se lance
     avec cobcrun, ou est appelé par un autre programme COBOL. GnuCOBOL peut
     aussi écrire le listing (-t) pour lire le programme avec ses copybooks
     dépliés.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Manuel de GnuCOBOL (format de référence, COPY, options de cobc) : https://gnucobol.sourceforge.io/doc/gnucobol.html
     - Bash, paramètres spéciaux ($?) : https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html

@@ -134,7 +134,7 @@ new-neighbour-event-end =
     l'exécution et dans la configuration permanente, pour que le panneau le
     joigne maintenant et après un rechargement ou un redémarrage.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Regarder avant de taper : /etc/os-release (ou hostnamectl) dit sur
       quel système vous êtes, donc quels outils il a.
     - firewalld a deux configurations : celle d'exécution (ce qui filtre
@@ -150,13 +150,13 @@ new-neighbour-event-end =
     - Garder SELinux en enforcing ; les chapitres suivants parlent de vivre
       avec.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     nftables est sous ufw comme sous firewalld (nft list ruleset montre ce
     que firewalld a construit). Écrire des règles nftables à la main marche
     aussi, mais sur une machine Rocky, c'est firewalld qui les gère :
     tenez-vous-en à un seul outil.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Rocky Linux, firewalld pour débutant·es : https://docs.rockylinux.org/fr/guides/security/firewalld-beginners/
     - firewall-cmd(1) : https://firewalld.org/documentation/man-pages/firewall-cmd.html
     - Référence des commandes DNF : https://dnf.readthedocs.io/en/latest/command_ref.html

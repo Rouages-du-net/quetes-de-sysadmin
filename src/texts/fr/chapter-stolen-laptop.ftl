@@ -118,7 +118,7 @@ stolen-laptop-event-end =
     surveillance qui passe openssl x509 -checkend sur chaque certificat
     émis et ne parle que pour ceux qui expirent dans les 30 jours.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une clé perdue ou volée : révoquer le certificat tout de suite
       (openssl ca -revoke fichier -crl_reason keyCompromise) ; effacer un
       fichier ne révoque rien.
@@ -134,7 +134,7 @@ stolen-laptop-event-end =
     - Chiffrer les disques des portables : une clé volée est le début de
       toutes les histoires.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - openssl-ca (-revoke, -gencrl) : https://docs.openssl.org/3.0/man1/openssl-ca/
     - openssl-crl : https://docs.openssl.org/3.0/man1/openssl-crl/
     - nginx, ssl_crl et ssl_verify_client : https://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_crl

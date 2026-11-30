@@ -134,7 +134,7 @@ sealed-event-end =
     avait abandonné après cinq démarrages ratés ; relancé, il a lu ses
     secrets et sa page de santé a répondu.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Les parts appartiennent à des personnes différentes, rangées à part et
       hors ligne ; chaque détenteur·rice tape la sienne (bao operator unseal
       sans argument : la part n'est ni affichée ni gardée dans l'historique).
@@ -150,14 +150,14 @@ sealed-event-end =
       (Restart=on-failure, un RestartSec= assez long), et la supervision
       devrait dire « scellé » avant les voyageur·ses.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Le descellement automatique (auto-unseal) : la clé racine est protégée
     par un service de gestion de clés (un KMS dans le nuage, un HSM via
     PKCS#11, le moteur transit d'un autre OpenBao) et le serveur se descelle
     seul au démarrage ; les parts deviennent des clés de récupération. Fini
     les appels matinaux, mais la confiance passe à ce service.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Sceller et desceller : https://openbao.org/docs/concepts/seal/
     - bao operator unseal : https://openbao.org/docs/commands/operator/unseal/
     - bao status : https://openbao.org/docs/commands/status/

@@ -162,7 +162,7 @@ inquiry-event-end =
     oubliée, puis répondu R : l'import a continué, s'est terminé
     normalement, et les travaux de la nuit sont passés.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une demande, c'est une décision : lisez son texte de second niveau
       (F1) et l'historique du travail avant de répondre. R n'aide qu'une
       fois la cause supprimée ; C ou ENDJOB perdent le traitement ; G saute
@@ -176,7 +176,7 @@ inquiry-event-end =
     - Fermez la session en fin de journée (ou laissez QINACTITV arrêter
       les sessions inactives).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les messages d'interrogation : https://www.ibm.com/docs/en/i/7.5?topic=types-inquiry-messages
     - DSPMSG : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dspmsg.html
     - DSPRCDLCK : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dsprcdlck.html

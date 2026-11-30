@@ -152,7 +152,7 @@ denied-upload-event-end =
     apparmor_parser -r : les processus en cours ont eu les nouvelles règles
     tout de suite.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - « Permission denied » alors que les droits semblent bons : lire le
       journal du noyau (journalctl -k, dmesg ; /var/log/audit/audit.log
       quand auditd tourne) à la recherche d'apparmor="DENIED" : profile,
@@ -169,7 +169,7 @@ denied-upload-event-end =
     - Quand on déplace les données d'un service, on déplace son
       confinement avec.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     SELinux (Red Hat, Fedora, Rocky Linux) décide par étiquettes, pas par
     chemins : un fichier est permis par son type (httpd_sys_rw_content_t),
     où qu'il soit. Là-bas, un fichier déplacé doit être réétiqueté
@@ -177,7 +177,7 @@ denied-upload-event-end =
     être nommé dans le profil. Une étiquette suit un fichier renommé ; un
     chemin se lit plus facilement dans une règle.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - apparmor.d(5) : https://manpages.debian.org/trixie/apparmor/apparmor.d.5.en.html
     - apparmor_parser(8) : https://manpages.debian.org/trixie/apparmor/apparmor_parser.8.en.html
     - aa-status(8) : https://manpages.debian.org/trixie/apparmor/aa-status.8.en.html

@@ -83,7 +83,7 @@ slow-boot-event-end =
     - systemctl list-dependencies --after nginx : ce qu'une unité attend.
     - networkctl : les liens, et où en est chacun.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un lien qui peut manquer : RequiredForOnline=no dans son
       fichier .network (section {"["}Link]) ; il monte tout seul quand il
       est branché.
@@ -95,7 +95,7 @@ slow-boot-event-end =
       se connecte à une autre machine au démarrage) ; un service qui écoute
       n'en a pas besoin.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Lancer des services après la mise en route du réseau : https://systemd.io/NETWORK_ONLINE/
     - systemd-networkd-wait-online : https://www.freedesktop.org/software/systemd/man/latest/systemd-networkd-wait-online.service.html
     - RequiredForOnline= : https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#RequiredForOnline=

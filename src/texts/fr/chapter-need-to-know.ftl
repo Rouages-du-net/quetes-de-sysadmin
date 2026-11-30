@@ -121,7 +121,7 @@ need-to-know-event-end =
     le jeton root. bao token capabilities prouve ce qu'un jeton peut faire ou
     non.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Une politique par application, le moindre privilège : les chemins
       qu'elle lit, les capacités dont elle a besoin (read), rien d'autre ;
       tout le reste est refusé par défaut.
@@ -134,7 +134,7 @@ need-to-know-event-end =
     - Le fichier de jeton d'une application n'est lisible que par son compte
       (bunks.env est root:bunks, 0640).
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Plutôt qu'un jeton dans un fichier, une application peut se connecter
     elle-même : AppRole (un identifiant de rôle et un identifiant secret
     remis séparément), ou une identité de machine (certificat TLS, JWT,
@@ -142,7 +142,7 @@ need-to-know-event-end =
     l'application, et écrire ses secrets dans un fichier. Plus de pièces
     mobiles, moins de secrets à longue durée de vie.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les politiques : https://openbao.org/docs/concepts/policies/
     - Les jetons : https://openbao.org/docs/concepts/tokens/
     - KV version 2 et ses chemins : https://openbao.org/docs/secrets/kv/kv-v2/

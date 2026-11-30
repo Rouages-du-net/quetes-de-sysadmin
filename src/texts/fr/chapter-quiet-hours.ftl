@@ -114,7 +114,7 @@ quiet-hours-event-end =
     check-config), rechargé, et mis moyeu en silence pour sa maintenance
     avec amtool, sans toucher aux règles ni rien arrêter.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Aiguiller sur les étiquettes que les règles posent vraiment ; amtool
       config routes test montre où va une alerte.
     - Regrouper ce qui va ensemble (group_by), et répéter en heures, pas en
@@ -128,7 +128,7 @@ quiet-hours-event-end =
     - Vérifier une configuration avant de la recharger (amtool
       check-config, promtool check config).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Alertmanager, route : https://prometheus.io/docs/alerting/latest/configuration/#route
     - Regroupement, inhibition, silences : https://prometheus.io/docs/alerting/latest/alertmanager/
     - amtool : https://github.com/prometheus/alertmanager#amtool

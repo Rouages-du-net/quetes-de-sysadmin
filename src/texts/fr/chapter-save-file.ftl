@@ -95,7 +95,7 @@ save-file-event-end =
     de l'IFS, en UTF-8 (CCSID 1208) plutôt que dans l'EBCDIC de la table
     (37), et l'avez copié sur tamis avec scp depuis PASE.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une sauvegarde se vérifie à ses messages, pas à la fin de son
       travail : CPF3771 « not saved », DSPSAVF face à DSPLIB.
     - La sauvegarde en cours d'activité (SAVACT) permet de sauvegarder une
@@ -110,7 +110,7 @@ save-file-event-end =
       bibliothèque) : une sauvegarde que personne n'a restaurée est un
       espoir.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - SAVLIB : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/savlib.html
     - La sauvegarde en cours d'activité : https://www.ibm.com/docs/en/i/7.5?topic=system-save-while-active
     - CPYTOIMPF : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/cpytoimpf.html

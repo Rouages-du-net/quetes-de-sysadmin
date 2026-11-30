@@ -72,7 +72,7 @@ switch-over-event-end =
     retour est toujours là : les données d'herbier, leur instantané ZFS, et
     les notes d'Odette.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Vérifier avant de basculer : les nombres de lignes des deux côtés,
       quelques lignes à la main.
     - Basculer en un seul endroit (la configuration de l'application), puis
@@ -82,12 +82,12 @@ switch-over-event-end =
     - Décider à l'avance quand l'ancienne machine partira vraiment : après
       la première sauvegarde restaurée du nouveau, par exemple.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Un nom DNS pour la base (db.seeds.internal) permettrait de basculer en
     changeant un seul enregistrement, sans toucher à l'application. Pour un
     service qui ne peut pas s'arrêter, la réplication logique recopie les
     changements en continu jusqu'à la bascule.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - default_transaction_read_only : https://www.postgresql.org/docs/16/runtime-config-client.html
     - svcadm(1M) : https://docs.oracle.com/cd/E26505_01/html/816-5166/svcadm-1m.html

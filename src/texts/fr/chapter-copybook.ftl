@@ -140,7 +140,7 @@ copybook-event-end =
     champ par champ : le texte par la table EBCDIC, les montants
     décondensés.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Regarder les octets avant de croire le nom : file, wc -c, od -c, xxd.
     - Un fichier d'enregistrements se lit avec sa description (le
       copybook) : longueur d'enregistrement, type de chaque champ. La
@@ -152,7 +152,7 @@ copybook-event-end =
     - Vérifier avec l'enregistrement de fin : le nombre d'enregistrements
       et le total de contrôle sont là pour ça.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Quand le fichier est tout en texte (pas de COMP-3), dd conv=ascii cbs=80
     convertit des enregistrements fixes et ajoute un retour à la ligne
     après chacun ; iconv -f IBM037 fait de même caractère par caractère.
@@ -160,7 +160,7 @@ copybook-event-end =
     convertissent en route, ce qui est tout aussi dangereux pour les champs
     condensés : transférer en binaire, convertir à l'arrivée.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - iconv(1) : https://man7.org/linux/man-pages/man1/iconv.1.html
     - dd, conv=ascii : https://www.gnu.org/software/coreutils/manual/html_node/dd-invocation.html
     - od : https://www.gnu.org/software/coreutils/manual/html_node/od-invocation.html

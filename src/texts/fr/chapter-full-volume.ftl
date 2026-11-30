@@ -104,7 +104,7 @@ full-volume-event-end =
     (Get-WinEvent). Vous avez lu, noté, et laissé la modification à la
     personne qui administre le serveur.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - df et du ne mesurent pas la même chose : sur un partage réseau, df
       est le volume du serveur.
     - PowerShell passe des objets, pas du texte : triez et choisissez sur
@@ -117,13 +117,13 @@ full-volume-event-end =
     - Surveillez les disques des serveurs dont vous dépendez (un partage
       qui se remplit arrête des services de l'autre côté).
 
-    UNE AUTRE FAÇON
+    UNE AUTRE VOIE
     Le PowerShell de Linux (pwsh) fait tourner les mêmes cmdlets sous
     Linux ; Windows Admin Center et l'Explorateur montrent la même chose
     en fenêtres. WSL apporte un Linux aux postes Windows, dans l'autre
     sens. Administrer Windows est une histoire à part entière.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - OpenSSH pour Windows : https://learn.microsoft.com/windows-server/administration/openssh/openssh-overview
     - Get-ChildItem : https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem?view=powershell-5.1
     - Get-Volume : https://learn.microsoft.com/powershell/module/storage/get-volume

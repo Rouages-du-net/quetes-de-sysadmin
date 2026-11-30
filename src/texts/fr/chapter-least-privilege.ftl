@@ -147,7 +147,7 @@ least-privilege-event-end =
     anonymes, base test, compte d'un serveur disparu) ; et fermé le port à
     internet.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Un compte par application, nommé avec l'adresse d'où il vient, avec
       les privilèges que ses instructions demandent sur sa base, rien
       ON *.*.
@@ -162,7 +162,7 @@ least-privilege-event-end =
       lisible par l'appli seule (chmod 640, propriétaire root, groupe de
       l'appli).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - CREATE USER et les noms de comptes : https://mariadb.com/kb/en/create-user/
     - GRANT : https://mariadb.com/kb/en/grant/
     - L'authentification unix_socket : https://mariadb.com/kb/en/authentication-plugin-unix-socket/

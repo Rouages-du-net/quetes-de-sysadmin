@@ -169,7 +169,7 @@ dormant-accounts-event-end =
     comptes des deux personnes avec un script, nettoyé les groupes de
     l'ancien départ, et écrit la liste avec Export-Csv.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le Bureau à distance ne fait jamais face à Internet : un VPN ou une
       passerelle devant, et au minimum une règle de pare-feu limitée aux
       adresses des admins (-RemoteAddress). Préférez désactiver une
@@ -197,7 +197,7 @@ dormant-accounts-event-end =
     en FILETIME (des intervalles de 100 nanosecondes depuis 1601), comme
     ldapsearch le ferait.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Search-ADAccount : https://learn.microsoft.com/powershell/module/activedirectory/search-adaccount
     - Export-Csv : https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1
     - Set-NetFirewallRule : https://learn.microsoft.com/powershell/module/netsecurity/set-netfirewallrule
