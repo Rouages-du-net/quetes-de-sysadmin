@@ -170,7 +170,7 @@ explainer-access-denied = Windows refused the access: your account has no permis
         Access to the path * is denied
         UnauthorizedAccess
 
-explainer-permission = The system refused: your account lacks the right this needs on that file or folder (r to read, w to write, x to enter a folder or run a program). ls -l shows the owner, the group and the rights for each of them and for the others, and every folder on the way must let you through. Some files belong to root on purpose: read the rights before reaching for sudo.
+explainer-permission = The system refused: your account lacks the right this needs on that file or directory (r to read, w to write, x to enter a directory or run a program). ls -l shows the owner, the group and the rights for each of them and for the others, and every folder on the way must let you through. Some files belong to root on purpose: read the rights before reaching for sudo.
     .match =
         Permission denied
 
@@ -178,15 +178,15 @@ explainer-not-permitted = The operation itself is not allowed for your account, 
     .match =
         Operation not permitted
 
-explainer-not-directory = A part of the path you gave is a file, not a folder: nothing can be inside it, and cd can't enter it. ls -l tells them apart: a folder's line starts with d. Check the path one part at a time.
+explainer-not-directory = A part of the path you gave is a file, not a directory: nothing can be inside it, and cd can't enter it. ls -l tells them apart: a directory's line starts with d. Check the path one part at a time.
     .match =
         Not a directory
 
-explainer-is-directory = The command expected a file and was given a folder. ls shows what a folder contains; cat, nano and a redirection (>) work on files only. Removing or copying a whole folder takes an option: see man rm and man cp.
+explainer-is-directory = The command expected a file and was given a directory. ls shows what a directory contains; cat, nano and a redirection (>) work on files only. Removing or copying a whole folder takes an option: see man rm and man cp.
     .match =
         Is a directory
 
-explainer-no-such-file = Nothing exists at that path, as it was spelled. A path that doesn't start with / is relative: it starts from the current folder, which pwd shows; one that starts with / starts from the root. Names are case-sensitive (Notes is not notes), and Tab only completes a name that exists: a good test.
+explainer-no-such-file = Nothing exists at that path, as it was spelled. A path that doesn't start with / is relative: it starts from the current directory, which pwd shows; one that starts with / starts from the root. Names are case-sensitive (Notes is not notes), and Tab only completes a name that exists: a good test.
     .match =
         No such file or directory
 
