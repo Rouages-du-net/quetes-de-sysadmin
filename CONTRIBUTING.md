@@ -279,6 +279,11 @@ npm run test:browser     # Chromium, 1000 and 375 px, CSP
 For a visible change, play the chapter in a browser at 375 and 1000 px wide:
 no console error, no horizontal scrolling.
 
+To look for dead weight (texts, exports, manual pages, commands, CSS classes
+or public files nothing uses), `npm run unused` rewrites `docs/UNUSED.md`, an
+index to read before removing anything: each section says how it is computed
+and its false positives. It is not part of `npm test`.
+
 Pull requests go to `main`. Describe what changes for the player, how you
 checked it, and any difference from the real tool you introduced.
 

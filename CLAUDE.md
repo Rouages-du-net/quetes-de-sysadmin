@@ -1204,6 +1204,7 @@ npm test                    # Vitest
 npm run dev                 # http://localhost:4321
 npm run build               # Astro site (dist/) + embeddable file (dist/integration/) + tsc + first-visit budget
 npm run catalogue           # after adding a story or a chapter: src/engine/catalogue.json
+npm run unused              # docs/UNUSED.md: an index of what nothing uses (not in npm test)
 npm run preview &           # http://localhost:4340, then:
 npm run test:browser
 ```

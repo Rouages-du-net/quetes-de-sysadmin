@@ -249,6 +249,12 @@ npm run test:browser     # Chromium, 1000 et 375 px, CSP
 Pour un changement visible, jouer le chapitre dans Chromium à 375 et 1000 px
 de large : pas d'erreur console, pas de défilement horizontal.
 
+Pour repérer le poids mort (textes, exports, pages du manuel, commandes,
+classes CSS ou fichiers publics que rien n'utilise), `npm run unused` réécrit
+`docs/UNUSED.md`, un index à lire avant de supprimer quoi que ce soit : chaque
+section dit comment elle est calculée et ses faux positifs. Il ne fait pas
+partie de `npm test`.
+
 ## Les langues
 
 - **Traduire** : chaque texte est dans `src/texts/<langue>/*.ftl` (format

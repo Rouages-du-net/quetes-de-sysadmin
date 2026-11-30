@@ -13,7 +13,8 @@
     "test:browser": "node tests/browser.mjs && node tests/a11y.mjs",
     "catalogue": "UPDATE_CATALOGUE=1 vitest run tests/catalogue.test.ts",
     "budget": "node tests/budget.mjs",
-    "coverage:texts": "node scripts/text-coverage.mjs"
+    "coverage:texts": "node scripts/text-coverage.mjs",
+    "unused": "node scripts/unused.mjs"
   },
   "devDependencies": {
     "@fluent/syntax": "^0.19.0",
