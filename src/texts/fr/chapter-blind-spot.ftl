@@ -6,7 +6,7 @@
 ### traduits.
 
 chapter-blind-spot = L'Angle mort
-    .summary = Samedi dernier, la passerelle des stations s'est arrêtée et personne ne l'a su avant que les téléphones sonnent ; pourtant un Prometheus devait tout surveiller. Demandez-lui ce qu'il voit vraiment, et faites-lui voir toute la coopérative.
+    .summary = Samedi dernier, la passerelle des stations s'est arrêtée et personne ne l'a su avant que les téléphones sonnent ; pourtant un Prometheus devait tout surveiller. Demande-lui ce qu'il voit vraiment, et fais-lui voir toute la coopérative.
 
 ## Fichiers
 
@@ -22,7 +22,7 @@ blind-spot-message-ngozi =
     avait installé Prometheus sur jauge avant de déménager, justement pour
     qu'il surveille tout.
 
-    Pouvez-vous regarder ce que Prometheus voit vraiment ? Il n'y a pas de
+    Peux-tu regarder ce que Prometheus voit vraiment ? Il n'y a pas de
     navigateur sur jauge, mais Prometheus répond sur son API HTTP, port
     9090 : curl lui parle (jq rend son JSON lisible), et promtool sait
     l'interroger aussi.
@@ -49,7 +49,7 @@ blind-spot-event-targets =
     Des cibles sont tombées ("health": "down", ou up à 0), chacune avec sa
     lastError. Prometheus va chercher : toutes les 15 secondes il « scrape »
     chaque cible (un GET HTTP sur /metrics) et note up, 1 si ça a marché,
-    0 sinon. Et cherchez moyeu dans la liste.
+    0 sinon. Et cherche moyeu dans la liste.
 blind-spot-event-deadline =
     « context deadline exceeded » : Prometheus a attendu l'exporteur de
     selle jusqu'au délai du scrape, et n'a rien reçu, pas même un refus. Un
@@ -72,9 +72,9 @@ blind-spot-event-app-metrics =
     par station.
 blind-spot-event-too-open =
     Le port 9100 est maintenant ouvert à tout internet : un node exporter
-    raconte votre machine à n'importe qui (son noyau, ses disques, sa
-    charge). Seule jauge en a besoin : autorisez-la, elle seule, depuis
-    192.0.2.54, et supprimez la règle trop large (sudo ufw status numbered,
+    raconte ta machine à n'importe qui (son noyau, ses disques, sa
+    charge). Seule jauge en a besoin : autorise-la, elle seule, depuis
+    192.0.2.54, et supprime la règle trop large (sudo ufw status numbered,
     puis sudo ufw delete avec son numéro).
 blind-spot-event-saddle-open =
     selle laisse maintenant jauge joindre son exporteur sur le port 9100,
@@ -97,10 +97,10 @@ blind-spot-event-bad-reload =
     Le rechargement a échoué : Prometheus garde la configuration qu'il
     avait, et dit pourquoi dans son journal (sudo journalctl -u prometheus
     -n 20). systemctl n'a rien vu : un reload ne fait qu'envoyer un signal.
-    Vérifiez d'abord le fichier avec promtool.
+    Vérifie d'abord le fichier avec promtool.
 blind-spot-event-not-reloaded =
     Le fichier est bon, mais Prometheus fait encore tourner la
-    configuration lue avant : faites-lui relire le fichier (sudo systemctl
+    configuration lue avant : fais-lui relire le fichier (sudo systemctl
     reload prometheus).
 blind-spot-event-saddle-up = Le node exporter de selle est up.
 blind-spot-event-rental-up = L'appli de location est up : ses compteurs arrivent à Prometheus toutes les 15 secondes.
@@ -112,7 +112,7 @@ blind-spot-event-end =
     Prometheus le verra tout de suite. Maintenant, il faudrait que
     quelqu'un soit prévenu… la semaine prochaine ? »
 
-    Bravo ! Vous avez terminé L'Angle mort.
+    Bravo ! Tu as terminé L'Angle mort.
 
     CE QUI S'EST PASSÉ
     Prometheus va chercher : à chaque scrape_interval, il interroge chaque
@@ -120,7 +120,7 @@ blind-spot-event-end =
     en silence depuis mars : le pare-feu de selle jetait le port 9100
     (context deadline exceeded), et le job rental visait encore
     localhost:3000, l'ancienne place de l'appli (connection refused).
-    moyeu n'avait jamais été ajouté. Vous avez lu les cibles par l'API,
+    moyeu n'avait jamais été ajouté. Tu as lu les cibles par l'API,
     ouvert le 9100 de selle à jauge seule, corrigé les cibles, vérifié le
     fichier avec promtool et fait relire Prometheus : { $targets } cibles,
     toutes up.
@@ -134,7 +134,7 @@ blind-spot-event-end =
       raté garde l'ancienne configuration et ne le dit que dans le journal.
     - Recharger plutôt que redémarrer (systemctl reload prometheus :
       SIGHUP) : Prometheus garde l'état de ses alertes.
-    - Un exporteur en dit long sur une machine : n'ouvrez son port qu'au
+    - Un exporteur en dit long sur une machine : n'ouvre son port qu'au
       serveur Prometheus.
     - Prometheus ajoute job et instance à chaque série ; des labels sous
       static_configs en disent plus sur une cible.
