@@ -5,7 +5,7 @@
 ### ne se traduisent pas.
 
 chapter-backup-profile = Un profil à nous
-    .summary = Le script de sauvegarde de la fanzinothèque tourne en root et sauvegarde tout ce que liste sa configuration : le mois dernier, le fichier des mots de passe y est passé. Donnez-lui son propre profil AppArmor, appris de ce qu'il fait vraiment, pour que même en root il n'atteigne que les scans, le catalogue et son archive.
+    .summary = Le script de sauvegarde de la fanzinothèque tourne en root et sauvegarde tout ce que liste sa configuration : le mois dernier, le fichier des mots de passe y est passé. Donne-lui son propre profil AppArmor, appris de ce qu'il fait vraiment, pour que même en root il n'atteigne que les scans, le catalogue et son archive.
 
 ## Fichiers
 
@@ -30,7 +30,7 @@ backup-profile-message-hinewai =
     veulent) : les lignes d'AppArmor vont maintenant dans
     /var/log/audit/audit.log.
 
-    Vous pouvez lancer la sauvegarde quand vous voulez : sudo zine-backup,
+    Tu peux lancer la sauvegarde quand tu veux : sudo zine-backup,
     ou sudo systemctl start zine-backup. Personne n'utilise le catalogue à
     cette heure-ci.
 
@@ -46,7 +46,7 @@ backup-profile-event-script =
 
 backup-profile-event-profile-file =
     Le script a un profil dans /etc/apparmor.d, chargé en mode complain : il
-    laisse tout passer et note ce que ses règles ne couvrent pas. Lancez
+    laisse tout passer et note ce que ses règles ne couvrent pas. Lance
     maintenant la sauvegarde, pour que le noyau voie ce qu'elle fait
     vraiment.
 
@@ -83,13 +83,13 @@ backup-profile-event-rules =
     en mode complain : il ne protège encore rien.
 
 backup-profile-event-enforced =
-    Le profil est en mode enforce. Relancez la sauvegarde : elle doit
+    Le profil est en mode enforce. Relance la sauvegarde : elle doit
     toujours passer.
 
 backup-profile-event-shadow =
     tar: /etc/shadow: Cannot open: Permission denied, et une ligne
     apparmor="DENIED" : avec /etc/shadow dans SOURCES, le profil le refuse,
-    root ou pas. Retirez-le de la configuration : la sauvegarde devrait
+    root ou pas. Retire-le de la configuration : la sauvegarde devrait
     alors réussir.
 
 backup-profile-event-end =
@@ -97,15 +97,15 @@ backup-profile-event-end =
     mette dans ce fichier, le script ne peut plus emporter les mots de
     passe. »
 
-    Bravo ! Vous avez terminé Un profil à nous.
+    Bravo ! Tu as terminé Un profil à nous.
 
     CE QUI S'EST PASSÉ
     Le script de sauvegarde tournait en root et lisait tout ce que listait
-    sa configuration. Vous lui avez donné son propre profil : aa-autodep l'a
+    sa configuration. Tu lui as donné son propre profil : aa-autodep l'a
     créé en mode complain, une exécution a laissé le noyau noter ce que
     faisait le script (avec auditd, dans /var/log/audit/audit.log),
     aa-logprof a transformé ces lignes en règles (tar et gzip en ix, les
-    répertoires avec des motifs, capability dac_read_search pour le
+    dossiers avec des motifs, capability dac_read_search pour le
     catalogue), puis aa-enforce. Le script est un nouveau processus à
     chaque exécution : le profil s'attache à son prochain exec, rien à
     redémarrer. Root ou pas, il ne peut plus lire /etc/shadow.
@@ -114,7 +114,7 @@ backup-profile-event-end =
     - Observer avant d'appliquer : le mode complain, une vraie exécution (le
       chemin habituel de la tâche de nuit), puis les règles.
     - Lire chaque question d'aa-logprof : permettre ce dont le programme a
-      besoin, un motif pour un répertoire plutôt que la liste de ses
+      besoin, un motif pour un dossier plutôt que la liste de ses
       fichiers, jamais ux, jamais /**.
     - Vérifier un profil dans les deux sens : la tâche réussit, et ce
       qu'elle ne doit pas toucher est refusé (DENIED).

@@ -5,7 +5,7 @@
 ### profil et sorties ne se traduisent pas.
 
 chapter-denied-upload = Refusé
-    .summary = Le salon du fanzine, c'est demain, et depuis que les scans ont changé de disque le catalogue de la fanzinothèque affiche une page d'erreur et refuse tous les envois, alors que les droits des fichiers semblent bons. Trouvez qui dit non, et laissez passer l'appli sans ouvrir toute la machine.
+    .summary = Le salon du fanzine, c'est demain, et depuis que les scans ont changé de disque le catalogue de la fanzinothèque affiche une page d'erreur et refuse tous les envois, alors que les droits des fichiers semblent bons. Trouve qui dit non, et laisse passer l'appli sans ouvrir toute la machine.
 
 ## Fichiers
 
@@ -23,10 +23,10 @@ denied-upload-message-nomvula =
     Seul changement aujourd'hui : à 15 h, Rahim a déplacé les scans sur le
     nouveau disque (l'ancien était plein) et changé les réglages de l'appli.
     Il a vérifié avant de partir chercher les tables : /srv/scans appartient
-    à www-data, comme l'ancien répertoire. Il ne comprend pas non plus.
+    à www-data, comme l'ancien dossier. Il ne comprend pas non plus.
 
-    Bartek, qui a installé agrafeuse en 2031, a laissé des notes dans votre
-    répertoire personnel. sudo marche avec votre mot de passe. Et s'il vous
+    Bartek, qui a installé agrafeuse en 2031, a laissé des notes dans ton
+    dossier personnel. sudo marche avec ton mot de passe. Et s'il te
     plaît : Bartek disait toujours de ne pas simplement couper la protection
     du serveur. Pas la veille du salon.
 
@@ -56,7 +56,7 @@ denied-upload-notes-bartek =
 denied-upload-event-denied =
     Le voilà. apparmor="DENIED" operation="open" profile="php-fpm"
     name="/srv/scans/" : le noyau a refusé à php-fpm (fsuid=33 : www-data)
-    de lire le répertoire, alors que ses droits le permettent. AppArmor est
+    de lire le dossier, alors que ses droits le permettent. AppArmor est
     consulté après les droits, et il décide par chemin, d'après le profil du
     programme. requested_mask="r", c'est une lecture ; operation="mknod"
     avec « c », c'est créer un fichier : un envoi. Quelles règles a le
@@ -72,32 +72,32 @@ denied-upload-event-disabled =
     Le profil de php-fpm n'est plus chargé, ou il est désactivé : le
     catalogue remarche peut-être, mais php-fpm tourne maintenant sans
     confinement, et une faille de l'appli atteindrait toute la machine.
-    Réactivez-le (man aa-enforce). Attention aux processus déjà lancés : un
+    Réactive-le (man aa-enforce). Attention aux processus déjà lancés : un
     profil s'attache quand un programme est exécuté.
 
 denied-upload-event-complain =
     Le mode complain : AppArmor laisse tout passer et le note comme
     apparmor="ALLOWED". C'est fait pour observer un programme un moment, pas
-    pour réparer : en mode complain, le profil ne protège rien. Remettez-le
+    pour réparer : en mode complain, le profil ne protège rien. Remets-le
     en mode enforce une fois la bonne règle en place.
 
 denied-upload-event-vendor =
     /etc/apparmor.d/php-fpm appartient au paquet apparmor-profiles (un
     fichier de configuration que dpkg suit) : à la prochaine mise à jour,
-    dpkg demandera s'il faut garder votre version ou prendre la nouvelle, et
-    la personne suivante prendra peut-être la nouvelle. Retirez-en vos
+    dpkg demandera s'il faut garder ta version ou prendre la nouvelle, et
+    la personne suivante prendra peut-être la nouvelle. Retires-en tes
     lignes : les règles du site vont dans le fichier que le profil inclut
     pour ça.
 
 denied-upload-event-chmod =
     /srv/scans est maintenant modifiable par tout le monde. Les droits
-    n'étaient pas le problème (www-data possède le répertoire) : AppArmor
-    est consulté après eux, et il dit toujours non. Remettez les droits
+    n'étaient pas le problème (www-data possède le dossier) : AppArmor
+    est consulté après eux, et il dit toujours non. Remets les droits
     comme avant (chmod 755).
 
 denied-upload-event-parser-local =
     local/php-fpm est un morceau de profil, pas un profil : l'analyseur ne
-    peut pas le charger seul. Rechargez le profil qui l'inclut, le fichier
+    peut pas le charger seul. Recharge le profil qui l'inclut, le fichier
     de /etc/apparmor.d lui-même.
 
 denied-upload-event-parser-error =
@@ -109,13 +109,13 @@ denied-upload-event-parser-error =
 denied-upload-event-too-open =
     Cette règle donne toute la machine à php-fpm : il pourrait maintenant
     lire /etc/shadow ou les clés de root. Un profil liste ce dont le
-    programme a besoin : le répertoire des scans et son contenu, rien de
+    programme a besoin : le dossier des scans et son contenu, rien de
     plus.
 
 denied-upload-event-not-reloaded =
     La règle est dans le fichier, mais le noyau a toujours l'ancien profil :
     AppArmor lit un profil quand on le charge, pas quand ses fichiers
-    changent. Rechargez-le (man apparmor_parser).
+    changent. Recharge-le (man apparmor_parser).
 
 denied-upload-event-read-only =
     Le catalogue relit les scans, mais les envois échouent encore : le
@@ -126,7 +126,7 @@ denied-upload-event-unconfined =
     Le profil est chargé, mais les processus de php-fpm tournent sans
     confinement : ils ont été exécutés pendant que le profil n'était pas
     chargé, et un profil s'attache quand un programme est exécuté (sudo
-    aa-status le montre). Redémarrez php8.4-fpm.
+    aa-status le montre). Redémarre php8.4-fpm.
 
 denied-upload-event-fixed =
     Le noyau laisse de nouveau php-fpm entrer dans /srv/scans : le catalogue
@@ -139,7 +139,7 @@ denied-upload-event-end =
     envoient de nouveau leurs scans. Rahim dit qu'il pensera à AppArmor la
     prochaine fois qu'il déplacera quelque chose. À demain au salon ! »
 
-    Bravo ! Vous avez terminé Refusé.
+    Bravo ! Tu as terminé Refusé.
 
     CE QUI S'EST PASSÉ
     php-fpm tourne sous le profil AppArmor php-fpm, qui liste par leur
@@ -147,7 +147,7 @@ denied-upload-event-end =
     Bartek, dans local/php-fpm, nommaient /var/www/zinecat/scans. Quand
     Rahim a déplacé les scans dans /srv/scans, les droits Unix étaient bons,
     mais le chemin n'était plus dans le profil : le noyau a refusé, et l'a
-    noté (apparmor="DENIED" … name="/srv/scans/"). Vous avez ajouté la
+    noté (apparmor="DENIED" … name="/srv/scans/"). Tu as ajouté la
     nouvelle place à local/php-fpm et rechargé le profil avec
     apparmor_parser -r : les processus en cours ont eu les nouvelles règles
     tout de suite.
@@ -190,7 +190,7 @@ zine-library-local-comment = # Règles propres au site pour php-fpm (Bartek, 203
 zine-library-local-comment-scans = # Les scans ont déménagé sur le nouveau disque (mars 2033).
 zine-library-local-readme =
     # Les ajouts et modifications propres au site pour un profil vont dans
-    # un fichier de ce répertoire qui porte le nom du profil (local/php-fpm
+    # un fichier de ce dossier qui porte le nom du profil (local/php-fpm
     # pour php-fpm). Le profil l'inclut (« include if exists
     # <local/php-fpm> »), et aucune mise à jour de paquet ne l'écrase. Après
     # un changement, rechargez le profil lui-même :
