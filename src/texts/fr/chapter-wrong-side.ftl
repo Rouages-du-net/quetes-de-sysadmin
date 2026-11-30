@@ -136,7 +136,7 @@ wrong-side-event-end =
     donné à la copie sa propre MAC et son propre machine-id, sans toucher à
     l'original.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le NAT (le réseau default) pour un invité que personne n'a besoin de
       joindre ; un pont vers le réseau local pour un serveur. virsh
       domiflist dit lequel.
@@ -151,7 +151,7 @@ wrong-side-event-end =
     - Ne percez pas de trous dans l'hyperviseur (DNAT) pour joindre un
       invité dont la place est sur le réseau local.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - XML des domaines, interfaces réseau : https://libvirt.org/formatdomain.html#network-interfaces
     - Le réseau dans libvirt : https://wiki.libvirt.org/Networking.html
     - Un pont sur Debian : https://wiki.debian.org/KVM#Setting_up_bridge_networking

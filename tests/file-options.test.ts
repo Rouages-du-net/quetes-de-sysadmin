@@ -89,7 +89,7 @@ describe('cp, mv, rm, rmdir', () => {
     const s = shell();
     s.execute('sudo cp -a /etc/app /etc/app.bak');
     s.execute('sunflower');
-    expect(s.execute('ls -l /etc/app.bak')).toMatch(/root +root +7 .* app\.conf\n/);
+    expect(s.execute('ls -l /etc/app.bak')).toMatch(/root +root +8 .* app\.conf\n/);
     expect(s.find('/etc/app.bak/app.conf')).toMatchObject({ mtime: DAY });
     expect(s.execute('ls /etc/app.bak/conf.d')).toBe('a.conf');
     // Without -p, a copy is new and yours.

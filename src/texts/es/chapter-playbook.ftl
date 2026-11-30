@@ -90,6 +90,6 @@ playbook-event-end =
       existe un archivo) o changed_when.
 
     DOCUMENTACIÓN
-    - Los playbooks: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html
-    - La idempotencia: https://docs.ansible.com/ansible/latest/reference_appendices/glossary.html#term-Idempotency
-    - Los módulos integrados: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/index.html
+    - Los playbooks: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html
+    - La idempotencia: https://docs.ansible.com/projects/ansible/latest/reference_appendices/glossary.html#term-Idempotency
+    - Los módulos integrados: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/index.html

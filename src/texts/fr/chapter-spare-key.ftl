@@ -127,7 +127,7 @@ spare-key-event-end =
     passe hors du serveur (restic key add), vérifié le dépôt, et fermé le
     disque.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Chaque secret dont une restauration a besoin doit exister ailleurs
       que sur la machine sauvegardée : la phrase de passe du disque ET le
       mot de passe du dépôt.
@@ -143,7 +143,7 @@ spare-key-event-end =
     - Un mot de passe laissé « pour l'instant » dans un fichier sur le
       serveur, c'est exactement le piège : supprimez les mots.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - restic, clés et chiffrement : https://restic.readthedocs.io/en/stable/070_encryption.html
     - restic, variables d'environnement : https://restic.readthedocs.io/en/stable/040_backup.html#environment-variables
     - restic, vérifier un dépôt : https://restic.readthedocs.io/en/stable/045_working_with_repos.html#checking-integrity-and-consistency

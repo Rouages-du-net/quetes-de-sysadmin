@@ -128,6 +128,6 @@ access-request-event-end =
     
     DOKUMENTATION
     - DSGVO, Artikel 12 und 15: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - Die CNIL: https://www.cnil.fr/
+    - Die CNIL: https://www.cnil.fr/en
     - psql: https://www.postgresql.org/docs/16/app-psql.html
     - gzip und zgrep: https://www.gnu.org/software/gzip/manual/gzip.html

@@ -44,10 +44,14 @@ export function runLinePart(ctx: Context, out: ReturnType<typeof outputPart>, te
     );
   };
   // The stories whose machine the line names (name, domain or address), not loaded yet.
+  // Each machine's names as patterns, made once (they were made again for every line).
+  const namePatterns = new Map(
+    MACHINES.filter((m) => m.story).map((m) => [m, [machineName(t, m.name), m.name, m.address].map((n) => new RegExp(`(^|[^\\w.-])${n.replace(/\./g, '\\.')}(?![\\w-])`))]),
+  );
   const named = (line: string) =>
-    MACHINES.filter((m) => m.story && !loadedStory(m.story))
-      .filter((m) => [machineName(t, m.name), m.name, m.address].some((n) => new RegExp(`(^|[^\\w.-])${n.replace(/\./g, '\\.')}(?![\\w-])`).test(line)))
-      .map((m) => m.story!);
+    [...namePatterns]
+      .filter(([m, patterns]) => !loadedStory(m.story!) && patterns.some((p) => p.test(line)))
+      .map(([m]) => m.story!);
   const needs = (line: string): Promise<unknown> | null => {
     const parts: Promise<unknown>[] = [...new Set(named(line))].map((id) => loadStory(id, t.language));
     // A command of an engine family not loaded yet (its stories bring it; see families.ts).

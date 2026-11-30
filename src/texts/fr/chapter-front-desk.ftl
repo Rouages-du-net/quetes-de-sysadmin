@@ -124,7 +124,7 @@ front-desk-event-end =
     app=booking, et la sonde demandait /healthz, auquel l'appli répond 404
     (elle a /health).
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Suivre la requête : curl avec le bon en-tête Host, kubectl describe
       ingress (ses cibles), kubectl get endpoints (qui reçoit), les Events
       des pods (sont-ils prêts ?), le journal du contrôleur d'Ingress.
@@ -136,7 +136,7 @@ front-desk-event-end =
       répond vraiment ; un NodePort ou un port-forward n'est pas une porte
       d'entrée.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les Services : https://kubernetes.io/docs/concepts/services-networking/service/
     - Ingress : https://kubernetes.io/docs/concepts/services-networking/ingress/
     - Les sondes : https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/

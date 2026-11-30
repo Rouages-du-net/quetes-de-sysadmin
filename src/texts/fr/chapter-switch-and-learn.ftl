@@ -172,7 +172,7 @@ switch-and-learn-event-end =
     responsables, et le prochain exercice restaurera et vérifiera tout seul,
     chaque mois.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Basculer en dernier : le nouveau service marche d'abord depuis
       l'extérieur, puis le nom bouge.
     - Baisser le TTL bien avant d'en avoir besoin (des jours, pas des
@@ -197,7 +197,7 @@ switch-and-learn-event-end =
     continuez les exercices, et soyez bienveillant·es dans vos retours.
     Merci d'avoir joué.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - NIST SP 800-34 Rev. 1 (tests, exercices et maintien du plan) : https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
     - BIND 9, fichiers de zone et numéro de série du SOA : https://bind9.readthedocs.io/en/stable/chapter3.html
     - RFC 1034, cache et TTL : https://www.rfc-editor.org/rfc/rfc1034#section-4.3.5

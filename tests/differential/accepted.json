@@ -1,0 +1,23 @@
+{
+  "ls": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-a": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-A": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-1": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-l": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-la-docs": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-R": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-S": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-t": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-ld": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "ls-mixed": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "rm-r": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "mv-into": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "chmod-R": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "cp-into": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "chmod-dir-x": { "reason": "ls shows a / after each place, without -F", "except": "slash" },
+  "grep-F": { "reason": "grep says (no line contains …) when nothing matches", "except": "grep-nothing" },
+  "grep-none": { "reason": "grep says (no line contains …) when nothing matches", "except": "grep-nothing" },
+  "grep-none-status": { "reason": "grep says (no line contains …) when nothing matches", "except": "grep-nothing" },
+  "sort-case": { "reason": "sort compares texts in French collation, not the C locale's byte order" },
+  "echo-n": { "reason": "the screen ends each command's output with a newline: echo -n's missing newline doesn't join it to the next output" }
+}

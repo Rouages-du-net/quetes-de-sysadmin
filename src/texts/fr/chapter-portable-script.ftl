@@ -60,7 +60,7 @@ portable-script-event-end =
     options. date -d, stat -c et sed -i sans suffixe n'existent que chez
     GNU ; et bash n'est pas installé par défaut.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Lire le manuel de la machine sur laquelle on est : man date sur
       FreeBSD, ce n'est pas man date sur Debian.
     - Pour un script qui doit tourner partout : #!/bin/sh, et seulement ce
@@ -68,14 +68,14 @@ portable-script-event-end =
       tout : écrire dans un fichier temporaire, puis mv).
     - set -e s'arrête à la première erreur : le message dit quelle ligne.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     pkg install coreutils apporte les outils de GNU sur FreeBSD, avec un g
     devant (gdate, gstat, et gsed dans son propre paquet) : pratique pour un
     script copié tel quel, mais le script dépend alors de paquets. pkg
     install bash, et #!/usr/local/bin/bash (ou #!/usr/bin/env bash), pour
     bash lui-même.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - date(1) sur FreeBSD : https://man.freebsd.org/cgi/man.cgi?query=date
     - sed(1) sur FreeBSD : https://man.freebsd.org/cgi/man.cgi?query=sed
     - stat(1) sur FreeBSD : https://man.freebsd.org/cgi/man.cgi?query=stat

@@ -137,6 +137,35 @@ function longLines(rows: LongRow[], withContext = false): string[] {
   return rows.map((r) => `${r.mode} ${r.links.padStart(links)} ${r.owner.padEnd(owner)} ${r.group.padEnd(group)} ${withContext ? `${(r.context ?? '?').padEnd(context)} ` : ''}${r.size.padStart(size)} ${r.date} ${r.name}`);
 }
 
+// touch -d: the forms of a date the game reads, "2025-05-05", "2025-05-05 05:05[:07]"
+// (also with a T); the time read as the machine's (local time as UTC, like mtime).
+function touchDate(text: string): number | null {
+  const m = /^\s*(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?\s*$/.exec(text);
+  if (!m) return null;
+  const [y, mo, d, h, mi, s] = m.slice(1).map((v) => Number(v ?? 0));
+  const t = Date.UTC(y, mo - 1, d, h, mi, s);
+  return new Date(t).getUTCDate() === d && h < 24 && mi < 60 && s < 60 ? t : null;
+}
+
+// touch -t [[CC]YY]MMDDhhmm[.ss]; a year of two digits: 69–99 are 19xx, 00–68 20xx; none: this year.
+function touchStamp(text: string, now: number): number | null {
+  const m = /^(\d{8}|\d{10}|\d{12})(?:\.(\d{2}))?$/.exec(text);
+  if (!m) return null;
+  const digits = m[1];
+  const year = digits.length === 12 ? Number(digits.slice(0, 4)) : digits.length === 10 ? ((y) => (y >= 69 ? 1900 + y : 2000 + y))(Number(digits.slice(0, 2))) : new Date(now).getUTCFullYear();
+  const [mo, d, h, mi] = digits.slice(-8).match(/\d{2}/g)!.map(Number);
+  return touchDate(`${String(year).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')} ${h}:${String(mi).padStart(2, '0')}:${m[2] ?? '00'}`);
+}
+
+// Lines of ls -l made one by one (several files named): aligned again like longLines.
+function alignLong(lines: string[]): string[] {
+  const parts = lines.map((l) => /^(\S+) (\d+) (\S+) (\S+) (\S+) (.*)$/s.exec(l));
+  if (parts.some((p) => !p)) return lines;
+  const w = (k: number) => Math.max(...parts.map((p) => p![k].length));
+  const [links, owner, group, size] = [w(2), w(3), w(4), w(5)];
+  return parts.map((p) => `${p![1]} ${p![2].padStart(links)} ${p![3].padEnd(owner)} ${p![4].padEnd(group)} ${p![5].padStart(size)} ${p![6]}`);
+}
+
 // Source → (destination place, final name), like mv and cp on Linux:
 // if the destination is a place, the object keeps its name there; otherwise it's a
 // new name in an existing place.
@@ -168,7 +197,7 @@ const copy = (n: Node, owner: string, keepOwner = false, dates = true, context =
 // first), -t by modification time (newest first; a file without a date is
 // recent), -X by extension, -U as they are stored; ties by name; -r reverses.
 function sortEntries(game: Shell, entries: [string, Node][], letters: Set<string>): [string, Node][] {
-  const size = (n: Node) => (n.type === 'directory' ? 4096 : sizeFor(n, game));
+  const size = (n: Node) => (n.type === 'directory' ? 4096 : n.link !== undefined ? n.link.length : sizeFor(n, game));
   const time = (n: Node) => (n.type === 'file' && n.mtime !== undefined ? n.mtime : Infinity);
   const extension = (name: string) => (/\.[^./]*$/.exec(name.replace(/^\./, ''))?.[0] ?? '');
   const by = letters.has('U')
@@ -188,13 +217,13 @@ function sortEntries(game: Shell, entries: [string, Node][], letters: Set<string
 function list({ args, game, last }: Context, paint: Paint = withoutPainting, one = false): string {
   const { letters, rest } = options(args);
   const target = rest[0] ?? '.';
-  // ls -l of a link shows the link itself; without -l, ls enters the target place.
+  // ls -l (and -F, -d) of a link shows the link itself; otherwise ls enters the target place (GNU ls: DEREF_NEVER with -l, -F, -d).
   const link = game.find(target, false);
-  const n = (letters.has('l') || letters.has('n')) && link?.type === 'file' && link.link !== undefined ? link : game.find(target);
-  if (!n) return game.error(game.t('ls-access-missing', { target: target }));
+  const n = (letters.has('l') || letters.has('n') || letters.has('F') || letters.has('d')) && link?.type === 'file' && link.link !== undefined ? link : game.find(target);
+  if (!n) return game.error(game.t('ls-access-missing', { target: target }), 2);
   const reason = game.block(target);
   if (reason) return game.error(reason);
-  if (!game.traverses(target)) return game.error(game.t('ls-access-permission', { target: target }));
+  if (!game.traverses(target)) return game.error(game.t('ls-access-permission', { target: target }), 2);
   // -n is a -l that shows the numbers.
   const long = letters.has('l') || letters.has('n');
   // -i: the inode number in front of each name.
@@ -256,7 +285,8 @@ export function inColumns(names: string[], screenWidth: number): string {
     const ranks = Math.ceil(names.length / trial);
     const columns = Math.ceil(names.length / ranks);
     const widths = Array.from({ length: columns }, (_, c) => Math.max(...sizes.slice(c * ranks, (c + 1) * ranks)) + (c < columns - 1 ? 2 : 0));
-    if (columns > 1 && widths.reduce((a, b) => a + b, 0) > screenWidth) continue;
+    // GNU ls keeps a layout only if its lines stay shorter than the screen (line_len < line_length).
+    if (columns > 1 && widths.reduce((a, b) => a + b, 0) >= screenWidth) continue;
     const lines: string[] = [];
     for (let r = 0; r < ranks; r++) {
       let line = '';
@@ -327,7 +357,8 @@ const moveOne: One = (game, source, dest, letters) => {
   const reason = game.block(source) ?? game.block(target + '/..');
   if (reason) return game.error(reason) || null;
   const from = game.resolve(source);
-  if (from === target) return null;
+  // Onto itself: GNU mv refuses (exit code 1).
+  if (from === target) return game.error(game.t('mv-same-file', { source, destination: dest })) || null;
   const there = game.find(target, false);
   // The destination as GNU shows it: as given, joined with the name when it is a place.
   const shown = shownDestination(game, source, dest);
@@ -371,7 +402,8 @@ const copyOne: One = (game, source, dest, letters) => {
   const keep = letters.has('p');
   // -a (--preserve=all) also keeps the SELinux context; -p doesn't.
   const error = game.place('cp', target, copy(n, game.who, keep && game.who === 'root', keep, letters.has('a')));
-  if (error) return game.error(error) || null;
+  // The error names the destination as GNU does: as given, joined with the name (sys/notes.txt).
+  if (error) return game.error(error.replace(`'${target}'`, `'${shownDestination(game, source, dest)}'`)) || null;
   return letters.has('v') ? `'${source}' -> '${shownDestination(game, source, dest)}'` : null;
 };
 
@@ -637,7 +669,8 @@ function find(game: Shell, args: string[]): string {
         return test((_, e) => (e.group ?? e.owner ?? game.player) === v);
       }
       case '-empty':
-        return test((_, e) => (e.type === 'directory' ? !Object.keys(e.children).length : sizeFor(e, game) === 0));
+        // A symbolic link is neither a regular file nor a directory: never empty (find doesn't follow it).
+        return test((_, e) => (e.type === 'directory' ? !Object.keys(e.children).length : e.link === undefined && sizeFor(e, game) === 0));
       case '-prune':
         return test((_, e) => {
           if (e.type === 'directory') pruned = true;
@@ -921,7 +954,9 @@ export const FILES: Record<string, Command> = {
       const shown = files.map((f) => list_({ ...c, args: [...letters, f], last: false })).filter(Boolean);
       const long = set.has('l') || set.has('n');
       const blocks: string[] = [];
-      if (shown.length) blocks.push(long || one || !c.last ? shown.join('\n') : inColumns(shown, c.game.columns));
+      // ls -l of several files: their columns aligned together, as for a place's entries.
+      const aligned = long && !set.has('i') && !set.has('Z') ? alignLong(shown) : shown;
+      if (shown.length) blocks.push(long || one || !c.last ? aligned.join('\n') : inColumns(shown, c.game.columns));
       for (const l of places) blocks.push(`${l}:\n${list_({ ...c, args: [...letters, l] })}`);
       return blocks.join('\n\n');
     },
@@ -959,17 +994,21 @@ export const FILES: Record<string, Command> = {
       // -A (-vET), -E ($ at the end of each line), -T (tabs as ^I), -v (^M for a carriage return), -n (numbers).
       const { letters, rest } = options(args);
       if (letters.has('A')) ['v', 'E', 'T'].forEach((l) => letters.add(l));
+      let line = 0;
       const shown = (text: string) => {
         let lines = text.split('\n');
         if (letters.has('v')) lines = lines.map((l) => l.replace(/\r/g, '^M'));
         if (letters.has('T')) lines = lines.map((l) => l.replace(/\t/g, '^I'));
         if (letters.has('E')) lines = lines.map((l) => `${l}$`);
-        if (letters.has('n')) lines = lines.map((l, i) => `${String(i + 1).padStart(6)}\t${l}`);
+        // -n counts on from one file to the next, as GNU cat does.
+        if (letters.has('n')) lines = lines.map((l) => `${String(++line).padStart(6)}\t${l}`);
         return lines.join('\n');
       };
       if (!rest.length) return input === null ? game.error(game.t('cat-usage')) : letters.size ? shown(input) : input;
       return rest
-        .map((target) => {
+        .map((target, k) => {
+          // -: the standard input (read once: a second - finds it at its end).
+          if (target === '-') return rest.indexOf('-') !== k || input === null || input === '' ? null : letters.size ? shown(input) : input;
           const text = game.readFor('cat', target);
           if (text === null) return null;
           const n = game.find(target) as File;
@@ -1059,7 +1098,7 @@ export const FILES: Record<string, Command> = {
       // -a (archive): recursive, and keeps the rights, the dates (and the owner, for root).
       if (letters.has('a')) ['r', 'p'].forEach((l) => letters.add(l));
       if (letters.has('R')) letters.add('r');
-      if (rest.length < 2) return game.error(game.t('cp-usage'));
+      if (rest.length < 2) return game.error(rest.length ? game.t('cp-destination-missing', { target: rest[0] }) : game.t('cp-usage'));
       const dest = rest.at(-1)!;
       const sources = rest.slice(0, -1);
       if (sources.length > 1 && game.find(dest)?.type !== 'directory') return game.error(game.t(game.find(dest) ? 'target-not-directory' : 'target-missing', { command: 'cp', target: dest }));
@@ -1156,16 +1195,38 @@ export const FILES: Record<string, Command> = {
   },
 
   touch: {
-    launch: ({ args, game }) => {
+    ownOptions: true,
+    launch: ({ args: all, game }) => {
+      // -d DATE (--date=DATE), -t [[CC]YY]MMDDhhmm[.ss]: that date rather than now; -c: create nothing; -a, -m: accepted.
+      let stamp: number | null = null;
+      let create = true;
+      const args: string[] = [];
+      for (let i = 0; i < all.length; i++) {
+        const a = all[i];
+        const long = /^--date=(.*)$/s.exec(a);
+        if (a === '--') {
+          args.push(...all.slice(i + 1));
+          break;
+        }
+        if (a === '-d' || a === '--date' || a === '-t' || long) {
+          const v = long ? long[1] : all[++i];
+          if (v === undefined) return game.error(game.t('manual-option-argument', { command: 'touch', letter: a === '--date' ? 'd' : a[1] }), 1);
+          stamp = a === '-t' ? touchStamp(v, nowOf(game)) : touchDate(v);
+          if (stamp === null) return game.error(game.t('touch-date-invalid', { date: v }), 1);
+        } else if (a === '-c' || a === '--no-create') create = false;
+        else if (a === '-a' || a === '-m') continue;
+        else if (a.startsWith('-') && a !== '-') return game.error(game.t(a.startsWith('--') ? 'manual-option-long-unknown' : 'manual-option-invalid', { command: 'touch', option: a, letter: a[1] }), 1);
+        else args.push(a);
+      }
       if (!args.length) return game.error(game.t('touch-usage'));
       for (const target of args) {
         const there = game.find(target);
         if (there && (immutable(there) || appendOnly(there))) game.error(`touch: cannot touch '${target}': Operation not permitted`, 1);
         else if (there && game.who !== 'root' && !game.can(there, 'w') && (there.owner ?? game.player) !== game.who) game.error(`touch: cannot touch '${target}': Permission denied`, 1);
-        // An existing file: its date becomes now.
-        else if (there?.type === 'file') there.mtime = nowOf(game);
-        if (there) continue;
-        const error = game.place('touch', target, { type: 'file', content: '', owner: game.who });
+        // An existing file: its date becomes now (or the one given).
+        else if (there?.type === 'file') there.mtime = stamp ?? nowOf(game);
+        if (there || !create) continue;
+        const error = game.place('touch', target, { type: 'file', content: '', owner: game.who, ...(stamp !== null ? { mtime: stamp } : {}) });
         if (error) game.error(error);
       }
       return '';
@@ -1181,13 +1242,17 @@ export const FILES: Record<string, Command> = {
       for (const target of targets) {
         if (parents) {
           const chunks = game.resolve(target).split('/').filter(Boolean);
+          // Errors name a place as typed (sys/x), like GNU mkdir -p.
+          const typed = target.split('/').filter(Boolean);
+          const base = target.startsWith('/') || typed.some((p) => p === '.' || p === '..') ? null : chunks.length - typed.length;
           for (let i = 1; i <= chunks.length; i++) {
             const path = '/' + chunks.slice(0, i).join('/');
+            const shown = base !== null && i > base ? typed.slice(0, i - base).join('/') : path;
             const n = game.find(path);
             if (n?.type === 'directory') continue;
-            const error = n ? game.t('mkdir-exists', { target: path }) : game.place('mkdir', path, { type: 'directory', children: {}, owner: game.who });
+            const error = n ? game.t('mkdir-exists', { target: shown }) : game.place('mkdir', path, { type: 'directory', children: {}, owner: game.who });
             if (error) {
-              game.error(error);
+              game.error(error.replace(`'${path}'`, `'${shown}'`));
               break;
             }
           }
@@ -1208,7 +1273,10 @@ export const FILES: Record<string, Command> = {
     launch: ({ args, game }) => {
       const recursive = args.some((a) => a === '-R' || a === '--recursive');
       const [rights, ...targets] = args.filter((a) => a !== '-R' && a !== '--recursive');
-      if (!rights || !targets.length) return game.error(game.t('chmod-usage'));
+      if (!rights) return game.error(game.t('chmod-usage'));
+      if (!targets.length) return game.error(game.t('chmod-operand-missing', { mode: rights }));
+      // GNU chmod reads the mode before any file: a wrong one stops it at once.
+      if (!applyMode('rw-r--r--', rights)) return game.error(game.t('chmod-mode-incorrect', { permissions: rights }));
       const apply = (n: Node) => {
         const fresh = applyMode(modeFor(n), rights);
         if (fresh) n.mode = fresh;
@@ -1292,24 +1360,34 @@ export const FILES: Record<string, Command> = {
       const fmt = (o: number) => (letters.has('h') ? readable(o, game.t.language) : String(Math.ceil(o / 1024)));
       const mounts: { path: string; capacity: number; name: string; inodes?: number; inodesBase?: number; bytesBase?: number; pseudo?: boolean }[] = (game.state.mounts ?? []).filter((m: { pseudo?: boolean }) => !m.pseudo);
       const chosen = (rest.length ? rest.map((r) => game.mount(game.resolve(r))).filter(Boolean) : mounts) as typeof mounts;
+      // GNU df's table: each column as wide as its widest cell (at least
+      // df.c's width: 14 for the name, 4 for the type and the percentages,
+      // 5 for the numbers), the name and the type on the left, the numbers on
+      // the right, one space between, the mount point last.
+      const T = letters.has('T');
+      const table = (header: string[], rows: string[][]) => {
+        const all = [header, ...rows];
+        const minimum = header.map((_, k) => (k === 0 ? 14 : k === header.length - 1 ? 0 : T && k === 1 ? 4 : k === header.length - 2 ? 4 : 5));
+        const widths = header.map((_, k) => Math.max(minimum[k], ...all.map((r) => r[k].length)));
+        const left = (k: number) => k === 0 || (T && k === 1);
+        return all
+          .map((r) => r.map((cell, k) => (k === r.length - 1 ? cell : left(k) ? cell.padEnd(widths[k]) : cell.padStart(widths[k]))).join(' '))
+          .join('\n');
+      };
+      const head = (cells: string[]) => [game.t('df-filesystem'), ...(T ? [game.t('df-type')] : []), ...cells, game.t('df-mounted')];
       // -i: inodes (one per file or place) instead of bytes.
       if (letters.has('i')) {
         // -h with -i: 64K rather than 65536, like GNU df -ih.
         const n = (v: number) => (letters.has('h') ? readable(v, game.t.language) : String(v));
-        const iLines = [game.t('df-header-inodes')];
-        for (const m of chosen) {
+        const rows = (chosen as (typeof mounts[number] & { system?: string })[]).map((m) => {
           const total = m.inodes ?? Math.round(m.capacity / 16384);
           const taken = Math.min(total, game.usedInodes(m));
           const pct = Math.ceil((100 * taken) / total);
-          iLines.push(
-            `${(m.name ?? m.path).padEnd(18)} ${n(total).padStart(7)} ${n(taken).padStart(7)} ${n(total - taken).padStart(7)} ${String(pct).padStart(4)}% ${m.path}`,
-          );
-        }
-        return iLines.join('\n');
+          return [m.name ?? m.path, ...(T ? [m.system ?? 'ext4'] : []), n(total), n(taken), n(total - taken), `${pct}%`, m.path];
+        });
+        return table(head([game.t('df-inodes'), game.t('df-iused'), game.t('df-ifree'), game.t('df-iuse')]), rows);
       }
-      // -T: the file system's type, after its name.
-      const typed = (line: string, type: string) => (letters.has('T') ? `${line.slice(0, 19)}${type.padEnd(7)} ${line.slice(19)}` : line);
-      const lines = [typed(game.t('df-header'), game.t('df-type'))];
+      const rows: string[][] = [];
       for (const m of chosen as (typeof mounts[number] & { system?: string })[]) {
         const place = game.find(m.path);
         // Deleted files still held open by a process still take up their space.
@@ -1321,11 +1399,11 @@ export const FILES: Record<string, Command> = {
         const capacity = remote?.capacity ?? m.capacity;
         const inUse = remote ? Math.min(capacity, remote.used) : Math.min(m.capacity, (place ? game.size(place) : 0) - other + ghostPlace(game, m.path) + (m.bytesBase ?? 0));
         const pct = Math.round((100 * inUse) / capacity);
-        lines.push(
-          typed(`${(m.name ?? m.path).padEnd(18)} ${fmt(capacity).padStart(6)} ${fmt(inUse).padStart(7)} ${fmt(Math.max(0, capacity - inUse)).padStart(6)} ${String(pct).padStart(3)}% ${m.path}`, remote ? 'cifs' : (m.system ?? 'ext4')),
-        );
+        rows.push([m.name ?? m.path, ...(T ? [remote ? 'cifs' : (m.system ?? 'ext4')] : []), fmt(capacity), fmt(inUse), fmt(Math.max(0, capacity - inUse)), `${pct}%`, m.path]);
       }
-      return lines.join('\n');
+      // 1K-blocks and Available; -h: Size and Avail.
+      const h = letters.has('h');
+      return table(head([game.t(h ? 'df-size' : 'df-blocks'), game.t('df-used'), game.t(h ? 'df-avail' : 'df-available'), game.t('df-use')]), rows);
     },
   },
 
@@ -1360,7 +1438,7 @@ export const FILES: Record<string, Command> = {
         return `${directory ? 'd' : '-'}${r.mode ?? (directory ? 'rwxr-xr-x' : 'rw-r--r--')} ${ug}${String(bytes).padStart(width - ug.length)} ${isoMinute(r.mtime ?? now)} ${path}`;
       };
       if (letters.has('c')) {
-        if (!sources.length) return game.error(game.t('tar-archive-empty'));
+        if (!sources.length) return game.error(game.t('tar-archive-empty'), 2);
         const files: Record<string, File> = {};
         const dirs: Record<string, Rights & { mtime?: number }> = {};
         const entries: string[] = [];
@@ -1403,8 +1481,14 @@ export const FILES: Record<string, Command> = {
         return letters.has('v') ? entries.map((p) => (!hasDoubleV(withoutC) ? p : Object.hasOwn(dirs, p) ? long(p, dirs[p], true, 0) : long(p, files[p], false, sizeFor(files[p], game)))).join('\n') : '';
       }
       const n = game.find(archiveName);
-      if (!n) return game.error(game.t('tar-open-impossible', { target: archiveName }));
-      if (n.type !== 'file' || !n.archive) return game.error(game.t('tar-not-one-archive', { target: archiveName }));
+      if (!n) {
+        // GNU tar: a fatal error (2); with -z, -j or -J the decompressor, its child, opens the archive and says so first.
+        const open = game.t('tar-open-impossible', { target: archiveName });
+        const fatal = game.t('tar-fatal');
+        const child = (s: string) => s.replace(/^tar: /, 'tar (child): ');
+        return game.error((asked ? [child(open), child(fatal), game.t('tar-child-status', { status: '2' }), fatal] : [open, fatal]).join('\n'), 2);
+      }
+      if (n.type !== 'file' || !n.archive) return game.error(game.t('tar-not-one-archive'), 2);
       // Reading, tar recognises the compression by itself; a wrong -z/-j/-J makes the decompressor fail.
       const real = n.archive.compressed ? (n.archive.format ?? 'gzip') : null;
       if (asked && asked !== real) {
@@ -1438,7 +1522,8 @@ export const FILES: Record<string, Command> = {
         const base = cPlace || '.';
         if (cPlace) {
           const l = game.find(cPlace);
-          if (!l || l.type !== 'directory') return game.error(game.t('tar-place-missing', { target: cPlace }));
+          // tar 1.35 opens the place (openat): a fatal error.
+          if (!l || l.type !== 'directory') return game.error([game.t('tar-open-impossible', { target: cPlace }), game.t('tar-fatal')].join('\n'), 2);
         }
         const inside = (path: string) => `${base.replace(/\/$/, '')}/${path}`;
         const makeDir = (place: string) => {

@@ -118,9 +118,9 @@ village-column =
 
     Año 1: se funda el Pueblo junto al mar.
     Año 12: se construye el muelle, con piedra de la isla.
-    Año 40: el Borrador es creado en la Raíz para vaciar la Papelera.
     Año 41: una gran hornada de pan para la fiesta de la masa madre.
     Año 77: se amplía la casa del relojero.
+    Año 101: el Borrador es creado en la Raíz para vaciar la Papelera.
     Año 102: el Borrador ya solo obedece una orden: borrarlo todo.
     Año 103: se dice que solo quien lo puso en marcha puede detenerlo.
     Año 104: se cancela la feria de la manzana (llueve).

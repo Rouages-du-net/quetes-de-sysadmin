@@ -1,4 +1,4 @@
-### Histoire « Le courrier indésirable » : ce que ses chapitres ont en commun
+### Histoire « Le Courrier indésirable » : ce que ses chapitres ont en commun
 ### (les courriels du site des Jardins partagés, la réponse du vérificateur).
 
 gardens-subject-welcome = Bienvenue aux Jardins partagés !

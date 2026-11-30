@@ -1,4 +1,4 @@
-### Histoire « Le carnet de commandes », chapitre « En attente de réponse » :
+### Histoire « Le Carnet de commandes », chapitre « En attente de réponse » :
 ### un travail de nuit en MSGW sur un IBM i, la demande dans QSYSOPR, le
 ### verrou d'enregistrement derrière. Les commandes CL, les identifiants de
 ### messages, les noms de travaux et d'objets ne sont pas traduits.
@@ -15,7 +15,7 @@ order-book-notes-margit =
       - l'écran vert : tn5250 moulin depuis votre poste de travail ;
         ouvrez la session avec votre profil et votre mot de passe, puis
         tapez les commandes CL après ===> ;
-      - ssh moulin : PASE, un shell Unix (bash, ls, cat, grep...). De là,
+      - ssh moulin : PASE, un shell Unix (bash, ls, cat, grep…). De là,
         system "WRKACTJOB" lance une commande CL, db2 "SELECT ..." du SQL.
     Une question d'un travail (un message d'interrogation, une « demande »)
     se répond sur l'écran vert : DSPMSG QSYSOPR.
@@ -162,7 +162,7 @@ inquiry-event-end =
     oubliée, puis répondu R : l'import a continué, s'est terminé
     normalement, et les travaux de la nuit sont passés.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une demande, c'est une décision : lisez son texte de second niveau
       (F1) et l'historique du travail avant de répondre. R n'aide qu'une
       fois la cause supprimée ; C ou ENDJOB perdent le traitement ; G saute
@@ -176,11 +176,11 @@ inquiry-event-end =
     - Fermez la session en fin de journée (ou laissez QINACTITV arrêter
       les sessions inactives).
 
-    DOCUMENTATION
-    - Les messages d'interrogation : https://www.ibm.com/docs/en/i/7.5?topic=types-inquiry-messages
-    - DSPMSG : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dspmsg.html
-    - DSPRCDLCK : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dsprcdlck.html
-    - La liste de réponses du système : https://www.ibm.com/docs/en/i/7.5?topic=messages-using-system-reply-list
+    LA DOCUMENTATION
+    - Les messages d'interrogation : https://www.ibm.com/docs/en/i/7.5.0?topic=messages-types
+    - DSPMSG : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dspmsg.html
+    - DSPRCDLCK : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dsprcdlck.html
+    - La liste de réponses du système : https://www.ibm.com/docs/en/i/7.5.0?topic=messages-using-system-reply-list
 
 ## Partagé par l'histoire : une commande CL (ou tn5250) tapée dans PASE
 order-book-event-cl-in-pase =

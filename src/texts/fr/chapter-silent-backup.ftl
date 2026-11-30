@@ -173,7 +173,7 @@ silent-backup-event-end =
     script continuait, et powershell.exe -File rendait 0. « copy done »,
     chaque nuit.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Ready n'est pas un résultat : lisez LastRunTime et LastTaskResult
       (Get-ScheduledTaskInfo), et activez l'historique du planificateur.
     - Le mot de passe d'un compte de service : soit il n'expire jamais
@@ -190,14 +190,14 @@ silent-backup-event-end =
     - Une sauvegarde n'est vérifiée que par une restauration : cherchez-y
       de temps en temps un fichier récent.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Dans un domaine, un compte de service géré de groupe (gMSA) change
     son mot de passe lui-même et la tâche suit. robocopy /B, lancé par
     un membre de Backup Operators, lit les fichiers quelles que soient
     leurs autorisations, avec le privilège de sauvegarde ; Windows Server
     Backup (wbadmin) sauvegarde des volumes entiers.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Get-ScheduledTaskInfo : https://learn.microsoft.com/powershell/module/scheduledtasks/get-scheduledtaskinfo
     - Codes d'erreur et de succès du planificateur : https://learn.microsoft.com/windows/win32/taskschd/task-scheduler-error-and-success-constants
     - about_Try_Catch_Finally : https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_try_catch_finally?view=powershell-5.1

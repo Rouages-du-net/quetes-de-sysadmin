@@ -92,7 +92,9 @@ export function menuPart(ctx: Context, extras: { startHereEntry: HTMLElement; in
   const forUnderstand = el('aside', { class: 'to-understand', hidden: '' }, el('p', {}, typo(t('rouages-intro'))), rouagesList);
 
   // The chosen path: each chapter, its story, its state; the next one to do is highlighted.
+  // Drawn only while it shows: the "Paths" view draws it as it opens (applyView).
   const pathUpdate = () => {
+    if (pathBlock.hidden) return;
     const p = PATH.find((x) => x.id === ctx.display.path) ?? PATH[0];
     const { steps, next } = pathSteps(p, finished, (id) => accessible(STORIES.findIndex((x) => x.id === id)));
     const done = steps.filter((e) => e.state === 'done').length;
@@ -126,6 +128,19 @@ export function menuPart(ctx: Context, extras: { startHereEntry: HTMLElement; in
     );
   };
 
+  // navUpdate runs after every command: it changes only what changed (the
+  // same text, the same order of the map's machines, are left in place),
+  // so that a command doesn't lay the whole menu out again.
+  const list = new Intl.ListFormat(t.language, { type: 'conjunction' });
+  const stateTexts = new WeakMap<Element, string>();
+  const stateText = (state: Element, text: string) => {
+    if (stateTexts.get(state) === text) return;
+    stateTexts.set(state, text);
+    state.replaceChildren(...quiet(text));
+  };
+  const sameChildren = (parent: Element, children: Element[], from = 0) =>
+    parent.children.length === from + children.length && children.every((c, i) => parent.children[from + i] === c);
+  let linksShown = '';
   const navUpdate = () => {
     workstationButton.setAttribute('aria-current', String(story() === -1));
     storiesBoutons.forEach((b, h) => {
@@ -144,24 +159,24 @@ export function menuPart(ctx: Context, extras: { startHereEntry: HTMLElement; in
       b.parentElement!.dataset.state = !accessible(h) ? 'locked' : done === chapters(h).length ? 'finished' : done > 0 || h === story() ? 'in-progress' : 'open';
       // Locked: the chapters still missing to receive its key.
       const rest = missing(STORIES[h].id, finished);
-      b.querySelector('.state')!.replaceChildren(...quiet(!accessible(h)
+      stateText(b.querySelector('.state')!, !accessible(h)
         ? rest.length
-          ? t('state-key-after', { chapters: new Intl.ListFormat(t.language, { type: 'conjunction' }).format(rest.map((c) => t('state-key-chapter', { title: t(`chapter-${c}`) }))) })
+          ? t('state-key-after', { chapters: list.format(rest.map((c) => t('state-key-chapter', { title: t(`chapter-${c}`) }))) })
           : t('state-key-missing')
         : done === total
           ? t('state-story-finished')
           : total > 1
             ? t('state-chapters-done', { finished: done, total })
-            : ''));
+            : '');
     });
     // Open stories on the map (alternating sides of the cable), locked ones in the folded list.
     const locked = storyItems.filter((li) => li.dataset.state === 'locked');
-    storyItems.filter((li) => li.dataset.state !== 'locked').forEach((li, i) => {
-      li.dataset.side = i % 2 ? 'right' : 'left';
-      storiesList.append(li);
-    });
-    lockedList.replaceChildren(...locked);
-    lockedSummary.replaceChildren(...quiet(t('stories-locked', { count: locked.length })));
+    const opened = storyItems.filter((li) => li.dataset.state !== 'locked');
+    opened.forEach((li, i) => (li.dataset.side = i % 2 ? 'right' : 'left'));
+    // After the workstation and the internet.
+    if (!sameChildren(storiesList, opened, 2)) storiesList.append(...opened);
+    if (!sameChildren(lockedList, locked)) lockedList.replaceChildren(...locked);
+    stateText(lockedSummary, t('stories-locked', { count: locked.length }));
     lockedBlock.hidden = locked.length === 0 || ctx.display.view === 'paths';
     pathUpdate();
     ctx.startUpdate();
@@ -170,11 +185,11 @@ export function menuPart(ctx: Context, extras: { startHereEntry: HTMLElement; in
       nav.querySelectorAll<HTMLButtonElement>('[data-chapter]').forEach((b, c) => {
         b.disabled = !open(h, c);
         b.setAttribute('aria-current', String(h === story() && c === active()));
-        b.querySelector('.state')!.replaceChildren(...quiet(finished.includes(chapters(h)[c].id)
+        stateText(b.querySelector('.state')!, finished.includes(chapters(h)[c].id)
           ? t('state-chapter-finished')
           : open(h, c)
             ? ''
-            : t('state-locked')));
+            : t('state-locked'));
       });
     });
     // "Next chapter": after a finished chapter, if one remains.
@@ -182,6 +197,9 @@ export function menuPart(ctx: Context, extras: { startHereEntry: HTMLElement; in
     end.hidden = !(h >= 0 && gameTerminal.remote!.shell.finished && active() < chapters(h).length - 1);
     const links = h >= 0 && gameTerminal.remote!.shell.finished ? rouagesLinks(gameTerminal.remote!.shell.chapter.id) : [];
     forUnderstand.hidden = links.length === 0;
+    const linksNow = links.map((l) => l.id).join(' ');
+    if (linksNow === linksShown) return;
+    linksShown = linksNow;
     rouagesList.replaceChildren(
       ...links.map((l) => el('li', {}, el('a', { href: l.address, hreflang: 'fr', target: '_blank', rel: 'noopener' }, typo(t(`rouages-link-${l.id}`))))),
     );

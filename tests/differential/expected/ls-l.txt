@@ -1,0 +1,40 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: ls -l
+status: 0
+=== stdout
+total 60
+-rw-r--r-- 1 you  you   158 Dec 31 23:10 app.log
+-rw-r--r-- 1 you  you  6400 Jan 10  2024 big.dat
+drwxr-xr-x 3 you  you  4096 Jan  1 00:00 docs
+-rw-r--r-- 1 you  you     0 Jan 10  2024 empty.txt
+-rw-r--r-- 1 you  you    44 Dec 28 14:05 fruits.txt
+lrwxrwxrwx 1 you  you     9 Jan  1 00:00 link -> notes.txt
+drwx------ 2 you  you  4096 Jan  1 00:00 locked
+-rw-r--r-- 1 you  you    42 Dec 20 09:30 notes.txt
+-rw-r--r-- 1 you  you    16 Nov  2 07:00 numbers.txt
+-r--r--r-- 1 you  you    13 Sep  9  2025 readonly.txt
+-rwxr-xr-x 1 you  you    21 Mar  3  2024 run.sh
+-rw-r--r-- 1 you  you    17 Nov  2 07:01 sizes.txt
+drwxr-xr-x 2 you  you  4096 Jan  1 00:00 src
+drwxr-xr-x 2 root root 4096 Jan  1 00:00 sys
+-rw-r--r-- 1 you  you    12 Mar  3  2024 tabs.txt
+-rw-r--r-- 1 you  you   102 Jun 15  2025 users.csv
+=== stderr
+=== terminal
+total 60
+-rw-r--r-- 1 you  you   158 Dec 31 23:10 app.log
+-rw-r--r-- 1 you  you  6400 Jan 10  2024 big.dat
+drwxr-xr-x 3 you  you  4096 Jan  1 00:00 docs
+-rw-r--r-- 1 you  you     0 Jan 10  2024 empty.txt
+-rw-r--r-- 1 you  you    44 Dec 28 14:05 fruits.txt
+lrwxrwxrwx 1 you  you     9 Jan  1 00:00 link -> notes.txt
+drwx------ 2 you  you  4096 Jan  1 00:00 locked
+-rw-r--r-- 1 you  you    42 Dec 20 09:30 notes.txt
+-rw-r--r-- 1 you  you    16 Nov  2 07:00 numbers.txt
+-r--r--r-- 1 you  you    13 Sep  9  2025 readonly.txt
+-rwxr-xr-x 1 you  you    21 Mar  3  2024 run.sh
+-rw-r--r-- 1 you  you    17 Nov  2 07:01 sizes.txt
+drwxr-xr-x 2 you  you  4096 Jan  1 00:00 src
+drwxr-xr-x 2 root root 4096 Jan  1 00:00 sys
+-rw-r--r-- 1 you  you    12 Mar  3  2024 tabs.txt
+-rw-r--r-- 1 you  you   102 Jun 15  2025 users.csv

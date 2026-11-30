@@ -51,7 +51,7 @@ chain-of-trust-event-red =
     que sur les PC des stations. D'où Debian tire-t-il les autorités
     auxquelles il fait confiance ? (man update-ca-certificates)
 chain-of-trust-event-insecure =
-    -k (--insecure) dans la supervision la rendrait verte... et aveugle :
+    -k (--insecure) dans la supervision la rendrait verte… et aveugle :
     elle ne verrait plus un certificat expiré, un mauvais nom, ni un
     serveur qui n'est pas le nôtre. Une vérification qui ne peut pas
     échouer ne vérifie rien. Fais plutôt confiance à notre racine sur
@@ -117,7 +117,7 @@ chain-of-trust-event-end =
     sur les deux machines, et donné la chaîne à nginx : la feuille, puis
     l'intermédiaire.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Distribuer le certificat de la racine, jamais une clé : un client
       n'a jamais besoin d'une clé privée de l'autorité.
     - Sous Debian : /usr/local/share/ca-certificates/nom.crt, puis
@@ -133,7 +133,7 @@ chain-of-trust-event-end =
     - Ne jamais désactiver la vérification dans une supervision : elle
       doit pouvoir échouer.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - update-ca-certificates : https://manpages.debian.org/trixie/ca-certificates/update-ca-certificates.8.en.html
     - nginx, chaînes de certificats : https://nginx.org/en/docs/http/configuring_https_servers.html#chains
     - openssl-verify : https://docs.openssl.org/3.0/man1/openssl-verify/

@@ -4,7 +4,7 @@
 real commands and real behaviours.*
 
 A project that grew out of "Terminus en français"
-([rouages.net](https://rouages.net/jeux/terminus/), code in
+([rouages.net](https://rouages.net/jeux/quetes-de-sysadmin/), code in
 `src/scripts/terminus/` of the
 [Rouages-du-net/rouages.net](https://github.com/Rouages-du-net/rouages.net)
 repository), itself **inspired by

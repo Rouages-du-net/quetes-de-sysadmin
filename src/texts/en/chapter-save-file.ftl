@@ -24,7 +24,7 @@ save-file-email-kwame =
     The new one: sieve, the Debian server for our new reports, wants the
     open orders (the table ORDHDR) as a CSV file, in its inbox,
     /srv/reports/inbox/. The reporting tool reads UTF-8, and our bakeries
-    have accents: Pâtisserie Müller, Boulangerie Éloïse... Every order
+    have accents: Pâtisserie Müller, Boulangerie Éloïse… Every order
     once, please. Your key on mill (PASE) opens sieve: scp works.
 
     Kwame
@@ -97,7 +97,7 @@ save-file-event-end =
       nobody has restored is a hope.
 
     DOCUMENTATION
-    - SAVLIB: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/savlib.html
-    - Save-while-active: https://www.ibm.com/docs/en/i/7.5?topic=system-save-while-active
-    - CPYTOIMPF: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/cpytoimpf.html
-    - CCSIDs: https://www.ibm.com/docs/en/i/7.5?topic=information-ccsid-values-defined-i
+    - SAVLIB: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/savlib.html
+    - Save-while-active: https://www.ibm.com/docs/en/i/7.5.0?topic=system-save-while-active-function
+    - CPYTOIMPF: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/cpytoimpf.html
+    - CCSIDs: https://www.ibm.com/docs/en/i/7.5.0?topic=information-ccsid-values-defined-i

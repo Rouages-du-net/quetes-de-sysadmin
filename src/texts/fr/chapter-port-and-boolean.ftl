@@ -148,7 +148,7 @@ port-and-boolean-event-end =
     l'autorise pour de bon. Et une règle riche ne laisse que le réseau du
     café joindre le planning.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un service qui ne peut pas écouter sur un port avec « Permission
       denied », rien d'autre ne l'occupant : cherchez un AVC (name_bind),
       puis semanage port -a -t avec le type que son domaine peut utiliser
@@ -165,7 +165,7 @@ port-and-boolean-event-end =
     - Une règle riche (adresse source, port, accept) garde un service sur un
       réseau ; firewall-cmd --add-port l'ouvre à tous.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - RHEL 10, utiliser SELinux, configurations non standard : https://docs.redhat.com/fr/documentation/red_hat_enterprise_linux/10/html/using_selinux/configuring-selinux-for-applications-and-services-with-non-standard-configurations_using-selinux
     - semanage-port(8) : https://man7.org/linux/man-pages/man8/semanage-port.8.html
     - setsebool(8) : https://man7.org/linux/man-pages/man8/setsebool.8.html

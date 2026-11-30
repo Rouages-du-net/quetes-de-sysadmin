@@ -1,4 +1,4 @@
-### Histoire « Les voisins Windows », chapitre « Le partage d'à côté » :
+### Histoire « Les Voisins Windows », chapitre « Le partage d'à côté » :
 ### le partage SMB d'un serveur Windows monté sous Linux (mount -t cifs),
 ### ses identifiants, ses propriétaires et sa ligne dans /etc/fstab. Les
 ### commandes, options, chemins et sorties d'outils ne sont pas traduits.
@@ -133,7 +133,7 @@ smb-mount-event-end =
     serveur Windows n'a pas de propriétaires Unix à montrer), et écrit la
     ligne de fstab avec _netdev et nofail.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le mot de passe dans un fichier de root, en mode 600
       (credentials=), jamais sur une ligne de commande (history, ps) ni
       dans /etc/fstab (lisible par tous).
@@ -147,14 +147,14 @@ smb-mount-event-end =
       ne dépend pas d'une autre machine. Testez la ligne avec umount, puis
       mount -a.
 
-    UNE AUTRE FAÇON
+    UNE AUTRE VOIE
     x-systemd.automount monte le partage au premier accès plutôt qu'au
     démarrage (et le remonte si armoire revient plus tard). Pour un
     partage que plusieurs utilisateur·rices Linux atteignent avec leur
     propre compte Windows, voyez l'option multiuser et Kerberos
     (sec=krb5) dans mount.cifs(8).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - mount.cifs(8) : https://manpages.debian.org/mount.cifs.8
     - Le client cifs du noyau : https://www.kernel.org/doc/html/latest/admin-guide/cifs/usage.html
     - SMBv1 sous Windows : https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3

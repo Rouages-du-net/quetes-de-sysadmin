@@ -132,6 +132,6 @@ tired-disk-event-end =
       pas d'un effacement, d'un rançongiciel ni d'un incendie.
 
     LA DOCUMENTATION
-    - smartctl : https://www.smartmontools.org/browser/trunk/smartmontools/smartctl.8.in
+    - smartctl : https://www.smartmontools.org/browser/src/smartctl.8.in
     - mdadm : https://man7.org/linux/man-pages/man8/mdadm.8.html
     - Le RAID logiciel de Linux (md) : https://docs.kernel.org/admin-guide/md.html

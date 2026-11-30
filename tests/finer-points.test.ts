@@ -56,14 +56,14 @@ describe('ls -l', () => {
     const lines = s.execute('ls -l')!.split('\n');
     expect(lines[0]).toBe('total 16');
     expect(lines[1]).toMatch(/^lrwxrwxrwx 1 you you {4}3 \w{3} [ \d]\d \d\d:\d\d lk -> new$/);
-    expect(lines.find((l) => l.endsWith(' old'))).toBe('-rw-r--r-- 1 you you    5 Mar  3  2025 old');
+    expect(lines.find((l) => l.endsWith(' old'))).toBe('-rw-r--r-- 1 you you    6 Mar  3  2025 old');
     expect(lines.find((l) => l.endsWith('proj/'))).toMatch(/^drwxr-xr-x 3 you you 4096 \w{3} [ \d]\d \d\d:\d\d proj\/$/);
     expect(s.execute('ls -lh /srv')).toMatch(/^total 8\.0K\n-rw-r--r-- 1 root root 4\.9K /);
   });
 
   it('the date in French, and a file from the future shows its year', () => {
     const s = shell('fr');
-    expect(s.execute('ls -l old')).toMatch(/^-rw-r--r-- 1 you you 5 +3 mars +2025 old$/);
+    expect(s.execute('ls -l old')).toMatch(/^-rw-r--r-- 1 you you 6 +3 mars +2025 old$/);
     const n = s.find('/home/you/new')!;
     if (n.type === 'file') n.mtime = nowOf(s) + YEAR;
     expect(s.execute('ls -l new')).toMatch(/ 2028 new$/);
@@ -79,7 +79,7 @@ describe('du counts blocks', () => {
   it('a small file takes 4 KiB, a directory its own block; -b and --apparent-size the bytes', () => {
     const s = shell();
     expect(s.execute('du -s /srv')).toBe('12\t/srv');
-    expect(s.execute('du -sb /srv')).toBe('9096\t/srv');
+    expect(s.execute('du -sb /srv')).toBe('9097\t/srv');
     expect(s.execute('du -s --apparent-size /srv')).toBe('9\t/srv');
   });
 });
@@ -108,6 +108,6 @@ describe('find', () => {
     expect(s.execute('find proj -name .git -prune -o -type f -print')).toBe('proj/main.c');
     expect(s.execute('find / -xdev -name data')).toBe('');
     expect(s.execute('find / -name data')).toBe('/srv/data');
-    expect(s.execute('find proj -name main.c -ls')).toMatch(/^ +\d+ +4 -rw-r--r-- +1 you +you +9 \w{3} [ \d]\d \d\d:\d\d proj\/main\.c$/);
+    expect(s.execute('find proj -name main.c -ls')).toMatch(/^ +\d+ +4 -rw-r--r-- +1 you +you +10 \w{3} [ \d]\d \d\d:\d\d proj\/main\.c$/);
   });
 });

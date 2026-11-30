@@ -136,7 +136,7 @@ drift-event-end =
     mort. Tu as fait suivre au code le vrai changement, appliqué, et adopté
     status avec tofu import, jusqu'à ce qu'OpenTofu n'ait plus rien à faire.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Une dérive n'est pas forcément une erreur : décide quel côté est
       vrai. Si le changement à la main est le bon, mets le code à jour ;
       sinon, applique le code.
@@ -151,13 +151,13 @@ drift-event-end =
       cacher une différence ; détecte la dérive régulièrement avec tofu plan
       -detailed-exitcode (code de sortie 2 quand quelque chose diffère).
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Un bloc import dans le code (import avec to et id) fait la même chose
     que tofu import, mais passe par plan et apply comme tout changement, et
     peut être relu. tofu apply -refresh-only enregistre dans l'état les
     changements faits dehors sans rien toucher, quand le code les suit déjà.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Le verrouillage de l'état : https://opentofu.org/docs/language/state/locking/
     - tofu force-unlock : https://opentofu.org/docs/cli/commands/force-unlock/
     - Les modes de plan (refresh-only) : https://opentofu.org/docs/cli/commands/plan/

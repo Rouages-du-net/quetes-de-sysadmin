@@ -168,7 +168,7 @@ two-locks-event-end =
     deux fermées : vous avez ouvert chacune, pour le seul groupe
     Teachers.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Par un partage, l'accès effectif, ce sont les permissions du
       partage ET les permissions NTFS : la plus restrictive l'emporte.
       Lisez les deux : Get-SmbShareAccess, puis Get-Acl ou icacls.
@@ -185,7 +185,7 @@ two-locks-event-end =
       et Modify suffisent.
     - Un gel « temporaire » s'écrit avec sa date de fin, et se lève.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     New-SmbShare -Name Teachers -Path D:\Shares\Teachers -ChangeAccess
     PORTEE\Teachers aurait créé le partage correctement du premier coup.
     Set-Acl avec une FileSystemAccessRule fait ce que fait icacls. Dans
@@ -194,8 +194,8 @@ two-locks-event-end =
     par ssh, l'OpenSSH de Windows lit DefaultShell sous
     HKLM:\SOFTWARE\OpenSSH (New-ItemProperty).
 
-    DOCUMENTATION
-    - Permissions de partage et NTFS : https://learn.microsoft.com/troubleshoot/windows-server/networking/permissions-on-shared-folders-and-ntfs
+    LA DOCUMENTATION
+    - Permissions de partage et NTFS : https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754178(v=ws.11
     - Grant-SmbShareAccess : https://learn.microsoft.com/powershell/module/smbshare/grant-smbshareaccess
     - icacls : https://learn.microsoft.com/windows-server/administration/windows-commands/icacls
     - Get-Acl : https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl?view=powershell-5.1

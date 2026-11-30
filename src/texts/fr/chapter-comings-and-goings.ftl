@@ -273,7 +273,7 @@ comings-and-goings-event-end =
     Get-ADUser -Filter "Department -eq 'Children'" est la même recherche
     dans le langage propre de PowerShell.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Créer à partir du ticket et des conventions, pas d'une collègue.
     - Un premier mot de passe que la personne change à la première
       connexion (-ChangePasswordAtLogon $true), remis en main propre.
@@ -284,9 +284,9 @@ comings-and-goings-event-end =
       que 180 jours).
     - Hors des groupes, avec une description qui dit quand et pourquoi.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - New-ADUser : https://learn.microsoft.com/powershell/module/activedirectory/new-aduser
     - Les groupes de sécurité et leur étendue : https://learn.microsoft.com/windows-server/identity/ad-ds/manage/understand-security-groups
-    - Exigences de complexité des mots de passe : https://learn.microsoft.com/windows-server/security/group-policy/password-must-meet-complexity-requirements
+    - Exigences de complexité des mots de passe : https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements
     - Disable-ADAccount : https://learn.microsoft.com/powershell/module/activedirectory/disable-adaccount
     - Move-ADObject : https://learn.microsoft.com/powershell/module/activedirectory/move-adobject

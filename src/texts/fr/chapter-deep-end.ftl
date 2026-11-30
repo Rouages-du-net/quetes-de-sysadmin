@@ -139,7 +139,7 @@ deep-end-event-end =
     et avez fixé requests et limits d'après ce qui a été mesuré, dans le
     fichier.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Mesurer avant de fixer : kubectl top pod et node, au moment le plus
       chargé (mieux : un historique, avec Prometheus). Requests : ce que
       l'appli utilise d'habitude (l'ordonnanceur le réserve). Limite de
@@ -156,7 +156,7 @@ deep-end-event-end =
     - kubectl rollout undo change ce qui tourne, pas les fichiers : écrivez
       le remède dans le manifeste aussi.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Gestion des ressources des pods et conteneurs : https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
     - Attribuer de la mémoire aux conteneurs et aux pods (dépasser une limite, OOM) : https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/
     - Expulsion sous pression du nœud : https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/

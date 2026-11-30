@@ -80,7 +80,7 @@ new-card-event-zone-needed =
     fe80::200:5eff:fe00:5301%eth0 (or ping -I eth0).
 new-card-event-router =
     The router answers on its link-local address: the link works in IPv6.
-    So the server is reachable... at its new address. What does the DNS
+    So the server is reachable… at its new address. What does the DNS
     give out? (dig, the AAAA type)
 new-card-event-old-record =
     There it is: the DNS still gives 2001:db8:4e1:20:200:5eff:fe00:532a,

@@ -160,7 +160,7 @@ big-file-event-end =
     también tienen políticas de bucket, que Garage no implementa.
 
     DOCUMENTACIÓN
-    - aws s3 presign: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html
+    - aws s3 presign: https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html
     - Las URL prefirmadas y sus siete días: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
     - Garage, recuperarse de fallos: https://garagehq.deuxfleurs.fr/documentation/operations/recovering/
     - Garage, el layout del clúster: https://garagehq.deuxfleurs.fr/documentation/operations/layout/

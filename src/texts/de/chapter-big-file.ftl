@@ -165,7 +165,7 @@ big-file-event-end =
     implementiert.
 
     DOKUMENTATION
-    - aws s3 presign: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html
+    - aws s3 presign: https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html
     - Vorsignierte URLs und ihre sieben Tage: https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
     - Garage, Wiederherstellung nach Ausfällen: https://garagehq.deuxfleurs.fr/documentation/operations/recovering/
     - Garage, das Layout des Clusters: https://garagehq.deuxfleurs.fr/documentation/operations/layout/

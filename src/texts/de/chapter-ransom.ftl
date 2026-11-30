@@ -134,7 +134,7 @@ ransom-event-end =
       und fail2ban.
 
     DOKUMENTATION
-    - Leitfaden der ANSSI (auf Französisch): https://cyber.gouv.fr/publications/attaques-par-rancongiciels-tous-concernes
+    - Leitfaden der ANSSI (auf Französisch): https://messervices.cyber.gouv.fr/guides/attaques-par-rancongiciels-tous-concernes
     - Leitfaden der CISA: https://www.cisa.gov/stopransomware/ransomware-guide
     - Wiederherstellen mit restic: https://restic.readthedocs.io/en/stable/050_restore.html
     - mount: https://man7.org/linux/man-pages/man8/mount.8.html

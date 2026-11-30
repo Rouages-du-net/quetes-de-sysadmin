@@ -146,7 +146,7 @@ last-cut-event-end =
     micrologiciel laissait relais éteint : always-on le rallume avec le
     courant.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Vérifier la chaîne de bout en bout : upsc -l (les noms que sert upsd),
       upsc -c ONDULEUR (upsmon est-il connecté ?), le journal de
       nut-monitor (aucun « Poll UPS failed »).
@@ -164,7 +164,7 @@ last-cut-event-end =
     - NUT 2.8 a renommé master et slave en primary et secondary ; les
       anciens mots marchent encore, les nouveaux sont plus clairs.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - upsmon(8) : https://networkupstools.org/docs/man/upsmon.html
     - upsmon.conf(5) : https://networkupstools.org/docs/man/upsmon.conf.html
     - upsc(8) : https://networkupstools.org/docs/man/upsc.html

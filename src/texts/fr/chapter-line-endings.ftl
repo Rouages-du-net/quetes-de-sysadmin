@@ -1,4 +1,4 @@
-### Histoire « Les voisins Windows », chapitre « Caractères invisibles » :
+### Histoire « Les Voisins Windows », chapitre « Caractères invisibles » :
 ### un script écrit sous Windows (fins de ligne CR LF) que bash ne sait pas
 ### lancer, comment le voir, le convertir et empêcher git de le ramener.
 ### Les commandes, contenus de fichiers et sorties d'outils ne sont pas
@@ -135,7 +135,7 @@ line-endings-event-end =
     converti le fichier, l'avez lancé, et avez ajouté un .gitattributes
     pour que git garde les scripts du dépôt en LF.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Quand un script « a l'air normal » mais échoue bizarrement, regardez
       ses octets : file, cat -A (^M$ en fin de ligne), od -c (\r \n).
     - dos2unix (ou sed -i 's/\r$//', ou tr -d '\r' dans un tube) pour
@@ -148,12 +148,12 @@ line-endings-event-end =
       Notepad++), et le réglage core.autocrlf de git convertit à
       l'extraction ; .gitattributes l'emporte, et voyage avec le dépôt.
 
-    UNE AUTRE FAÇON
+    UNE AUTRE VOIE
     WSL (le sous-système Windows pour Linux) fait tourner un vrai Linux
     sur le portable : un script écrit et essayé là a des fins de ligne LF,
     et rencontre bash avant de rencontrer compas.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - dos2unix(1) : https://waterlan.home.xs4all.nl/dos2unix/dos2unix.htm
     - gitattributes, les attributs eol et text : https://git-scm.com/docs/gitattributes
     - bash, la citation ANSI-C ($'…') : https://www.gnu.org/software/bash/manual/bash.html#ANSI_002dC-Quoting

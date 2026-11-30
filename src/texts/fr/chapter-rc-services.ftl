@@ -63,7 +63,7 @@ rc-services-event-end =
     l'active désormais au démarrage (nginx_enable="YES"), et service l'a
     lancé ; sockstat le montre à l'écoute sur le port 80.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Sur FreeBSD, un service tourne parce que /etc/rc.conf le dit : une
       ligne par service, NOM_enable="YES", l'équivalent de systemctl
       enable.
@@ -74,14 +74,14 @@ rc-services-event-end =
     - Lire ce que pkg affiche après l'installation : les paquets y laissent
       des messages utiles.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     service nginx enable écrit la même ligne dans rc.conf (depuis FreeBSD
     12). Les ports (/usr/ports) compilent les mêmes logiciels depuis les
     sources, avec les options de son choix : plus lent, plus souple. Les
     jails isolent un service dans son petit système à lui, sur la même
     machine.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Le Handbook, les paquets : https://docs.freebsd.org/en/books/handbook/ports/#pkgng-intro
     - Le Handbook, démarrer des services : https://docs.freebsd.org/en/books/handbook/config/#configtuning-starting-services
     - rc.conf(5) : https://man.freebsd.org/cgi/man.cgi?query=rc.conf

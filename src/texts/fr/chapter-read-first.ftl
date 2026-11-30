@@ -1,4 +1,4 @@
-### Histoire « Le vieux Soleil », chapitre « Lire avant de toucher » : lire un
+### Histoire « Le Vieux Soleil », chapitre « Lire avant de toucher » : lire un
 ### système Solaris 10 inconnu avant d'en déménager quoi que ce soit. Les
 ### commandes, FMRI, chemins et sorties ne sont pas traduits.
 
@@ -105,7 +105,7 @@ read-first-event-end =
     ses données et dans quel jeu de caractères ; et un instantané ZFS garde
     les données d'aujourd'hui à portée de main.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Sur un système qu'on ne connaît pas, lire avant d'agir : ses
       services, ses disques, ses versions, et ce qui est déjà cassé
       (svcs -x).
@@ -117,13 +117,13 @@ read-first-event-end =
       svcs plutôt que ps | grep, /usr/xpg4/bin quand il faut le
       comportement POSIX.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Un inventaire complet listerait aussi les tâches cron (crontab -l pour
     chaque compte), la configuration réseau (ifconfig -a, /etc/hosts) et les
     paquets (pkginfo). Sur Solaris 11, la même chose se fait avec le
     système de paquets IPS (pkg list) et ipadm.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - svcs(1) : https://docs.oracle.com/cd/E26505_01/html/816-5165/svcs-1.html
     - zfs(1M) : https://docs.oracle.com/cd/E26505_01/html/816-5166/zfs-1m.html
     - PostgreSQL 8.4, les jeux de caractères : https://www.postgresql.org/docs/8.4/multibyte.html

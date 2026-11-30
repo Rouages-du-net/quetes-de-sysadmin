@@ -136,7 +136,7 @@ dormant-accounts-event-closed =
     l'une ou l'un revient, Enable-ADAccount, un groupe GG_ et un
     Move-ADObject les ramènent.
 dormant-accounts-event-leftover-seen =
-    Olu est parti en mai 2029. Désactivé, dans Leavers... mais toujours
+    Olu est parti en mai 2029. Désactivé, dans Leavers… mais toujours
     dans GG_Lending et DL_Staff_RW. Désactivé, il ne peut pas se
     connecter ; mais quiconque réactive son compte (par erreur, ou
     « pour vérifier un truc ») lui rend d'un coup tous ses accès, et
@@ -169,7 +169,7 @@ dormant-accounts-event-end =
     comptes des deux personnes avec un script, nettoyé les groupes de
     l'ancien départ, et écrit la liste avec Export-Csv.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le Bureau à distance ne fait jamais face à Internet : un VPN ou une
       passerelle devant, et au minimum une règle de pare-feu limitée aux
       adresses des admins (-RemoteAddress). Préférez désactiver une
@@ -197,7 +197,7 @@ dormant-accounts-event-end =
     en FILETIME (des intervalles de 100 nanosecondes depuis 1601), comme
     ldapsearch le ferait.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Search-ADAccount : https://learn.microsoft.com/powershell/module/activedirectory/search-adaccount
     - Export-Csv : https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/export-csv?view=powershell-5.1
     - Set-NetFirewallRule : https://learn.microsoft.com/powershell/module/netsecurity/set-netfirewallrule

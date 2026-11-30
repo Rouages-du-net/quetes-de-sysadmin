@@ -1,4 +1,4 @@
-### Indices gradués du vieux Soleil (voir src/engine/hints.ts) : un message
+### Indices gradués du Vieux Soleil (voir src/engine/hints.ts) : un message
 ### par étape, hint-<chapitre>-<événement>, avec .lead (une piste) et
 ### .solution (presque la réponse).
 

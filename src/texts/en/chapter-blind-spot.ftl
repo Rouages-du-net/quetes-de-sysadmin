@@ -102,7 +102,7 @@ blind-spot-event-hub-up =
     within 15 seconds. That is the signal Saturday lacked.
 blind-spot-event-end =
     Ngozi: "All green! Next time hub stops, Prometheus will see it at once.
-    Now, someone has to be told... next week?"
+    Now, someone has to be told… next week?"
 
     Well done! You finished The Blind Spot.
 

@@ -144,7 +144,7 @@ forget-me-event-end =
     maintenant chaque nuit, et les sauvegardes gardent environ trois mois,
     purgées.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le droit à l'effacement (RGPD, article 17) a des limites : les
       données qu'on a l'obligation légale de garder (pièces comptables)
       restent, et la réponse dit à la personne lesquelles et pourquoi.
@@ -161,14 +161,14 @@ forget-me-event-end =
     - Garder la trace de la demande elle-même (qui, quand, ce qui a été
       fait), pas les données qu'elle a effacées.
 
-    UNE AUTRE FAÇON
+    UNE AUTRE VOIE
     Pseudonymiser au lieu de supprimer (remplacer le nom par un
     identifiant) garde des statistiques, mais une donnée pseudonymisée reste
     une donnée personnelle pour le RGPD (considérant 26) : elle ne compte
     comme anonyme que si personne ne peut plus la relier à la personne.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - RGPD, articles 5, 17 et considérant 26 : https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - La CNIL : https://www.cnil.fr/
+    - La CNIL : https://www.cnil.fr/fr
     - systemd.timer(5) : https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html
     - restic, supprimer des instantanés : https://restic.readthedocs.io/en/stable/060_forget.html

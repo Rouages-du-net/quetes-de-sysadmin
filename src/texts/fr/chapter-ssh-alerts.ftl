@@ -76,7 +76,7 @@ ssh-alerts-event-end =
       (05-… avant 10-…), avant les règles de rsyslog.conf.
     - Un message peut aller dans plusieurs fichiers, jusqu'à un stop.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - rsyslogd -N1, puis redémarrer, puis essayer : logger -t sshd "Failed
       password for test".
     - Une alerte sur un rythme (des lignes par minute), pas sur chaque
@@ -84,6 +84,6 @@ ssh-alerts-event-end =
     - Contre les essais de mots de passe eux-mêmes : des clés seulement,
       et fail2ban.
 
-    DOCUMENTATION
-    - Les conditions de RainerScript : https://www.rsyslog.com/doc/rainerscript/control_structures.html
-    - Les propriétés : https://www.rsyslog.com/doc/configuration/properties.html
+    LA DOCUMENTATION
+    - Les conditions de RainerScript : https://docs.rsyslog.com/doc/rainerscript/control_structures.html
+    - Les propriétés : https://docs.rsyslog.com/doc/configuration/properties.html

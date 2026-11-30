@@ -162,7 +162,7 @@ out-of-the-open-event-end =
     maintenant .env avec la propre clé du serveur au moment du déploiement,
     et seul root peut lire le résultat.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Un secret qui a été commité en clair, ne serait-ce qu'une fois, est
       compromis : change-le. Réécrire l'historique (git filter-repo) ne sert
       qu'en plus, et n'atteint pas les copies déjà faites.
@@ -177,7 +177,7 @@ out-of-the-open-event-end =
     - Déchiffre au moment du déploiement, dans un fichier que seul le
       lecteur du service peut lire.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     git-crypt chiffre des fichiers entiers de façon transparente dans git,
     et ansible-vault chiffre des fichiers ou des valeurs pour Ansible ; un
     gestionnaire de secrets (OpenBao, Vault) garde les secrets entièrement
@@ -185,9 +185,9 @@ out-of-the-open-event-end =
     structure lisible et fonctionne avec age, PGP et les services de clés
     des clouds.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - SOPS : https://getsops.io/docs/
-    - Chiffrer avec age : https://getsops.io/docs/#encrypting-using-age
-    - Les règles de création de .sops.yaml : https://getsops.io/docs/#using-sops-yaml-conf-to-select-kms-pgp-and-age-for-new-files
+    - Chiffrer avec age : https://getsops.io/docs/usage/identities/age/#encrypting-using-age
+    - Les règles de création de .sops.yaml : https://getsops.io/docs/usage/identities/config-file/#using-sopsyaml-conf-to-select-kms-pgp-and-age-for-new-files
     - age : https://age-encryption.org/
     - gitignore : https://git-scm.com/docs/gitignore

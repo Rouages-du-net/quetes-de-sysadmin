@@ -1,0 +1,14 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: tar czf src.tgz src && tar tvzf src.tgz
+status: 0
+=== stdout
+drwxr-xr-x you/you           0 2027-01-01 00:00 src/
+-rw-r--r-- you/you          16 2026-12-29 18:02 src/util.h
+-rw-r--r-- you/you          29 2026-12-29 18:01 src/util.c
+-rw-r--r-- you/you          52 2026-12-29 18:00 src/main.c
+=== stderr
+=== terminal
+drwxr-xr-x you/you           0 2027-01-01 00:00 src/
+-rw-r--r-- you/you          16 2026-12-29 18:02 src/util.h
+-rw-r--r-- you/you          29 2026-12-29 18:01 src/util.c
+-rw-r--r-- you/you          52 2026-12-29 18:00 src/main.c

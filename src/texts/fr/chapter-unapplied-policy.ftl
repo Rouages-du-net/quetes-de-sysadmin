@@ -126,7 +126,7 @@ unapplied-policy-event-end =
     le personnel, avez donné à GG_Management le droit de l'appliquer, et
     demandé à un poste de se rafraîchir.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Partir du résultat, sur l'ordinateur de la personne : gpresult /s
       ORDINATEUR /user DOMAINE\compte /r (ou
       Get-GPResultantSetOfPolicy). Appliquée, filtrée (et pourquoi), ou
@@ -151,9 +151,9 @@ unapplied-policy-event-end =
     'OU=Branches,DC=lending,DC=internal' | Select-Object -ExpandProperty
     LinkedGroupPolicyObjects montre le lien que vous avez ajouté.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - gpresult : https://learn.microsoft.com/windows-server/administration/windows-commands/gpresult
-    - Le filtrage de sécurité : https://learn.microsoft.com/troubleshoot/windows-server/group-policy/apply-group-policy-objects-users-computers
+    - Le filtrage de sécurité : https://learn.microsoft.com/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc752992(v=ws.10)
     - New-GPLink : https://learn.microsoft.com/powershell/module/grouppolicy/new-gplink
     - Set-GPPermission : https://learn.microsoft.com/powershell/module/grouppolicy/set-gppermission
     - Invoke-GPUpdate : https://learn.microsoft.com/powershell/module/grouppolicy/invoke-gpupdate

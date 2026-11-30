@@ -368,6 +368,7 @@ export function mount(root: HTMLElement | ShadowRoot, options: Options = {}) {
     // Back to the bottom of the current machine's history (it may have
     // changed: a new command, or a switch of machine through ssh/exit/menu).
     term.historyEnd();
+    out.trim();
     out.scrollables();
     term.terminal.scrollTop = term.terminal.scrollHeight;
   };

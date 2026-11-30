@@ -23,10 +23,16 @@ mv-missing = mv: der Aufruf von stat für '{ $target }' ist nicht möglich: Date
 # Vereinfachung des Spiels: Orte werden nicht verschoben.
 mv-place = mv: das Verschieben von '{ $target }' ist nicht möglich: Darin liegt ein Ort der Geschichte, und das Spiel lässt die Orte der Geschichte, wo sie sind
 mv-permission = mv: das Verschieben von '{ $target }' ist nicht möglich: Keine Berechtigung
-cp-usage = Aufruf: cp quelle ziel
+cp-usage =
+    cp: Fehlender Dateioperand
+    „cp --help“ liefert weitere Informationen.
+cp-destination-missing =
+    cp: Fehlender Zieldatei‐Operand hinter '{ $target }'
+    „cp --help“ liefert weitere Informationen.
 cp-missing = cp: der Aufruf von stat für '{ $target }' ist nicht möglich: Datei oder Verzeichnis nicht gefunden
 cp-directory = cp: -r nicht angegeben; Verzeichnis '{ $target }' wird ausgelassen
 cp-same-file = cp: '{ $source }' und '{ $destination }' sind dieselbe Datei
+mv-same-file = mv: '{ $source }' und '{ $destination }' sind dieselbe Datei
 cp-read-permission = cp: '{ $target }' kann nicht zum Lesen geöffnet werden: Keine Berechtigung
 rm-usage = Aufruf: rm datei
 # ln (Meldungen von coreutils)
@@ -43,18 +49,30 @@ ln-physical-directory = ln: { $target }: Harte Verknüpfung auf ein Verzeichnis 
 rm-missing = rm: das Entfernen von '{ $target }' ist nicht möglich: Datei oder Verzeichnis nicht gefunden
 rm-directory = rm: das Entfernen von '{ $target }' ist nicht möglich: Ist ein Verzeichnis
 rm-permission = rm: das Entfernen von '{ $target }' ist nicht möglich: Keine Berechtigung
-touch-usage = Aufruf: touch datei
-mkdir-usage = Aufruf: mkdir ort
+touch-usage =
+    touch: Fehlender Dateioperand
+    „touch --help“ liefert weitere Informationen.
+touch-date-invalid = touch: Ungültiges Datumsformat '{ $date }'
+mkdir-usage =
+    mkdir: fehlender Operand
+    „mkdir --help“ liefert weitere Informationen.
 mkdir-exists = mkdir: Verzeichnis '{ $target }' kann nicht angelegt werden: Die Datei existiert bereits
 
 ## chmod
 
-chmod-usage = Aufruf: chmod modus datei (z. B. chmod o-w erinnerungen, chmod 755 erinnerungen)
+chmod-usage =
+    chmod: fehlender Operand
+    „chmod --help“ liefert weitere Informationen.
+chmod-operand-missing =
+    chmod: fehlender Operand nach '{ $mode }'
+    „chmod --help“ liefert weitere Informationen.
 chmod-access-missing = chmod: Zugriff auf '{ $target }' nicht möglich: Datei oder Verzeichnis nicht gefunden
 chmod-access-permission = chmod: Zugriff auf '{ $target }' nicht möglich: Keine Berechtigung
 chmod-not-allowed = chmod: Ändern der Zugriffsrechte von '{ $target }': Die Operation ist nicht erlaubt
 # { $permissions }: was getippt wurde (z. B. o-w)
-chmod-mode-incorrect = chmod: ungültiger Modus: '{ $permissions }' (siehe man chmod)
+chmod-mode-incorrect =
+    chmod: Ungültiger Modus: '{ $permissions }'
+    „chmod --help“ liefert weitere Informationen.
 
 ## find
 
@@ -71,10 +89,20 @@ find-remove-permission = find: '{ $target }' kann nicht gelöscht werden: Keine 
 ## du, df
 
 missing = du: Zugriff auf '{ $target }' nicht möglich: Datei oder Verzeichnis nicht gefunden
-# Spaltenköpfe von df: Die Breiten müssen zu den Spalten passen
-# (18, 6, 7, 6 und 4 Zeichen).
-df-header = Dateisystem         Größe Benutzt  Verf. Verw% Eingehängt auf
-df-header-inodes = Dateisystem         Inodes  IBenut   IFrei IVerw% Eingehängt auf
+# Die Spaltenköpfe von df (coreutils auf Deutsch), einer pro Spalte: Die
+# Tabelle verbreitert jede Spalte bis zu ihrer breitesten Zelle.
+df-filesystem = Dateisystem
+df-blocks = 1K-Blöcke
+df-size = Größe
+df-used = Benutzt
+df-available = Verfügbar
+df-avail = Verf.
+df-use = Verw%
+df-mounted = Eingehängt auf
+df-inodes = Inodes
+df-iused = IBenutzt
+df-ifree = IFrei
+df-iuse = IUse%
 # df -T: der Titel der Spalte für den Typ.
 df-type = Typ
 depth = du: Ungültige maximale Tiefe
@@ -82,15 +110,20 @@ depth = du: Ungültige maximale Tiefe
 ## tar
 
 tar-usage = Aufruf: tar -czf archiv.tar.gz ort  |  tar -tzf archiv.tar.gz  |  tar -xzf archiv.tar.gz [-C ort]
-tar-archive-empty = tar: Es wird feige abgelehnt, ein leeres Archiv anzulegen
+tar-archive-empty =
+    tar: Es wird feige abgelehnt, ein leeres Archiv anzulegen
+    „tar --help“ oder „tar --usage“ gibt weitere Informationen.
 tar-open-impossible = tar: { $target }: Funktion open fehlgeschlagen: Datei oder Verzeichnis nicht gefunden
-tar-not-one-archive = tar: { $target }: Das sieht nicht wie ein „tar“-Archiv aus
+tar-fatal = tar: Fehler nicht behebbar: Programmabbruch
+tar-child-status = tar: Child returned status { $status }
+tar-not-one-archive =
+    tar: Das sieht nicht wie ein „tar“-Archiv aus.
+    tar: Beende mit Fehlerstatus aufgrund vorheriger Fehler
 # Ein beim Schreiben abgeschnittenes Archiv (gzip, dann tar, wie GNU tar).
 tar-truncated =
     gzip: stdin: unexpected end of file
     tar: Unerwartetes Dateiende im Archiv
     tar: Fehler nicht behebbar: Programmabbruch
-tar-place-missing = tar: { $target }: Funktion chdir fehlgeschlagen: Datei oder Verzeichnis nicht gefunden
 tar-option-missing = tar: Sie müssen eine der Optionen „-Acdtrux“, „--delete“ oder „--test-label“ angeben
 
 ## cp, mv, rm und rmdir: Optionen (Meldungen von coreutils 9.4)

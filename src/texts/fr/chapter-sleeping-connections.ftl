@@ -128,7 +128,7 @@ sleeping-connections-event-end =
     configuration, fermé les sessions qui gardaient leur ancien délai,
     trouvé la requête lente et lui avez donné son index.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - SHOW PROCESSLIST d'abord : qui est connecté, d'où, pour faire quoi
       (Sleep, ou une requête et depuis combien de temps).
     - SET GLOBAL change le serveur en marche et seules les nouvelles
@@ -144,13 +144,13 @@ sleeping-connections-event-end =
     - root garde une connexion de plus (extra_max_connections) : ne laissez
       jamais une appli se connecter avec un compte qui a ce privilège.
 
-    DOCUMENTATION
-    - Variables système du serveur (wait_timeout, max_connections) : https://mariadb.com/kb/en/server-system-variables/
-    - SHOW PROCESSLIST : https://mariadb.com/kb/en/show-processlist/
-    - KILL : https://mariadb.com/kb/en/kill/
-    - Le journal des requêtes lentes : https://mariadb.com/kb/en/slow-query-log-overview/
-    - EXPLAIN : https://mariadb.com/kb/en/explain/
-    - CREATE INDEX : https://mariadb.com/kb/en/create-index/
+    LA DOCUMENTATION
+    - Variables système du serveur (wait_timeout, max_connections) : https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables
+    - SHOW PROCESSLIST : https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-processlist
+    - KILL : https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/kill
+    - Le journal des requêtes lentes : https://mariadb.com/docs/server/server-management/server-monitoring-logs/slow-query-log/slow-query-log-overview
+    - EXPLAIN : https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/analyze-and-explain-statements/explain
+    - CREATE INDEX : https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-index
 
 ## Ce que les trois chapitres de l'histoire partagent : rangé ici pour être chargé avec l'histoire.
 

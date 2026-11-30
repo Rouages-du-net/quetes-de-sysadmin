@@ -85,7 +85,7 @@ central-logs-event-end =
       fichier par machine, et stop pour que les messages n'aillent nulle
       part ailleurs.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - sudo rsyslogd -N1 après chaque modification, avant de redémarrer.
     - Tester depuis l'expéditeur : logger "test depuis le refuge du lac",
       puis le chercher sur le serveur.
@@ -93,7 +93,7 @@ central-logs-event-end =
       les expéditeurs), avec une file d'attente, vaut mieux pour les
       journaux qui comptent.
 
-    DOCUMENTATION
-    - imudp : https://www.rsyslog.com/doc/configuration/modules/imudp.html
-    - Les modèles : https://www.rsyslog.com/doc/configuration/templates.html
-    - Les filtres : https://www.rsyslog.com/doc/configuration/filters.html
+    LA DOCUMENTATION
+    - imudp : https://docs.rsyslog.com/doc/configuration/modules/imudp.html
+    - Les modèles : https://docs.rsyslog.com/doc/configuration/templates.html
+    - Les filtres : https://docs.rsyslog.com/doc/configuration/filters.html

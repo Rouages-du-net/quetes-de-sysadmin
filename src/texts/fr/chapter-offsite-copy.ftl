@@ -147,7 +147,7 @@ offsite-copy-event-end =
     rapport depuis la dernière bonne copie, et fait garder au sync ce qu'il
     remplace ou supprime.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Lire l'erreur, corriger une cause à la fois, réessayer : chaque
       correction a montré l'erreur suivante.
     - Garder les horloges synchronisées (NTP) : signatures, certificats et
@@ -163,7 +163,7 @@ offsite-copy-event-end =
       le journal n'aide personne si personne ne regarde (OnFailure= avec
       une notification, ou une supervision).
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Garage n'a ni versionnage ni verrouillage d'objets : le bucket ne peut
     pas garder lui-même les anciennes versions. Une règle de cycle de vie
     (Garage gère Expiration) peut nettoyer les dossiers de --backup-dir
@@ -172,9 +172,9 @@ offsite-copy-event-end =
     aucune clé Garage ne peut écrire sans pouvoir supprimer, garder une
     deuxième copie là où la clé de la sauvegarde n'a pas accès.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - rclone sync : https://rclone.org/commands/rclone_sync/
-    - --backup-dir : https://rclone.org/docs/#backup-dir-dir
+    - --backup-dir : https://rclone.org/docs/#backup-dir-string
     - rclone check : https://rclone.org/commands/rclone_check/
     - rclone et S3 : https://rclone.org/s3/
     - Garage avec rclone et l'outil AWS : https://garagehq.deuxfleurs.fr/documentation/connect/cli/

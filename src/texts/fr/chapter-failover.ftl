@@ -92,7 +92,7 @@ failover-event-end =
     - Écris la procédure, et répète-la : une bascule s'apprend un jour
       calme, pas un soir de spectacle.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - La bascule : https://www.postgresql.org/docs/16/warm-standby-failover.html
     - Les fonctions de contrôle de la récupération : https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-RECOVERY-CONTROL
     - pg_ctlcluster : https://manpages.debian.org/bookworm/postgresql-common/pg_ctlcluster.1.en.html

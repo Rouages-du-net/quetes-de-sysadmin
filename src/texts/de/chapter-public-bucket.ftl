@@ -160,7 +160,7 @@ public-bucket-event-end =
     - Garage, Websites bereitstellen: https://garagehq.deuxfleurs.fr/documentation/cookbook/exposing-websites/
     - Garage, Buckets und Schlüssel: https://garagehq.deuxfleurs.fr/documentation/quick-start/
     - Die S3-Kompatibilität von Garage: https://garagehq.deuxfleurs.fr/documentation/reference-manual/s3-compatibility/
-    - aws s3 mv: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/mv.html
+    - aws s3 mv: https://docs.aws.amazon.com/cli/latest/reference/s3/mv.html
     - Die Konfigurationsdateien der AWS CLI: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
 
 ## What the three chapters share, kept here so that it loads with the

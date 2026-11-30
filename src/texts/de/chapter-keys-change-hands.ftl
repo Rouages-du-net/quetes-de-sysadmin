@@ -156,7 +156,7 @@ keys-change-hands-event-end =
     gleichzeitig verlangen.
 
     DOKUMENTATION
-    - sops updatekeys: https://getsops.io/docs/#updatekeys-command
-    - Schlüsselrotation: https://getsops.io/docs/#key-rotation
-    - Schlüssel hinzufügen und entfernen: https://getsops.io/docs/#adding-and-removing-keys
+    - sops updatekeys: https://getsops.io/docs/usage/key-management/#updatekeys-command
+    - Schlüsselrotation: https://getsops.io/docs/usage/key-management/#key-rotation
+    - Schlüssel hinzufügen und entfernen: https://getsops.io/docs/usage/key-management/#adding-and-removing-keys
     - age-keygen: https://github.com/FiloSottile/age#readme

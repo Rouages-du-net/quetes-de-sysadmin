@@ -23,10 +23,16 @@ mv-missing = mv: cannot stat '{ $target }': No such file or directory
 # Game simplification: places are not moved.
 mv-place = mv: cannot move '{ $target }': a place of the story is inside, and the game keeps the story's places where they are
 mv-permission = mv: cannot move '{ $target }': Permission denied
-cp-usage = Usage: cp source destination
+cp-usage =
+    cp: missing file operand
+    Try 'cp --help' for more information.
+cp-destination-missing =
+    cp: missing destination file operand after '{ $target }'
+    Try 'cp --help' for more information.
 cp-missing = cp: cannot stat '{ $target }': No such file or directory
 cp-directory = cp: -r not specified; omitting directory '{ $target }'
 cp-same-file = cp: '{ $source }' and '{ $destination }' are the same file
+mv-same-file = mv: '{ $source }' and '{ $destination }' are the same file
 cp-read-permission = cp: cannot open '{ $target }' for reading: Permission denied
 rm-usage = Usage: rm file
 # ln (coreutils messages)
@@ -43,18 +49,30 @@ ln-physical-directory = ln: { $target }: hard link not allowed for directory
 rm-missing = rm: cannot remove '{ $target }': No such file or directory
 rm-directory = rm: cannot remove '{ $target }': Is a directory
 rm-permission = rm: cannot remove '{ $target }': Permission denied
-touch-usage = Usage: touch file
-mkdir-usage = Usage: mkdir place
+touch-usage =
+    touch: missing file operand
+    Try 'touch --help' for more information.
+touch-date-invalid = touch: invalid date format '{ $date }'
+mkdir-usage =
+    mkdir: missing operand
+    Try 'mkdir --help' for more information.
 mkdir-exists = mkdir: cannot create directory '{ $target }': File exists
 
 ## chmod
 
-chmod-usage = Usage: chmod mode file (e.g. chmod o-w memories, chmod 755 memories)
+chmod-usage =
+    chmod: missing operand
+    Try 'chmod --help' for more information.
+chmod-operand-missing =
+    chmod: missing operand after '{ $mode }'
+    Try 'chmod --help' for more information.
 chmod-access-missing = chmod: cannot access '{ $target }': No such file or directory
 chmod-access-permission = chmod: cannot access '{ $target }': Permission denied
 chmod-not-allowed = chmod: changing permissions of '{ $target }': Operation not permitted
 # { $permissions }: what was typed (e.g. o-w)
-chmod-mode-incorrect = chmod: invalid mode: '{ $permissions }' (see man chmod)
+chmod-mode-incorrect =
+    chmod: invalid mode: '{ $permissions }'
+    Try 'chmod --help' for more information.
 
 ## find
 
@@ -71,10 +89,20 @@ find-remove-permission = find: cannot delete '{ $target }': Permission denied
 ## du, df
 
 missing = du: cannot access '{ $target }': No such file or directory
-# Column headers of df: the widths must stay aligned with
-# the columns (18, 6, 7, 6 and 4 characters).
-df-header = Filesystem           Size    Used  Avail Use% Mounted on
-df-header-inodes = Filesystem          Inodes   IUsed   IFree IUse% Mounted on
+# The column headers of df (coreutils), one per column: the table widens
+# each column to its widest cell.
+df-filesystem = Filesystem
+df-blocks = 1K-blocks
+df-size = Size
+df-used = Used
+df-available = Available
+df-avail = Avail
+df-use = Use%
+df-mounted = Mounted on
+df-inodes = Inodes
+df-iused = IUsed
+df-ifree = IFree
+df-iuse = IUse%
 # df -T: the title of the type column.
 df-type = Type
 depth = du: invalid maximum depth
@@ -82,15 +110,20 @@ depth = du: invalid maximum depth
 ## tar
 
 tar-usage = Usage: tar -czf archive.tar.gz place  |  tar -tzf archive.tar.gz  |  tar -xzf archive.tar.gz [-C place]
-tar-archive-empty = tar: Cowardly refusing to create an empty archive
+tar-archive-empty =
+    tar: Cowardly refusing to create an empty archive
+    Try 'tar --help' or 'tar --usage' for more information.
 tar-open-impossible = tar: { $target }: Cannot open: No such file or directory
-tar-not-one-archive = tar: { $target }: This does not look like a tar archive
+tar-fatal = tar: Error is not recoverable: exiting now
+tar-child-status = tar: Child returned status { $status }
+tar-not-one-archive =
+    tar: This does not look like a tar archive
+    tar: Exiting with failure status due to previous errors
 # An archive cut off while being written (gzip, then tar, like GNU tar).
 tar-truncated =
     gzip: stdin: unexpected end of file
     tar: Unexpected EOF in archive
     tar: Error is not recoverable: exiting now
-tar-place-missing = tar: { $target }: Cannot chdir: No such file or directory
 tar-option-missing = tar: You must specify one of the '-Acdtrux', '--delete' or '--test-label' options
 
 ## cp, mv, rm and rmdir: options (coreutils 9.4's messages)

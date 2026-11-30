@@ -108,14 +108,14 @@ read-only-event-end =
     - Ni superutilisateur, ni membre du rôle propriétaire : les deux
       donnent tous les droits.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un rôle par usage : l'appli, les migrations, les rapports, chaque
       personne. Le moindre privilège dont chacun a besoin.
     - Essayer un rôle avant de le confier : SET ROLE …; puis les requêtes
       qu'il fera, et une qu'il ne doit pas faire.
     - \dp et \ddp montrent qui peut faire quoi.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les privilèges : https://www.postgresql.org/docs/16/ddl-priv.html
     - GRANT : https://www.postgresql.org/docs/16/sql-grant.html
     - ALTER DEFAULT PRIVILEGES : https://www.postgresql.org/docs/16/sql-alterdefaultprivileges.html

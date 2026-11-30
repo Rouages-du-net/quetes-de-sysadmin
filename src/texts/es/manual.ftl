@@ -1203,7 +1203,12 @@ man-top = los procesos que más recursos usan, con el estado de la máquina arri
     .example-1 = los procesos que más memoria consumen
     .example-2 = una instantánea, para un script
 man-touch = crea un archivo vacío (o actualiza su fecha si ya existe).
-    .synopsis = touch archivo
+    .synopsis = touch [-c] [-d fecha | -t marca] archivo...
+    .option-c = no crea un archivo que no existe.
+    .option-d = la fecha que poner en lugar de ahora: «2025-05-05» o «2025-05-05 08:15».
+    .option-t = la fecha como [[SS]AA]MMDDhhmm[.ss]: 202505050815 para el 5 de mayo de 2025 a las 08:15.
+    .option-a = solo cambia la fecha de acceso (el juego guarda una sola fecha).
+    .option-m = solo cambia la fecha de modificación.
     .example-1 = crear un archivo vacío
     .command-1 = touch engranaje
 man-traceroute = muestra el camino de los paquetes, router a router («salto» a «salto»), con el tiempo de respuesta de cada uno. "* * *": ese salto no ha respondido.
@@ -1763,6 +1768,9 @@ manual-option-invalid =
 # An unknown long option (--frobnicate), as getopt prints it in coreutils. { $option }: the option typed
 manual-option-long-unknown =
     { $command }: opción no reconocida '{ $option }'
+    Pruebe '{ $command } --help' para más información.
+manual-option-argument =
+    { $command }: la opción requiere un argumento -- '{ $letter }'
     Pruebe '{ $command } --help' para más información.
 man-nmap = el explorador de redes: envía paquetes a una máquina (o a todo un rango de direcciones) y dice, para cada puerto TCP, si está open (un programa responde), closed (la máquina responde «aquí no hay nadie») o filtered (un cortafuegos descarta el paquete: ninguna respuesta). Los puertos se ven «desde internet»: es lo que ve un atacante, o un auditor. -sV pregunta además la versión del servicio que responde (útil para detectar software desfasado); -p elige los puertos (-p 22,80; -p 1-1024; -p- para todos); -sn solo dice qué máquinas responden; -Pn ignora la falta de respuesta al ping; -oN guarda el resultado en un archivo (una prueba que adjuntar al informe); -F mira solo los puertos más comunes; -n no busca los nombres. Usa nmap solo sobre lo que figura en tu carta de encargo: sondear una máquina que no tienes derecho a sondear es una falta, a veces un delito. 127.0.0.1 es la propia máquina, vista desde dentro (el cortafuegos no se aplica ahí). -6 explora en IPv6 (el registro AAAA de un nombre, o una dirección IPv6, que nmap solo acepta con -6): una máquina puede estar cerrada en IPv4 y abierta en IPv6.
     .synopsis = nmap [opciones] objetivo...  (un nombre, una dirección, una red 192.0.2.0/29, un rango 192.0.2.20-25)

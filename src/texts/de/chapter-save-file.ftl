@@ -112,7 +112,7 @@ save-file-event-end =
       ist eine Hoffnung.
 
     DOKUMENTATION
-    - SAVLIB: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/savlib.html
-    - Sichern bei aktivem System: https://www.ibm.com/docs/en/i/7.5?topic=system-save-while-active
-    - CPYTOIMPF: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/cpytoimpf.html
-    - CCSIDs: https://www.ibm.com/docs/en/i/7.5?topic=information-ccsid-values-defined-i
+    - SAVLIB: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/savlib.html
+    - Sichern bei aktivem System: https://www.ibm.com/docs/en/i/7.5.0?topic=system-save-while-active-function
+    - CPYTOIMPF: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/cpytoimpf.html
+    - CCSIDs: https://www.ibm.com/docs/en/i/7.5.0?topic=information-ccsid-values-defined-i

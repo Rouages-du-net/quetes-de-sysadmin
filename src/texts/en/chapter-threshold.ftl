@@ -112,7 +112,7 @@ threshold-event-disk-firing =
     (on hub: /var/backups/docks-2029-04.tar.gz).
 threshold-event-photos =
     Ngozi: "The stations' photos! They prove each bike's state when it was
-    returned... I've put them back from the off-site copy." The file to
+    returned… I've put them back from the off-site copy." The file to
     delete was the old backup, in /var/backups.
 threshold-event-disk-resolved =
     Space freed: at the next evaluation the expression is false, and the

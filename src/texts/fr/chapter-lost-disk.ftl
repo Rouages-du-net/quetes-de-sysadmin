@@ -177,7 +177,7 @@ lost-disk-event-end =
     passe de Mei, gardée hors du serveur. crypttab et fstab le décrivent,
     les fichiers sont de nouveau dessus, et il quitte les locaux fermé.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Tout disque qui quitte les locaux est chiffré : une sauvegarde
       perdue doit être un objet perdu, pas une fuite de données.
     - Vérifier deux fois le périphérique avant luksFormat (lsblk : RM,
@@ -194,7 +194,7 @@ lost-disk-event-end =
     - Chiffré n'est pas sauvegardé : remettez les fichiers, et testez
       l'ouverture avec chaque clé.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - cryptsetup : https://man7.org/linux/man-pages/man8/cryptsetup.8.html
     - crypttab : https://man7.org/linux/man-pages/man5/crypttab.5.html
     - FAQ de cryptsetup : https://gitlab.com/cryptsetup/cryptsetup/-/wikis/FrequentlyAskedQuestions

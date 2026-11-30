@@ -13,7 +13,7 @@ order-book-notes-margit =
     GETTING IN. Two doors to the same machine:
       - the green screen: tn5250 mill from your workstation; sign on with
         your profile and password, then type CL commands at ===>;
-      - ssh mill: PASE, a Unix shell (bash, ls, cat, grep...). From there,
+      - ssh mill: PASE, a Unix shell (bash, ls, cat, grep…). From there,
         system "WRKACTJOB" runs a CL command, db2 "SELECT ..." runs SQL.
     A question from a job (an inquiry message) is answered on the green
     screen: DSPMSG QSYSOPR.
@@ -156,10 +156,10 @@ inquiry-event-end =
     - Sign off at the end of the day (or let QINACTITV end idle sessions).
 
     DOCUMENTATION
-    - Inquiry messages: https://www.ibm.com/docs/en/i/7.5?topic=types-inquiry-messages
-    - DSPMSG: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dspmsg.html
-    - DSPRCDLCK: https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dsprcdlck.html
-    - The system reply list: https://www.ibm.com/docs/en/i/7.5?topic=messages-using-system-reply-list
+    - Inquiry messages: https://www.ibm.com/docs/en/i/7.5.0?topic=messages-types
+    - DSPMSG: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dspmsg.html
+    - DSPRCDLCK: https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/dsprcdlck.html
+    - The system reply list: https://www.ibm.com/docs/en/i/7.5.0?topic=messages-using-system-reply-list
 
 ## Shared by the story: a CL command (or tn5250) typed in PASE
 order-book-event-cl-in-pase =

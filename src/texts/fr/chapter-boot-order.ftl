@@ -85,7 +85,7 @@ boot-order-event-end =
       After= ordonne mais n'entraîne rien. La paire habituelle :
       After= + Requires= (ou Wants=).
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Mettre le changement dans une surcharge (sudo systemctl edit menu) ou
       dans le fichier d'unité, puis sudo systemctl daemon-reload ; vérifier
       avec systemctl cat menu et systemctl list-dependencies menu.
@@ -97,6 +97,6 @@ boot-order-event-end =
     - Le programme gagne aussi à être patient : une appli qui réessaie sa
       base pendant quelques secondes survit à un démarrage lent.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - systemd.unit, After= et Requires= : https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
     - systemctl (cat, list-dependencies, edit) : https://www.freedesktop.org/software/systemd/man/latest/systemctl.html

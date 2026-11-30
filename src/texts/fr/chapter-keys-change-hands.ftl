@@ -133,7 +133,7 @@ keys-change-hands-event-end =
     sops et déployé. Ikenna a eu l'accès avec sa propre clé ; personne n'a
     partagé de clé privée.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Une clé par personne (et par serveur) : ajouter quelqu'un, c'est
       ajouter une clé publique, retirer quelqu'un, retirer la sienne.
     - Le fichier .sops.yaml décide pour les nouveaux fichiers ; updatekeys
@@ -145,15 +145,15 @@ keys-change-hands-event-end =
       ou déchiffrer et chiffrer à nouveau.
     - N'envoie jamais une clé privée ; demande une clé publique.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     sops rotate --add-age et --rm-age changent les destinataires et la clé
     de données en une seule commande, sans toucher .sops.yaml (qu'il faut
     alors changer aussi). Avec plusieurs groupes de clés et
     shamir_threshold, un fichier peut exiger les clés de plusieurs
     personnes à la fois.
 
-    DOCUMENTATION
-    - sops updatekeys : https://getsops.io/docs/#updatekeys-command
-    - La rotation des clés : https://getsops.io/docs/#key-rotation
-    - Ajouter et retirer des clés : https://getsops.io/docs/#adding-and-removing-keys
+    LA DOCUMENTATION
+    - sops updatekeys : https://getsops.io/docs/usage/key-management/#updatekeys-command
+    - La rotation des clés : https://getsops.io/docs/usage/key-management/#key-rotation
+    - Ajouter et retirer des clés : https://getsops.io/docs/usage/key-management/#adding-and-removing-keys
     - age-keygen : https://github.com/FiloSottile/age#readme

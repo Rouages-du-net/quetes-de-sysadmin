@@ -126,7 +126,7 @@ first-plan-event-end =
     après ton « yes » (une mise à jour dynamique signée avec la clé TSIG),
     et dig a confirmé ce que sert named.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Tout changement passe par le code : l'état du serveur en est la
       conséquence, et le code garde la trace de qui a changé quoi (dans git,
       avec .terraform.lock.hcl).
@@ -139,13 +139,13 @@ first-plan-event-end =
       enregistrements ni terraform.tfstate.
     - Vérifie le résultat là où il compte (dig @127.0.0.1 tiles.wayfinders.example).
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Terraform, dont OpenTofu est un fork depuis 2023, lit les mêmes
     fichiers et fonctionne de la même façon. Ansible (module nsupdate) ou
     nsupdate tout seul peuvent faire le même changement, mais sans plan à
     lire ni état à comparer la fois suivante.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - tofu init : https://opentofu.org/docs/cli/commands/init/
     - tofu plan et apply : https://opentofu.org/docs/cli/commands/plan/
     - Les variables : https://opentofu.org/docs/language/values/variables/

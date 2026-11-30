@@ -364,6 +364,8 @@ export function grepOptions(args: string[], lenient = false): GrepOptions | stri
         if (error) return error;
         break;
       } else if (GREP_LETTERS.includes(l)) o.letters.add(l);
+      // -y: GNU grep's obsolete synonym for -i.
+      else if (l === 'y' && !lenient) o.letters.add('i');
       else if (!lenient) return `grep: invalid option -- '${l}'\n${GREP_TRY}`;
     }
   }
@@ -413,7 +415,7 @@ export const TEXT: Record<string, Command> = {
         }
         files = parsed.rest;
       } else {
-        if (parsed.rest[0] === undefined) return game.error(game.t('grep-usage'));
+        if (parsed.rest[0] === undefined) return game.error(game.t('grep-usage'), 2);
         patterns = parsed.rest[0].split('\n');
         files = parsed.rest.slice(1);
       }
@@ -636,19 +638,32 @@ export const TEXT: Record<string, Command> = {
     launch: (c) => {
       const { letters, rest } = options(c.args);
       const all = !letters.has('l') && !letters.has('w') && !letters.has('c');
-      return texts('wc', c, rest)
-        .map(({ name, text }) => {
-          // Raw bytes (an EBCDIC file): counted as they are, no final newline; a line is a 0x0A byte.
-          const node = name ? c.game.find(name) : null;
-          const raw = node ? node.type === 'file' && node.charset === 'binary' : c.game.outputCharset === 'binary';
-          // Like the real wc: line endings are counted.
-          const fields: number[] = [];
-          if (all || letters.has('l')) fields.push(raw ? text.split('\n').length - 1 : text === '' ? 0 : text.split('\n').length);
-          if (all || letters.has('w')) fields.push(text.split(/[\s]+/).filter(Boolean).length);
-          if (all || letters.has('c')) fields.push(raw ? text.length : new TextEncoder().encode(text).length + (text ? 1 : 0));
-          return [fields.length === 1 ? String(fields[0]) : fields.map((n) => String(n).padStart(6)).join(' '), name].filter(Boolean).join(' ');
-        })
-        .join('\n');
+      const inputs = texts('wc', c, rest);
+      const rows = inputs.map(({ name, text }) => {
+        // Raw bytes (an EBCDIC file): counted as they are, no final newline; a line is a 0x0A byte.
+        const node = name ? c.game.find(name) : null;
+        const raw = node ? node.type === 'file' && node.charset === 'binary' : c.game.outputCharset === 'binary';
+        const bytes = raw ? text.length : new TextEncoder().encode(text).length + (text ? 1 : 0);
+        // Like the real wc: line endings are counted.
+        const fields: number[] = [];
+        if (all || letters.has('l')) fields.push(raw ? text.split('\n').length - 1 : text === '' ? 0 : text.split('\n').length);
+        if (all || letters.has('w')) fields.push(text.split(/[\s]+/).filter(Boolean).length);
+        if (all || letters.has('c')) fields.push(bytes);
+        // What fstat() says: a file named, or < file, is regular (its size counts); a pipe is not.
+        const regular = name ? node?.type === 'file' : c.game.inputIsFile;
+        return { name, fields, bytes, regular };
+      });
+      // GNU wc (compute_number_width): one count of one input needs no width;
+      // otherwise the digits of the regular files' total size, at least 7
+      // when an input is not a regular file (a pipe).
+      const files = Math.max(rest.length, 1);
+      const one = files === 1 && rows[0]?.fields.length === 1;
+      const width = one ? 1 : Math.max(rows.some((r) => !r.regular) ? 7 : 1, String(rows.filter((r) => r.regular).reduce((t, r) => t + r.bytes, 0)).length);
+      const line = (fields: number[], name: string) => [fields.map((n) => String(n).padStart(width)).join(' '), name].filter(Boolean).join(' ');
+      const lines = rows.map((r) => line(r.fields, r.name));
+      // Several files: a total line (--total=auto).
+      if (files > 1) lines.push(line(rows.reduce((t, r) => t.map((n, k) => n + r.fields[k]), rows[0]?.fields.map(() => 0) ?? []), c.game.t('wc-total')));
+      return lines.join('\n');
     },
   },
 

@@ -7,8 +7,22 @@
 error-missing = { $command }: { $target }: Aucun fichier ou dossier de ce nom
 error-is-one-directory = { $command }: { $target }: est un dossier
 error-permission = { $command }: { $target }: Permission non accordée
+# head et tail (coreutils : « impossible d'ouvrir %s en lecture », « erreur de lecture dans %s »).
+error-open-missing = { $command }: impossible d'ouvrir '{ $target }' en lecture: Aucun fichier ou dossier de ce nom
+error-open-permission = { $command }: impossible d'ouvrir '{ $target }' en lecture: Permission non accordée
+error-open-directory = { $command }: erreur de lecture dans '{ $target }': est un dossier
+# sort (coreutils : « impossible de lire », « échec d'ouverture », « échec de lecture »).
+sort-read-missing = sort: impossible de lire: { $target }: Aucun fichier ou dossier de ce nom
+sort-read-permission = sort: échec d'ouverture: { $target }: Permission non accordée
+sort-read-directory = sort: échec de lecture: { $target }: est un dossier
 error-binary = { $command }: { $target }: fichier binaire (une archive : pour voir ce qu'elle contient, tar -tf { $target })
 error-creation-permission = { $command }: impossible de créer '{ $target }': Permission non accordée
+place-touch-missing = touch: impossible de faire un touch '{ $target }': Aucun fichier ou dossier de ce nom
+place-touch-permission = touch: impossible de faire un touch '{ $target }': Permission non accordée
+place-mkdir-missing = mkdir: impossible de créer le répertoire '{ $target }': Aucun fichier ou dossier de ce nom
+place-mkdir-permission = mkdir: impossible de créer le répertoire '{ $target }': Permission non accordée
+place-cp-missing = cp: impossible de créer le fichier standard '{ $target }': Aucun fichier ou dossier de ce nom
+place-cp-permission = cp: impossible de créer le fichier standard '{ $target }': Permission non accordée
 error-space = { $command }: erreur d'écriture: Aucun espace disponible sur le périphérique
 
 ## sudo
@@ -24,7 +38,7 @@ sudo-lecture =
 sudo-prompt = [sudo] Mot de passe de { $user } :
 sudo-bad-password = Désolé, essayez de nouveau.
 sudo-three-failures = sudo: 3 saisies de mots de passe incorrectes
-sudo-not-still = sudo: tu n’as pas encore cette commande dans ce chapitre.
+sudo-not-still = sudo: tu n'as pas encore cette commande dans ce chapitre.
 sudo-cd =
     sudo: cd : commande introuvable
     (cd fait partie du shell lui-même, sudo ne peut pas le lancer. Avec sudo, on regarde et on agit à distance : sudo ls lieu, sudo cat fichier…)
@@ -45,7 +59,7 @@ chapter-place-gone = Quelque chose dont ce chapitre a besoin a disparu : { $plac
 redirection-is-one-directory = { $target }: est un dossier
 redirection-permission = { $target }: Permission non accordée
 redirection-sudo = (La redirection > est faite par ton propre shell, pas par sudo. Astuce : envoie le texte dans « sudo tee -a fichier », qui écrit en tant que root.)
-command-not-still = { $command }: tu n’as pas encore cette commande dans ce chapitre. Tape « aide » pour la liste.
+command-not-still = { $command }: tu n'as pas encore cette commande dans ce chapitre. Tape « aide » pour la liste.
 command-missing = { $command }: commande introuvable. Tape « aide » pour la liste.
 command-replaced = { $command }: commande introuvable. (Debian 13 n'a plus { $command } : essaie { $replacement }.)
 # { $commands } : liste des commandes, séparées par des virgules
@@ -73,7 +87,7 @@ bash-eof-matching = fin de fichier (EOF) prématurée lors de la recherche du «
 
 ## man, apropos, whatis (messages de man-db)
 
-manual-not-still = (Tu n’as pas encore cette commande dans ce chapitre.)
+manual-not-still = (Tu n'as pas encore cette commande dans ce chapitre.)
 manual-what-search = { $command } comment ?
 manual-nothing = { $word } : rien d'adéquat
 manual-which-page =
@@ -86,6 +100,7 @@ manual-not-page = Aucune entrée de manuel pour { $command }
 # { $operator } : ce qui a été donné à test
 test-operator = { $operator }: unexpected operator
 test-too-arguments = too many arguments
+test-integer = { $value }: integer expression expected
 # { $file } : le script demandé
 sh-missing = sh: 0: cannot open { $file }: No such file
 sh-interactive = (Dans ce jeu, sh lance un script : sh fichier. Le shell interactif, c'est déjà celui où tu tapes.)

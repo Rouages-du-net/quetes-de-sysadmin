@@ -54,7 +54,7 @@ for (const language of languagesFor('fleet'))
         write('inventory.ini', (t) => `${t}\neast\n`);
         all = play(['ansible centres -m ping']);
         expect(all).toContain('east | SUCCESS => {');
-        if (fr) expect(all).toContain('https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html');
+        if (fr) expect(all).toContain('https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_inventory.html');
         expect(c.finished).toContain('inventory');
       });
 
@@ -175,7 +175,7 @@ for (const language of languagesFor('fleet'))
         expect(c.finished).not.toContain('rehearsal');
         all = play(['ansible-playbook ssh.yml']);
         expect(all).toMatch(/east +: ok=2 +changed=0 +unreachable=0 +failed=0/);
-        if (fr) expect(all).toContain('https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html');
+        if (fr) expect(all).toContain('https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html');
         expect(c.finished).toContain('rehearsal');
       });
 

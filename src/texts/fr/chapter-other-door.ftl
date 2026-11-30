@@ -129,7 +129,7 @@ other-door-event-end =
     et écrit une seule politique pour les deux, dans une table inet, avec
     l'ICMPv6 sans lequel l'IPv6 ne vit pas, dans le fichier et chargée.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Activer l'IPv6, c'est auditer le pare-feu en IPv6 : scanner les deux
       familles, depuis l'extérieur.
     - nftables : une table inet garde les règles des deux familles ; ip
@@ -143,8 +143,8 @@ other-door-event-end =
     - Mieux vaut un service qui n'écoute que là où il faut (127.0.0.1, ::1)
       qu'un pare-feu qui le cache.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les familles de nftables : https://wiki.nftables.org/wiki-nftables/index.php/Nftables_families
     - Un jeu de règles simple pour un serveur : https://wiki.nftables.org/wiki-nftables/index.php/Simple_ruleset_for_a_server
     - Filtrer l'ICMPv6 (RFC 4890) : https://www.rfc-editor.org/rfc/rfc4890
-    - nmap et l'IPv6 : https://nmap.org/book/man-ipv6.html
+    - nmap et l'IPv6 : https://nmap.org/book/man-misc-options.html

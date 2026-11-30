@@ -143,7 +143,7 @@ big-file-event-end =
     Garage. Tu as donné le rôle de porch au nouveau nœud, dans la même zone,
     et appliqué le nouvel agencement.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Partager un objet, pas un bucket : une URL présignée donne un objet,
       pour un temps limité, à qui a le lien (à traiter comme un mot de
       passe).
@@ -157,14 +157,14 @@ big-file-event-end =
     - Changer un agencement en deux temps : préparer, lire garage layout
       show, puis appliquer avec la version qu'il donne.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     garage layout remove suivi de garage layout assign fait la même chose
     que --replace. Pour un partage durable, un bucket à part avec l'accès
     web et seulement ce qui doit être public est une option ; Amazon S3 et
     MinIO ont aussi des politiques de bucket, que Garage n'implémente pas.
 
-    DOCUMENTATION
-    - aws s3 presign : https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html
+    LA DOCUMENTATION
+    - aws s3 presign : https://docs.aws.amazon.com/cli/latest/reference/s3/presign.html
     - Les URL présignées et leurs sept jours : https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html
     - Garage, se remettre d'une panne : https://garagehq.deuxfleurs.fr/documentation/operations/recovering/
     - Garage, l'agencement de la grappe : https://garagehq.deuxfleurs.fr/documentation/operations/layout/

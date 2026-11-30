@@ -144,7 +144,7 @@ kept-forever-event-end =
 
     DOCUMENTATION
     - GDPR, article 5: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-    - The CNIL (France's data protection authority): https://www.cnil.fr/
+    - The CNIL (France's data protection authority): https://www.cnil.fr/en
     - nginx's log module: https://nginx.org/en/docs/http/ngx_http_log_module.html
     - nginx's map module: https://nginx.org/en/docs/http/ngx_http_map_module.html
     - logrotate(8): https://man7.org/linux/man-pages/man8/logrotate.8.html

@@ -142,7 +142,7 @@ silent-backup-event-quiet-script =
     ($ErrorActionPreference = 'Stop', or try/catch with exit 1), so that
     LastTaskResult tells the truth.
 silent-backup-event-end =
-    Mariam: "So the November statement was never in the backup... The bank
+    Mariam: "So the November statement was never in the backup… The bank
     will send us a copy. But now I know that if the backup fails, we
     will see it. Thank you!"
 

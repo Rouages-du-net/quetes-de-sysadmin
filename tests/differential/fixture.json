@@ -1,0 +1,31 @@
+{
+  "comment": "The small tree of tests/differential.test.ts, built under /home/you on the real system (scripts/differential-record.mjs) and in the game. Contents end with one newline; dates are UTC; a directory's date is the game's now (2027-01-01 00:00).",
+  "now": "2027-01-01T00:00:00Z",
+  "entries": [
+    { "path": "notes.txt", "mtime": "2026-12-20T09:30:00Z", "content": "alpha\nbeta\nGamma\nalpha beta\ndelta\nbetamax\n" },
+    { "path": "fruits.txt", "mtime": "2026-12-28T14:05:00Z", "content": "pear\napple\nbanana\napple\ncherry\nbanana\napple\n" },
+    { "path": "numbers.txt", "mtime": "2026-11-02T07:00:00Z", "content": "10\n2\n33\n4\n2\n100\n" },
+    { "path": "sizes.txt", "mtime": "2026-11-02T07:01:00Z", "content": "1K\n200\n3M\n2G\n15K\n" },
+    { "path": "users.csv", "mtime": "2025-06-15T12:00:00Z", "content": "name:uid:shell\nalice:1001:/bin/bash\nbob:1002:/bin/sh\ncarol:1003:/bin/bash\ndave:1004:/usr/sbin/nologin\n" },
+    { "path": "app.log", "mtime": "2026-12-31T23:10:00Z", "content": "2026-12-31 22:00 INFO start\n2026-12-31 22:05 ERROR disk full\n2026-12-31 22:06 warn retrying\n2026-12-31 22:07 error disk still full\n2026-12-31 22:10 INFO stop\n" },
+    { "path": "tabs.txt", "mtime": "2024-03-03T08:15:00Z", "content": "a\tb\tc\nd\te\tf\n" },
+    { "path": "run.sh", "mtime": "2024-03-03T08:16:00Z", "mode": "755", "content": "#!/bin/sh\necho hello\n" },
+    { "path": "empty.txt", "mtime": "2024-01-10T10:00:00Z", "content": "" },
+    { "path": "big.dat", "mtime": "2024-01-10T10:00:00Z", "repeat": { "text": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcde\n", "times": 100 } },
+    { "path": ".hidden", "mtime": "2024-01-10T10:00:00Z", "content": "secret\n" },
+    { "path": "link", "link": "notes.txt" },
+    { "path": "docs", "type": "dir" },
+    { "path": "docs/readme.md", "mtime": "2026-12-30T10:00:00Z", "content": "# Readme\nSee the guide.\n" },
+    { "path": "docs/guide.md", "mtime": "2025-02-01T10:00:00Z", "content": "# Guide\nalpha step\nbeta step\n" },
+    { "path": "docs/old", "type": "dir" },
+    { "path": "docs/old/notes.old", "mtime": "2023-05-05T05:05:00Z", "content": "alpha old\n" },
+    { "path": "src", "type": "dir" },
+    { "path": "src/main.c", "mtime": "2026-12-29T18:00:00Z", "content": "#include \"util.h\"\nint main(void) { return util(); }\n" },
+    { "path": "src/util.c", "mtime": "2026-12-29T18:01:00Z", "content": "int util(void) { return 0; }\n" },
+    { "path": "src/util.h", "mtime": "2026-12-29T18:02:00Z", "content": "int util(void);\n" },
+    { "path": "locked", "type": "dir", "mode": "700" },
+    { "path": "readonly.txt", "mtime": "2025-09-09T09:09:00Z", "mode": "444", "content": "do not touch\n" },
+    { "path": "sys", "type": "dir", "owner": "root" },
+    { "path": "sys/conf", "mtime": "2025-01-01T00:00:00Z", "owner": "root", "content": "key=value\n" }
+  ]
+}

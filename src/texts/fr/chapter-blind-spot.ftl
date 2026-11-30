@@ -125,7 +125,7 @@ blind-spot-event-end =
     fichier avec promtool et fait relire Prometheus : { $targets } cibles,
     toutes up.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Surveiller le surveillant : la santé des cibles (up) est la première
       chose à regarder, et la première alerte à écrire.
     - Pas besoin d'interface web : l'API HTTP répond à curl (jq pour la
@@ -139,7 +139,7 @@ blind-spot-event-end =
     - Prometheus ajoute job et instance à chaque série ; des labels sous
       static_configs en disent plus sur une cible.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - scrape_config : https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config
     - L'API HTTP : https://prometheus.io/docs/prometheus/latest/querying/api/
     - promtool : https://prometheus.io/docs/prometheus/latest/command-line/promtool/

@@ -24,7 +24,7 @@ who-can-push-message-wanjiru =
 
     Tomasz dit que ce n'était pas lui (voir son mot). Il a quitté son rôle
     de mainteneur en mars : je l'ai retiré de l'équipe des mainteneurs,
-    donc il ne devrait plus pouvoir pousser... non ?
+    donc il ne devrait plus pouvoir pousser… non ?
 
     S'il te plaît, ne supprime pas son compte : ses tickets et ses revues,
     ce sont des années de mémoire du projet, et ils doivent garder son nom.
@@ -44,7 +44,7 @@ who-can-push-note-tomasz =
     Salut ! Wanjiru m'a parlé de main. Ce n'était pas moi, promis : je n'ai
     pas touché à Lendshed depuis mars, je travaille sur les horaires d'un
     réseau de tramways maintenant. Mais j'ai vendu mon ancien portable en
-    septembre... et je crains de ne l'avoir effacé que rapidement. Le
+    septembre… et je crains de ne l'avoir effacé que rapidement. Le
     script de publication que j'avais écrit en 2029 avait mon jeton d'accès
     personnel dans sa configuration, un jeton avec toutes les portées,
     parce que j'étais pressé. Révoque tout ce que j'ai encore, s'il te
@@ -159,7 +159,7 @@ who-can-push-event-end =
     intégration continue avant fusion ; puis vous avez vu un push forcé
     refusé.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Quand quelqu'un part, listez tous les accès : équipes, collaborations
       directes, clés SSH, clés de déploiement, jetons. Bloquez le compte
       (prohibit_login) plutôt que de le supprimer, pour garder son
@@ -172,13 +172,13 @@ who-can-push-event-end =
     - Une dépendance ajoutée dans un commit que personne n'a relu, c'est un
       incident de chaîne d'approvisionnement : prévenez qui a installé.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Forgejo, branches protégées : https://forgejo.org/docs/latest/user/protection/
     - Forgejo, utiliser l'API (jetons, Sudo) : https://forgejo.org/docs/latest/user/api-usage/
     - git reflog : https://git-scm.com/docs/git-reflog
     - OpenSSF, bonnes pratiques de gestion du code source : https://best.openssf.org/SCM-BestPractices/
 who-can-push-event-end-purged =
-    Wanjiru : « Les portes sont fermées, merci... mais le nom de Tomasz a
+    Wanjiru : « Les portes sont fermées, merci… mais le nom de Tomasz a
     disparu de quatre ans de tickets. Je vais essayer de les restaurer
     depuis la sauvegarde de la semaine dernière. »
 
@@ -194,7 +194,7 @@ who-can-push-event-end-purged =
     ses contributions : prohibit_login aurait bloqué le compte en gardant la
     mémoire du projet.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Quand quelqu'un part, listez tous les accès : équipes, collaborations
       directes, clés SSH, jetons. Bloquez (prohibit_login), ne purgez pas.
     - Jetons : les portées minimales, une expiration, jamais dans un script
@@ -202,7 +202,7 @@ who-can-push-event-end-purged =
     - Protégez la branche par défaut : pas de push forcé, pushs restreints,
       revues et contrôles requis.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Forgejo, branches protégées : https://forgejo.org/docs/latest/user/protection/
     - Forgejo, admin user delete : https://forgejo.org/docs/latest/admin/command-line/
     - git reflog : https://git-scm.com/docs/git-reflog

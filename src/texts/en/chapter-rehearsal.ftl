@@ -121,6 +121,6 @@ rehearsal-event-end =
     - For SSH: check you can still connect before closing the open session.
 
     DOCUMENTATION
-    - Check mode: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
-    - Handlers: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html
-    - lineinfile: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html
+    - Check mode: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html
+    - Handlers: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html
+    - lineinfile: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html

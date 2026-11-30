@@ -139,6 +139,6 @@ tired-disk-event-end =
       vor einer Löschung, Ransomware oder einem Brand.
 
     DOKUMENTATION
-    - smartctl: https://www.smartmontools.org/browser/trunk/smartmontools/smartctl.8.in
+    - smartctl: https://www.smartmontools.org/browser/src/smartctl.8.in
     - mdadm: https://man7.org/linux/man-pages/man8/mdadm.8.html
     - Software-RAID unter Linux (md): https://docs.kernel.org/admin-guide/md.html

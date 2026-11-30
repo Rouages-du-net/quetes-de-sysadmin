@@ -1,4 +1,4 @@
-### Histoire « La flotte », chapitre 3 « La répétition » : --check, --diff,
+### Histoire « La Flotte », chapitre 3 « La répétition » : --check, --diff,
 ### --limit et handlers. Les commandes, modules, chemins et sorties d'Ansible
 ### ne se traduisent pas ; les noms des tâches et des handlers, si.
 
@@ -107,7 +107,7 @@ rehearsal-event-end =
     enfermé dehors. »
 
     Bravo ! Tu as terminé le chapitre « La répétition », et l'histoire
-    « La flotte ».
+    « La Flotte ».
 
     CE QUI S'EST PASSÉ
     --check joue le playbook sans rien changer, --diff montre les
@@ -128,6 +128,6 @@ rehearsal-event-end =
       session ouverte.
 
     LA DOCUMENTATION
-    - Le mode vérification : https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_checkmode.html
-    - Les handlers : https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html
-    - lineinfile : https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html
+    - Le mode vérification : https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html
+    - Les handlers : https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html
+    - lineinfile : https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/lineinfile_module.html

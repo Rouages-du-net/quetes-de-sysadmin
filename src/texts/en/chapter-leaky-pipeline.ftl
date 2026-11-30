@@ -63,7 +63,7 @@ leaky-pipeline-event-old-key-gone =
     published until a new key is in place.
 leaky-pipeline-event-unrestricted =
     A key in authorized_keys without any option can do everything the
-    deploy account can: a shell, port forwarding... For a CI's key,
+    deploy account can: a shell, port forwarding… For a CI's key,
     restrict it: restrict, from="192.0.2.80" (the runner's address), and
     command="rrsync /srv/www/docs", which only allows rsync into that
     directory (man authorized_keys in sshd's manual, rrsync).
@@ -122,7 +122,7 @@ leaky-pipeline-event-deployed =
     The last push to main deployed the documentation with the new key,
     the only one the deploy account accepts.
 leaky-pipeline-event-end =
-    Rosa: "So the key was out for nine months... and it's worthless now.
+    Rosa: "So the key was out for nine months… and it's worthless now.
     Kwame's runs are green, and nobody's code but ours ever sees a secret.
     Thank you!"
 

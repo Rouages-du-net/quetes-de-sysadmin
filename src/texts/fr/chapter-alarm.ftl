@@ -91,7 +91,7 @@ alarm-event-end =
     /tmp/.cache), et une petite boucle shell qui le surveille. Depuis, le
     serveur travaille pour quelqu'un d'autre, et l'hébergeur l'a remarqué.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Observer avant d'agir : ce qui tourne (ps, top), à qui ça parle (ss
       -tnp ou netstat -tnp, avec sudo pour voir les processus), par où c'est
       entré (journalctl -u ssh, last).
@@ -101,13 +101,13 @@ alarm-event-end =
     - Ne pas éteindre la machine par réflexe : ce qui tourne en mémoire et
       les connexions ouvertes font partie des preuves.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Un outil de détection d'intrusion sur la machine (auditd, AIDE, ou une
     surveillance des processus et des connexions sortantes) aurait donné
     l'alerte avant l'hébergeur. Le signalement de l'hébergeur est une
     deuxième ligne de défense, pas la première.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - ps : https://man7.org/linux/man-pages/man1/ps.1.html
     - ss : https://man7.org/linux/man-pages/man8/ss.8.html
     - journalctl : https://www.freedesktop.org/software/systemd/man/latest/journalctl.html

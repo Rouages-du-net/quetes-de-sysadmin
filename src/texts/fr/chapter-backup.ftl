@@ -38,7 +38,7 @@ backup-memory-eraser =
     L'Effaceur qui vide enfin la Corbeille, comme au premier jour, et rien
     d'autre.
 backup-memory-lighthouse-festival =
-    La fête du Phare, aujourd'hui : tout le royaume sur la Jetée, et des
+    La fête du Phare, aujourd'hui : tout le royaume sur la Jetee, et des
     lampions jusqu'à la Lanterne.
 
 ## La nuit (cron)

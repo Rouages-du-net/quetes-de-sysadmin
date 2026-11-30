@@ -1,4 +1,4 @@
-### Histoire « Le carnet de commandes », chapitre « Tout sauvegardé, sauf
+### Histoire « Le Carnet de commandes », chapitre « Tout sauvegardé, sauf
 ### un » : la sauvegarde de nuit d'une bibliothèque IBM i a laissé un fichier
 ### de côté (utilisé) ; puis les commandes exportées en CSV vers un serveur
 ### Linux, dans le bon jeu de caractères. Les commandes CL, les identifiants
@@ -27,7 +27,7 @@ save-file-email-kwame =
     les commandes ouvertes (la table ORDHDR) en fichier CSV, dans sa boîte
     de réception, /srv/reports/inbox/. L'outil de rapports lit l'UTF-8, et
     nos boulangeries ont des accents : Pâtisserie Müller, Boulangerie
-    Éloïse... Chaque commande une seule fois, s'il vous plaît. Votre clé
+    Éloïse… Chaque commande une seule fois, s'il vous plaît. Votre clé
     sur moulin (PASE) ouvre tamis : scp fonctionne.
 
     Kwame
@@ -95,7 +95,7 @@ save-file-event-end =
     de l'IFS, en UTF-8 (CCSID 1208) plutôt que dans l'EBCDIC de la table
     (37), et l'avez copié sur tamis avec scp depuis PASE.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une sauvegarde se vérifie à ses messages, pas à la fin de son
       travail : CPF3771 « not saved », DSPSAVF face à DSPLIB.
     - La sauvegarde en cours d'activité (SAVACT) permet de sauvegarder une
@@ -110,8 +110,8 @@ save-file-event-end =
       bibliothèque) : une sauvegarde que personne n'a restaurée est un
       espoir.
 
-    DOCUMENTATION
-    - SAVLIB : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/savlib.html
-    - La sauvegarde en cours d'activité : https://www.ibm.com/docs/en/i/7.5?topic=system-save-while-active
-    - CPYTOIMPF : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/cpytoimpf.html
-    - Les CCSID : https://www.ibm.com/docs/en/i/7.5?topic=information-ccsid-values-defined-i
+    LA DOCUMENTATION
+    - SAVLIB : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/savlib.html
+    - La sauvegarde en cours d'activité : https://www.ibm.com/docs/en/i/7.5.0?topic=system-save-while-active-function
+    - CPYTOIMPF : https://www.ibm.com/docs/en/i/7.5.0?topic=ssw_ibm_i_75/cl/cpytoimpf.html
+    - Les CCSID : https://www.ibm.com/docs/en/i/7.5.0?topic=information-ccsid-values-defined-i

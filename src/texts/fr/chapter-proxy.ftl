@@ -72,4 +72,4 @@ proxy-event-end =
 
     LA DOCUMENTATION
     - proxy_set_header : https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header
-    - Express derrière un proxy : https://expressjs.com/en/guide/behind-proxies.html
+    - Express derrière un proxy : https://expressjs.com/en/guide/behind-proxies/

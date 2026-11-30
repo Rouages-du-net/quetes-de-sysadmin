@@ -86,14 +86,14 @@ stuck-process-event-end =
     - Les enfants d'un processus tué ne meurent pas avec lui : ils sont
       adoptés par init.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - TERM d'abord, attendre un peu, KILL seulement s'il le faut, puis
       ranger ce que le programme aurait rangé lui-même.
     - Regarder les parents : ps -ef, ps -o pid,ppid,stat,args.
     - Avant d'enlever un fichier PID, vérifier son processus : ps -p PID.
     - Une copie à travers le réseau a besoin d'un délai (rsync --timeout).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les signaux : https://man7.org/linux/man-pages/man7/signal.7.html
     - kill : https://man7.org/linux/man-pages/man1/kill.1.html
     - trap : https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-trap

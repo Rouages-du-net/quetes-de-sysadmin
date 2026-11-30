@@ -131,7 +131,7 @@ broken-replica-event-end =
     puis vous avez rendu la sauvegarde cohérente et l'avez prouvée en la
     restaurant.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Un réplica est en read_only (dans sa configuration) : les écritures
       vont au primaire seul. Surveillez Slave_SQL_Running et
       Seconds_Behind_Master, pas seulement si le serveur répond.
@@ -146,10 +146,10 @@ broken-replica-event-end =
     - Une sauvegarde se prouve par une restauration : dans une base de
       travail, puis comparer.
 
-    DOCUMENTATION
-    - SHOW REPLICA STATUS : https://mariadb.com/kb/en/show-replica-status/
-    - Les identifiants de transaction globaux : https://mariadb.com/kb/en/gtid/
-    - read_only : https://mariadb.com/kb/en/server-system-variables/#read_only
-    - sql_slave_skip_counter : https://mariadb.com/kb/en/replication-and-binary-log-system-variables/#sql_slave_skip_counter
-    - CHECKSUM TABLE : https://mariadb.com/kb/en/checksum-table/
-    - mariadb-dump : https://mariadb.com/kb/en/mariadb-dump/
+    LA DOCUMENTATION
+    - SHOW REPLICA STATUS : https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/show/show-replica-status
+    - Les identifiants de transaction globaux : https://mariadb.com/docs/server/ha-and-performance/standard-replication/gtid
+    - read_only : https://mariadb.com/docs/server/server-management/variables-and-modes/server-system-variables#read_only
+    - sql_slave_skip_counter : https://mariadb.com/docs/server/ha-and-performance/standard-replication/replication-and-binary-log-system-variables#sql_slave_skip_counter
+    - CHECKSUM TABLE : https://mariadb.com/docs/server/reference/sql-statements/table-statements/checksum-table
+    - mariadb-dump : https://mariadb.com/docs/server/clients-and-utilities/backup-restore-and-import-clients/mariadb-dump

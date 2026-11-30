@@ -150,4 +150,4 @@ bulletin-event-end =
     LA DOCUMENTATION
     - Avis de sécurité Debian : https://www.debian.org/security/
     - CVE : https://www.cve.org/
-    - CVSS (le calcul du score) : https://www.first.org/cvss/calculator/4-0
+    - CVSS (le calcul du score) : https://www.first.org/cvss/calculator/4.0

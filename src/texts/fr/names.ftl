@@ -281,13 +281,13 @@ name-security_bulletin-txt = bulletin-securite.txt
 name-watch-md = veille.md
 name-priority-md = priorite.md
 
-## Le courrier indésirable
+## Le Courrier indésirable
 name-email_nour-txt = courriel_nour.txt
 name-message_from_nour-txt = message_de_nour.txt
 name-dmarc_reports = rapports_dmarc
 name-newsmail_letter-txt = lettre_newsmail.txt
 
-## La flotte
+## La Flotte
 name-email_theo-txt = courriel_theo.txt
 name-note_from_theo-txt = note_de_theo.txt
 name-message_from_theo-txt = message_de_theo.txt
@@ -420,19 +420,19 @@ name-message_from_yanis-txt = message_de_yanis.txt
 name-message_from_romy-txt = message_de_romy.txt
 name-lucien-notes-txt = notes-de-lucien.txt
 
-## Le vieux Soleil
+## Le Vieux Soleil
 name-email_inaya-txt = courriel_inaya.txt
 name-odette-notes-txt = notes-d-odette.txt
 
-## Le traitement de nuit
+## Le Traitement de nuit
 name-email_ayesha-txt = courriel_ayesha.txt
 name-check-txt = verification.txt
 
-## Le carnet de commandes
+## Le Carnet de commandes
 name-email_kwame-txt = courriel_kwame.txt
 name-notes-margit-txt = notes-de-margit.txt
 
-## Les voisins Windows
+## Les Voisins Windows
 name-email_ifeoma-txt = courriel_ifeoma.txt
 name-notes-priya-txt = notes-de-priya.txt
 name-cabinet-report-txt = rapport-armoire.txt

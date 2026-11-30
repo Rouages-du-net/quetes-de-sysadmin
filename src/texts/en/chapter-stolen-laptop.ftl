@@ -13,7 +13,7 @@ stolen-laptop-message-adaeze =
     Tuesday 16 April, 10:05
 
     Bad news: Lindiwe's laptop was stolen from her car on Sunday night,
-    after the festival. Its disk isn't encrypted (I know...).
+    after the festival. Its disk isn't encrypted (I know…).
 
     On it, the uploader that sends her recordings to the contribution
     portal, https://contrib.airwaves.internal/. The portal only lets in

@@ -126,7 +126,7 @@ for (const width of [1000, 375]) {
   check((await game.locator('.prompt').textContent()).startsWith('Are you sure'), `${width} px: ssh asks to confirm the fingerprint`);
   await tape('yes');
   check((await game.locator('.prompt').textContent()) === 'vous@royaume:~$', `${width} px: connected to kingdom`);
-  check((await game.locator('.output').textContent()).includes('L’Effaceur — chapitre 1'), `${width} px: chapter 1 opens`);
+  check((await game.locator('.output').textContent()).includes("L'Effaceur — chapitre 1"), `${width} px: chapter 1 opens`);
   await tape('man ls');
   check((await game.locator('.output').textContent()).includes('VOIR AUSSI'), `${width} px: man ls is displayed`);
   // Regression: the up arrow browses THIS machine's history (like the
@@ -348,7 +348,7 @@ for (const width of [1000, 375]) {
   await page.keyboard.press('Space');
   const result = window.locator('.start-result');
   const text = await result.textContent();
-  check(text.includes('Protéger un serveur') && text.includes('L’Île du Phare') && text.includes("Autres portes d'entrée"), `start ${width} px: the answers give a path, a chapter that opens now, and other ways in`);
+  check(text.includes('Protéger un serveur') && text.includes("L'Île du Phare") && text.includes("Autres portes d'entrée"), `start ${width} px: the answers give a path, a chapter that opens now, and other ways in`);
   check(text.includes("s'ouvre après encore") && (await result.locator('.main .difficulty').count()) === 1, `start ${width} px: what opens the path's chapter, and the difficulty stars`);
   check((await window.locator('[role="status"]').textContent()).includes('Suggestion'), `start ${width} px: the suggestion is announced`);
   const box = await window.boundingBox();
@@ -1810,6 +1810,63 @@ let lighthouseCode = '';
   await dialog.locator('button', { hasText: 'Resume' }).click();
   check((await dialog.evaluate((d) => d.open)) && (await dialog.locator('.progress-state').textContent()).includes('could not be written'), 'full storage: restoring a code says it could not be kept');
   check(errors.length === 0, `full storage: no page error ${errors.join(' ')}`);
+  await page.close();
+}
+
+// A long session on a phone (see src/engine/scrollback.ts and output.ts):
+// the log keeps a terminal's scrollback, so it doesn't grow without end;
+// a block wider than the screen takes a tab stop, checked again when the
+// width changes; a command's work stays short even after a long session.
+{
+  const page = await browser.newPage({ viewport: { width: 375, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await withCsp(page);
+  await page.goto(`${BASE}/en/`);
+  const game = page.locator('quetes-de-sysadmin');
+  const input = game.locator('form input');
+  const type = async (line) => {
+    await input.fill(line);
+    await input.press('Enter');
+  };
+  for (const line of ['ssh kingdom', 'yes', 'echo "one  two  three  four  five  six  seven  eight  nine  ten  eleven"']) await type(line);
+  const wide = game.locator('.output > pre', { hasText: 'one  two  three' }).last();
+  check((await wide.getAttribute('tabindex')) === '0', 'long session: a block wider than the screen takes a tab stop');
+  await page.setViewportSize({ width: 1000, height: 800 });
+  await page.waitForTimeout(300);
+  check((await wide.getAttribute('tabindex')) === null, 'long session: wider screen, the block that now fits leaves the tab order');
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.waitForTimeout(300);
+  check((await wide.getAttribute('tabindex')) === '0', 'long session: narrower again, it takes its tab stop back');
+  for (let i = 0; i < 130; i++) await type('man ls');
+  const log = await game.locator('.output').evaluate((o) => ({ lines: o.textContent.split('\n').length, first: o.querySelector('pre')?.textContent ?? '' }));
+  check(log.lines <= 10_200 && log.lines > 9_000, `long session: the log keeps a terminal's scrollback (${log.lines} lines)`);
+  check(!log.first.includes('Your workstation'), 'long session: the oldest blocks went');
+  const last = await game.locator('.output').evaluate((o) => {
+    const command = [...o.querySelectorAll('pre.cmd')].pop();
+    let text = '';
+    for (let n = command?.nextElementSibling; n; n = n.nextElementSibling) text += n.textContent;
+    return text;
+  });
+  check(last.includes('NAME') && last.includes('SEE ALSO'), 'long session: the last output is whole');
+  // The main thread's work for a command, after the long session: no long task (50 ms) on a desktop processor.
+  const work = await game.evaluate(async (host) => {
+    const root = host.shadowRoot;
+    const field = root.querySelector('.qds form input');
+    const times = [];
+    for (let i = 0; i < 5; i++) {
+      field.value = 'ls';
+      const start = performance.now();
+      root.querySelector('.qds form').requestSubmit();
+      void host.offsetHeight;
+      times.push(performance.now() - start);
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
+    }
+    return times.sort((a, b) => a - b)[2];
+  });
+  check(work < 50, `long session: a command takes ${work.toFixed(1)} ms of the main thread (under 50)`);
+  check(errors.length === 0, `long session: no page error ${errors.join(' ')}`);
   await page.close();
 }
 

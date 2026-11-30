@@ -161,7 +161,7 @@ wrong-label-event-end =
     réétiqueté les fichiers d'après elle (restorecon), si bien que les
     étiquettes tiennent aussi au prochain réétiquetage.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un « Permission denied » que les droits Unix n'expliquent pas :
       regardez les étiquettes (ls -Z, ps -Z) et le journal d'audit (ausearch
       -m avc -ts recent).
@@ -181,7 +181,7 @@ wrong-label-event-end =
       (la politique étiquette /srv/www, et /srv/nimportequoi/www, comme du
       contenu web).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - RHEL 10, utiliser SELinux, dépannage : https://docs.redhat.com/fr/documentation/red_hat_enterprise_linux/10/html/using_selinux/troubleshooting-problems-related-to-selinux_using-selinux
     - semanage-fcontext(8) : https://man7.org/linux/man-pages/man8/semanage-fcontext.8.html
     - restorecon(8) : https://man7.org/linux/man-pages/man8/restorecon.8.html

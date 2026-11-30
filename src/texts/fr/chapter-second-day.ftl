@@ -41,7 +41,7 @@ second-day-notes-awa =
 
     Pour savoir quels droits s'appliquent à quelqu'un, on regarde dans
     l'ordre : est-ce le propriétaire ? Sinon, est-il membre du groupe ?
-    Sinon, c'est un « autre ». Une seule ligne compte, la première qui
+    Sinon, c'est un « autre ». Un seul triplet compte, le premier qui
     correspond.
 
     Les groupes d'un compte :  id nom  ou  groups nom

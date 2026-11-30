@@ -87,7 +87,7 @@ for (const language of LANGUAGES)
           'mv .spare_bulb bulb',
         ]);
         contains(all, 'Un énorme filet emmêlé bloque la porte du Phare');
-        contains(all, 'ne s’appelle pas exactement ampoule');
+        contains(all, "ne s'appelle pas exactement ampoule");
         expect(s.finished).toBe(true);
       });
 
@@ -140,7 +140,7 @@ for (const language of LANGUAGES)
         contains(all, 'La barricade est trop lourde pour mv');
         contains(all, 'est cadenassée');
         contains(all, 'loutre. Pose un objet de ce nom');
-        contains(all, 'l’Effaceur a effacé ma Classe');
+        contains(all, "l'Effaceur a effacé ma Classe");
         expect(s.finished).toBe(true);
       });
 
@@ -1541,7 +1541,7 @@ for (const language of LANGUAGES)
           'sudo truncate -s 0 /var/log/radio/stream.log',
           'df -h',
         ]);
-        expect(all).toMatch(/\/dev\/vda1 +19G +19G +0 100% \//);
+        expect(all).toMatch(/\/dev\/vda1 +19G +19G +0 +100% \//);
         expect(all).toMatch(/^15G\t\/var\/log\/radio$/m);
         expect(all).toContain('DEBUG relay: packet');
         contains(all, 'Le disque respire');
