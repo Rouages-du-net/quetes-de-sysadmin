@@ -866,7 +866,19 @@ for (const width of [1000, 375]) {
       return !s.dispatchEvent(new PointerEvent('contextmenu', { pointerType: type, bubbles: true, cancelable: true, composed: true }));
     }, type);
   check(!(await cancelled('touch')), 'phone: a long press selects the text (phone menu)');
+  // Right-click pastes several lines like Ctrl+V: each one runs, the last
+  // stays on the line (they used to be joined into one).
+  await mobile.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await mobile.evaluate(() => navigator.clipboard.writeText('cd /etc\npwd\necho right-click-rest'));
   check(await cancelled('mouse'), 'mouse: right-click pastes');
+  await mobile.waitForTimeout(300);
+  check(
+    /\$ cd \/etc\n[\s\S]*\$ pwd\n\/etc\s*$/.test(await mobileGame.locator('.output').innerText()),
+    'right-click paste: several lines run one by one',
+  );
+  check((await line.inputValue()) === 'echo right-click-rest', 'right-click paste: the last line stays on the command line');
+  await line.fill('cd');
+  await line.press('Enter');
   // nano without a Ctrl key: the bar gives ^O and ^X, always on screen.
   await line.fill('nano notes.txt');
   await line.press('Enter');

@@ -376,9 +376,14 @@ export function terminalPart(ctx: Context, out: ReturnType<typeof outputPart>, s
     if (!text) text = (await navigator.clipboard?.readText().catch(() => '')) ?? '';
     if (!text) return;
     const nano = terminal.querySelector('textarea');
-    // In nano, the text keeps its lines; on the command line, it fits on one line.
+    // In nano, the text keeps its lines; on the command line, several lines
+    // run one by one, like Ctrl+V (pasteLines below).
+    if (!nano && !query && /[\r\n]/.test(text)) {
+      input.focus();
+      pasteLines(text);
+      return;
+    }
     const target = nano ?? input;
-    if (!nano) text = text.replace(/\s*\n\s*/g, ' ').trim();
     const start = target.selectionStart ?? target.value.length;
     const end = target.selectionEnd ?? start;
     target.setRangeText(text, start, end, 'end');
@@ -410,10 +415,7 @@ export function terminalPart(ctx: Context, out: ReturnType<typeof outputPart>, s
     submitLine(line);
     setTimeout(runPasted);
   };
-  input.addEventListener('paste', (e) => {
-    const text = e.clipboardData?.getData('text/plain') ?? '';
-    if (query || !/[\r\n]/.test(text)) return;
-    e.preventDefault();
+  const pasteLines = (text: string) => {
     const start = input.selectionStart ?? input.value.length;
     const end = input.selectionEnd ?? start;
     const lines = `${input.value.slice(0, start)}${text.replace(/\r\n?/g, '\n')}${input.value.slice(end)}`.split('\n');
@@ -421,6 +423,12 @@ export function terminalPart(ctx: Context, out: ReturnType<typeof outputPart>, s
     const running = pasted !== null;
     pasted = { lines: [...(pasted?.lines ?? []), ...lines], rest };
     if (!running) runPasted();
+  };
+  input.addEventListener('paste', (e) => {
+    const text = e.clipboardData?.getData('text/plain') ?? '';
+    if (query || !/[\r\n]/.test(text)) return;
+    e.preventDefault();
+    pasteLines(text);
   });
   terminal.addEventListener('contextmenu', (e) => {
     if (!e.shiftKey && mouse(e)) paste(e);
