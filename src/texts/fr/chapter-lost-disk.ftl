@@ -5,7 +5,7 @@
 ### périphériques et sorties ne sont pas traduits.
 
 chapter-lost-disk = Le disque perdu
-    .summary = Le disque de sauvegarde de l'épicerie a passé un week-end aux objets trouvés du tram, en clair, avec la liste des foyers qu'elle aide. Chiffrez-le avec LUKS, donnez un fichier de clé à la sauvegarde de nuit et une phrase de passe à la trésorière, décrivez-le dans crypttab et fstab, et remettez la sauvegarde dessus.
+    .summary = Le disque de sauvegarde de l'épicerie a passé un week-end aux objets trouvés du tram, en clair, avec la liste des foyers qu'elle aide. Chiffre-le avec LUKS, donne un fichier de clé à la sauvegarde de nuit et une phrase de passe à la trésorière, décris-le dans crypttab et fstab, et remets la sauvegarde dessus.
 
 ## Fichiers
 
@@ -26,7 +26,7 @@ lost-disk-message-fatou =
 
     Je veux que ce ne soit plus jamais possible. Joaquín a rebranché le
     disque sur cagette (il est monté sur /mnt/offsite, comme chaque
-    semaine). Mei, notre trésorière, vous a laissé un mot.
+    semaine). Mei, notre trésorière, t'a laissé un mot.
 
     Fatou
 
@@ -41,8 +41,8 @@ lost-disk-note-mei =
         { $passphrase }
 
     Elle est déjà dans le gestionnaire (« Disque de sauvegarde — LUKS »)
-    et dans l'enveloppe. Utilisez-la pour le disque, comme un accès qui
-    ne dépend pas du serveur. Puis supprimez ce mot : il n'a rien à faire
+    et dans l'enveloppe. Utilise-la pour le disque, comme un accès qui
+    ne dépend pas du serveur. Puis supprime ce mot : il n'a rien à faire
     sur cagette.
 
 lost-disk-last-sync =
@@ -60,19 +60,19 @@ lost-disk-event-system-disk =
     cryptsetup a refusé : ce périphérique est utilisé. Heureusement, car
     sda est le disque de cagette, celui sur lequel tourne le système. Le
     chiffrer aurait effacé le serveur. Le disque de sauvegarde, c'est
-    l'autre : vérifiez avec lsblk (RM, SIZE, MOUNTPOINTS) avant de nommer
+    l'autre : vérifie avec lsblk (RM, SIZE, MOUNTPOINTS) avant de nommer
     un périphérique.
 lost-disk-event-in-use =
-    cryptsetup ne formate pas un périphérique monté : démontez-le d'abord
+    cryptsetup ne formate pas un périphérique monté : démonte-le d'abord
     (umount). Pas d'inquiétude pour son contenu : c'est la copie de
     vendredi dernier, et les originaux sont sur cagette, dans /srv.
 lost-disk-event-unmounted =
     Le disque est libre. Le formater en LUKS efface ce qu'il contient et
     écrit à son début un en-tête avec des emplacements de clé (man
-    cryptsetup, luksFormat). Nommez bien le périphérique : la partition
+    cryptsetup, luksFormat). Nomme bien le périphérique : la partition
     sdb1 (ou le disque entier sdb).
 lost-disk-event-lowercase =
-    cryptsetup ne continue que si vous tapez YES, en majuscules : toute
+    cryptsetup ne continue que si tu tapes YES, en majuscules : toute
     autre réponse, « yes » compris, annule. C'est un ralentisseur voulu :
     le dernier moment pour vérifier le nom du périphérique.
 lost-disk-event-formatted =
@@ -84,17 +84,17 @@ lost-disk-event-formatted =
     va le système de fichiers.
 lost-disk-event-mounted-luks =
     mount ne sait pas quoi faire de crypto_LUKS : le périphérique chiffré
-    ne se monte jamais lui-même. Ouvrez-le (cryptsetup open PÉRIPHÉRIQUE
-    NOM), puis montez /dev/mapper/NOM une fois qu'il porte un système de
+    ne se monte jamais lui-même. Ouvre-le (cryptsetup open PÉRIPHÉRIQUE
+    NOM), puis monte /dev/mapper/NOM une fois qu'il porte un système de
     fichiers.
 lost-disk-event-mkfs-header =
     mkfs.ext4 a écrit sur la partition chiffrée elle-même : l'en-tête LUKS
     a disparu, et le disque est de nouveau en clair. Le système de
     fichiers va sur le périphérique ouvert, /dev/mapper/NOM, jamais sur
-    celui du dessous. Recommencez avec luksFormat.
+    celui du dessous. Recommence avec luksFormat.
 lost-disk-event-filesystem =
     Un système de fichiers ext4 vit dans le périphérique chiffré : ce que
-    vous écrivez sur /dev/mapper/NOM est chiffré en allant vers le
+    tu écris sur /dev/mapper/NOM est chiffré en allant vers le
     disque. Passons aux clés. La sauvegarde de nuit ne peut pas taper de
     phrase de passe : il lui faut un fichier de clé (des octets
     aléatoires : dd depuis /dev/urandom), lisible par root seul, ajouté
@@ -102,12 +102,12 @@ lost-disk-event-filesystem =
 lost-disk-event-keyfile-open =
     Ce fichier de clé ouvre le disque, et quelqu'un d'autre que root peut
     le lire (ls -l : ses droits, son propriétaire). Un fichier de clé est
-    un mot de passe : chmod 400, à root, dans un répertoire où root seul
+    un mot de passe : chmod 400, à root, dans un dossier où root seul
     entre (/root).
 lost-disk-event-keyfile-on-disk =
     Ce fichier de clé est sur le disque de sauvegarde lui-même : la clé
     laissée sur la serrure. Il partirait avec le disque, et il ne peut de
-    toute façon pas ouvrir ce sur quoi il est posé. Gardez-le sur
+    toute façon pas ouvrir ce sur quoi il est posé. Garde-le sur
     cagette, dans /root.
 lost-disk-event-keyfile =
     Le fichier de clé ouvre le disque, et seul root peut le lire : la
@@ -117,9 +117,9 @@ lost-disk-event-keyfile =
     de Mei.
 lost-disk-event-own-passphrase =
     Cette phrase de passe est dans un emplacement, mais ce n'est pas
-    celle que garde Mei : si vous l'oubliez, personne d'autre ne peut
-    ouvrir le disque. Ajoutez aussi la sienne (luksAddKey), et vous
-    pourrez retirer la vôtre ensuite (luksRemoveKey).
+    celle que garde Mei : si tu l'oublies, personne d'autre ne peut
+    ouvrir le disque. Ajoute aussi la sienne (luksAddKey), et tu
+    pourras retirer la tienne ensuite (luksRemoveKey).
 lost-disk-event-passphrase =
     La phrase de passe de Mei ouvre le disque : si cagette brûle, son
     enveloppe suffit pour lire la sauvegarde sur n'importe quelle machine
@@ -131,7 +131,7 @@ lost-disk-event-insecure =
 lost-disk-event-crypttab-name =
     Cette ligne de crypttab désigne le disque par /dev/sdX : le nom d'un
     disque USB change selon l'ordre dans lequel on branche les disques.
-    Utilisez son UUID LUKS (UUID=…, voir blkid ou cryptsetup luksUUID).
+    Utilise son UUID LUKS (UUID=…, voir blkid ou cryptsetup luksUUID).
 lost-disk-event-crypttab-auto =
     Avec cette ligne de crypttab, le démarrage attendrait un disque
     absent chaque week-end. Un disque amovible prend noauto (ouvert à la
@@ -149,7 +149,7 @@ lost-disk-event-copied =
     cette semaine au moins, il y a une sauvegarde.
 lost-disk-event-busy =
     Le périphérique ouvert est encore utilisé : quelque chose y est
-    monté. Démontez d'abord (umount), puis fermez.
+    monté. Démonte d'abord (umount), puis ferme.
 lost-disk-event-closed =
     Le disque est fermé : sans clé, ce n'est que du bruit. Joaquín pourra
     l'emporter vendredi.
@@ -157,21 +157,21 @@ lost-disk-event-note =
     Le mot de Mei a quitté cagette : la phrase de passe ne vit plus que là
     où elle doit être, dans le gestionnaire et dans l'enveloppe.
 lost-disk-event-note-early =
-    Vous avez supprimé le mot de Mei avant que sa phrase de passe soit
+    Tu as supprimé le mot de Mei avant que sa phrase de passe soit
     dans un emplacement : elle vient de le renvoyer (cat du mot).
-    Supprimez-le une fois que le disque s'ouvre avec.
+    Supprime-le une fois que le disque s'ouvre avec.
 lost-disk-event-end =
     Fatou : « Donc si le sac est de nouveau perdu, celui qui le trouve
     récupère une brique ? Et si cagette meurt, l'enveloppe de Mei
     l'ouvre ? Parfait. »
 
-    Bravo ! Vous avez terminé le chapitre 1 de L'Épicerie solidaire. (La
-    suite vous attend : ssh cagette.)
+    Bravo ! Tu as terminé le chapitre 1 de L'Épicerie solidaire. (La
+    suite t'attend : ssh cagette.)
 
     CE QUI S'EST PASSÉ
-    Le disque de sauvegarde voyageait en clair. Vous l'avez démonté,
+    Le disque de sauvegarde voyageait en clair. Tu l'as démonté,
     chiffré avec LUKS (cryptsetup luksFormat, après un YES en
-    majuscules), ouvert, et vous avez créé le système de fichiers sur le
+    majuscules), ouvert, et tu as créé le système de fichiers sur le
     périphérique ouvert (/dev/mapper/NOM), avec deux clés : un fichier de
     clé que seul root lit, pour la sauvegarde de nuit, et la phrase de
     passe de Mei, gardée hors du serveur. crypttab et fstab le décrivent,
@@ -191,7 +191,7 @@ lost-disk-event-end =
       pour un disque amovible, pour que le démarrage ne l'attende pas.
     - Sauvegarder aussi l'en-tête LUKS (cryptsetup luksHeaderBackup) : un
       en-tête abîmé rend toutes les clés inutiles.
-    - Chiffré n'est pas sauvegardé : remettez les fichiers, et testez
+    - Chiffré n'est pas sauvegardé : remets les fichiers, et teste
       l'ouverture avec chaque clé.
 
     LA DOCUMENTATION
