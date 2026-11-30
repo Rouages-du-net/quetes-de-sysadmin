@@ -5,7 +5,7 @@
 ### ressources, champs et sorties ne sont pas traduits.
 
 chapter-wont-start = Le Pod qui ne démarre pas
-    .summary = L'appli de réservation de la piscine tourne sur un petit cluster Kubernetes, et la version de ce matin n'a jamais démarré. Les inscriptions aux cours d'été ouvrent à neuf heures : trouvez pourquoi le nouveau pod ne démarre pas, et réparez là où il faut.
+    .summary = L'appli de réservation de la piscine tourne sur un petit cluster Kubernetes, et la version de ce matin n'a jamais démarré. Les inscriptions aux cours d'été ouvrent à neuf heures : trouve pourquoi le nouveau pod ne démarre pas, et répare là où il faut.
 
 ## Fichiers
 
@@ -21,7 +21,7 @@ wont-start-message-folake =
     avant de prendre son train, et il m'a envoyé un SMS : « le nouveau pod
     ne démarre pas, pas le temps, désolé ! ».
 
-    Le site répond encore, avec l'ancienne version. Pouvez-vous faire
+    Le site répond encore, avec l'ancienne version. Peux-tu faire
     tourner la nouvelle avant 9 h ?
 
     Les fichiers de Rui sont dans ~/manifests, et son mot est à côté de ce
@@ -32,7 +32,7 @@ wont-start-note-rui =
     Mot de Rui
 
     couloir fait tourner k3s, un Kubernetes à une seule machine. kubectl
-    marche avec votre compte (~/.kube/config). Tout ce qui concerne l'appli
+    marche avec ton compte (~/.kube/config). Tout ce qui concerne l'appli
     de réservation est dans le namespace swim : un Deployment, booking
     (deux pods), et ses réglages, la ConfigMap booking-config.
 
@@ -49,8 +49,8 @@ wont-start-note-rui =
 
 wont-start-event-default-namespace =
     Rien dans le namespace default : l'appli de réservation vit dans swim.
-    Ajoutez -n swim à vos commandes (ou faites de swim le namespace de
-    votre contexte : man kubectl, les exemples).
+    Ajoute -n swim à tes commandes (ou fais de swim le namespace de
+    ton contexte : man kubectl, les exemples).
 wont-start-event-pods =
     Le nouveau pod est bloqué en ErrImagePull, puis ImagePullBackOff : le
     nœud n'arrive pas à récupérer son image, et réessaie de plus en plus
@@ -59,7 +59,7 @@ wont-start-event-pods =
     fois de nouveaux pods disponibles. Pourquoi l'image ne vient-elle pas ?
     kubectl describe pod NOM -n swim : les Events, à la fin.
 wont-start-event-pull-error =
-    « not found » : le registre répond, mais n'a pas ce tag. Comparez
+    « not found » : le registre répond, mais n'a pas ce tag. Compare
     l'image que demande le Deployment avec les versions du mot de Rui.
 wont-start-event-pod-deleted =
     Le pod a disparu… et un autre a pris sa place, avec la même erreur.
@@ -71,22 +71,22 @@ wont-start-event-run =
     le Service ni le Deployment ne le connaissent, et si le nœud redémarre
     personne ne le relancera. Ça peut servir à essayer une image, mais ça
     ne répare rien : le Deployment demande toujours la même chose.
-    Supprimez-le quand vous avez fini (kubectl delete pod NOM -n swim).
+    Supprime-le quand tu as fini (kubectl delete pod NOM -n swim).
 wont-start-event-pod-edited =
-    Vous avez modifié un pod, pas son Deployment. Son ReplicaSet garde
+    Tu as modifié un pod, pas son Deployment. Son ReplicaSet garde
     l'ancien modèle : le prochain pod qu'il créera (un redémarrage, un nœud
     qui redémarre, un changement d'échelle) reviendra avec les anciennes
-    valeurs. Corrigez le modèle, dans ~/manifests/booking.yaml, et
-    appliquez-le.
+    valeurs. Corrige le modèle, dans ~/manifests/booking.yaml, et
+    applique-le.
 wont-start-event-tag-fixed =
     Le Deployment demande maintenant registry.pool.example/booking:2.3.1 :
     un nouveau ReplicaSet (un nouveau pod-template-hash) lance ses pods.
-    Surveillez-les : kubectl get pods -n swim.
+    Surveille-les : kubectl get pods -n swim.
 wont-start-event-crash =
     L'image est là, le conteneur démarre… et s'arrête aussitôt :
     CrashLoopBackOff. Le kubelet le relance, en attendant plus longtemps à
     chaque fois (RESTARTS augmente). Qu'a-t-il dit avant de s'arrêter ?
-    kubectl logs POD -n swim (ajoutez --previous une fois qu'il a
+    kubectl logs POD -n swim (ajoute --previous une fois qu'il a
     redémarré : l'instance qui a planté).
 wont-start-event-logs =
     L'appli le dit : depuis la 2.3.0, elle lit DATABASE_HOST, et non plus
@@ -106,17 +106,17 @@ wont-start-event-rolled-out = La nouvelle version tourne sur les deux pods, et l
 wont-start-event-drift =
     Le cluster fait tourner la bonne version, mais
     ~/manifests/booking.yaml décrit toujours l'ancienne : le prochain
-    kubectl apply -f ~/manifests/ remettrait les erreurs. Alignez le
-    fichier sur ce qui tourne, et appliquez-le (il doit alors dire
+    kubectl apply -f ~/manifests/ remettrait les erreurs. Aligne le
+    fichier sur ce qui tourne, et applique-le (il doit alors dire
     unchanged).
 wont-start-event-lone-pod =
     Encore une chose : le pod { $pod } est toujours là, et personne ne le
-    gère. Supprimez-le.
+    gère. Supprime-le.
 wont-start-event-end =
     Folake : « 8 h 56 ! La page affiche 2.3.1, les premières familles
     s'inscrivent. Rui va être soulagé. »
 
-    Bravo ! Vous avez terminé Le Pod qui ne démarre pas.
+    Bravo ! Tu as terminé Le Pod qui ne démarre pas.
 
     CE QUI S'EST PASSÉ
     Un Deployment garde un modèle de pod ; chaque version de ce modèle a

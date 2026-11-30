@@ -5,7 +5,7 @@
 ### commandes, noms de ressources, champs et sorties ne sont pas traduits.
 
 chapter-locker-room = Le Vestiaire
-    .summary = Le mot de passe de la base de l'appli de réservation est dans une ConfigMap, et en clair dans le dépôt git des manifestes, que l'informatique de la mairie peut lire. Il a été changé ce matin côté base : mettez le nouveau dans un Secret, sortez l'ancien des fichiers, et vérifiez que les pods s'en servent.
+    .summary = Le mot de passe de la base de l'appli de réservation est dans une ConfigMap, et en clair dans le dépôt git des manifestes, que l'informatique de la mairie peut lire. Il a été changé ce matin côté base : mets le nouveau dans un Secret, sors l'ancien des fichiers, et vérifie que les pods s'en servent.
 
 ## Fichiers
 
@@ -36,7 +36,7 @@ locker-room-note-kemal =
     que la moitié de l'informatique de la mairie peut lire.
 
     À 9 h, j'ai changé le mot de passe de ce compte sur la base. Le
-    nouveau est dans ~/nouveau_mdp_bdd.txt (vous seul·e pouvez le lire).
+    nouveau est dans ~/nouveau_mdp_bdd.txt (toi seul·e peux le lire).
     Les pods qui tournent gardent les connexions qu'ils ont ouvertes ; mais
     un pod qui démarre maintenant avec l'ancien mot de passe n'entrera pas.
 
@@ -82,10 +82,10 @@ locker-room-event-auth-failed =
 locker-room-event-newline =
     Ce Secret contient le mot de passe suivi d'un saut de ligne :
     --from-file prend tout le fichier, et le fichier finit par un saut de
-    ligne. La base le refuserait. Utilisez --from-literal (ou un fichier
+    ligne. La base le refuserait. Utilise --from-literal (ou un fichier
     sans le saut de ligne).
 locker-room-event-secret-created =
-    Le Secret contient le nouveau mot de passe. Regardez-le avec kubectl
+    Le Secret contient le nouveau mot de passe. Regarde-le avec kubectl
     get secret NOM -n swim -o yaml : est-il caché ?
 locker-room-event-decoded =
     base64 est un encodage, pas un chiffrement : quiconque peut lire le
@@ -96,15 +96,15 @@ locker-room-event-decoded =
 locker-room-event-base64-config =
     Le mot de passe en base64 dans la ConfigMap, c'est toujours le mot de
     passe : base64 -d le rend à n'importe qui. Ce n'est pas là où il est
-    écrit qui change ; c'est qui peut le lire. Mettez-le dans un Secret.
+    écrit qui change ; c'est qui peut le lire. Mets-le dans un Secret.
 locker-room-event-config-deleted =
     La ConfigMap booking-config a disparu, mais l'appli y prend toujours
     database_host : le prochain pod qui démarre restera en
-    CreateContainerConfigError. Retirez-en le mot de passe ; gardez le
+    CreateContainerConfigError. Retires-en le mot de passe ; garde le
     reste.
 locker-room-event-literal =
     Le mot de passe est maintenant écrit dans le Deployment lui-même
-    (value:), donc dans booking.yaml, donc dans le dépôt. Faites plutôt
+    (value:), donc dans booking.yaml, donc dans le dépôt. Fais plutôt
     référence au Secret (valueFrom.secretKeyRef).
 locker-room-event-referenced =
     Le modèle du Deployment prend maintenant DATABASE_PASSWORD dans le
@@ -124,33 +124,33 @@ locker-room-event-restarted =
 locker-room-event-secret-file =
     { $file } dans ~/manifests contient le mot de passe (en clair, ou en
     base64, ce qui revient au même) : il partirait dans le dépôt avec le
-    reste. Gardez-le hors du dépôt (kubectl create secret generic n'a pas
-    besoin de fichier), puis retirez-le de là.
+    reste. Garde-le hors du dépôt (kubectl create secret generic n'a pas
+    besoin de fichier), puis retire-le de là.
 locker-room-event-committed =
     Le dernier commit ne contient plus de mot de passe. Kemal récupère le
     dépôt partagé : y est-il aussi ?
 locker-room-event-pushed =
     Le dépôt partagé est à jour : ce que Kemal récupère ne contient plus de
-    mot de passe (mais son historique contient toujours l'ancien : voyez
+    mot de passe (mais son historique contient toujours l'ancien : vois
     git log -p).
 locker-room-event-drift =
     Les pods utilisent le Secret, mais les fichiers de ~/manifests ne le
     disent pas : le prochain kubectl apply -f ~/manifests/ remettrait le
-    mot de passe dans la ConfigMap. Corrigez les fichiers et appliquez-les.
+    mot de passe dans la ConfigMap. Corrige les fichiers et applique-les.
 locker-room-event-end =
     Kemal : « Parfait. L'ancien mot de passe n'ouvre plus rien, le nouveau
     est dans un Secret que seuls les admins du cluster peuvent lire, et le
     dépôt n'a plus rien à cacher. Je préviens la responsable de la
     sécurité. »
 
-    Bravo ! Vous avez terminé Le Vestiaire.
+    Bravo ! Tu as terminé Le Vestiaire.
 
     CE QUI S'EST PASSÉ
     Le mot de passe de la base était dans une ConfigMap, donc dans
     config.yaml, donc dans un dépôt git que l'informatique de la mairie
     pouvait lire. Kemal l'a changé sur la base : les pods en marche ont
     gardé leurs connexions, mais tout nouveau démarrage aurait échoué.
-    Vous avez mis le nouveau mot de passe dans un Secret, fait lire le
+    Tu as mis le nouveau mot de passe dans un Secret, fait lire le
     Deployment avec secretKeyRef, retiré le mot de passe de la ConfigMap
     (qui donne toujours database_host), remplacé les pods pour qu'ils le
     lisent (une variable d'environnement est lue une fois, au démarrage du
