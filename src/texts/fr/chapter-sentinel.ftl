@@ -1,9 +1,9 @@
-### Histoire « Les Lettres du quartier », chapitre « La sentinelle » :
+### Histoire « Les Lettres du quartier », chapitre « La Sentinelle » :
 ### fail2ban. Les commandes, chemins, adresses, mots-clés de configuration
 ### (bantime, ignoreip…) et la sortie de fail2ban (en anglais) ne se
 ### traduisent pas.
 
-chapter-sentinel = La sentinelle
+chapter-sentinel = La Sentinelle
     .summary = Bannir les robots sans bannir les amis : fail2ban, jail.local, ignoreip.
 
 ## Fichiers
@@ -64,7 +64,7 @@ sentinel-event-end =
     risque plus rien. Kofi : « Rania te remercie, elle a pu publier le
     programme ! »
 
-    Bravo ! Tu as terminé le chapitre « La sentinelle ».
+    Bravo ! Tu as terminé le chapitre « La Sentinelle ».
 
     CE QUI S'EST PASSÉ
     fail2ban lit le journal de SSH et bannit une adresse après un certain

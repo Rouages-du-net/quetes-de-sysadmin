@@ -97,7 +97,7 @@ hardening-event-end =
       qui a été fait, ce qui change. incident.md est prêt à envoyer.
 
     UNE AUTRE VOIE
-    fail2ban (vu dans « La sentinelle ») aurait banni 203.0.113.66 après
+    fail2ban (vu dans « La Sentinelle ») aurait banni 203.0.113.66 après
     quelques échecs. ufw écrit les mêmes règles iptables avec des commandes
     plus simples, et nftables leur succède. Et une revue des fichiers
     d'ajout (sshd_config.d, sudoers.d…) a toute sa place dans la veille

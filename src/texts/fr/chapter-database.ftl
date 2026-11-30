@@ -1,8 +1,8 @@
-### Histoire « La Ludothèque », chapitre 3 « La base » : sauvegarder une base
+### Histoire « La Ludothèque », chapitre 3 « La Base » : sauvegarder une base
 ### PostgreSQL avec pg_dump, vérifier la restauration, réparer une table. Les
 ### commandes, le SQL et les messages de PostgreSQL ne se traduisent pas.
 
-chapter-database = La base
+chapter-database = La Base
     .summary = Copier les fichiers d'une base qui tourne n'est pas une sauvegarde : pg_dump chaque nuit, une restauration de test, puis une table à remettre d'urgence.
 
 ## Fichiers

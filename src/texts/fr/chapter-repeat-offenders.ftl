@@ -1,8 +1,8 @@
-### Histoire « Les Lettres du quartier », chapitre 8 « La récidive » :
+### Histoire « Les Lettres du quartier », chapitre 8 « La Récidive » :
 ### d'autres prisons de fail2ban (recidive, nginx-limit-req). Les commandes,
 ### chemins, noms de prisons et lignes de journal ne se traduisent pas.
 
-chapter-repeat-offenders = La récidive
+chapter-repeat-offenders = La Récidive
     .summary = Les mêmes robots reviennent chaque heure, et celui de l'agenda insiste : activer les prisons recidive et nginx-limit-req de fail2ban.
 
 ## Fichiers
@@ -63,7 +63,7 @@ repeat-offenders-event-end =
     aussi, et ni Rania ni les visiteur·ses n'ont été touché·es. Rania :
     « fail2ban.log tient sur un écran, maintenant ! »
 
-    Bravo ! Tu as terminé le chapitre « La récidive ».
+    Bravo ! Tu as terminé le chapitre « La Récidive ».
 
     CE QUI S'EST PASSÉ
     Une prison de fail2ban, c'est un journal à lire, un filtre (ce qu'est

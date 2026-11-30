@@ -1,8 +1,8 @@
-### Histoire « Le Courrier indésirable », chapitre 3 « La politique » : DMARC
+### Histoire « Le Courrier indésirable », chapitre 3 « La Politique » : DMARC
 ### (rapports agrégés, alignement, p=quarantine). Les commandes, chemins,
 ### enregistrements DNS et balises ne se traduisent pas.
 
-chapter-policy = La politique
+chapter-policy = La Politique
     .summary = Passer DMARC à p=quarantine sans perdre la lettre d'information : lire les rapports, aligner le prestataire, puis durcir la politique.
 
 ## Fichiers
@@ -96,7 +96,7 @@ policy-event-end =
     plus de chance. Nour : « Je garde un œil sur les rapports chaque
     semaine. »
 
-    Bravo ! Tu as terminé le chapitre « La politique », et l'histoire
+    Bravo ! Tu as terminé le chapitre « La Politique », et l'histoire
     « Le Courrier indésirable ».
 
     CE QUI S'EST PASSÉ

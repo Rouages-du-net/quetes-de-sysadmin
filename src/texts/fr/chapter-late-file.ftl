@@ -1,10 +1,10 @@
-### Histoire « Le Traitement de nuit », chapitre « Le fichier en retard » :
+### Histoire « Le Traitement de nuit », chapitre « Le Fichier en retard » :
 ### le minuteur a lancé le traitement avant l'arrivée du fichier du centre.
 ### Attendre que le fichier soit complet, ne jamais le traiter deux fois, et
 ### rendre un échec visible. Les commandes, chemins, fichiers d'unités et
 ### sorties des programmes ne sont pas traduits.
 
-chapter-late-file = Le fichier en retard
+chapter-late-file = Le Fichier en retard
     .summary = Le traitement a tourné à 02:00 sur le fichier de la veille sans rien dire : le faire attendre le fichier complet, le traiter une seule fois, et être prévenu quand il échoue.
 
 ## Fichiers
@@ -77,7 +77,7 @@ late-file-event-end =
     Ramón a lu ton script : il dit que c'est la première fois en trente ans
     que le traitement prévient quelqu'un quand quelque chose ne va pas. »
 
-    Bravo ! Tu as terminé le chapitre « Le fichier en retard », et l'histoire
+    Bravo ! Tu as terminé le chapitre « Le Fichier en retard », et l'histoire
     « Le Traitement de nuit ».
 
     CE QUI S'EST PASSÉ

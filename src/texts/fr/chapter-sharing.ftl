@@ -1,9 +1,9 @@
-### Histoire « Les Lettres du quartier », chapitre 4 « La colocation » :
+### Histoire « Les Lettres du quartier », chapitre 4 « La Colocation » :
 ### hôtes virtuels et reverse proxy avec nginx. Les commandes, chemins,
 ### directives et messages de nginx ne se traduisent pas. Les pages des
 ### sites (colocation-site-*, colocation-agenda-*) se traduisent.
 
-chapter-sharing = La colocation
+chapter-sharing = La Colocation
     .summary = Deux sites et une appli sur un seul serveur : hôtes virtuels, ln -s, reverse proxy avec nginx.
 
 ## Fichiers

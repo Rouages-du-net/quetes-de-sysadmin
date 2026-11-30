@@ -1,8 +1,8 @@
-### Histoire « Les Lettres du quartier », chapitre 9 « L'atelier de réparation » :
+### Histoire « Les Lettres du quartier », chapitre 9 « L'Atelier de réparation » :
 ### Apache derrière nginx (ports, hôtes virtuels, .htaccess, mod_rewrite).
 ### Les commandes, chemins, directives et messages d'Apache ne se traduisent pas.
 
-chapter-repair-cafe = L'atelier de réparation
+chapter-repair-cafe = L'Atelier de réparation
     .summary = Le site de l'atelier de réparation tourne sous Apache, avec un .htaccess : le faire vivre derrière nginx, sur le même serveur.
 
 ## Fichiers
@@ -157,7 +157,7 @@ repair-cafe-event-end =
     Les adresses des affiches marchent, par nginx puis Apache. Rania :
     « Les QR codes de l'atelier mènent de nouveau aux bonnes fiches ! »
 
-    Bravo ! Tu as terminé le chapitre « L'atelier de réparation ».
+    Bravo ! Tu as terminé le chapitre « L'Atelier de réparation ».
 
     CE QUI S'EST PASSÉ
     Apache ne démarrait pas : nginx tenait le port 80. Il écoute maintenant

@@ -1,8 +1,8 @@
-### Histoire « La Fabrique », chapitre 1 « La mise à jour » : Docker,
+### Histoire « La Fabrique », chapitre 1 « La Mise à jour » : Docker,
 ### conteneurs et volumes. Les commandes, chemins, noms d'images et
 ### messages de docker et de l'outilthèque (en anglais) ne se traduisent pas.
 
-chapter-update = La mise à jour
+chapter-update = La Mise à jour
     .summary = Mettre à jour une appli dans Docker sans perdre ses données : couche du conteneur, docker cp, volumes, --restart.
 
 ## Fichiers

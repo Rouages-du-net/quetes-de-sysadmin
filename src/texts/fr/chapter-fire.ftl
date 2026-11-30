@@ -1,10 +1,10 @@
-### Histoire « Le Datacenter », chapitre 4 « Le grand incendie » :
+### Histoire « Le Datacenter », chapitre 4 « Le Grand Incendie » :
 ### reconstruire un serveur à partir des sauvegardes. Les commandes, les
 ### chemins, les noms de fichiers et les messages d'apt, de nginx et de tar
 ### ne se traduisent pas. Les pages HTML du site (incendie-site-*) sont
 ### celles de la médiathèque : elles se traduisent.
 
-chapter-fire = Le grand incendie
+chapter-fire = Le Grand Incendie
     .summary = Le datacenter a brûlé : repartir d'une machine vide avec les sauvegardes, apt, tar et nginx -t.
 
 ## Fichiers

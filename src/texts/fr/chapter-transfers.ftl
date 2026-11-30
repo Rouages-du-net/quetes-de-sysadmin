@@ -1,9 +1,9 @@
-### Histoire « La Maison des associations », chapitre « Les transferts » :
+### Histoire « La Maison des associations », chapitre « Les Transferts » :
 ### copier des fichiers entre machines (scp, rsync). Les commandes, les
 ### options, les chemins et les messages des outils (en anglais) ne se
 ### traduisent pas.
 
-chapter-transfers = Les transferts
+chapter-transfers = Les Transferts
     .summary = Rapatrier un fichier du wiki sur ton poste (scp), puis mettre la sauvegarde à jour sur archives (rsync).
 
 ## Fichiers

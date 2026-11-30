@@ -1,8 +1,8 @@
-### Histoire « Le Datacenter », chapitre 5 « Le certificat a expiré » :
+### Histoire « Le Datacenter », chapitre 5 « Le Certificat a expiré » :
 ### TLS, Let's Encrypt et certbot. Les commandes, chemins, noms de fichiers
 ### et messages de certbot, d'openssl, de curl et de nginx ne se traduisent pas.
 
-chapter-certificate = Le certificat a expiré
+chapter-certificate = Le Certificat a expiré
     .summary = Le cadenas a sauté : certbot, le défi HTTP, openssl, et un renouvellement qui marche tout seul.
 
 ## Fichiers

@@ -1,10 +1,10 @@
-### Histoire « L'Audit », chapitre « L'exposition » : le balayage de ports de
+### Histoire « L'Audit », chapitre « L'Exposition » : le balayage de ports de
 ### l'auditrice trouve la base de données et Redis joignables depuis
 ### internet. ufw et la configuration de Redis. Les commandes, les chemins,
 ### les mots-clés de redis.conf et les messages des outils (en anglais) ne se
 ### traduisent pas.
 
-chapter-exposure = L'exposition
+chapter-exposure = L'Exposition
     .summary = Fermer ce qu'un balayage de ports trouve ouvert : ufw, et faire écouter Redis seulement en local.
 
 ## Fichiers
@@ -85,7 +85,7 @@ exposure-event-end =
     base et Redis sont fermés. Salomé : « Mon balayage ne voit plus que trois
     ports. Merci ! Reste la troisième partie, les traces de connexion. »
 
-    Bravo ! Tu as terminé le chapitre « L'exposition ».
+    Bravo ! Tu as terminé le chapitre « L'Exposition ».
 
     CE QUI S'EST PASSÉ
     Un service qui écoute sur 0.0.0.0 est joignable par tout ce qui atteint la

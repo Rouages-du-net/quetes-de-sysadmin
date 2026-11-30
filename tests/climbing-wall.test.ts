@@ -272,7 +272,7 @@ for (const language of languagesFor('climbing-wall'))
       // Blips go on; the mailbox no longer grows.
       run('true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true');
       expect(run('sudo grep -c ^From /var/mail/thandiwe').trim()).toBe(box.trim());
-      contains(everything(), 'Vous avez terminé Vieille Batterie.');
+      contains(everything(), 'Vous avez terminé Vieille batterie.');
     });
 
     it('chapter 3 — false leads: a deep test, upssched without PIPEFN, silence, a mail at every ONLINE', () => {

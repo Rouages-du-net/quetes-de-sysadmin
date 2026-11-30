@@ -1,11 +1,11 @@
-### Histoire « Le Mur d'escalade », chapitre « Vieille Batterie » : une
+### Histoire « Le Mur d'escalade », chapitre « Vieille batterie » : une
 ### batterie usée, son test rapide (upscmd, instcmds dans upsd.users), la
 ### date d'une nouvelle cartouche (upsrw battery.mfr.date), des alertes avec
 ### upssched (NOTIFYCMD, AT … START-TIMER, CANCEL-TIMER). Commandes,
 ### options, chemins, lignes de configuration et sorties ne sont pas
 ### traduits.
 
-chapter-old-battery = Vieille Batterie
+chapter-old-battery = Vieille batterie
     .summary = Deux mois après la tempête, l'onduleur promet dix minutes de batterie au lieu de cinquante, et la boîte de l'accueil se noie sous les « UPS: ONBATT » chaque fois que les ventilateurs démarrent. Testez la batterie sans la vider, faites-en poser une neuve, et apprenez aux alertes à distinguer un clignement d'une coupure.
 
 ## Fichiers
@@ -111,7 +111,7 @@ old-battery-event-end =
     Thandiwe : « Pas un seul mail depuis midi, et Ikaika a mis la vieille
     cartouche dans le bac de recyclage avec le sourire. Merci ! »
 
-    Bravo ! Vous avez terminé Vieille Batterie.
+    Bravo ! Vous avez terminé Vieille batterie.
 
     CE QUI S'EST PASSÉ
     La batterie, de 2028 et entièrement vidée par la coupure de novembre,

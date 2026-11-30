@@ -1,10 +1,10 @@
-### Histoire « L'Épicerie solidaire », chapitre « Le double des clés » : le
+### Histoire « L'Épicerie solidaire », chapitre « Le Double des clés » : le
 ### dépôt restic du disque chiffré n'a qu'une clé, dont le mot de passe ne
 ### vit que sur le serveur qu'il sauvegarde. restic key list/add, variables
 ### RESTIC_*, check. Les commandes, options, chemins, variables et sorties
 ### ne sont pas traduits.
 
-chapter-spare-key = Le double des clés
+chapter-spare-key = Le Double des clés
     .summary = La sauvegarde de nuit écrit maintenant dans un dépôt restic sur le disque chiffré. La trésorière demande si son enveloppe suffirait pour lire les sauvegardes si le serveur brûlait : non. Donnez au dépôt une deuxième clé qui vit hors du serveur, sans casser la sauvegarde de nuit.
 
 spare-key-script-comment = Sauvegarde de nuit vers le disque externe (Noor). Ouvre le disque avec le fichier de clé, restic, referme.

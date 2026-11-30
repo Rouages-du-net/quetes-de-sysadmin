@@ -1,9 +1,9 @@
-### Histoire « La Veille », chapitre « La priorité » : classer deux CVE par
+### Histoire « La Veille », chapitre « La Priorité » : classer deux CVE par
 ### exposition autant que par score CVSS. Les identifiants de CVE sont
 ### fictifs ; les noms de paquets, les commandes et les chemins ne se
 ### traduisent pas.
 
-chapter-priority = La priorité
+chapter-priority = La Priorité
     .summary = Décider quoi corriger en premier : l'exposition compte autant que le score CVSS.
 
 ## Fichiers
@@ -66,7 +66,7 @@ priority-event-end =
     Salomé : « C'est exactement ça. Le score dit « si ça touche », pas « est-ce
     que ça peut me toucher ». »
 
-    Bravo ! Tu as terminé le chapitre « La priorité ».
+    Bravo ! Tu as terminé le chapitre « La Priorité ».
 
     CE QUI S'EST PASSÉ
     Un score CVSS mesure l'impact d'une faille une fois atteinte (perte de

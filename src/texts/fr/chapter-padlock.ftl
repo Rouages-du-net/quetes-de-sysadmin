@@ -1,8 +1,8 @@
-### Histoire « La Rustine », chapitre 1 « Le cadenas » : Caddy et son HTTPS
+### Histoire « La Rustine », chapitre 1 « Le Cadenas » : Caddy et son HTTPS
 ### automatique (adresse du site, défi ACME, pare-feu, redirection www).
 ### Les commandes, chemins, directives et messages de Caddy ne se traduisent pas.
 
-chapter-padlock = Le cadenas
+chapter-padlock = Le Cadenas
     .summary = Caddy devait faire le HTTPS tout seul, mais le site de l'atelier vélo reste en HTTP : lui donner son nom, laisser passer Let's Encrypt, et ne pas oublier www.
 
 ## Fichiers
@@ -94,7 +94,7 @@ padlock-event-end =
     leurs certificats, et HTTP renvoie vers HTTPS. Inès : « Le cadenas !
     Je vais pouvoir imprimer les nouvelles affiches. »
 
-    Bravo ! Tu as terminé le chapitre « Le cadenas ».
+    Bravo ! Tu as terminé le chapitre « Le Cadenas ».
 
     CE QUI S'EST PASSÉ
     Le Caddyfile commençait par :80, le modèle du paquet : un site sans nom,

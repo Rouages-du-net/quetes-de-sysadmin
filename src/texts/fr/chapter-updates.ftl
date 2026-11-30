@@ -1,9 +1,9 @@
-### Histoire « La Coopérative », chapitre « Les mises à jour » : apt upgrade
+### Histoire « La Coopérative », chapitre « Les Mises à jour » : apt upgrade
 ### sur une connexion fragile (tmux), le redémarrage pour le noyau, et un
 ### service qui ne repart pas. Les commandes, les chemins et les sorties
 ### d'apt, de dpkg et de tmux (en anglais) ne se traduisent pas.
 
-chapter-updates = Les mises à jour
+chapter-updates = Les Mises à jour
     .summary = Des mois de retard : apt upgrade sur un wifi qui coupe (tmux, dpkg --configure -a), un nouveau noyau, et un redémarrage qui révèle un service oublié.
 
 ## Fichiers
@@ -54,7 +54,7 @@ updates-event-end =
     la caisse sont repartis tout seuls. Il est 9 h 50. Awa : « Pile à
     l'heure. On ouvre ! »
 
-    Bravo ! Tu as terminé le chapitre « Les mises à jour ».
+    Bravo ! Tu as terminé le chapitre « Les Mises à jour ».
 
     CE QUI S'EST PASSÉ
     apt upgrade télécharge les nouvelles versions, les dépaquette, puis les

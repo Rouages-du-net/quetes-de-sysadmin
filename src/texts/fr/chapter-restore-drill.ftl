@@ -5,7 +5,7 @@
 ### sha256sum -c, et la base que la sauvegarde oubliait. Les commandes,
 ### options, chemins et sorties ne sont pas traduits.
 
-chapter-restore-drill = L'exercice de restauration
+chapter-restore-drill = L'Exercice de restauration
     .summary = Samedi matin, l'épicerie simule la perte de son serveur : un portable prêté, le disque de sauvegarde, et l'enveloppe de la trésorière, rien d'autre. Ouvrez le disque, relisez le dépôt jusqu'à ses données, restaurez, prouvez que les fichiers sont intacts, et découvrez ce que la sauvegarde n'a jamais contenu.
 
 ## Fichiers

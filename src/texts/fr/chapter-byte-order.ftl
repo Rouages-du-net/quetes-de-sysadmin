@@ -1,9 +1,9 @@
-### Histoire « Le Vieux Soleil », chapitre « Les octets à l'envers » :
+### Histoire « Le Vieux Soleil », chapitre « Les Octets à l'envers » :
 ### déménager la base vers greenhouse avec une sauvegarde logique, pas ses
 ### fichiers de données, en faisant attention au jeu de caractères. Les
 ### commandes, chemins et messages ne sont pas traduits.
 
-chapter-byte-order = Les octets à l'envers
+chapter-byte-order = Les Octets à l'envers
     .summary = Déménager la base du catalogue vers le nouveau serveur : le tar des fichiers de données d'Odette n'y démarre pas, une sauvegarde logique si ; arrêter d'abord ce qui écrit, et faire attention aux accents.
 
 ## Fichiers
@@ -78,7 +78,7 @@ byte-order-event-end =
     Inaya : « J'ai ouvert le catalogue sur greenhouse : Tomato 'Noire de
     Crimée' a tous ses accents ! Et les prêts sont tous là. »
 
-    Bravo ! Tu as terminé le chapitre « Les octets à l'envers ».
+    Bravo ! Tu as terminé le chapitre « Les Octets à l'envers ».
 
     CE QUI S'EST PASSÉ
     Le tar d'Odette contient les fichiers de données d'un PostgreSQL 8.4

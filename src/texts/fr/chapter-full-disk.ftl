@@ -1,8 +1,8 @@
-### Histoire « L'Astreinte », chapitre 1 « Le disque plein » : un journal qui
+### Histoire « L'Astreinte », chapitre 1 « Le Disque plein » : un journal qui
 ### enfle, un fichier effacé encore ouvert, logrotate. Les commandes,
 ### chemins, directives et messages (df, du, lsof, logrotate) ne se traduisent pas.
 
-chapter-full-disk = Le disque plein
+chapter-full-disk = Le Disque plein
     .summary = 2 h 47, le disque du serveur de la radio est plein : trouver le coupable, comprendre pourquoi rm ne rend rien, et confier les journaux à logrotate.
 
 ## Fichiers

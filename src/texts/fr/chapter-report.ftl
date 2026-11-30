@@ -1,10 +1,10 @@
-### Histoire « L'Audit », chapitre « Le rapport » : quatre constats d'hygiène
+### Histoire « L'Audit », chapitre « Le Rapport » : quatre constats d'hygiène
 ### sur le serveur du Fournil (SSH, un compte oublié, sudo sans mot de passe,
 ### un secret lisible par tous). Les mots-clés (PermitRootLogin, NOPASSWD…),
 ### les commandes, les chemins et les messages des outils (en anglais) ne se
 ### traduisent pas.
 
-chapter-report = Le rapport
+chapter-report = Le Rapport
     .summary = Corriger les constats d'un audit : SSH, un compte oublié, sudo sans mot de passe, un secret lisible par tous.
 
 ## Fichiers
@@ -106,7 +106,7 @@ report-event-end =
     Les quatre constats sont corrigés, et rien n'est cassé. Nadia : « Le site
     n'a pas bougé d'un poil. Je transmets ça à Salomé ! »
 
-    Bravo ! Tu as terminé le chapitre « Le rapport ».
+    Bravo ! Tu as terminé le chapitre « Le Rapport ».
 
     CE QUI S'EST PASSÉ
     Un audit ne cherche pas des pirates : il compare le serveur à ce qu'il

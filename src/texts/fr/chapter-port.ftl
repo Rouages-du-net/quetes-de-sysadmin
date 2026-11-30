@@ -1,9 +1,9 @@
-### Histoire « Les Lettres du quartier », chapitre 7 « Le port » :
+### Histoire « Les Lettres du quartier », chapitre 7 « Le Port » :
 ### déplacer SSH sur un autre port sans s'enfermer dehors (sshd, ufw,
 ### ~/.ssh/config, la prison de fail2ban). Les commandes, chemins, options
 ### et lignes de journal ne se traduisent pas.
 
-chapter-port = Le port
+chapter-port = Le Port
     .summary = Les robots saturent le journal de SSH : le déplacer sur le port 2222, sans s'enfermer dehors, et sans oublier fail2ban.
 
 ## Fichiers
@@ -72,7 +72,7 @@ port-event-end =
     Le lendemain, Rania : « Trois tentatives cette nuit au lieu de quatre
     cents. Le journal est redevenu lisible. »
 
-    Bravo ! Tu as terminé le chapitre « Le port ».
+    Bravo ! Tu as terminé le chapitre « Le Port ».
 
     CE QUI S'EST PASSÉ
     Changer le port de SSH ne rend pas le serveur plus sûr : un balayage

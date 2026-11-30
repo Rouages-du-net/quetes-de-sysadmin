@@ -2,7 +2,7 @@
 ### automatiques » : unattended-upgrades. Les commandes, chemins, clés de
 ### configuration d'apt et noms de paquets ne se traduisent pas.
 
-chapter-auto-updates = Les mises à jour automatiques
+chapter-auto-updates = Les Mises à jour automatiques
     .summary = De nouvelles mises à jour de sécurité, déjà : activer unattended-upgrades, recevoir le rapport, redémarrer la nuit, et laisser nodejs tranquille.
 
 ## Fichiers
@@ -68,7 +68,7 @@ auto-updates-event-end =
     Ça dit qu'il faudra redémarrer, et que ça se fera tout seul cette
     nuit. »
 
-    Bravo ! Tu as terminé le chapitre « Les mises à jour automatiques ».
+    Bravo ! Tu as terminé le chapitre « Les Mises à jour automatiques ».
 
     CE QUI S'EST PASSÉ
     unattended-upgrades était installé, mais éteint : 20auto-upgrades
