@@ -8,7 +8,7 @@ chapter-stuck-boot = The stuck reboot
 ## Files
 
 # The line Théo added to /etc/fstab (a comment)
-stuck-boot-fstab-comment = # USB disk for the scans (Theo, from a tutorial I followed on my laptop)
+stuck-boot-fstab-comment = # USB disk for the scans (Théo, from a tutorial I followed on my laptop)
 # { $banner }: the emergency mode message, in English as on the real console
 stuck-boot-message-odile =
     A message from Odile (Tuesday 25 January, 7:50 am):
