@@ -4,7 +4,7 @@
 ### l'API et sorties ne se traduisent pas.
 
 chapter-leaky-pipeline = La Chaîne qui fuit
-    .summary = L'intégration continue qui teste les demandes de fusion de Lendshed et publie sa documentation a affiché la clé de déploiement dans un journal public, et l'a confiée au code de n'importe quel fork. Trouvez la fuite, changez la clé, et reconstruisez la chaîne pour que le code d'un·e contributeur·rice soit testé sans jamais toucher un secret.
+    .summary = L'intégration continue qui teste les demandes de fusion de Lendshed et publie sa documentation a affiché la clé de déploiement dans un journal public, et l'a confiée au code de n'importe quel fork. Trouve la fuite, change la clé, et reconstruis la chaîne pour que le code d'un·e contributeur·rice soit testé sans jamais toucher un secret.
 
 ## Fichiers
 
@@ -70,9 +70,9 @@ leaky-pipeline-event-old-key-gone =
 leaky-pipeline-event-unrestricted =
     Une clé sans aucune option dans authorized_keys peut tout ce que peut
     le compte deploy : un shell, des redirections de ports… Pour la clé
-    d'une intégration continue, restreignez-la : restrict, from="192.0.2.80"
+    d'une intégration continue, restreins-la : restrict, from="192.0.2.80"
     (l'adresse de l'exécuteur) et command="rrsync /srv/www/docs", qui
-    n'autorise que rsync vers ce répertoire (man sshd, AUTHORIZED_KEYS ;
+    n'autorise que rsync vers ce dossier (man sshd, AUTHORIZED_KEYS ;
     rrsync).
 leaky-pipeline-event-new-key =
     Une nouvelle clé, restreinte, pour le compte deploy. Sa moitié privée
@@ -89,7 +89,7 @@ leaky-pipeline-event-json-error =
 leaky-pipeline-event-secret =
     Le secret DEPLOY_KEY contient maintenant la nouvelle clé (la forge ne
     montre plus jamais la valeur d'un secret : seulement son nom et sa
-    date). Effacez votre copie locale de la clé privée une fois rangée.
+    date). Efface ta copie locale de la clé privée une fois rangée.
 leaky-pipeline-event-pushed =
     main a bougé : la forge a lancé le workflow du push, et Kwame va mettre
     sa demande de fusion à jour par-dessus.
@@ -100,13 +100,13 @@ leaky-pipeline-event-no-ci =
     des secrets à du code qu'on ne connaît pas.
 leaky-pipeline-event-still-exposed =
     La dernière exécution de Kwame confie encore les secrets au code du
-    fork, ou en affiche encore un. Relisez les exécutions et leurs
+    fork, ou en affiche encore un. Relis les exécutions et leurs
     journaux : quel événement, quel code récupéré, où est DEPLOY_KEY dans
     l'environnement.
 leaky-pipeline-event-untested =
     L'exécution de Kwame ne touche plus la clé, mais elle ne teste plus son
     code non plus : pull_request_target avec le code de la branche de base
-    teste main, pas la demande de fusion. Testez les demandes de fusion sur
+    teste main, pas la demande de fusion. Teste les demandes de fusion sur
     pull_request : leur propre code, sans secrets.
 leaky-pipeline-event-masked-only =
     Le workflow est sûr maintenant, mais la clé qui a fuité ouvre toujours
@@ -119,15 +119,15 @@ leaky-pipeline-event-safe =
 leaky-pipeline-event-stale-context =
     Le contrôle requis sur main nomme encore « ci / test
     (pull_request_target) » : ce contexte ne reviendra jamais, et aucune
-    demande de fusion ne pourrait être fusionnée. Mettez la protection à
+    demande de fusion ne pourrait être fusionnée. Mets la protection à
     jour avec le contexte que publie maintenant la demande de fusion.
 leaky-pipeline-event-context =
     La protection attend maintenant le contexte que l'intégration continue
     publie vraiment sur les demandes de fusion.
 leaky-pipeline-event-deploy-failed =
-    Le job de déploiement du dernier push a échoué : lisez son journal. La
+    Le job de déploiement du dernier push a échoué : lis son journal. La
     clé du secret, la ligne d'authorized_keys et ses options (from=, le
-    répertoire de rrsync) doivent concorder. Une fois corrigé, un nouveau
+    dossier de rrsync) doivent concorder. Une fois corrigé, un nouveau
     push sur main relance le déploiement (git commit --allow-empty, par
     exemple).
 leaky-pipeline-event-deployed =
@@ -138,7 +138,7 @@ leaky-pipeline-event-end =
     vaut plus rien. Les exécutions de Kwame sont au vert, et aucun code
     autre que le nôtre ne voit jamais un secret. Merci ! »
 
-    Bravo ! Vous avez terminé La Chaîne qui fuit.
+    Bravo ! Tu as terminé La Chaîne qui fuit.
 
     CE QUI S'EST PASSÉ
     L'intégration continue lançait les demandes de fusion sur
@@ -146,7 +146,7 @@ leaky-pipeline-event-end =
     récupérait le code du fork ; la clé de déploiement était dans
     l'environnement de chaque job, et une étape de débogage l'affichait en
     base64, à travers le masquage des journaux. La clé avait fuité dans des
-    journaux publics. Vous l'avez décodée pour en être sûr·e, changée (une
+    journaux publics. Tu l'as décodée pour en être sûr·e, changée (une
     nouvelle clé, restreinte par rrsync et from=, l'ancienne retirée, le
     secret de la forge mis à jour par l'API), réécrit le workflow
     (demandes de fusion testées sur pull_request sans secrets, déploiement
