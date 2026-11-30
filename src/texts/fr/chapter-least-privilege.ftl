@@ -1,10 +1,10 @@
-### Histoire « Les Jardins », chapitre « Le moindre privilège » : l'appli se
+### Histoire « Les Jardins », chapitre « Le Moindre Privilège » : l'appli se
 ### connecte en root par le réseau, MariaDB écoute sur toutes les adresses.
 ### Comptes 'user'@'host', CREATE USER, GRANT, REVOKE, DROP USER,
 ### unix_socket, mariadb-secure-installation, bind-address, ufw. Les
 ### commandes, options, chemins, le SQL et les sorties ne se traduisent pas.
 
-chapter-least-privilege = Le moindre privilège
+chapter-least-privilege = Le Moindre Privilège
     .summary = L'appli de réservation a déménagé sur un nouveau serveur et, pour la remettre en route, quelqu'un lui a donné les clés de tout : le compte root de la base, joignable depuis tout internet. Donne à l'appli ce dont elle a besoin, et rien de plus.
 
 ## Fichiers
@@ -134,7 +134,7 @@ least-privilege-event-end =
     Halima : « Selin a refait son scan : seul ssh répond. Et les
     réservations ne se sont pas arrêtées une seconde. Merci ! »
 
-    Bravo ! Tu as terminé Le moindre privilège.
+    Bravo ! Tu as terminé Le Moindre Privilège.
 
     CE QUI S'EST PASSÉ
     Pour remettre l'appli en route sur son nouveau serveur, on lui avait

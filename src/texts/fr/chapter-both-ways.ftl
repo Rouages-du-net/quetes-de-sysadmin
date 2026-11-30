@@ -1,10 +1,10 @@
-### Histoire « Le Bac », chapitre « Les deux voies » : nginx n'écoute qu'en
+### Histoire « Le Bac », chapitre « Les Deux Voies » : nginx n'écoute qu'en
 ### IPv4, et l'appli de réservation mise à jour écoute sur ::1 alors que
 ### nginx demande 127.0.0.1. curl -4/-6 -v, ss, listen [::]:80, proxy_pass
 ### et localhost. Les commandes, options, adresses, chemins et sorties ne
 ### sont pas traduits.
 
-chapter-both-ways = Les deux voies
+chapter-both-ways = Les Deux Voies
     .summary = Premier samedi de la saison : en données mobiles, le site du bac hésite ou échoue, et depuis la mise à jour d'hier soir la page de réservation répond « 502 Bad Gateway » à tout le monde. Une panne par famille d'adresses : trouve les deux depuis l'extérieur et corrige-les avant l'ouverture des réservations.
 
 ## Fichiers

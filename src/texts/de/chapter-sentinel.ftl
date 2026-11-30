@@ -9,7 +9,7 @@ chapter-sentinel = Der Wächter
 ## Dateien
 
 sentinel-email-kofi =
-    Von:     Kofi (Der Ameisenhaufen)
+    Von:     Kofi (Verein Die Nachbarschaftsbriefe)
     An:      dich
     Betreff: Rania kommt nicht mehr rein
 

@@ -5,7 +5,7 @@
 ### Les commandes, cmdlets, comptes, noms d'ordinateurs, noms de GPO et
 ### sorties ne sont pas traduits.
 
-chapter-unapplied-policy = La stratégie qui ne s'applique pas
+chapter-unapplied-policy = La Stratégie qui ne s'applique pas
     .summary = Les affiches des heures du conte du printemps sont sur le partage Events, mais la moitié des personnes qui en ont besoin n'ont pas de lecteur E:. Lis ce que la stratégie de groupe a appliqué sur leurs postes, trouve pourquoi la GPO ne les atteint pas, et corrige sans donner le lecteur à tout le monde.
 
 ## Fichiers

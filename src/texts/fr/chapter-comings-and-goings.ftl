@@ -145,7 +145,7 @@ comings-and-goings-event-ous =
     L'arbre du domaine : OU=Branches contient une OU par bibliothèque,
     les gens y vivent ; Groups, Leavers, Servers, Service Accounts et
     Workstations à côté. Un DN se lit de l'objet jusqu'au domaine, comme
-    dans « L'annuaire » : celui de Kofi serait
+    dans « L'Annuaire » : celui de Kofi serait
     CN=Kofi Mensah,OU=Riverside,OU=Branches,DC=lending,DC=internal.
 comings-and-goings-event-colleague =
     Amara est plus qu'une bibliothécaire jeunesse : elle est dans

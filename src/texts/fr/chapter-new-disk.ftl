@@ -1,9 +1,9 @@
-### Histoire « Le Labo », chapitre 2 « Le disque neuf » : recopier une table
+### Histoire « Le Labo », chapitre 2 « Le Disque neuf » : recopier une table
 ### de partitions (sfdisk), reconstruire le RAID (mdadm --add, /proc/mdstat),
 ### installer GRUB sur le nouveau disque. Les commandes, options, chemins et
 ### sorties ne se traduisent pas.
 
-chapter-new-disk = Le disque neuf
+chapter-new-disk = Le Disque neuf
     .summary = Le disque neuf est arrivé, vierge : le découper comme l'autre sans se tromper de sens, reconstruire les deux grappes RAID, et rendre le serveur capable de démarrer sur chacun des disques.
 
 ## Fichiers

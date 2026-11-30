@@ -1,9 +1,9 @@
-### Histoire « Le Labo », chapitre 4 « Le redémarrage qui coince » : le mode
+### Histoire « Le Labo », chapitre 4 « Le Redémarrage qui coince » : le mode
 ### secours, /etc/fstab par UUID, nofail, findmnt --verify, mount -a,
 ### systemctl daemon-reload. Les commandes, options, chemins et sorties ne se
 ### traduisent pas.
 
-chapter-stuck-boot = Le redémarrage qui coince
+chapter-stuck-boot = Le Redémarrage qui coince
     .summary = Le serveur ne redémarre plus : il attend un disque qui a changé de nom. Comprendre le mode secours, désigner le disque par son UUID, vérifier fstab avant de reprendre le démarrage.
 
 ## Fichiers

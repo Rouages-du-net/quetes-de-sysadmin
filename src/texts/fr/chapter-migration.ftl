@@ -1,8 +1,8 @@
-### Histoire « La Gazette », chapitre 5 « La migration » : une migration de
+### Histoire « La Gazette », chapitre 5 « La Migration » : une migration de
 ### base de données qui empêche le retour arrière. Les commandes, chemins et
 ### messages de journalctl, systemctl et curl ne se traduisent pas.
 
-chapter-migration = La migration
+chapter-migration = La Migration
     .summary = La nouvelle version a migré la base : l'ancienne ne sait plus la lire. Quand le retour arrière est impossible, on répare en avant.
 
 ## Fichiers

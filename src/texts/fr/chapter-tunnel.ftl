@@ -1,9 +1,9 @@
-### Histoire « La Maison des associations », chapitre « Le tunnel » : joindre
+### Histoire « La Maison des associations », chapitre « Le Tunnel » : joindre
 ### un service qui n'écoute que sur 127.0.0.1 d'une machine interne (ssh -L).
 ### Les commandes, les options, les chemins et les messages d'OpenSSH et de
 ### curl (en anglais) ne se traduisent pas.
 
-chapter-tunnel = Le tunnel
+chapter-tunnel = Le Tunnel
     .summary = L'administration du wiki n'écoute que sur 127.0.0.1 : un tunnel ssh -L, curl, puis refermer le tunnel.
 
 ## Fichiers
@@ -75,7 +75,7 @@ tunnel-event-end =
     Inscriptions validées, tunnel refermé. Yasmine : « Samir a déjà créé la
     page de l'atelier vélo ! »
 
-    Bravo ! Tu as terminé le chapitre « Le tunnel ».
+    Bravo ! Tu as terminé le chapitre « Le Tunnel ».
 
     CE QUI S'EST PASSÉ
     Avec ssh -L 8080:localhost:8080 wiki, ssh ouvre le port 8080 de ton poste.

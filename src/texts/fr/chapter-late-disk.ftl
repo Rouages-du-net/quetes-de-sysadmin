@@ -1,9 +1,9 @@
-### Histoire « La Cantine », chapitre 4 « Le disque en retard » : un montage
+### Histoire « La Cantine », chapitre 4 « Le Disque en retard » : un montage
 ### qui arrive après le service qui en a besoin (RequiresMountsFor=,
 ### nofail, ce que cache un point de montage). Les noms d'unités, les
 ### chemins et les messages de systemd ne se traduisent pas.
 
-chapter-late-disk = Le disque en retard
+chapter-late-disk = Le Disque en retard
     .summary = Les réservations de ce matin ont disparu du disque USB de la cantine. Elles ne sont pas perdues : elles sont cachées. Retrouve-les, et fais attendre son disque à l'appli.
 
 ## Fichiers
@@ -77,7 +77,7 @@ late-disk-event-end =
     démarré et a écrit dessus. Ibrahim : « Et les réservations de ce matin
     sont là. La cuisine peut servir ! »
 
-    Bravo ! Tu as terminé le chapitre « Le disque en retard ».
+    Bravo ! Tu as terminé le chapitre « Le Disque en retard ».
 
     CE QUI S'EST PASSÉ
     Le disque USB met environ 25 secondes à apparaître au démarrage. Sa

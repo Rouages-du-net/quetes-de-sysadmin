@@ -388,13 +388,13 @@ on-call-already = Fait aujourd'hui : { $percent } % du budget gardé.
 # { $date } : la date du jour, écrite en toutes lettres
 on-call-title = Astreinte du { $date }
 on-call-intro = Le téléphone d'astreinte sonne : un incident à régler. Le même pour tout le monde aujourd'hui ; demain, un autre.
-on-call-rules = Tu as un budget d'erreur de 30 minutes, comme l'objectif de disponibilité (SLA) d'un service : il fond avec le temps, chaque indice en coûte 3 minutes, chaque commande en erreur 20 secondes. Pas de mode examen ; l'instantané de secours reste permis (le temps, lui, ne revient pas).
+on-call-rules = Tu as un budget d'erreur de 30 minutes, comme l'objectif de disponibilité (SLO) d'un service : il fond avec le temps, chaque indice en coûte 3 minutes, chaque commande en erreur 20 secondes. Pas de mode examen ; l'instantané de secours reste permis (le temps, lui, ne revient pas).
 on-call-take = Prendre l'astreinte
 on-call-cancel = Pas maintenant
 on-call-start = 🚨 Astreinte : le budget d'erreur commence à fondre.
 # { $time } : « 24:10 » ; { $percent } : un nombre
 on-call-gauge = Budget : { $time } ({ $percent } %)
-on-call-exhausted = Budget épuisé : SLA dépassé. Termine quand même, l'incident doit être réglé.
+on-call-exhausted = Budget épuisé : SLO manqué. Termine quand même, l'incident doit être réglé.
 on-call-abandon = L'astreinte est abandonnée : tu as quitté l'incident.
 on-call-end-title = Fin d'astreinte
 on-call-end-intro = L'incident est réglé. Voici ta carte de score, à partager (rien n'est envoyé : tu la copies où tu veux).

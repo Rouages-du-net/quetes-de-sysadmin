@@ -1,10 +1,10 @@
-### Histoire « Le Catalogue », chapitre « Le mot de passe périmé » : un
+### Histoire « Le Catalogue », chapitre « Le Mot de passe périmé » : un
 ### compte se verrouille tous les matins ; les événements du contrôleur
 ### de domaine désignent le serveur de fichiers, où une tâche planifiée
 ### garde l'ancien mot de passe. Commandes, cmdlets, noms de comptes,
 ### chemins, mots de passe et sorties ne sont pas traduits.
 
-chapter-stale-password = Le mot de passe périmé
+chapter-stale-password = Le Mot de passe périmé
     .summary = Le compte de Rafael se verrouille tous les matins, et le déverrouiller ne tient qu'une heure. Trouve quel ordinateur essaie encore son ancien mot de passe, corrige ce qui l'a gardé, puis déverrouille-le, sans affaiblir la stratégie de verrouillage.
 
 ## Fichiers
@@ -144,7 +144,7 @@ stale-password-event-end =
     Rafael : « Une demi-heure, et toujours connecté ! Et mes scans sont
     dans Archives. Merci ! »
 
-    Bravo ! Tu as terminé le chapitre « Le mot de passe périmé ».
+    Bravo ! Tu as terminé le chapitre « Le Mot de passe périmé ».
 
     CE QUI S'EST PASSÉ
     En septembre, Tomas a mis en place l'import des scans sur rayons,

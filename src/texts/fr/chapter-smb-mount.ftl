@@ -1,9 +1,9 @@
-### Histoire « Les Voisins Windows », chapitre « Le partage d'à côté » :
+### Histoire « Les Voisins Windows », chapitre « Le Partage d'à côté » :
 ### le partage SMB d'un serveur Windows monté sous Linux (mount -t cifs),
 ### ses identifiants, ses propriétaires et sa ligne dans /etc/fstab. Les
 ### commandes, options, chemins et sorties d'outils ne sont pas traduits.
 
-chapter-smb-mount = Le partage d'à côté
+chapter-smb-mount = Le Partage d'à côté
     .summary = Plotter doit enregistrer ses PDF sur le partage du serveur Windows : monte-le sous Linux avec un fichier d'identifiants, rends-le inscriptible pour le service, et écris la ligne de fstab qui survit à un démarrage sans le serveur.
 
 ## Fichiers
@@ -121,7 +121,7 @@ smb-mount-event-end =
     Ifeoma : « Les PDF de ce matin sont dans exports ! Et Henrik a appris
     ce que voulait dire vers=1.0. Merci. »
 
-    Bravo ! Tu as terminé le chapitre « Le partage d'à côté ».
+    Bravo ! Tu as terminé le chapitre « Le Partage d'à côté ».
 
     CE QUI S'EST PASSÉ
     armoire partage ses dossiers en SMB, le protocole de partage de

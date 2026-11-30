@@ -1,8 +1,8 @@
-### Histoire « Les Lettres du quartier », chapitre 6 « Le soir du concert » :
+### Histoire « Les Lettres du quartier », chapitre 6 « Le Soir du concert » :
 ### lire les journaux avec awk, limiter le débit avec nginx. Les commandes,
 ### chemins, directives et lignes de journal ne se traduisent pas.
 
-chapter-concert = Le soir du concert
+chapter-concert = Le Soir du concert
     .summary = L'agenda s'écroule le soir du concert : lire les journaux avec awk, limiter le débit avec nginx (limit_req).
 
 ## Fichiers

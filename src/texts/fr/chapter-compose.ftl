@@ -1,8 +1,8 @@
-### Histoire « La Fabrique », chapitre 2 « La composition » : Docker Compose.
+### Histoire « La Fabrique », chapitre 2 « La Composition » : Docker Compose.
 ### Les commandes, chemins, clés YAML et messages de docker, de PostgreSQL
 ### et de l'appli (en anglais) ne se traduisent pas.
 
-chapter-compose = La composition
+chapter-compose = La Composition
     .summary = Une appli et sa base avec Docker Compose : le nom des services, les volumes, les secrets dans .env, le redémarrage.
 
 ## Fichiers

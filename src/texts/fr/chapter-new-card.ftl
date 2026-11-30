@@ -1,10 +1,10 @@
-### Histoire « Le Bac », chapitre « La nouvelle carte » : l'adresse SLAAC
+### Histoire « Le Bac », chapitre « La Nouvelle Carte » : l'adresse SLAAC
 ### de quai a suivi sa nouvelle carte réseau, les enregistrements AAAA
 ### nomment toujours l'ancienne. ip -6, lien local et %eth0, une adresse
 ### fixe (inet6 static), la zone BIND et son numéro de série. Les
 ### commandes, options, adresses, chemins et sorties ne sont pas traduits.
 
-chapter-new-card = La nouvelle carte
+chapter-new-card = La Nouvelle Carte
     .summary = Depuis que le serveur de la coopérative du bac a une nouvelle carte réseau, son site ne répond plus en IPv6, seulement pour les passager·es sur données mobiles. Lis ses adresses et ses routes IPv6, donne-lui une adresse qui ne bougera plus, et publie-la dans la zone DNS.
 
 ## Fichiers

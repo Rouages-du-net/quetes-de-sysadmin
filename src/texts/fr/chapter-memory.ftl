@@ -1,9 +1,9 @@
-### Histoire « L'Astreinte », chapitre 2 « La mémoire » : l'OOM killer, une
+### Histoire « L'Astreinte », chapitre 2 « La Mémoire » : l'OOM killer, une
 ### fuite de mémoire contenue par systemd (MemoryMax=, Restart=), des
 ### processus zombies. Les commandes, options, directives et messages
 ### (free, top, dmesg, systemctl) ne se traduisent pas.
 
-chapter-memory = La mémoire
+chapter-memory = La Mémoire
     .summary = 4 h 31, le direct ne diffuse plus que du silence : qui a tué la playlist de la nuit, et comment l'empêcher de tout emporter la prochaine fois ?
 
 ## Fichiers

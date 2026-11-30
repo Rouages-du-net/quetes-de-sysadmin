@@ -1,9 +1,9 @@
-### Histoire « L'Astreinte », chapitre 4 « L'horloge » : fuseau horaire,
+### Histoire « L'Astreinte », chapitre 4 « L'Horloge » : fuseau horaire,
 ### NTP (systemd-timesyncd), timedatectl, cron qui lit le fuseau au
 ### démarrage. Les commandes, options, directives et messages des outils
 ### ne se traduisent pas.
 
-chapter-clock = L'horloge
+chapter-clock = L'Horloge
     .summary = Lundi, 9 h 12 : la matinale ne s'est enregistrée qu'à partir de 8 h 09. Le serveur, migré ce week-end, a-t-il perdu la notion du temps ?
 
 ## Fichiers

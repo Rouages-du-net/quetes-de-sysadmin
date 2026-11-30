@@ -1,9 +1,9 @@
-### Histoire « L'Astreinte », chapitre 7 « Le goulot » : l'attente du
+### Histoire « L'Astreinte », chapitre 7 « Le Goulot » : l'attente du
 ### disque (iowait), iostat, pidstat, ionice et la limite de débit de
 ### systemd. Les commandes, chemins, noms d'unités et lignes de journal ne
 ### se traduisent pas.
 
-chapter-bottleneck = Le goulot
+chapter-bottleneck = Le Goulot
     .summary = Chaque après-midi à 16 h, le direct hoquette : trouver ce qui sature le disque, et le limiter sans l'arrêter.
 
 ## Fichiers
@@ -65,7 +65,7 @@ bottleneck-event-end =
     s'appliquera d'elle-même. Zoé : « Plus un seul trou depuis cinq
     minutes. Et l'archive sera finie vers 18 h, c'est parfait. »
 
-    Bravo ! Tu as terminé le chapitre « Le goulot ».
+    Bravo ! Tu as terminé le chapitre « Le Goulot ».
 
     CE QUI S'EST PASSÉ
     La machine n'était pas surchargée : elle attendait son disque. Une

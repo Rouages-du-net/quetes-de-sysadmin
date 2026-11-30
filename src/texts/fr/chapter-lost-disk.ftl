@@ -1,10 +1,10 @@
-### Histoire « L'Épicerie solidaire », chapitre « Le disque perdu » : le
+### Histoire « L'Épicerie solidaire », chapitre « Le Disque perdu » : le
 ### disque de sauvegarde, perdu dans le tram puis retrouvé, n'était pas
 ### chiffré. LUKS (cryptsetup), un fichier de clé et une phrase de passe,
 ### /etc/crypttab et /etc/fstab. Les commandes, options, chemins, noms de
 ### périphériques et sorties ne sont pas traduits.
 
-chapter-lost-disk = Le disque perdu
+chapter-lost-disk = Le Disque perdu
     .summary = Le disque de sauvegarde de l'épicerie a passé un week-end aux objets trouvés du tram, en clair, avec la liste des foyers qu'elle aide. Chiffre-le avec LUKS, donne un fichier de clé à la sauvegarde de nuit et une phrase de passe à la trésorière, décris-le dans crypttab et fstab, et remets la sauvegarde dessus.
 
 ## Fichiers

@@ -1,10 +1,10 @@
-### Histoire « Les Jardins », chapitre « Le réplica en panne » : le réplica
+### Histoire « Les Jardins », chapitre « Le Réplica en panne » : le réplica
 ### s'est arrêté sur une clé en double. SHOW REPLICA STATUS, read_only,
 ### START/STOP REPLICA, sql_slave_skip_counter, GTID, CHECKSUM TABLE,
 ### mariadb-dump --single-transaction, un test de restauration. Les
 ### commandes, options, chemins, le SQL et les sorties ne se traduisent pas.
 
-chapter-broken-replica = Le réplica en panne
+chapter-broken-replica = Le Réplica en panne
     .summary = La copie de consultation de la base des jardins a cessé de suivre la vraie samedi soir, et personne ne l'a vu : la liste d'attente qu'Moana imprime date de deux jours, et chaque sauvegarde nocturne aussi. Répare le réplica proprement, puis prouve que les sauvegardes se restaurent.
 
 ## Fichiers
@@ -118,7 +118,7 @@ broken-replica-event-end =
     n'écrirai plus sur rake, et de toute façon il ne me laisserait plus
     faire ! »
 
-    Bravo ! Tu as terminé Le réplica en panne.
+    Bravo ! Tu as terminé Le Réplica en panne.
 
     CE QUI S'EST PASSÉ
     Une ligne écrite à la main sur le réplica a pris un identifiant que le

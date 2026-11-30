@@ -1,9 +1,9 @@
-### Histoire « Le Labo », chapitre 1 « Le disque qui fatigue » : SMART, le
+### Histoire « Le Labo », chapitre 1 « Le Disque qui fatigue » : SMART, le
 ### RAID logiciel (mdadm), sortir un disque de ses grappes. Les commandes,
 ### options, chemins et sorties (smartctl, mdadm, /proc/mdstat) ne se
 ### traduisent pas. On y trouve aussi les textes communs à l'histoire (labo-…).
 
-chapter-tired-disk = Le disque qui fatigue
+chapter-tired-disk = Le Disque qui fatigue
     .summary = smartd s'inquiète d'un disque : lire ce que SMART dit vraiment, comprendre le RAID du serveur, sortir le disque malade de ses grappes et demander son remplacement par son numéro de série.
 
 ## Communs à l'histoire

@@ -1,10 +1,10 @@
-### Histoire « L'Audit », chapitre « Les traces » : une connexion de nuit
+### Histoire « L'Audit », chapitre « Les Traces » : une connexion de nuit
 ### qu'on n'attendait pas. journalctl, last, les empreintes de clés
 ### (ssh-keygen -l), authorized_keys et une tâche cron laissée par l'intrus.
 ### Les commandes, les chemins et les messages des outils (en anglais) ne se
 ### traduisent pas.
 
-chapter-traces = Les traces
+chapter-traces = Les Traces
     .summary = Remonter la trace d'une connexion inattendue : journal, last, empreinte d'une clé, clé et tâche cron de l'intrus.
 
 ## Fichiers
@@ -86,7 +86,7 @@ traces-event-cron-found =
 traces-event-secret-seen =
     Voilà ce que la personne a tapé pendant ses trois minutes : elle a lu
     /srv/commandes/.env. À l'époque, ce fichier était lisible par tout le
-    monde (« Le rapport ») : le mot de passe de la base de données est
+    monde (« Le Rapport ») : le mot de passe de la base de données est
     compromis, même si la clé et la tâche sont retirées. Fermer la porte ne
     change pas une clé qui a déjà été copiée.
 
@@ -126,7 +126,7 @@ traces-event-end =
     est remplacé partout, et Nadia peut toujours entrer et sauvegarder. Salomé : « Mon rapport est complet. Je repasserai
     dans six mois pour voir si tout tient. »
 
-    Bravo ! Tu as terminé le chapitre « Les traces », et l'histoire
+    Bravo ! Tu as terminé le chapitre « Les Traces », et l'histoire
     « L'Audit ».
 
     CE QUI S'EST PASSÉ
@@ -165,7 +165,7 @@ traces-event-end =
     UNE AUTRE VOIE
     Pour être averti·e plus tôt : fail2ban surveille les échecs, pas les
     réussites ; une alerte sur toute connexion hors des adresses connues
-    (un script lisant le journal et mail, comme dans « La sonde ») ou une
+    (un script lisant le journal et mail, comme dans « La Sonde ») ou une
     liste d'autorisation d'adresses (AllowUsers nadia@198.51.100.7)
     auraient signalé ou bloqué cette session.
 

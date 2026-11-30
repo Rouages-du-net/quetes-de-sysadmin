@@ -1,10 +1,10 @@
-### Histoire « Le Bac », chapitre « L'autre porte » : le pare-feu est une
+### Histoire « Le Bac », chapitre « L'Autre Porte » : le pare-feu est une
 ### « table ip », alors l'IPv6 passe sans contrôle : PostgreSQL et les pages
 ### d'administration sont ouverts depuis internet en IPv6. nmap -6, ss, les
 ### familles de nftables (inet), ICMPv6. Les commandes, options, adresses,
 ### chemins et sorties ne sont pas traduits.
 
-chapter-other-door = L'autre porte
+chapter-other-door = L'Autre Porte
     .summary = Le scan mensuel de la coopérative de fibre trouve la base de données et les pages d'administration de l'appli de réservation ouvertes sur le serveur du bac, mais seulement en IPv6. Compare les deux vues depuis l'extérieur, trouve pourquoi le pare-feu laisse passer l'IPv6, et écris une seule politique pour les deux familles sans couper l'IPv6.
 
 ## Fichiers

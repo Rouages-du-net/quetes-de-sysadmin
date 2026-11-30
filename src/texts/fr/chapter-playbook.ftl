@@ -1,8 +1,8 @@
-### Histoire « La Flotte », chapitre 2 « Le playbook » : l'idempotence. Les
+### Histoire « La Flotte », chapitre 2 « Le Playbook » : l'idempotence. Les
 ### commandes, modules, chemins et sorties d'Ansible ne se traduisent pas ;
 ### les noms des tâches et le texte du message d'accueil, si.
 
-chapter-playbook = Le playbook
+chapter-playbook = Le Playbook
     .summary = Un playbook qui double une ligne et échoue la deuxième fois : le réécrire avec les bons modules, pour qu'une deuxième exécution ne change rien.
 
 ## Fichiers
@@ -73,7 +73,7 @@ playbook-event-end =
     jours sans rien abîmer. Théo : « Lucie va être contente, elle avait
     presque tout bon. »
 
-    Bravo ! Tu as terminé le chapitre « Le playbook ».
+    Bravo ! Tu as terminé le chapitre « Le Playbook ».
 
     CE QUI S'EST PASSÉ
     Un playbook est une liste de tâches, chacune appelée sur chaque hôte

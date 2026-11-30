@@ -1,9 +1,9 @@
-### Histoire « L'École de musique », chapitre « Le service à la porte » : le
+### Histoire « L'École de musique », chapitre « Le Service à la porte » : le
 ### service de l'appli de réservation ne démarre plus après le changement
 ### du mot de passe de son compte et le redémarrage du serveur. Commandes,
 ### cmdlets, chemins, mots de passe et sorties ne sont pas traduits.
 
-chapter-service-logon = Le service à la porte
+chapter-service-logon = Le Service à la porte
     .summary = L'appli de réservation de l'école est en panne depuis le redémarrage du serveur : son service refuse de démarrer. Trouve pourquoi dans le journal d'événements, puis donne au service le nouveau mot de passe de son compte, sans lui donner plus de droits qu'il n'en faut.
 
 ## Fichiers
@@ -131,7 +131,7 @@ service-logon-event-end =
     service change, le service le reçoit le jour même, et on le
     redémarre pour vérifier. »
 
-    Bravo ! Tu as terminé le chapitre « Le service à la porte ».
+    Bravo ! Tu as terminé le chapitre « Le Service à la porte ».
 
     CE QUI S'EST PASSÉ
     Un service Windows démarre sous un compte d'ouverture de session ;

@@ -1,8 +1,8 @@
-### Histoire « La Fabrique », chapitre 4 « Les pleins pouvoirs » : ne pas
+### Histoire « La Fabrique », chapitre 4 « Les Pleins Pouvoirs » : ne pas
 ### faire tourner un conteneur en root. Les commandes, chemins, options et
 ### messages de docker, chown, ls et ps ne se traduisent pas.
 
-chapter-full-powers = Les pleins pouvoirs
+chapter-full-powers = Les Pleins Pouvoirs
     .summary = La galerie photo du fablab tourne en root : --user, l'uid partagé entre le conteneur et la machine, et le dossier à donner au bon compte.
 
 ## Fichiers

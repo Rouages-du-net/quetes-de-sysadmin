@@ -204,7 +204,7 @@ for (const language of languagesFor('allotments'))
       all = run('sudo systemctl restart mariadb', 'sudo ss -tlnp');
       expect(all).toContain('198.51.100.131:3306');
       expect(finished()).toBe(true);
-      contains(everything(), 'Tu as terminé Le moindre privilège.');
+      contains(everything(), 'Tu as terminé Le Moindre Privilège.');
     });
 
     it('chapter 2 — false leads: ALL ON *.* from anywhere, the .env not reloaded, a wrong password, 127.0.0.1, root dropped; another solution: ufw and the cleanup by hand', () => {
@@ -291,7 +291,7 @@ for (const language of languagesFor('allotments'))
       all = run('sudo mariadb -e "CREATE DATABASE restore_check"', restore, 'sudo mariadb -e "CHECKSUM TABLE restore_check.waitlist, plots.waitlist"');
       contains(all, 'cette sauvegarde est prouvée');
       expect(finished()).toBe(true);
-      contains(everything(), 'Tu as terminé Le réplica en panne.');
+      contains(everything(), 'Tu as terminé Le Réplica en panne.');
     });
 
     it('chapter 3 — false leads: the skip counter (twice), the servers differ, a locking dump, a dump without lock nor snapshot; another solution: the stray row replaced by hand', () => {

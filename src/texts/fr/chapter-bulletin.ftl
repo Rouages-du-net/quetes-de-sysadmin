@@ -1,11 +1,11 @@
-### Histoire « La Veille », chapitre « Le bulletin » : trier les CVE d'un
+### Histoire « La Veille », chapitre « Le Bulletin » : trier les CVE d'un
 ### bulletin de sécurité hebdomadaire, dire lesquelles concernent vraiment ce
 ### serveur. Les identifiants de CVE sont fictifs (CVE-2099-NNNNN, de la
 ### forme des vraies) ; les noms de paquets, les commandes et les chemins ne
 ### se traduisent pas. Les titres de section du modèle (bulletin-section-…)
 ### doivent rester ceux du modèle.
 
-chapter-bulletin = Le bulletin
+chapter-bulletin = Le Bulletin
     .summary = Trier un bulletin de CVE : ce qui concerne vraiment ce serveur, et ce qui n'est qu'une fausse alerte.
 
 ## Fichiers
@@ -123,7 +123,7 @@ bulletin-event-end =
     Salomé : « Voilà le bon réflexe : lire avant de s'affoler. La moitié
     d'un bulletin de sécurité, en général, ne te concerne pas. »
 
-    Bravo ! Tu as terminé le chapitre « Le bulletin ».
+    Bravo ! Tu as terminé le chapitre « Le Bulletin ».
 
     CE QUI S'EST PASSÉ
     Un bulletin de sécurité liste des failles corrigées dans des logiciels

@@ -1,9 +1,9 @@
-### Histoire « L'École de musique », chapitre « La crue des journaux » : le
+### Histoire « L'École de musique », chapitre « La Crue des journaux » : le
 ### volume de données est plein des journaux de l'appli de réservation,
 ### laissée en niveau debug depuis juin. Commandes, cmdlets, chemins et
 ### sorties ne sont pas traduits.
 
-chapter-log-flood = La crue des journaux
+chapter-log-flood = La Crue des journaux
     .summary = L'appli de réservation ne peut plus rien enregistrer et les profs ne peuvent plus enregistrer dans leur partage : le volume de données est plein. Trouve ce qui le remplit, libère de la place sans perdre les journaux dont le secrétariat a besoin, et empêche qu'il se remplisse à nouveau.
 
 ## Fichiers
@@ -110,7 +110,7 @@ log-flood-event-end =
     a enregistré son plan. Et j'ai toujours mes journaux de début
     décembre, merci ! »
 
-    Bravo ! Tu as terminé le chapitre « La crue des journaux ».
+    Bravo ! Tu as terminé le chapitre « La Crue des journaux ».
 
     CE QUI S'EST PASSÉ
     En juin, Gabriel a mis le niveau de journal de l'Agenda en debug pour

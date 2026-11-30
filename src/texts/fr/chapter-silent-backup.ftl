@@ -1,10 +1,10 @@
-### Histoire « L'École de musique », chapitre « La sauvegarde muette » : la
+### Histoire « L'École de musique », chapitre « La Sauvegarde muette » : la
 ### tâche de sauvegarde de nuit affiche Ready mais ne copie plus rien
 ### depuis des semaines, et son script cachait déjà ses erreurs avant.
 ### Commandes, cmdlets, chemins, mots de passe et sorties ne sont pas
 ### traduits.
 
-chapter-silent-backup = La sauvegarde muette
+chapter-silent-backup = La Sauvegarde muette
     .summary = Un fichier à restaurer, et la sauvegarde n'a rien de récent : la tâche de nuit dit Ready, pourtant elle échoue chaque nuit. Trouve pourquoi dans son résultat et les journaux, répare son compte, puis fais que son script signale ses échecs au lieu de les cacher.
 
 ## Fichiers
@@ -158,7 +158,7 @@ silent-backup-event-end =
     sauvegarde… La banque va nous en envoyer une copie. Mais maintenant
     je sais que si la sauvegarde échoue, on le verra. Merci ! »
 
-    Bravo ! Tu as terminé le chapitre « La sauvegarde muette ». Et
+    Bravo ! Tu as terminé le chapitre « La Sauvegarde muette ». Et
     l'histoire « L'École de musique » est complète.
 
     CE QUI S'EST PASSÉ

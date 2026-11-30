@@ -9,9 +9,12 @@ chapter-shut-the-door = Tür zu
 ## Dateien
 
 door-email-kofi =
-    Von:     Kofi (Der Ameisenhaufen)
+    Von:     Kofi (Verein Die Nachbarschaftsbriefe)
     An:      dich
     Betreff: Der neue Server der Briefe
+
+    Ich bin Kofi, derselbe wie im Ameisenhaufen: Ich kümmere mich jetzt
+    auch um den Server des Vereins.
 
     Dank dir funktioniert die Website der Nachbarschaftsbriefe wieder! Der
     Verein hat deshalb einen kleinen Server nur für sie gemietet. Der

@@ -4,7 +4,7 @@
 ### Commandes, options, chemins, clés, noms de variables et sorties des
 ### outils : non traduits.
 
-chapter-keys-change-hands = Les clés changent de mains
+chapter-keys-change-hands = Les Clés changent de mains
     .summary = Sept semaines plus tard, les secrets du syndicat sont chiffrés pour le serveur, pour toi et pour Makoa. Makoa déménage et quitte l'équipe technique ; Ikenna la rejoint. Donne l'accès à Ikenna, retire vraiment celui de Makoa, et fais en sorte que ce qu'il a pu lire ne serve plus à rien.
 
 ## Fichiers
@@ -121,7 +121,7 @@ keys-change-hands-event-pushed =
 keys-change-hands-event-end =
     Ikenna : « sops -d .env marche sur mon portable. Bienvenue à moi ! »
 
-    Bravo ! Tu as terminé Les clés changent de mains.
+    Bravo ! Tu as terminé Les Clés changent de mains.
 
     CE QUI S'EST PASSÉ
     La clé publique d'Ikenna est entrée dans .sops.yaml et celle de Makoa en

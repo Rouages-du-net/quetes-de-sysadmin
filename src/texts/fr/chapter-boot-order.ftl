@@ -1,8 +1,8 @@
-### Histoire « La Cantine », chapitre 1 « L'ordre de démarrage » : l'appli
+### Histoire « La Cantine », chapitre 1 « L'Ordre de démarrage » : l'appli
 ### démarre avant sa base de données (After=, Requires=, Wants=). Les noms
 ### d'unités, les chemins et les messages de systemd ne se traduisent pas.
 
-chapter-boot-order = L'ordre de démarrage
+chapter-boot-order = L'Ordre de démarrage
     .summary = Après une coupure de courant, le serveur de la cantine redémarre, mais pas son appli de réservations : elle démarre avant sa base de données. Apprends l'ordre à systemd.
 
 ## Fichiers
@@ -65,7 +65,7 @@ boot-order-event-end =
     nginx : tout est là sans que personne n'y touche. Ibrahim : « C'est donc
     à ça que sert After= ! Je l'ajoute à mon tutoriel. »
 
-    Bravo ! Tu as terminé le chapitre « L'ordre de démarrage ».
+    Bravo ! Tu as terminé le chapitre « L'Ordre de démarrage ».
 
     CE QUI S'EST PASSÉ
     Au démarrage, systemd lance les services activés en parallèle, aussi vite

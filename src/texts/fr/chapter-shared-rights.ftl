@@ -1,8 +1,8 @@
-### Histoire « La Coopérative », chapitre « Les droits partagés » : un
+### Histoire « La Coopérative », chapitre « Les Droits partagés » : un
 ### dossier d'équipe (setgid, umask) et une règle sudo étroite (visudo).
 ### Les commandes, les chemins et la syntaxe de sudoers ne se traduisent pas.
 
-chapter-shared-rights = Les droits partagés
+chapter-shared-rights = Les Droits partagés
     .summary = Un dossier où l'équipe caisse peut vraiment travailler à plusieurs (setgid, umask), et le droit de relancer la caisse, rien de plus (visudo).
 
 ## Fichiers
@@ -78,7 +78,7 @@ shared-rights-event-end =
     fige à midi, il la relance lui-même avec sudo. Awa : « Plus de mot de
     passe qui circule ! »
 
-    Bravo ! Tu as terminé le chapitre « Les droits partagés ».
+    Bravo ! Tu as terminé le chapitre « Les Droits partagés ».
 
     CE QUI S'EST PASSÉ
     Un fichier appartient au groupe principal de la personne qui le crée, avec

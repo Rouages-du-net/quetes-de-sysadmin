@@ -1,9 +1,9 @@
-### Histoire « La Maison des associations », chapitre « Les clés » : créer
+### Histoire « La Maison des associations », chapitre « Les Clés » : créer
 ### sa paire de clés, la poser sur le serveur, puis refuser les mots de passe.
 ### Les mots-clés de sshd_config, les commandes, les chemins et les messages
 ### d'OpenSSH (en anglais) ne se traduisent pas.
 
-chapter-keys = Les clés
+chapter-keys = Les Clés
     .summary = Ton compte a un mot de passe provisoire (lilas-2027) : ssh-keygen, ssh-copy-id, puis plus de mots de passe du tout.
 
 ## Fichiers
@@ -81,7 +81,7 @@ keys-event-end =
     Entré·e par ta clé, et les mots de passe sont refusés : la passerelle est
     fermée aux robots, mais pas à toi. Yasmine : « Gaspard sera fier de toi ! »
 
-    Bravo ! Tu as terminé le chapitre « Les clés ».
+    Bravo ! Tu as terminé le chapitre « Les Clés ».
 
     CE QUI S'EST PASSÉ
     Une paire de clés, ce sont deux fichiers : la clé privée (~/.ssh/id_ed25519),

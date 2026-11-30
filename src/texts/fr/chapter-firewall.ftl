@@ -1,14 +1,14 @@
-### Histoire « Les Lettres du quartier », chapitre « Le pare-feu » : ufw.
+### Histoire « Les Lettres du quartier », chapitre « Le Pare-feu » : ufw.
 ### Les commandes, ports, adresses et mots-clés d'ufw (allow, deny…) ne se
 ### traduisent pas ; la sortie de nmap et de ss reste en anglais.
 
-chapter-firewall = Le pare-feu
+chapter-firewall = Le Pare-feu
     .summary = Qui écoute, et qui peut entrer : ss, ufw, et ne jamais s'enfermer dehors.
 
 ## Fichiers
 
 firewall-email-kofi =
-    De :     Kofi (La Fourmilière)
+    De :     Kofi (association Les Lettres du quartier)
     À :      toi
     Objet :  Une porte de trop ?
 
@@ -56,7 +56,7 @@ firewall-event-end =
     relance son scan : 22, 80 et 443 ouverts, 3306 filtré. Kofi : « Elle dit
     que c'est du beau travail ! »
 
-    Bravo ! Tu as terminé le chapitre « Le pare-feu ».
+    Bravo ! Tu as terminé le chapitre « Le Pare-feu ».
 
     CE QUI S'EST PASSÉ
     Un programme qui écoute sur 0.0.0.0 est joignable depuis tout internet,

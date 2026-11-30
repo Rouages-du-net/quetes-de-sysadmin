@@ -1,11 +1,11 @@
-### Histoire « L'Audit », chapitre « La contre-visite » : refaire le balayage et
+### Histoire « L'Audit », chapitre « La Contre-visite » : refaire le balayage et
 ### passer Lynis pour prouver que les correctifs tiennent, durcir ce qui vaut
 ### l'effort, écrire le rapport de clôture. Les commandes, les options, les
 ### chemins et les sorties de nmap et de Lynis (en anglais) ne se traduisent
 ### pas. Les titres de section du modèle (contre-visite-section-…) doivent
 ### rester ceux du modèle.
 
-chapter-follow-up = La contre-visite
+chapter-follow-up = La Contre-visite
     .summary = Prouver que les correctifs tiennent : nouveau balayage, audit Lynis, durcissement raisonné, et le rapport de clôture.
 
 ## Fichiers
@@ -142,7 +142,7 @@ follow-up-event-end =
     Salomé : « C'est complet, et c'est honnête. Je le transmets à Nadia et à son
     assureur. Je repasserai dans six mois : la sécurité, ça se revérifie. »
 
-    Bravo ! Tu as terminé le chapitre « La contre-visite », et l'histoire
+    Bravo ! Tu as terminé le chapitre « La Contre-visite », et l'histoire
     « L'Audit ».
 
     CE QUI S'EST PASSÉ

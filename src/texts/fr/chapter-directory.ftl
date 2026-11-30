@@ -1,8 +1,8 @@
-### Histoire « La Ruche », chapitre « L'annuaire » : les comptes de l'équipe
+### Histoire « La Ruche », chapitre « L'Annuaire » : les comptes de l'équipe
 ### dans OpenLDAP. Les commandes, les attributs LDAP, les DN et les chemins
 ### ne se traduisent pas.
 
-chapter-directory = L'annuaire
+chapter-directory = L'Annuaire
     .summary = Les comptes de l'équipe sont dans un annuaire LDAP : retirer une personne partie (vraiment), ajouter Sami avec un LDIF, un mot de passe chiffré et le bon groupe.
 
 ## Fichiers
@@ -62,7 +62,7 @@ directory-event-end =
     passe chiffré, et il est dans le groupe des bureaux. Malik : « On est
     prêts pour le Wi-Fi ! »
 
-    Bravo ! Tu as terminé le chapitre « L'annuaire ».
+    Bravo ! Tu as terminé le chapitre « L'Annuaire ».
 
     CE QUI S'EST PASSÉ
     Un annuaire LDAP range des entrées en arbre : chacune a un nom unique

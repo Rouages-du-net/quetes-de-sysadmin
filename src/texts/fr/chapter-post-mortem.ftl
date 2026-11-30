@@ -1,10 +1,10 @@
-### Histoire « L'Astreinte », chapitre 6 « Le post-mortem » : retrouver les
+### Histoire « L'Astreinte », chapitre 6 « Le Post-mortem » : retrouver les
 ### faits dans les journaux (journalctl --since/--until, last, apt) et
 ### rédiger un post-mortem sans reproche. Les commandes, chemins et
 ### messages des outils ne se traduisent pas. Les titres de section du
 ### modèle (post-mortem-section-…) doivent rester ceux du modèle.
 
-chapter-post-mortem = Le post-mortem
+chapter-post-mortem = Le Post-mortem
     .summary = Dimanche nuit, Théo était d'astreinte et le direct a coupé : écrire ce qui s'est passé, avec les faits des journaux et sans chercher de coupable.
 
 ## Fichiers

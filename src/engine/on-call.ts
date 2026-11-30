@@ -1,7 +1,7 @@
 // On-call duty and the incident of the day. Each day, a chapter is drawn from
 // the date (the same for everyone, with no server) among those that look like
 // a real outage: it is replayed "on call", with an error budget, like a
-// service's availability objective (SLA). The budget melts with time, each
+// service's availability objective (SLO). The budget melts with time, each
 // hint and each failing command. At the end, a score card to share, as text
 // (like sharing a word-game grid).
 // The engine doesn't read the time: the interface gives the date and the elapsed time.

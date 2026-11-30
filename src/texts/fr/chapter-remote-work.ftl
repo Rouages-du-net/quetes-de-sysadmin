@@ -1,8 +1,8 @@
-### Histoire « La Ruche », chapitre « Le télétravail » : un VPN WireGuard
+### Histoire « La Ruche », chapitre « Le Télétravail » : un VPN WireGuard
 ### sur le routeur. Les commandes, les mots-clés de wg-quick, les noms
 ### d'interfaces et les chemins ne se traduisent pas.
 
-chapter-remote-work = Le télétravail
+chapter-remote-work = Le Télétravail
     .summary = Malik veut ouvrir le NAS depuis chez lui : pas en ouvrant un port sur internet, mais avec un VPN WireGuard, des clés bien gardées et un pare-feu qui le laisse entrer.
 
 ## Fichiers
@@ -89,7 +89,7 @@ remote-work-event-end =
     reviendra au prochain redémarrage. Malik : « Le neveu de la trésorière
     est un peu vexé. »
 
-    Bravo ! Tu as terminé le chapitre « Le télétravail ».
+    Bravo ! Tu as terminé le chapitre « Le Télétravail ».
 
     CE QUI S'EST PASSÉ
     WireGuard relie deux machines par des clés, comme ssh : chacune a une

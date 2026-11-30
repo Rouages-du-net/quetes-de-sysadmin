@@ -1,8 +1,8 @@
-### Histoire « Le Courrier indésirable », chapitre 2 « La signature » : DKIM
+### Histoire « Le Courrier indésirable », chapitre 2 « La Signature » : DKIM
 ### avec OpenDKIM. Les commandes, chemins, directives et messages ne se
 ### traduisent pas.
 
-chapter-signature = La signature
+chapter-signature = La Signature
     .summary = Les courriels arrivent, mais dans les indésirables : signer avec DKIM (OpenDKIM, le milter de Postfix, la clé dans le DNS).
 
 ## Fichiers
@@ -94,7 +94,7 @@ signature-event-end =
     signature avec la clé publiée. Nour : « mailbox.example les met dans la
     boîte de réception, enfin ! »
 
-    Bravo ! Tu as terminé le chapitre « La signature ».
+    Bravo ! Tu as terminé le chapitre « La Signature ».
 
     CE QUI S'EST PASSÉ
     DKIM ajoute à chaque courriel une signature, calculée avec une clé

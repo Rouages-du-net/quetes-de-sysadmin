@@ -261,7 +261,7 @@ systemctl restart repairline
       edit('sops edit .env', (text) => text.replace(OLD_DB[2], NEWER_DB));
       all = run('sudo /srv/repairline/deploy.sh', 'git add .sops.yaml .env mail.env', 'git commit -m "Ikenna in, Makoa out, new keys"', 'git push');
       expect(finished()).toBe(true);
-      contains(everything(), 'Tu as terminé Les clés changent de mains');
+      contains(everything(), 'Tu as terminé Les Clés changent de mains');
     });
 
     it('chapter 2 — another solution: rotate with --add-age and --rm-age, sops set', () => {

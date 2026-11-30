@@ -1,8 +1,8 @@
-### Histoire « L'Autre Unix », chapitre « La dernière règle gagne » : une
+### Histoire « L'Autre Unix », chapitre « La Dernière Règle gagne » : une
 ### configuration pf écrite avec des habitudes d'iptables. Les commandes,
 ### options, règles et chemins ne sont pas traduits.
 
-chapter-last-rule = La dernière règle gagne
+chapter-last-rule = La Dernière Règle gagne
     .summary = La base de données du ciné-club répond à tout internet : activer pf sans s'enfermer dehors, et apprendre que dans pf, c'est la dernière règle qui correspond qui gagne.
 
 ## Fichiers
@@ -51,7 +51,7 @@ last-rule-event-end =
     Romy : « Le scan dit 22 et 80, rien d'autre. Et on peut toujours se
     connecter ! »
 
-    Bravo ! Tu as terminé le chapitre « La dernière règle gagne » et
+    Bravo ! Tu as terminé le chapitre « La Dernière Règle gagne » et
     l'histoire « L'Autre Unix ».
 
     CE QUI S'EST PASSÉ

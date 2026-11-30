@@ -1,9 +1,9 @@
-### Histoire « Le Labo », chapitre 3 « La place qui manque » : une grappe
+### Histoire « Le Labo », chapitre 3 « La Place qui manque » : une grappe
 ### neuve (mdadm --create), LVM (pvcreate, vgextend, lvextend), le système
 ### de fichiers (resize2fs), mdadm.conf et l'initramfs. Les commandes,
 ### options, chemins et sorties ne se traduisent pas.
 
-chapter-more-room = La place qui manque
+chapter-more-room = La Place qui manque
     .summary = Le disque des photos est plein et le concours d'hiver arrive : faire une grappe RAID des deux disques neufs, la donner à LVM, agrandir le volume et son système de fichiers, et que le démarrage s'en souvienne.
 
 ## Fichiers

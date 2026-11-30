@@ -1,8 +1,8 @@
-### Histoire « La Flotte », chapitre 3 « La répétition » : --check, --diff,
+### Histoire « La Flotte », chapitre 3 « La Répétition » : --check, --diff,
 ### --limit et handlers. Les commandes, modules, chemins et sorties d'Ansible
 ### ne se traduisent pas ; les noms des tâches et des handlers, si.
 
-chapter-rehearsal = La répétition
+chapter-rehearsal = La Répétition
     .summary = Couper les mots de passe SSH sur trois serveurs sans s'enfermer dehors : répéter (--check --diff), un centre d'abord (--limit), et un handler qui recharge sshd.
 
 ## Fichiers
@@ -106,7 +106,7 @@ rehearsal-event-end =
     playbook relancé ne change plus rien. Théo : « Et personne n'est resté
     enfermé dehors. »
 
-    Bravo ! Tu as terminé le chapitre « La répétition », et l'histoire
+    Bravo ! Tu as terminé le chapitre « La Répétition », et l'histoire
     « La Flotte ».
 
     CE QUI S'EST PASSÉ
