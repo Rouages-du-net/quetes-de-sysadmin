@@ -125,7 +125,7 @@ exam-finished-record = Exam passed in { $time }: that's your best time on this c
 map-button = Map
 # { $machine }: the name of the machine you are on (kingdom, desk…).
 map-title = Map of { $machine }
-map-caption = The places (directories) you know on this machine: the ones you have entered, and in italics the ones you have only glimpsed. Files are not shown: for those, use ls.
+map-caption = The places (folders) you know on this machine: the ones you have entered, and in italics the ones you have only glimpsed. Files are not shown: for those, use ls.
 map-here = ← you are here
 map-home = your home, ~
 map-closed = locked for now
