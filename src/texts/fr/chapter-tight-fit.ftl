@@ -6,7 +6,7 @@
 ### et sorties ne se traduisent pas.
 
 chapter-tight-fit = À l'étroit
-    .summary = Tout est lent à Millbrook, et les dossiers médicaux refusent d'enregistrer. L'hyperviseur a promis à ses invités plus de mémoire qu'il n'en a, et le disque d'un invité est plein de fichiers que la loi oblige à garder. Partagez la mémoire avec bon sens, agrandissez un disque prudemment avec un instantané comme filet, et ne gardez pas le filet pour toujours.
+    .summary = Tout est lent à Millbrook, et les dossiers médicaux refusent d'enregistrer. L'hyperviseur a promis à ses invités plus de mémoire qu'il n'en a, et le disque d'un invité est plein de fichiers que la loi oblige à garder. Partage la mémoire avec bon sens, agrandis un disque prudemment avec un instantané comme filet, et ne garde pas le filet pour toujours.
 
 ## Fichiers
 
@@ -17,9 +17,9 @@ tight-fit-message-grace =
     Tout est si lent aujourd'hui : agenda met dix secondes à ouvrir une
     journée, le portail expire. Et Joon dit que l'application des dossiers
     refuse d'enregistrer les notes de ses consultations (son mot est dans
-    votre répertoire).
+    ton dossier).
 
-    Avant de changer quoi que ce soit sur records, assurez-vous qu'on
+    Avant de changer quoi que ce soit sur records, assure-toi qu'on
     puisse revenir en arrière si ça tourne mal. La sauvegarde de cette nuit
     est sur le NAS, comme d'habitude.
 
@@ -78,16 +78,16 @@ tight-fit-event-lock =
     qemu-img refuse : records tourne, et QEMU tient un verrou en écriture
     sur son image. Redimensionner une image dans le dos d'un invité allumé
     l'abîmerait. Pendant qu'il tourne : virsh blockresize, en passant par
-    QEMU. Ou arrêtez-le, puis qemu-img resize.
+    QEMU. Ou arrête-le, puis qemu-img resize.
 tight-fit-event-shrink-refused =
     Réduire un disque coupe sa fin, avec tout ce qui y est écrit : QEMU
     refuse sans --shrink, et seulement après avoir d'abord réduit le
     système de fichiers et la partition. Ici, le disque doit grandir.
 tight-fit-event-shrunk =
     L'image a été réduite en dessous de ce que records avait écrit : la fin
-    de son disque a disparu, système de fichiers compris. Si vous aviez
+    de son disque a disparu, système de fichiers compris. Si tu avais
     pris un instantané avant, virsh snapshot-revert ramène le disque ;
-    sinon, recommencez le chapitre (ou utilisez l'instantané de secours).
+    sinon, recommence le chapitre (ou utilise l'instantané de secours).
 tight-fit-event-snapshot =
     Un instantané de records, pris avant de toucher à son disque : un
     retour possible si l'agrandissement tourne mal (virsh snapshot-revert).
@@ -110,39 +110,39 @@ tight-fit-event-partition =
 tight-fit-event-filesystem =
     Le système de fichiers de records a de la place (df -h dans l'invité) :
     l'application peut de nouveau écrire, et les exports sont toujours là.
-    Vérifiez, puis n'oubliez pas les instantanés : virsh snapshot-list
+    Vérifie, puis n'oublie pas les instantanés : virsh snapshot-list
     records.
 tight-fit-event-cleaned =
-    Plus aucun instantané sur records : ni le vôtre, devenu inutile, ni
+    Plus aucun instantané sur records : ni le tien, devenu inutile, ni
     celui d'Ilse en octobre, vers lequel personne ne reviendrait jamais
     (cela effacerait six mois de dossiers médicaux).
 tight-fit-event-end =
     Grace : « agenda s'ouvre tout de suite, et les notes de Joon sont
     enregistrées. Merci ! »
 
-    Bravo ! Vous avez terminé À l'étroit.
+    Bravo ! Tu as terminé À l'étroit.
 
     CE QUI S'EST PASSÉ
     On avait promis aux invités de foyer plus de mémoire que foyer n'en a ;
     records seul tenait 16 Gio, remplis de cache, pour 3,4 Gio vraiment
-    utilisés, et foyer swappait. Vous avez donné 6 Gio à records,
+    utilisés, et foyer swappait. Tu as donné 6 Gio à records,
     maintenant et à son prochain démarrage (setmem --live --config). Son
-    disque était plein d'exports qui doivent rester : vous avez pris un
+    disque était plein d'exports qui doivent rester : tu as pris un
     instantané, agrandi l'image (virsh blockresize pendant qu'il tourne, ou
     qemu-img resize à l'arrêt), agrandi la partition (growpart) et le
     système de fichiers (resize2fs) dans l'invité, vérifié, et supprimé
     les instantanés.
 
     LA BONNE PRATIQUE
-    - Additionnez ce que reçoivent les invités (leur mémoire courante) et
-      gardez-le sous ce que possède l'hôte, avec de la place pour l'hôte
+    - Additionne ce que reçoivent les invités (leur mémoire courante) et
+      garde-le sous ce que possède l'hôte, avec de la place pour l'hôte
       lui-même. Un invité remplit sa mémoire de cache : dommemstat dit ce
       qu'il utilise vraiment.
     - setmem --live pour maintenant, --config pour le prochain démarrage ;
       setmaxmem seulement quand le domaine est arrêté.
     - Agrandir un disque se fait en trois temps : l'image, la partition, le
-      système de fichiers. Ne redimensionnez jamais une image dans le dos
-      d'un QEMU qui l'utilise, et ne réduisez jamais sans réduire d'abord
+      système de fichiers. Ne redimensionne jamais une image dans le dos
+      d'un QEMU qui l'utilise, et ne réduis jamais sans réduire d'abord
       ce qu'elle contient.
     - Un instantané avant un changement risqué, supprimé juste après : un
       instantané est sur le même disque, ce n'est pas une sauvegarde, et un
