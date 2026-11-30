@@ -300,7 +300,7 @@ what-we-have-event-end =
     peut attendre, qui en répond ; et chaque service a un instantané plus
     jeune que son RPO.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un plan se vérifie sur la machine, pas sur lui-même : ce qui tourne
       (systemctl list-units, list-timers, crontab -l), ce qui écoute
       (ss -tlnp), ce qui est sauvegardé (la tâche, restic snapshots et ls).
@@ -311,7 +311,7 @@ what-we-have-event-end =
     - Chaque nouveau service (une minuterie ajoutée un après-midi) entre
       dans le plan et dans les sauvegardes le jour même.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - NIST SP 800-34 Rev. 1, Contingency Planning Guide (analyse d'impact, RPO, RTO) : https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
     - restic, travailler avec les dépôts : https://restic.readthedocs.io/en/stable/045_working_with_repos.html
     - systemctl : https://www.freedesktop.org/software/systemd/man/latest/systemctl.html

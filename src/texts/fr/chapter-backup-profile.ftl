@@ -110,7 +110,7 @@ backup-profile-event-end =
     chaque exécution : le profil s'attache à son prochain exec, rien à
     redémarrer. Root ou pas, il ne peut plus lire /etc/shadow.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Observer avant d'appliquer : le mode complain, une vraie exécution (le
       chemin habituel de la tâche de nuit), puis les règles.
     - Lire chaque question d'aa-logprof : permettre ce dont le programme a
@@ -123,14 +123,14 @@ backup-profile-event-end =
     - Garder le mode complain court, et ranger le profil avec la
       configuration de la machine (et dans ses sauvegardes).
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Le bac à sable de systemd restreint ce que voit un service sans profil
     (ProtectSystem=strict, ReadWritePaths=, InaccessiblePaths=/etc/shadow).
     SELinux confine par étiquettes : un domaine pour le script, des types
     sur ses fichiers ; une séparation plus forte, mais étiqueter tout ce que
     lit une sauvegarde demande plus de travail.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - aa-logprof(8) : https://manpages.debian.org/trixie/apparmor-utils/aa-logprof.8.en.html
     - aa-autodep(8) : https://manpages.debian.org/trixie/apparmor-utils/aa-autodep.8.en.html
     - aa-enforce(8), aa-complain(8) : https://manpages.debian.org/trixie/apparmor-utils/aa-enforce.8.en.html

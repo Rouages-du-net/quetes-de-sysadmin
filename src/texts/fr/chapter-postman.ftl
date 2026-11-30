@@ -1,4 +1,4 @@
-### Histoire « Le courrier indésirable », chapitre 1 « Le facteur » : SPF.
+### Histoire « Le Courrier indésirable », chapitre 1 « Le facteur » : SPF.
 ### Les commandes, chemins, enregistrements DNS et messages de Postfix ne se
 ### traduisent pas.
 

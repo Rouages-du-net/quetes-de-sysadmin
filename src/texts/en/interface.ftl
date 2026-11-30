@@ -40,7 +40,7 @@ view-title = How to show the stories
 view-network = Network map
 view-internet = Internet
 input-label = Command
-credit = Quêtes de Sysadmin, a free game (GPL v3, texts CC BY-SA 4.0), inspired by Terminus, created at MIT by Shawn Conrad and Michele Pratusevich.
+credit = Sysadmin Quests, a free game (GPL v3, texts CC BY-SA 4.0), inspired by Terminus, created at MIT by Shawn Conrad and Michele Pratusevich.
 credit-link-project = The project
 credit-link-original = Terminus
 
@@ -63,8 +63,8 @@ notebook-copy-impossible = This browser refuses access to the clipboard: use the
 notebook-file = sysadmin-notebook.md
 # At the top of the Markdown file. { $count }: the number of commands
 notebook-markdown-intro = { $count ->
-    [one] One command learnt while playing Quêtes de Sysadmin.
-   *[other] { $count } commands learnt while playing Quêtes de Sysadmin.
+    [one] One command learnt while playing Sysadmin Quests.
+   *[other] { $count } commands learnt while playing Sysadmin Quests.
 }
 notebook-progress = Progress
 notebook-progress-empty = No chapter completed yet.
@@ -403,7 +403,7 @@ on-call-copied = Card copied.
 # The score card, like a shared word grid.
 # { $date } (YYYY-MM-DD), { $chapter }, { $gauge } (five squares), { $percent }, { $time }, { $hints }, { $errors }, { $address }
 on-call-map =
-    Quêtes de Sysadmin · on call, { $date }
+    Sysadmin Quests · on call, { $date }
     "{ $chapter }" fixed in { $time }
     { $gauge } { $percent }% of the budget
     { $hints ->

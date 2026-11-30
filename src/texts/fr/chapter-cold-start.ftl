@@ -191,7 +191,7 @@ cold-start-event-end =
     base, supprimé les restes et les métadonnées périmées, réveillé ledger,
     l'avez marqué autostart et vérifié de l'intérieur.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - virsh list --all, pas virsh list : sinon un domaine arrêté
       n'apparaît pas. virsh autostart pour chaque invité qui doit revenir
       avec son hôte.
@@ -207,7 +207,7 @@ cold-start-event-end =
     - Un instantané est un point où revenir, sur le même disque : ce n'est
       pas une sauvegarde.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - virsh : https://libvirt.org/manpages/virsh.html
     - Fusionner des chaînes d'images : https://libvirt.org/kbase/merging_disk_image_chains.html
     - Les instantanés dans libvirt : https://libvirt.org/kbase/snapshots.html

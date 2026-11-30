@@ -118,9 +118,9 @@ village-column =
 
     Jahr 1: Das Dorf wird am Meer gegründet.
     Jahr 12: Der Kai wird gebaut, mit Stein von der Insel.
-    Jahr 40: Der Radierer wird an der Wurzel erschaffen, um den Mülleimer zu leeren.
     Jahr 41: Ein großer Brotbackgang für das Sauerteigfest.
     Jahr 77: Das Haus des Uhrmachers wird erweitert.
+    Jahr 101: Der Radierer wird an der Wurzel erschaffen, um den Mülleimer zu leeren.
     Jahr 102: Der Radierer gehorcht nur noch einem Befehl: alles ausradieren.
     Jahr 103: Man sagt, nur wer ihn gestartet hat, kann ihn aufhalten.
     Jahr 104: Der Apfelmarkt fällt aus (es regnet).

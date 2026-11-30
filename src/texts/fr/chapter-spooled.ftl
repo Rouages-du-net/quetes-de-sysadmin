@@ -1,4 +1,4 @@
-### Histoire « Le carnet de commandes », chapitre « Du papier que personne
+### Histoire « Le Carnet de commandes », chapitre « Du papier que personne
 ### n'imprime » : l'ASP système d'un IBM i rempli par des fichiers spoule.
 ### Les commandes CL, les identifiants de messages, les noms d'objets ne sont
 ### pas traduits.
@@ -73,7 +73,7 @@ spooled-event-end =
     données utilisateur, ou travail par travail), et éteint
     l'interrupteur.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Les fichiers spoule sont des objets : ils prennent du disque, ont
       des propriétaires, survivent aux travaux qui les ont faits.
       Surveillez WRKSYSSTS et les files.
@@ -87,7 +87,7 @@ spooled-event-end =
       d'Operational Assistant (GO CLEANUP) supprime les anciens historiques
       et sorties du système après un nombre de jours.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - DLTSPLF : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/dltsplf.html
     - CLROUTQ : https://www.ibm.com/docs/en/i/7.5?topic=ssw_ibm_i_75/cl/clroutq.html
     - Fichiers spoule et files de sortie : https://www.ibm.com/docs/en/i/7.5?topic=concepts-spooled-files-output-queues

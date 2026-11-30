@@ -85,7 +85,7 @@ hardening-event-end =
     refuse par défaut, enregistré pour le prochain démarrage, et tu as rendu
     son compte à Selma, par clé seulement.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Vérifier ce qui s'applique, pas ce qu'on croit : sshd -T pour ssh,
       iptables -L ou nmap depuis l'extérieur pour le pare-feu.
     - Une exception temporaire a besoin d'une date de fin et de quelqu'un
@@ -96,14 +96,14 @@ hardening-event-end =
     - Clore l'incident par un compte rendu : ce qui s'est passé, quand, ce
       qui a été fait, ce qui change. incident.md est prêt à envoyer.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     fail2ban (vu dans « La sentinelle ») aurait banni 203.0.113.66 après
     quelques échecs. ufw écrit les mêmes règles iptables avec des commandes
     plus simples, et nftables leur succède. Et une revue des fichiers
     d'ajout (sshd_config.d, sudoers.d…) a toute sa place dans la veille
     hebdomadaire de « La Veille ».
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - sshd_config (Include, première valeur) : https://man.openbsd.org/sshd_config
     - iptables : https://man7.org/linux/man-pages/man8/iptables.8.html
     - iptables-save : https://man7.org/linux/man-pages/man8/iptables-save.8.html

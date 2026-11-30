@@ -138,7 +138,7 @@ certificate-event-end =
     lego ; ou un serveur web qui s'en charge seul (Caddy obtient et
     renouvelle ses certificats sans configuration). Et le défi DNS-01 (un
     enregistrement TXT) au lieu de HTTP-01 : le seul qui donne un
-    certificat joker (*.exemple), mais il faut pouvoir écrire dans sa zone
+    certificat joker (*.example), mais il faut pouvoir écrire dans sa zone
     DNS.
 
     LA DOCUMENTATION

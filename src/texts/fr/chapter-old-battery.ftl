@@ -123,7 +123,7 @@ old-battery-event-end =
     mail à chaque clignement ; avec upssched, ONBATT lance une minuterie
     qu'ONLINE annule, et seule une coupure qui dure envoie un mail.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Tester la batterie régulièrement avec le test rapide, aux heures
       calmes : il donne son état en quelques secondes. Garder les tests
       profonds (étalonnage) pour les heures de fermeture, batterie saine.
@@ -138,7 +138,7 @@ old-battery-event-end =
       secondes ; ne jamais tout faire taire.
     - REPLBATT (RB) mérite aussi un mail : AT REPLBATT * EXECUTE replbatt.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - upscmd(8) : https://networkupstools.org/docs/man/upscmd.html
     - upsrw(8) : https://networkupstools.org/docs/man/upsrw.html
     - upssched(8) : https://networkupstools.org/docs/man/upssched.html

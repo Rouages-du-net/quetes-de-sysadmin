@@ -3,7 +3,7 @@
 ### traduisent pas ; la sortie de nmap et de ss reste en anglais.
 
 chapter-firewall = Le pare-feu
-    .summary = Qui écoute, et qui peut entrer : ss, ufw, et toujours ne pas s'enfermer dehors.
+    .summary = Qui écoute, et qui peut entrer : ss, ufw, et ne jamais s'enfermer dehors.
 
 ## Fichiers
 

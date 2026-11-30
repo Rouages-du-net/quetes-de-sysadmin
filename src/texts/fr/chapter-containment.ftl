@@ -91,7 +91,7 @@ containment-event-end =
     bon ordre, et deploy fermé pour de bon, clé comprise. Et l'appli de
     livraison tourne toujours.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Confiner d'abord, nettoyer ensuite : le but est d'arrêter le mal en
       gardant les preuves et le service.
     - Avant une règle de pare-feu, penser à son propre accès : une session
@@ -102,14 +102,14 @@ containment-event-end =
       PAM, une clé l'ouvre encore. Faire expirer le compte (usermod -e 1) ou
       lui donner nologin.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Sur une machine virtuelle, l'hébergeur peut prendre un instantané de la
     mémoire et du disque avant qu'on touche à quoi que ce soit : la preuve la
     plus fidèle qui soit. Sur un serveur physique, l'isoler du réseau (un
     port de switch) fait le même travail que les règles de pare-feu, depuis
     l'extérieur de la machine.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - iptables : https://man7.org/linux/man-pages/man8/iptables.8.html
     - kill et les signaux : https://man7.org/linux/man-pages/man7/signal.7.html
     - usermod (-L, -e) : https://man7.org/linux/man-pages/man8/usermod.8.html

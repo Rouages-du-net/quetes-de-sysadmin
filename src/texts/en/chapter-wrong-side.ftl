@@ -59,7 +59,7 @@ wrong-side-event-unreachable =
     network: how are they connected? virsh domiflist agenda, and
     /etc/network/interfaces on hearth.
 wrong-side-event-nat-hack =
-    A DNAT rule on hearth would forward one port to portal... until libvirt
+    A DNAT rule on hearth would forward one port to portal… until libvirt
     rewrites its own rules (it does when its network restarts), and portal
     would still be invisible for everything else (ssh, the monitoring).
     The guest doesn't need a door in hearth: it needs to be on the office's

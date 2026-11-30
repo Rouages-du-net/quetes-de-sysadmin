@@ -118,7 +118,7 @@ down-in-order-event-end =
     ondelay plus grand encore) laisse à chaque machine le temps de
     s'arrêter.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un seul primaire par onduleur : la machine qui lui est reliée, qui
       s'arrête en dernier et dit à l'onduleur de couper. Les autres sont des
       secondaires par le réseau.
@@ -130,12 +130,12 @@ down-in-order-event-end =
     - Activer les services, puis le prouver par un exercice : ce qui ne
       démarre pas au boot ne protège plus rien après la première coupure.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     Un secondaire peut s'arrêter plus tôt que la batterie faible, avec
     upssched (une minuterie après ONBATT) : les machines lentes partent
     alors en premier, et la batterie est gardée pour les autres.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - upsd.conf(5) : https://networkupstools.org/docs/man/upsd.conf.html
     - upsd.users(5) : https://networkupstools.org/docs/man/upsd.users.html
     - upsmon(8), la séquence d'arrêt : https://networkupstools.org/docs/man/upsmon.html

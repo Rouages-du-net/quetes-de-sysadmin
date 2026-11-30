@@ -89,5 +89,5 @@ secret-till-login = connexion
 secret-till-health-payment = paiement
 secret-till-health-revoked = cle_revoquee
 secret-till-title = Caisse
-secret-till-site = Cooperative
+secret-till-site = La Coopérative
 secret-till-lang = fr

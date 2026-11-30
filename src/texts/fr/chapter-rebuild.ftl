@@ -136,7 +136,7 @@ rebuild-event-end =
     lignes de la tâche, les services démarrés dans l'ordre de leurs
     dépendances, et un test local avant toute bascule.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Reconstruire en suivant le plan, étape par étape : sous le stress,
       une liste vaut mieux que la mémoire.
     - Restaurer à côté, puis recopier ce qui est à soi. Le /etc d'une
@@ -151,7 +151,7 @@ rebuild-event-end =
     - La clé de secours vit hors site, sur papier : celle de la tâche s'est
       noyée avec le serveur.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - restic, restaurer une sauvegarde : https://restic.readthedocs.io/en/stable/050_restore.html
     - restic, dépôts sftp : https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html#sftp
     - PostgreSQL, restaurer un dump : https://www.postgresql.org/docs/current/backup-dump.html#BACKUP-DUMP-RESTORE

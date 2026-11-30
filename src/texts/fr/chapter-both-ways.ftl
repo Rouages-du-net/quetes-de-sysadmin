@@ -95,7 +95,7 @@ both-ways-event-end =
     sur la même boucle locale, vérifié (nginx -t), rechargé, et contrôlé
     depuis l'extérieur dans les deux familles.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un enregistrement AAAA est une promesse : chaque service derrière le
       nom doit aussi répondre en IPv6 (listen [::]:80 à côté de listen 80).
     - nginx : listen [::]:80 est IPv6 seulement par défaut (ipv6only=on) ;
@@ -106,7 +106,7 @@ both-ways-event-end =
       marche dans un navigateur peut cacher un IPv6 cassé (happy eyeballs).
     - ss -tlnp : 0.0.0.0, c'est l'IPv4, [::] l'IPv6, * les deux.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - nginx, listen (ipv6only) : https://nginx.org/en/docs/http/ngx_http_core_module.html#listen
     - nginx, proxy_pass : https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass
     - Node.js, l'ordre des résultats DNS : https://nodejs.org/api/dns.html#dnssetdefaultresultorderorder

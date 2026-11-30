@@ -163,7 +163,7 @@ new-card-event-end =
     eth0 inet6 static), et vous l'avez publiée : les enregistrements AAAA,
     un numéro de série plus grand, named-checkzone, rndc reload.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un serveur dans le DNS a une adresse IPv6 fixe ; SLAAC, c'est pour
       les machines que personne ne cherche par leur nom.
     - ip -6 addr : scope link (fe80::, valable sur un seul lien) et scope
@@ -176,7 +176,7 @@ new-card-event-end =
       les secondaires gardent l'ancienne version.
     - On vérifie depuis l'extérieur, dans chaque famille : ping -6, curl -6.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - SLAAC (RFC 4862) : https://www.rfc-editor.org/rfc/rfc4862
     - Le fichier interfaces, famille inet6 : https://manpages.debian.org/trixie/ifupdown/interfaces.5.en.html
     - ip address : https://man7.org/linux/man-pages/man8/ip-address.8.html

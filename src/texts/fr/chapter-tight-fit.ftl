@@ -133,7 +133,7 @@ tight-fit-event-end =
     système de fichiers (resize2fs) dans l'invité, vérifié, et supprimé
     les instantanés.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Additionnez ce que reçoivent les invités (leur mémoire courante) et
       gardez-le sous ce que possède l'hôte, avec de la place pour l'hôte
       lui-même. Un invité remplit sa mémoire de cache : dommemstat dit ce
@@ -148,7 +148,7 @@ tight-fit-event-end =
       instantané est sur le même disque, ce n'est pas une sauvegarde, et un
       vieil instantané pèse sur l'image pour toujours.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - virsh (setmem, dommemstat, blockresize, instantanés) : https://libvirt.org/manpages/virsh.html
     - qemu-img resize : https://www.qemu.org/docs/master/tools/qemu-img.html
     - growpart : https://manpages.debian.org/trixie/cloud-guest-utils/growpart.1.en.html

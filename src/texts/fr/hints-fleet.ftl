@@ -1,4 +1,4 @@
-### Les indices gradués de l'histoire « La flotte » : une piste, puis
+### Les indices gradués de l'histoire « La Flotte » : une piste, puis
 ### presque la réponse, pour chaque étape (voir indices.ts).
 
 ## Chapitre 1 — L'inventaire

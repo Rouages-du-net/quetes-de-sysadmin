@@ -138,7 +138,7 @@ restore-drill-event-end =
     sauvegarde de la base n'avait jamais été sauvegardée. Le script la
     prend maintenant.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une sauvegarde jamais restaurée est un espoir. S'exercer
       régulièrement, sur une autre machine, avec seulement ce qui
       survivrait à un sinistre.
@@ -154,7 +154,7 @@ restore-drill-event-end =
     - La base : sauvegarder un export (pg_dump), fait avant le passage de
       la sauvegarde.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - restic, restaurer : https://restic.readthedocs.io/en/stable/050_restore.html
     - restic, vérifier : https://restic.readthedocs.io/en/stable/045_working_with_repos.html#checking-integrity-and-consistency
     - sha256sum : https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html

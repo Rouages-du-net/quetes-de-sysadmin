@@ -13,7 +13,7 @@ order-book-notes-margit =
     GETTING IN. Two doors to the same machine:
       - the green screen: tn5250 mill from your workstation; sign on with
         your profile and password, then type CL commands at ===>;
-      - ssh mill: PASE, a Unix shell (bash, ls, cat, grep...). From there,
+      - ssh mill: PASE, a Unix shell (bash, ls, cat, grep…). From there,
         system "WRKACTJOB" runs a CL command, db2 "SELECT ..." runs SQL.
     A question from a job (an inquiry message) is answered on the green
     screen: DSPMSG QSYSOPR.

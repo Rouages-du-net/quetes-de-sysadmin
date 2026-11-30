@@ -1,4 +1,4 @@
-### L’Effaceur, chapitre 2 — Le Bourg. Chercher, créer, copier, effacer :
+### L'Effaceur, chapitre 2 — Le Bourg. Chercher, créer, copier, effacer :
 ### grep, touch, cp, mkdir, rm. Les avis de la Mairie sont lus ligne par
 ### ligne par grep : garder une phrase par ligne.
 
@@ -88,15 +88,15 @@ village-notice-cat =
     Récompense : un fromage.
 village-notice-sewers =
     AVIS DES ÉGOUTIERS
-    Nous avons vu l’Effaceur descendre dans l’Egout, au fond de la Cour de la Ruelle.
-    La petite Nour l’a suivi. Les rats ne laissent passer personne.
+    Nous avons vu l'Effaceur descendre dans l'Egout, au fond de la Cour de la Ruelle.
+    La petite Nour l'a suivi. Les rats ne laissent passer personne.
     La clé des Archives est sous le paillasson de la Mairie (un objet caché, bien sûr).
 village-notice-works =
     MARCHÉ : ouvert le jeudi.
-    Fromages, pommes, et c’est à peu près tout.
+    Fromages, pommes, et c'est à peu près tout.
 village-notice-clock =
-    AVIS : l’horloge est arrêtée.
-    Tant qu’elle ne tourne pas, la grille de la Ruelle reste fermée.
+    AVIS : l'horloge est arrêtée.
+    Tant qu'elle ne tourne pas, la grille de la Ruelle reste fermée.
 village-doormat = Sous le paillasson, une petite clé. Tu la prends.
 village-doormat-read = La porte des Archives est ouverte.
 village-archivist =
@@ -116,9 +116,9 @@ village-column =
 
     An 1 : fondation du Bourg au bord de la mer.
     An 12 : construction du quai, en pierre de l'île.
-    An 40 : l'Effaceur est créé à la Racine pour vider la Corbeille.
     An 41 : grande fournée de pain pour la fête du levain.
     An 77 : la maison de l'horloger est agrandie.
+    An 101 : l'Effaceur est créé à la Racine pour vider la Corbeille.
     An 102 : l'Effaceur n'obéit plus qu'à un seul ordre : tout effacer.
     An 103 : on raconte que seule la personne qui l'a lancé peut l'arrêter.
     An 104 : la foire aux pommes est annulée (il pleut).
@@ -153,19 +153,19 @@ village-nour =
     de la racine…" Puis les rats m'ont bloquée. »
 village-manhole-blocked = La plaque d'égout est cadenassée. Le mot de passe des égoutiers est dans la chronique du Bourg, aux Archives. Elle est longue : grep trouve la ligne qu'il te faut.
 village-gallery-blocked = « Couic ! » Les rats te barrent la Galerie.
-village-yard-blocked = Une barricade bloque l’entrée de la Cour.
-village-alley-blocked = La grille de la Ruelle est fermée. Elle s’ouvre à heure fixe… mais l’horloge du Bourg est arrêtée.
-village-event-sourdough = « Trois levains ! » Le boulanger n’en revient pas. « Une copie, c’est un nouvel objet, identique à l’original. Merci ! »
+village-yard-blocked = Une barricade bloque l'entrée de la Cour.
+village-alley-blocked = La grille de la Ruelle est fermée. Elle s'ouvre à heure fixe… mais l'horloge du Bourg est arrêtée.
+village-event-sourdough = « Trois levains ! » Le boulanger n'en revient pas. « Une copie, c'est un nouvel objet, identique à l'original. Merci ! »
 village-event-gear = « Un engrenage ! Parfait. Plus que quatre… avec cp, ce sera vite fait. »
-village-event-gears = Tic, tac… L’horloge du Bourg se remet à tourner ! Au premier coup de midi, la grille de la Ruelle s’ouvre en grinçant.
-village-event-class = Une Classe se dresse à l’École. Les enfants s’y précipitent.
-village-event-class-without-nour = Une Classe se dresse à l’École. Les enfants s’y précipitent. « Il ne manque qu’une élève », soupire l’institutrice : « Nour. »
+village-event-gears = Tic, tac… L'horloge du Bourg se remet à tourner ! Au premier coup de midi, la grille de la Ruelle s'ouvre en grinçant.
+village-event-class = Une Classe se dresse à l'École. Les enfants s'y précipitent.
+village-event-class-without-nour = Une Classe se dresse à l'École. Les enfants s'y précipitent. « Il ne manque qu'une élève », soupire l'institutrice : « Nour. »
 village-event-barricade =
     Pouf ! La barricade disparaît. La Cour est accessible.
     (rm ne passe par aucune corbeille : elle ne reviendra jamais.)
 village-event-manhole = Clic ! Le cadenas reconnaît le mot de passe : la plaque glisse sur le côté. L'Egout est ouvert.
-village-event-rats = Les rats se jettent sur le fromage et l’emportent dans un trou. La Galerie est libre.
-village-event-nour-without-class = « Je veux bien rentrer », dit Nour, « mais l’Effaceur a effacé ma Classe. Tu peux la reconstruire, à l’École ? » (mkdir)
+village-event-rats = Les rats se jettent sur le fromage et l'emportent dans un trou. La Galerie est libre.
+village-event-nour-without-class = « Je veux bien rentrer », dit Nour, « mais l'Effaceur a effacé ma Classe. Tu peux la reconstruire, à l'École ? » (mkdir)
 village-event-nour =
     Nour court rejoindre sa Classe toute neuve.
 

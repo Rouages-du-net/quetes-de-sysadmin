@@ -156,7 +156,7 @@ locker-room-event-end =
     lisent (une variable d'environnement est lue une fois, au démarrage du
     conteneur), et poussé des fichiers qui ne le contiennent plus.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Un mot de passe va dans un Secret, jamais dans une ConfigMap, et
       jamais dans le dépôt. kubectl create secret generic --from-literal
       n'a pas besoin de fichier ; --dry-run=client -o yaml montre ce qu'il
@@ -175,7 +175,7 @@ locker-room-event-end =
       par le kubelet en une minute environ (mais pas via subPath), et
       l'appli doit relire le fichier.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Secrets : https://kubernetes.io/docs/concepts/configuration/secret/
     - Bonnes pratiques pour les Secrets : https://kubernetes.io/docs/concepts/security/secrets-good-practices/
     - Configurer un pod avec une ConfigMap : https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/

@@ -124,7 +124,7 @@ stuck-queue-event-end =
     travail en échec dans l'error_log, annulé le seul travail 117, purgé
     son document (cancel -x) et réactivé la file (cupsenable).
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - lpstat -t d'abord : l'ordonnanceur, la destination par défaut, le
       périphérique de chaque file, si elle accepte et si elle est active,
       et les travaux.
@@ -142,7 +142,7 @@ stuck-queue-event-end =
     - ErrorPolicy retry-job au lieu de stop-printer : la file réessaie au
       lieu de s'arrêter (chaque choix a son coût).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - lpstat : https://www.cups.org/doc/man-lpstat.html
     - cancel : https://www.cups.org/doc/man-cancel.html
     - cupsenable et cupsdisable : https://www.cups.org/doc/man-cupsenable.html

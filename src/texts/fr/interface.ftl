@@ -508,7 +508,7 @@ tip-up-twice = Tu remontes de plusieurs niveaux ? cd ../.. remonte de deux d'un 
 tip-cd-back = Tu reviens là où tu étais ? cd - te ramène au dossier précédent, quel que soit son chemin.
 tip-cd-home = Tu rentres chez toi ? cd tout seul, ou cd ~, t'y ramène de n'importe où.
 tip-tab = Des noms longs à taper ? Appuie sur Tab : il complète le nom pour toi. Deux fois, il liste les choix possibles.
-tip-net-tools = ifconfig, route et netstat font partie de net-tools, qui n’est plus installé sur Debian : ip a montre les adresses, ip r les routes, ss -tlnp qui écoute.
+tip-net-tools = ifconfig, route et netstat font partie de net-tools, qui n'est plus installé sur Debian : ip a montre les adresses, ip r les routes, ss -tlnp qui écoute.
 display-tips = Astuces
 display-tour = Visite guidée
 display-autosave = Sauvegarde auto
@@ -570,7 +570,7 @@ follow-announce-lines =
     }
 follow-announce-screen = L'écran a changé : Alt+R le lit.
 chapter-done-announce = Chapitre terminé : { $chapter }. Son bilan est à la fin du terminal ; Échap puis Tab mène aux boutons qui le suivent.
-continuation-announce = La commande n'est pas finie : tapez sa ligne suivante, ou Ctrl-C pour l'abandonner.
+continuation-announce = La commande n'est pas finie : tape sa ligne suivante, ou Ctrl-C pour l'abandonner.
 # La boîte du schéma du réseau (elle défile sur le côté sur un écran étroit) ; sa version texte la suit
 plan-diagram-label = Schéma du réseau (sa version texte suit)
 shortcuts-escape-tab = quitte la ligne de commande, vers ce qui suit le terminal (Tab seul complète)

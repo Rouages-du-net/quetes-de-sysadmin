@@ -24,7 +24,7 @@ save-file-email-kwame =
     The new one: sieve, the Debian server for our new reports, wants the
     open orders (the table ORDHDR) as a CSV file, in its inbox,
     /srv/reports/inbox/. The reporting tool reads UTF-8, and our bakeries
-    have accents: Pâtisserie Müller, Boulangerie Éloïse... Every order
+    have accents: Pâtisserie Müller, Boulangerie Éloïse… Every order
     once, please. Your key on mill (PASE) opens sieve: scp works.
 
     Kwame

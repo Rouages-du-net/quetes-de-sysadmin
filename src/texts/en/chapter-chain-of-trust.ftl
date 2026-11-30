@@ -49,7 +49,7 @@ chain-of-trust-event-red =
     it by hand on the stations' PCs. Where does Debian take the
     authorities it trusts from? (man update-ca-certificates)
 chain-of-trust-event-insecure =
-    -k (--insecure) in the monitoring would make it green... and blind: it
+    -k (--insecure) in the monitoring would make it green… and blind: it
     would no longer notice an expired certificate, a wrong name, or a
     server that isn't ours. A check that can't fail checks nothing. Make
     mast trust our root instead.

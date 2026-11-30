@@ -1,4 +1,4 @@
-### Indices gradués pour Le traitement de nuit (voir src/engine/hints.ts) :
+### Indices gradués pour Le Traitement de nuit (voir src/engine/hints.ts) :
 ### un message par étape, hint-<chapitre>-<événement>, avec .lead (une
 ### direction) et .solution (presque la réponse).
 

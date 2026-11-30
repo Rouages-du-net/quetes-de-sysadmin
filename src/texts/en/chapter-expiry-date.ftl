@@ -16,7 +16,7 @@ expiry-date-message-adaeze =
 
     Since this morning, every station gets a big red warning on the
     intranet: "Your connection is not private". The presenters click
-    through it (I've asked them not to...), and Mateo says his browser
+    through it (I've asked them not to…), and Mateo says his browser
     talks about an expired date and a wrong name for board.airwaves.internal.
 
     Everything runs on mast. Our names end in airwaves.internal, so
@@ -115,7 +115,7 @@ expiry-date-event-renewed =
 expiry-date-event-end =
     Adaeze: "No more red warning, at any station. And board works again
     for Mateo! Thank you. I've put a reminder in the calendar for next
-    February..."
+    February…"
 
     Well done! You finished The Expiry Date.
 

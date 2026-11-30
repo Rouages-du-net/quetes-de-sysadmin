@@ -16,7 +16,7 @@ expiry-date-message-adaeze =
 
     Depuis ce matin, chaque station a un grand avertissement rouge sur
     l'intranet : « Votre connexion n'est pas privée ». Les animateur·rices
-    passent outre (je leur ai demandé de ne pas le faire...), et Mateo dit
+    passent outre (je leur ai demandé de ne pas le faire…), et Mateo dit
     que son navigateur parle d'une date dépassée et d'un nom incorrect
     pour board.airwaves.internal.
 
@@ -122,7 +122,7 @@ expiry-date-event-renewed =
 expiry-date-event-end =
     Adaeze : « Plus d'avertissement rouge, dans aucune station. Et board
     remarche pour Mateo ! Merci. J'ai mis un rappel dans l'agenda pour
-    février prochain... »
+    février prochain… »
 
     Bravo ! Tu as terminé La Date de péremption.
 
@@ -138,7 +138,7 @@ expiry-date-event-end =
     --cacert. Et la clé de la racine, lisible par tous, n'est plus qu'à
     root.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Chaque nom qu'utilise un client va dans subjectAltName ; le CN est
       ignoré.
     - x509 -req ne garde par défaut aucune extension de la demande :
@@ -154,7 +154,7 @@ expiry-date-event-end =
     - La clé privée d'une autorité n'est lisible que par root, et sa
       racine idéalement hors ligne.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - openssl-x509 : https://docs.openssl.org/3.0/man1/openssl-x509/
     - openssl-req : https://docs.openssl.org/3.0/man1/openssl-req/
     - subjectAltName (RFC 5280, 4.2.1.6) : https://www.rfc-editor.org/rfc/rfc5280#section-4.2.1.6

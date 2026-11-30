@@ -23,7 +23,7 @@ who-can-push-message-wanjiru =
 
     Tomasz says it wasn't him (see his note). He stepped down as a
     maintainer in March: I took him out of the maintainers' team, so he
-    shouldn't be able to push any more... should he?
+    shouldn't be able to push any more… should he?
 
     Please don't delete his account: his issues and reviews are years of
     our project's memory, and they must keep his name.
@@ -41,7 +41,7 @@ who-can-push-note-tomasz =
 
     Hi! Wanjiru told me about main. It wasn't me, I promise: I haven't
     touched Lendshed since March, I work on a tram network's timetables
-    now. But I did sell my old laptop in September... I'm afraid I only
+    now. But I did sell my old laptop in September… I'm afraid I only
     wiped it quickly. The release script I wrote in 2029 had my personal
     access token in its configuration, a token with every scope, because I
     was in a hurry. Please revoke whatever I still have. Sorry!
@@ -162,7 +162,7 @@ who-can-push-event-end =
     - git reflog: https://git-scm.com/docs/git-reflog
     - OpenSSF, source code management best practices: https://best.openssf.org/SCM-BestPractices/
 who-can-push-event-end-purged =
-    Wanjiru: "The doors are closed, thank you... but Tomasz's name is gone
+    Wanjiru: "The doors are closed, thank you… but Tomasz's name is gone
     from four years of issues. I'll try to restore them from last week's
     backup."
 

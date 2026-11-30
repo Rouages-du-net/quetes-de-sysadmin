@@ -125,7 +125,7 @@ mailbox-full-event-end =
     plutôt qu'à tout le monde, et ajouté un avertissement pour qu'elle soit
     prévenue avant que ce soit plein.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Lis d'abord le journal : le code de réponse (552 5.2.2) et la ligne
       de Dovecot disent exactement qui a refusé et pourquoi.
     - Enlève le courrier par Dovecot (doveadm expunge -u PERSONNE mailbox
@@ -140,7 +140,7 @@ mailbox-full-event-end =
     - Pour un nouveau serveur, Dovecot recommande le pilote de quota count
       plutôt que Maildir++.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Le greffon quota : https://doc.dovecot.org/2.4.1/core/plugins/quota.html
     - doveadm quota : https://doc.dovecot.org/2.4.1/core/man/doveadm-quota.1.html
     - doveadm expunge : https://doc.dovecot.org/2.4.1/core/man/doveadm-expunge.1.html

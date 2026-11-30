@@ -131,7 +131,7 @@ wont-start-event-end =
     conteneur planté. La correction est allée dans le manifeste, puis
     kubectl apply, et le déploiement a remplacé les anciens pods un par un.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Lire dans l'ordre : kubectl get pods (l'état), kubectl describe pod
       (les Events disent pourquoi), kubectl logs --previous (ce que l'appli
       a dit avant de planter).
@@ -147,7 +147,7 @@ wont-start-event-end =
     - minReadySeconds et les sondes de disponibilité (readiness)
       empêchent un déploiement de retirer les anciens pods trop tôt.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Déboguer des pods : https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
     - Le cycle de vie d'un pod : https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
     - Les images et ImagePullBackOff : https://kubernetes.io/docs/concepts/containers/images/

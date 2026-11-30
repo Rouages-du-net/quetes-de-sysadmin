@@ -88,7 +88,7 @@ heavy-load-event-end =
     tourner, quelle que soit leur priorité. Une charge élevée n'est pas
     un problème en soi ; un service qui attend un processeur, si.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Comparer la charge à nproc, puis chercher qui prend le processeur :
       top (trié par %CPU), ps -eo pid,ni,%cpu,comm --sort=-%cpu.
     - Lancer les longs calculs déjà « gentils » : nice -n 19 stack-night…
@@ -96,7 +96,7 @@ heavy-load-event-end =
       un PID, seulement ce processus (ses enfants gardent leur valeur).
     - Seul root peut baisser une valeur nice (donner plus de priorité).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - renice : https://man7.org/linux/man-pages/man1/renice.1.html
     - L'ordonnanceur et nice : https://man7.org/linux/man-pages/man7/sched.7.html
     - La charge moyenne : https://man7.org/linux/man-pages/man5/proc_loadavg.5.html
@@ -122,12 +122,12 @@ heavy-load-event-end-gallery =
     d'environ 25 % à chaque cran. La charge n'a pas baissé : elle compte
     les processus qui veulent tourner, quelle que soit leur priorité.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Comparer la charge à nproc, puis chercher qui prend le processeur :
       top, ps -eo pid,ni,%cpu,comm --sort=-%cpu.
     - Lancer les longs calculs déjà « gentils » : nice -n 19 stack-night…
     - renice -n 19 -u COMPTE atteint tous les processus d'un compte.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - renice : https://man7.org/linux/man-pages/man1/renice.1.html
     - L'ordonnanceur et nice : https://man7.org/linux/man-pages/man7/sched.7.html

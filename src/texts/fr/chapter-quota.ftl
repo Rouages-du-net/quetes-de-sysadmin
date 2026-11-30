@@ -106,7 +106,7 @@ quota-event-end =
       un processeur, 200 % = deux.
     - CPUWeight= : comme nice, mais entre services (cgroups).
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - sudo systemctl set-property stacking CPUQuota=80% : appliqué tout de
       suite, et gardé sur le disque (dans /etc/systemd/system.control).
     - Ou sudo systemctl edit stacking ({"["}Service] CPUQuota=80%) : une
@@ -115,7 +115,7 @@ quota-event-end =
     - Vérifier avec systemd-cgtop, ou top : les workers, ensemble, restent
       sous le quota.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - CPUQuota=, CPUWeight= : https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
     - systemctl set-property : https://www.freedesktop.org/software/systemd/man/latest/systemctl.html
     - systemd-cgtop : https://www.freedesktop.org/software/systemd/man/latest/systemd-cgtop.html

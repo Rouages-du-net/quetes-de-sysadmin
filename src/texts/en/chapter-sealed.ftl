@@ -89,7 +89,7 @@ sealed-event-bad-format =
     OpenBao couldn't decode that share: a share is a base64 (or hex) string
     of fixed length. Copy it whole, without spaces or the comment line.
 sealed-event-bad-share =
-    The third share completed the threshold, OpenBao combined the three...
+    The third share completed the threshold, OpenBao combined the three…
     and the result didn't decrypt its keyring: one of them was wrong. The
     whole attempt is lost and the progress is back to 0/3, because OpenBao
     can't tell which share was wrong. Was one of them read from a blurred

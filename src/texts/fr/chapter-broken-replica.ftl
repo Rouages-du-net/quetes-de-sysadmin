@@ -131,7 +131,7 @@ broken-replica-event-end =
     puis vous avez rendu la sauvegarde cohérente et l'avez prouvée en la
     restaurant.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Un réplica est en read_only (dans sa configuration) : les écritures
       vont au primaire seul. Surveillez Slave_SQL_Running et
       Seconds_Behind_Master, pas seulement si le serveur répond.
@@ -146,7 +146,7 @@ broken-replica-event-end =
     - Une sauvegarde se prouve par une restauration : dans une base de
       travail, puis comparer.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - SHOW REPLICA STATUS : https://mariadb.com/kb/en/show-replica-status/
     - Les identifiants de transaction globaux : https://mariadb.com/kb/en/gtid/
     - read_only : https://mariadb.com/kb/en/server-system-variables/#read_only

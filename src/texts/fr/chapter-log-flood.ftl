@@ -122,7 +122,7 @@ log-flood-event-end =
     l'école garde (après un -WhatIf), et remis un niveau normal, en
     redémarrant le service pour qu'il le lise.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Chercher avant de supprimer : Get-Volume pour le volume,
       Get-ChildItem -Recurse -File | Sort-Object Length -Descending pour
       les plus gros fichiers, Measure-Object -Sum pour le total d'un
@@ -138,14 +138,14 @@ log-flood-event-end =
       nettoyage (Register-ScheduledTask) ou le réglage de l'appli, et une
       surveillance de l'espace libre qui prévient avant 100 %.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     La compression NTFS (compact /c) réduit les vieux journaux texte,
     s'il faut les garder ; elle n'arrête pas ce qui remplit le disque.
     IIS a ses propres réglages de journaux (rollover), et rien ne
     supprime ses anciens journaux non plus : une tâche planifiée est la
     méthode habituelle.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Get-Volume : https://learn.microsoft.com/powershell/module/storage/get-volume
     - Remove-Item : https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item?view=powershell-5.1
     - Where-Object : https://learn.microsoft.com/powershell/module/microsoft.powershell.core/where-object?view=powershell-5.1

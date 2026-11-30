@@ -1,4 +1,4 @@
-### Histoire « Le courrier indésirable », chapitre 2 « La signature » : DKIM
+### Histoire « Le Courrier indésirable », chapitre 2 « La signature » : DKIM
 ### avec OpenDKIM. Les commandes, chemins, directives et messages ne se
 ### traduisent pas.
 

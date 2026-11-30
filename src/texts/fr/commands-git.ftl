@@ -169,11 +169,11 @@ git-add-nothing =
     Rien de spécifié, rien n'a été ajouté.
     (par exemple : git add roman.txt, ou git add . pour tout)
 git-commit-without-message =
-    Écrire le message avec -m, entre guillemets : git commit -m "Ce que j’ai changé"
+    Écrire le message avec -m, entre guillemets : git commit -m "Ce que j'ai changé"
     (le vrai git ouvrirait un éditeur de texte)
 git-checkout-usage =
     Dans ce jeu, git checkout sert à restaurer un fichier : git checkout ID -- fichier
-    (on préfère aujourd’hui : git restore --source=ID fichier),
+    (on préfère aujourd'hui : git restore --source=ID fichier),
     ou à extraire les fichiers d'un dépôt dans un lieu : git --work-tree=lieu checkout -f main
 git-usage =
     usage : git <commande> [<args>]

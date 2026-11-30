@@ -1,4 +1,4 @@
-### Histoire « La flotte », chapitre 1 « L'inventaire » : Ansible joint-il les
+### Histoire « La Flotte », chapitre 1 « L'inventaire » : Ansible joint-il les
 ### trois maisons de quartier ? Les commandes, chemins et sorties d'Ansible ne
 ### se traduisent pas.
 

@@ -158,7 +158,7 @@ threshold-event-end =
     un rechargement, et vous avez vu les alertes passer à pending, à
     firing, puis se résoudre après chaque correction.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Alerter sur ce que ressentent les utilisateur·rices (des erreurs, un
       disque plein), avec un seuil et une durée.
     - rate() pour les counters (…_total), jamais leur valeur brute ; jamais
@@ -172,7 +172,7 @@ threshold-event-end =
     - Les étiquettes aiguillent l'alerte (severity), les annotations
       l'expliquent (summary, description, runbook_url).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Les règles d'alerte : https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
     - rate() : https://prometheus.io/docs/prometheus/latest/querying/functions/#rate
     - Opérateurs et appariement des vecteurs : https://prometheus.io/docs/prometheus/latest/querying/operators/

@@ -124,7 +124,7 @@ dormant-accounts-event-closed =
     of them comes back, Enable-ADAccount, one GG_ group and a Move-ADObject
     bring them back.
 dormant-accounts-event-leftover-seen =
-    Olu left in May 2029. Disabled, in Leavers... but still in GG_Lending
+    Olu left in May 2029. Disabled, in Leavers… but still in GG_Lending
     and DL_Staff_RW. Disabled, he can't log on; but whoever enables his
     account again (by mistake, or to "check something") gets all his
     access back at once, and every report on the Staff share lists him.

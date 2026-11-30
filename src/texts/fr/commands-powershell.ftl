@@ -1,4 +1,4 @@
-### Windows (Les voisins Windows) : ce que le jeu ajoute à la session
+### Windows (Les Voisins Windows) : ce que le jeu ajoute à la session
 ### PowerShell, et l'usage de dos2unix. Les sorties et erreurs de PowerShell
 ### restent en anglais, comme sur un Windows Server en anglais.
 

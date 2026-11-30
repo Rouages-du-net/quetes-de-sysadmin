@@ -1,9 +1,9 @@
-### L’Effaceur, chapitre 3 — La Racine. Les permissions et l’administration :
-### ls -l, chmod, whoami, sudo. L’arborescence est celle d’un vrai Linux
+### L'Effaceur, chapitre 3 — La Racine. Les permissions et l'administration :
+### ls -l, chmod, whoami, sudo. L'arborescence est celle d'un vrai Linux
 ### (/home, /etc, /var/log, /root) : les chemins ne se traduisent pas.
 
 chapter-root = La Racine
-    .summary = Les permissions et l’administration : ls -l, chmod, whoami, sudo.
+    .summary = Les permissions et l'administration : ls -l, chmod, whoami, sudo.
 root-arrival =
     Tu glisses le long du Toboggan et tu atterris… dans une pièce qui te
     semble familière. Sur la porte, une plaque : /home/vous.
@@ -62,16 +62,16 @@ root-eraser-conf-fixed =
     # Configuration de l'Effaceur — version corrigée (an 103)
     # Le démon efface, à chaque passage, tout ce qui se trouve dans la cible.
     cible = /Royaume/Corbeille
-root-memory-school = Une salle de classe. Quelqu’un t’apprend à compter en binaire sur tes doigts : jusqu’à 31 avec une seule main.
+root-memory-school = Une salle de classe. Quelqu'un t'apprend à compter en binaire sur tes doigts : jusqu'à 31 avec une seule main.
 root-memory-first-program = Ton tout premier programme. Il affichait « Bonjour » et tu as crié de joie.
 root-memory-garden = Un jardin plein de tournesols. Tu adorais leur couleur.
 root-memory-song = Une chanson que tu fredonnais en réparant les serveurs.
 root-memory-journey = Un voyage en train, le nez collé à la vitre.
-root-memory-friend = Une amie qui te disait : « Relis toujours avant d’appuyer sur Entrée. »
+root-memory-friend = Une amie qui te disait : « Relis toujours avant d'appuyer sur Entrée. »
 root-memory-library = Une bibliothèque immense, où tu as appris le mot « Unix ».
 root-memory-first-server = Le premier serveur dont tu as eu la charge. Il ronronnait comme un chat.
 root-journal-private-root =
-    Tu pourrais le lire : root a tous les droits. Mais c’est le journal intime de Nour. Tu le refermes sans le lire.
+    Tu pourrais le lire : root a tous les droits. Mais c'est le journal intime de Nour. Tu le refermes sans le lire.
     (#1 : respectez la vie privée des autres.)
 # Configuration fautive : garder la ligne « cible = /Royaume /Corbeille ».
 root-eraser-conf =
@@ -117,7 +117,7 @@ root-event-conf-erased =
     /etc/effaceur.conf, sous ce nom exact.
 
 # { $memory } : nom du fichier effacé (identifiant technique)
-root-memory-erases = ✗ Un souvenir s’efface : { $memory }
+root-memory-erases = ✗ Un souvenir s'efface : { $memory }
 # { $saved } : souvenirs sauvés ; { $total } : nombre de souvenirs au départ
 root-event-protected =
     L'Effaceur s'acharne sur tes souvenirs… « Permission non accordée ». Il

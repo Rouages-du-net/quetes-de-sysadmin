@@ -142,7 +142,7 @@ signed-release-event-end =
     la version comme le ferait un·e utilisateur·rice : sha256sum -c, puis
     ssh-keygen -Y verify avec allowed_signers.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une somme de contrôle détecte un fichier abîmé ; seule une signature
       dit qui l'a fait.
     - Signez commits et étiquettes avec des clés auxquelles les autres font
@@ -154,7 +154,7 @@ signed-release-event-end =
     - SLSA et l'OpenSSF vont plus loin : provenance des constructions,
       constructions reproductibles, revue à deux personnes.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - git, signer son travail : https://git-scm.com/book/fr/v2/Utilitaires-Git-Signer-votre-travail
     - git-config, gpg.format et gpg.ssh.allowedSignersFile : https://git-scm.com/docs/git-config
     - ssh-keygen -Y et ALLOWED SIGNERS : https://man.openbsd.org/ssh-keygen

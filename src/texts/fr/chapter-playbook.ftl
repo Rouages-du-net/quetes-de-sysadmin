@@ -1,4 +1,4 @@
-### Histoire « La flotte », chapitre 2 « Le playbook » : l'idempotence. Les
+### Histoire « La Flotte », chapitre 2 « Le playbook » : l'idempotence. Les
 ### commandes, modules, chemins et sorties d'Ansible ne se traduisent pas ;
 ### les noms des tâches et le texte du message d'accueil, si.
 

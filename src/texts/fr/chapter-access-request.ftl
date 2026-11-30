@@ -117,7 +117,7 @@ access-request-event-end =
     ancienne adresse dont personne ne se souvenait. Vous avez tout
     rassemblé, et seulement ce qui la concerne.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Le droit d'accès (RGPD, article 15) couvre toutes les données
       détenues sur une personne, où qu'elles soient, et ce qu'on en fait,
       combien de temps, et qui les reçoit. La réponse est due sous un mois
@@ -137,7 +137,7 @@ access-request-event-end =
     - Les sauvegardes contiennent les mêmes données : le dire, et combien
       de temps elles sont gardées, plutôt que de fouiller dedans.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - RGPD, articles 12 et 15 : https://eur-lex.europa.eu/eli/reg/2016/679/oj
     - La CNIL : https://www.cnil.fr/
     - psql : https://www.postgresql.org/docs/16/app-psql.html

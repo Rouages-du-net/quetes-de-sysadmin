@@ -62,7 +62,7 @@ last-rule-event-end =
     même chose dans la langue de pf. pf démarre désormais au boot, avec les
     règles du fichier.
 
-    BONNE PRATIQUE
+    LA BONNE PRATIQUE
     - Vérifier une configuration avant de la charger (pfctl -nf), puis
       vérifier ce qui est vraiment en vigueur (pfctl -sr) et tester de
       l'extérieur.
@@ -73,14 +73,14 @@ last-rule-event-end =
     - Mieux encore pour une base de données : la faire écouter sur
       127.0.0.1 seulement. Le pare-feu est une deuxième ligne, pas la seule.
 
-    UNE AUTRE FAÇON DE FAIRE
+    UNE AUTRE VOIE
     pf sait aussi tenir des listes d'adresses (tables), freiner les
     attaquant·es (max-src-conn-rate avec overload, l'équivalent pf de
     fail2ban), et faire du NAT pour un routeur. FreeBSD fournit aussi ipfw,
     son autre pare-feu, avec sa propre syntaxe (où c'est la première règle
     qui gagne).
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - pf.conf(5) : https://man.freebsd.org/cgi/man.cgi?query=pf.conf
     - pfctl(8) : https://man.freebsd.org/cgi/man.cgi?query=pfctl
     - Le Handbook, PF : https://docs.freebsd.org/en/books/handbook/firewalls/#firewalls-pf

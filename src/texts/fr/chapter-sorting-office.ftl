@@ -123,7 +123,7 @@ sorting-office-event-end =
     tranquilles, tu les as vérifiés avec sievec et sieve-test, activés, et
     tu as regardé le nouveau courrier y passer.
 
-    BONNES PRATIQUES
+    LA BONNE PRATIQUE
     - Une réponse d'absence, c'est vacation, jamais reject (qui refuse le
       message) ni redirect : vacation garde le courrier, répond une fois
       par personne et par :days, et se tait sur les listes et les messages
@@ -135,7 +135,7 @@ sorting-office-event-end =
       vrai message.
     - Un seul script personnel est actif : doveadm sieve list montre lequel.
 
-    DOCUMENTATION
+    LA DOCUMENTATION
     - Sieve (RFC 5228) : https://www.rfc-editor.org/rfc/rfc5228
     - Vacation (RFC 5230) : https://www.rfc-editor.org/rfc/rfc5230
     - Le greffon Sieve de Pigeonhole : https://doc.dovecot.org/2.4.1/core/plugins/sieve.html

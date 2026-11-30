@@ -1,4 +1,4 @@
-### Les indices gradués de l'histoire « Le courrier indésirable » : une
+### Les indices gradués de l'histoire « Le Courrier indésirable » : une
 ### piste, puis presque la réponse, pour chaque étape (voir indices.ts).
 
 ## Chapitre 1 — Le facteur

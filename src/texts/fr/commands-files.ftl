@@ -11,7 +11,7 @@ ls-open-permission = ls: impossible d'ouvrir le répertoire '{ $target }': Permi
 
 ## cd
 
-cd-not-one-directory = cd: { $target }: N'est pas un dossier (c’est un objet : essaie cat)
+cd-not-one-directory = cd: { $target }: N'est pas un dossier (c'est un objet : essaie cat)
 # cd - sans dossier d'avant (bash : « OLDPWD non défini »).
 cd-old-missing = cd: « OLDPWD » non défini
 
@@ -21,7 +21,7 @@ cat-usage = Usage : cat fichier
 mv-usage = Usage : mv source destination
 mv-missing = mv: impossible d'évaluer '{ $target }': Aucun fichier ou dossier de ce nom
 # Simplification du jeu : on ne déplace pas les lieux.
-mv-place = mv: impossible de déplacer '{ $target }': un lieu de l’histoire s’y trouve, et le jeu garde les lieux de l’histoire à leur place
+mv-place = mv: impossible de déplacer '{ $target }': un lieu de l'histoire s'y trouve, et le jeu garde les lieux de l'histoire à leur place
 mv-permission = mv: impossible de déplacer '{ $target }': Permission non accordée
 cp-usage = Usage : cp source destination
 cp-missing = cp: impossible d'évaluer '{ $target }': Aucun fichier ou dossier de ce nom
@@ -116,9 +116,9 @@ rm-preserve-root =
 rm-busy = rm: impossible de supprimer '{ $target }': Périphérique ou ressource occupé
 rm-not-permitted = rm: impossible de supprimer '{ $target }': Opération non permise
 rm-other-device = rm: '{ $target }' est ignoré car il est sur un périphérique différent
-# Différences voulues avec rm et mv de GNU : le jeu garde les lieux du système et ceux de l’histoire.
+# Différences voulues avec rm et mv de GNU : le jeu garde les lieux du système et ceux de l'histoire.
 rm-system = rm: impossible de supprimer '{ $target }': le jeu garde les lieux du système (/, /etc, /usr/lib, /var/log…), que root pourrait détruire sur un vrai serveur
-rm-story-place = rm: impossible de supprimer '{ $target }': un lieu de l’histoire s’y trouve, et le jeu garde les lieux de l’histoire
+rm-story-place = rm: impossible de supprimer '{ $target }': un lieu de l'histoire s'y trouve, et le jeu garde les lieux de l'histoire
 mv-system = mv: impossible de déplacer '{ $target }': le jeu garde les lieux du système (/, /etc, /usr/lib, /var/log…) à leur place
 mv-into-itself = mv: impossible de déplacer '{ $source }' vers un sous-répertoire de lui-même, '{ $target }'
 mv-busy = mv: impossible de déplacer '{ $source }' vers '{ $target }': Périphérique ou ressource occupé
