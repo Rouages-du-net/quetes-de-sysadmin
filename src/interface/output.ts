@@ -6,6 +6,7 @@
 import { lastOutput, type Block } from '../engine/announce';
 import { chunks, withoutColours } from '../engine/colours';
 import type { Translate } from '../texts';
+import { blocksToDrop } from '../engine/scrollback';
 import { el, quiet } from './dom';
 
 // The lines kept on screen for a single output.
@@ -47,18 +48,53 @@ export function outputPart(t: Translate) {
   const clear = () => output.replaceChildren(measure);
   // A table wider than the terminal scrolls sideways (pre .columns): the
   // keyboard must reach it too, so a block that overflows takes a tab stop.
-  const scrollables = () => {
-    for (const pre of [...output.querySelectorAll('pre')].slice(-200)) {
-      if (pre.scrollWidth > pre.clientWidth + 1) pre.setAttribute('tabindex', '0');
-      else pre.removeAttribute('tabindex');
+  // Only the blocks added since the last check are measured (each measure
+  // is a layout: over a long log, on a phone, it was the slowest part of a
+  // command), all of them again when the terminal's width or the text size
+  // changes (columns()).
+  const checked = new WeakSet<Element>();
+  const overflows = (pre: Element) => {
+    if (pre.scrollWidth > pre.clientWidth + 1) pre.setAttribute('tabindex', '0');
+    else pre.removeAttribute('tabindex');
+  };
+  const scrollables = (all = false) => {
+    // Not laid out (hidden): nothing can be measured yet.
+    if (!output.clientWidth) return;
+    if (all) {
+      for (const pre of [...output.querySelectorAll('pre')].slice(-200)) overflows(pre);
+      return;
+    }
+    const fresh: Element[] = [];
+    for (let c = output.lastElementChild; c && !checked.has(c); c = c.previousElementSibling) fresh.push(c);
+    for (const c of fresh.reverse()) {
+      checked.add(c);
+      if (c.matches('pre')) overflows(c);
+      c.querySelectorAll('pre').forEach(overflows);
     }
   };
+  // The terminal's scrollback (see scrollback.ts): the oldest blocks go, whole.
+  const lineCounts = new WeakMap<Element, number>();
+  const linesOf = (c: Element) => {
+    let n = lineCounts.get(c);
+    if (n === undefined) lineCounts.set(c, (n = (c.textContent ?? '').split('\n').length));
+    return n;
+  };
+  const trim = () => {
+    const blocks = [...output.children].filter((c) => c !== measure);
+    blocks.slice(0, blocksToDrop(blocks.map(linesOf))).forEach((c) => c.remove());
+  };
+  let geometry = '';
   /** The width in characters, or null while the output isn't laid out. */
   const columns = (): number | null => {
-    scrollables();
     const character = measure.getBoundingClientRect().width / 20;
     const width = output.clientWidth - parseFloat(getComputedStyle(output).paddingLeft) - parseFloat(getComputedStyle(output).paddingRight);
-    return character > 0 && width > 0 ? Math.max(20, Math.floor(width / character)) : null;
+    const laidOut = character > 0 && width > 0;
+    // Another width, another text size: any block may overflow, or no longer.
+    if (laidOut && `${character} ${width}` !== geometry) {
+      geometry = `${character} ${width}`;
+      scrollables(true);
+    } else scrollables();
+    return laidOut ? Math.max(20, Math.floor(width / character)) : null;
   };
 
   const show = (text: string, cls?: string) => {
@@ -125,5 +161,5 @@ export function outputPart(t: Translate) {
     reload.addEventListener('click', () => location.reload());
     output.appendChild(el('p', { class: 'reload' }, reload));
   };
-  return { output, announcer, rereadButton, announce, show, echo, clear, scrollables, columns, reread, loadingFailed };
+  return { output, announcer, rereadButton, announce, show, echo, clear, scrollables, trim, columns, reread, loadingFailed };
 }

@@ -108,11 +108,30 @@ export function terminalPart(ctx: Context, out: ReturnType<typeof outputPart>, s
     return colourise(sh, line);
   };
   const inSpans = (js: Token[]) => js.map((j) => (j.kind === 'text' ? j.text : el('span', { class: `c-${j.kind}` }, j.text)));
+  // What the coloured copy last drew: a key that didn't change the line
+  // (an arrow at the end of history, Shift…) draws nothing again.
+  let coloured: { value: string; searching: boolean } | null = null;
+  // The copy follows the field's scroll at the next frame: reading
+  // scrollLeft right after a change forces a layout of the page, on each
+  // keystroke (on a phone, the most of a keystroke's time).
+  let scrollFrame = 0;
+  const followScroll = () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      coloration.scrollLeft = input.scrollLeft;
+    });
+  };
   const colourInput = () => {
     const js = query ? null : tokens(input.value);
+    coloured = { value: input.value, searching: query !== null };
     field.classList.toggle('coloured', js !== null);
     coloration.replaceChildren(...(js ? inSpans(js) : []));
-    coloration.scrollLeft = input.scrollLeft;
+    followScroll();
+  };
+  const colourIfChanged = () => {
+    if (coloured?.value !== input.value || coloured.searching !== (query !== null)) colourInput();
+    else followScroll();
   };
   const showCommand = (line: string, js: Token[] | null) => echo(prompt.textContent ?? '', ...(js ? inSpans(js) : [line]));
 
@@ -249,8 +268,8 @@ export function terminalPart(ctx: Context, out: ReturnType<typeof outputPart>, s
     colourInput();
   });
   // After a key (Tab, ↑, Ctrl-R…), the line may have changed; the field may have scrolled.
-  input.addEventListener('keydown', () => setTimeout(colourInput));
-  for (const event of ['scroll', 'select', 'keyup', 'click']) input.addEventListener(event, () => (coloration.scrollLeft = input.scrollLeft));
+  input.addEventListener('keydown', () => setTimeout(colourIfChanged));
+  for (const event of ['scroll', 'select', 'keyup', 'click']) input.addEventListener(event, followScroll);
   // Leaving the line with the keyboard (Tab completes): Shift+Tab goes back,
   // Escape then Tab goes forward, as in code editors (no keyboard trap, WCAG 2.1.2).
   let tabLeaves = false;

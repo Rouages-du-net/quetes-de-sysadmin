@@ -1006,9 +1006,12 @@ const splitRef = (ref: string) => {
   const m = /^(.*):([^/:]+)$/.exec(ref)!;
   return { repo: m[1], tag: m[2], host: ref.split('/')[0], path: m[1].split('/').slice(1).join('/') };
 };
+// An image's repository and tag, read once per name: the kubelet asks every second for every container.
+const refs = new Map<string, { repo: string; tag: string }>();
 export const tagFor = (k: K8s, image: string): Tag | null => {
-  const { repo, tag } = splitRef(normalise(image));
-  return k.registry[repo]?.tags[tag] ?? null;
+  let ref = refs.get(image);
+  if (!ref) refs.set(image, (ref = splitRef(normalise(image))));
+  return k.registry[ref.repo]?.tags[ref.tag] ?? null;
 };
 const digest = (ref: string) => `sha256:${identifier(`digest:${ref}`)}`;
 /** registry.example/app@sha256:… (a pulled image's ID). */
@@ -1423,8 +1426,31 @@ export function podStatusText(o: Obj): string {
 
 // ——— Controllers ———
 
-const rsOf = (k: K8s, d: Obj) => k.objects.filter((o) => o.kind === 'ReplicaSet' && o.metadata.owner?.uid === d.metadata.uid);
-const podsOf = (k: K8s, rs: Obj) => k.objects.filter((o) => o.kind === 'Pod' && o.metadata.owner?.uid === rs.metadata.uid);
+// What each object owns, by kind and owner, in the cluster's order: the
+// controllers ask it many times a second (a chapter's past replayed second
+// by second took a second on a phone, filtering every object each time).
+// Objects are only added (create: push) or removed (remove: a new array),
+// so the index holds while the array and its length are the same.
+const owned = new WeakMap<Obj[], { length: number; by: Map<string, Map<string, Obj[]>> }>();
+const NONE: readonly Obj[] = [];
+const ownedBy = (k: K8s, kind: string, owner: Obj): readonly Obj[] => {
+  let index = owned.get(k.objects);
+  if (!index || index.length !== k.objects.length) {
+    index = { length: k.objects.length, by: new Map() };
+    for (const o of k.objects) {
+      if (!o.metadata.owner) continue;
+      let ofKind = index.by.get(o.kind);
+      if (!ofKind) index.by.set(o.kind, (ofKind = new Map()));
+      const list = ofKind.get(o.metadata.owner.uid);
+      if (list) list.push(o);
+      else ofKind.set(o.metadata.owner.uid, [o]);
+    }
+    owned.set(k.objects, index);
+  }
+  return index.by.get(kind)?.get(owner.metadata.uid) ?? NONE;
+};
+const rsOf = (k: K8s, d: Obj) => ownedBy(k, 'ReplicaSet', d);
+const podsOf = (k: K8s, rs: Obj) => ownedBy(k, 'Pod', rs);
 export const revisionOf = (rs: Obj) => Number(rs.metadata.annotations['deployment.kubernetes.io/revision'] ?? 0);
 /** A template without the pod-template-hash label (to compare a ReplicaSet with its Deployment). */
 const bareTemplate = (template: J) => {
