@@ -5,7 +5,7 @@
 ### commandes, options, adresses, chemins et sorties ne sont pas traduits.
 
 chapter-new-card = La nouvelle carte
-    .summary = Depuis que le serveur de la coopérative du bac a une nouvelle carte réseau, son site ne répond plus en IPv6, seulement pour les passager·es sur données mobiles. Lisez ses adresses et ses routes IPv6, donnez-lui une adresse qui ne bougera plus, et publiez-la dans la zone DNS.
+    .summary = Depuis que le serveur de la coopérative du bac a une nouvelle carte réseau, son site ne répond plus en IPv6, seulement pour les passager·es sur données mobiles. Lis ses adresses et ses routes IPv6, donne-lui une adresse qui ne bougera plus, et publie-la dans la zone DNS.
 
 ## Fichiers
 
@@ -28,7 +28,7 @@ new-card-message-amaru =
     « passé en IPv6 » il y a un mois, et qu'il avait « ajouté les AAAA ».
 
     Rangi, chez islenet, a envoyé un courriel au sujet des adresses : il
-    est dans votre dossier personnel. islenet nous prête aussi sa machine
+    est dans ton dossier personnel. islenet nous prête aussi sa machine
     de surveillance, vigie, pour regarder le serveur depuis l'extérieur
     (ssh vigie).
 
@@ -63,11 +63,11 @@ new-card-event-addresses =
     vaut que sur son propre lien. 2001:db8:4e1:20:…/64, « scope global
     dynamic » : une adresse globale, construite par SLAAC, avec le préfixe
     du routeur (les 64 premiers bits) et un identifiant que la machine
-    calcule elle-même. Et lo a ::1. Regardez bien la fin des deux adresses
+    calcule elle-même. Et lo a ::1. Regarde bien la fin des deux adresses
     d'eth0, et l'adresse MAC de la carte (ip link).
 new-card-event-mac =
-    L'adresse MAC de la nouvelle carte est 00:00:5e:00:53:7c. Insérez ff:fe
-    au milieu, inversez un bit du premier octet (00 devient 02) :
+    L'adresse MAC de la nouvelle carte est 00:00:5e:00:53:7c. Insère ff:fe
+    au milieu, inverse un bit du premier octet (00 devient 02) :
     0200:5eff:fe00:537c. C'est la fin des deux adresses d'eth0 :
     l'identifiant d'interface « EUI-64 modifié ». Nouvelle carte, nouvelle
     MAC, donc nouvelle adresse IPv6.
@@ -78,7 +78,7 @@ new-card-event-route =
     sur tous les liens à la fois : pour la joindre, il faut dire lequel.
 new-card-event-zone-needed =
     ping ne sait pas sur quel lien envoyer vers une adresse de lien local :
-    chaque interface a son fe80::/64. Ajoutez l'interface après un % :
+    chaque interface a son fe80::/64. Ajoute l'interface après un % :
     fe80::200:5eff:fe00:5301%eth0 (ou ping -I eth0).
 new-card-event-router =
     Le routeur répond sur son adresse de lien local : le lien marche en
@@ -93,24 +93,24 @@ new-card-event-old-record =
     pas de la carte.
 new-card-event-cut =
     La session ssh est tombée : ifdown eth0 a éteint l'interface même par
-    laquelle vous étiez connecté·e. Amaru, au bureau, a tapé ifup eth0 sur
+    laquelle tu étais connecté·e. Amaru, au bureau, a tapé ifup eth0 sur
     l'écran du serveur, et c'est reparti (ssh quai). Par ssh, on change une
     adresse avec ip, ou on relance le réseau d'un seul coup (systemctl
     restart networking), jamais ifdown seul.
 new-card-event-already =
     ifup refuse : eth0 est déjà montée (ifupdown s'en souvient dans
-    /run/network/ifstate). Pour appliquer le fichier sans couper votre
+    /run/network/ifstate). Pour appliquer le fichier sans couper ta
     propre session, systemctl restart networking descend et remonte tout
-    d'un coup ; ou ajoutez l'adresse tout de suite avec ip -6 addr add, et
-    laissez le fichier pour le prochain démarrage.
+    d'un coup ; ou ajoute l'adresse tout de suite avec ip -6 addr add, et
+    laisse le fichier pour le prochain démarrage.
 new-card-event-wrong-prefix =
     Cette adresse n'est pas dans le préfixe du lien ({ $prefix }) : le
-    routeur ne lui enverra jamais rien. Supprimez-la (ip -6 addr del, et le
-    fichier) et prenez-en une dans le préfixe, celle que Rangi vous réserve.
+    routeur ne lui enverra jamais rien. Supprime-la (ip -6 addr del, et le
+    fichier) et prends-en une dans le préfixe, celle que Rangi te réserve.
 new-card-event-static-now =
     eth0 porte maintenant une adresse fixe dans le préfixe, à côté de
     l'adresse SLAAC. Elle n'est là que jusqu'au prochain redémarrage :
-    écrivez-la dans /etc/network/interfaces (une strophe « iface eth0 inet6
+    écris-la dans /etc/network/interfaces (une strophe « iface eth0 inet6
     static », man interfaces).
 new-card-event-static-boot =
     Au prochain démarrage, ifupdown donnera à eth0 son adresse fixe, et la
@@ -118,21 +118,21 @@ new-card-event-static-boot =
 new-card-event-no-route-boot =
     Attention : avec ce fichier, eth0 démarrerait avec son adresse mais sans
     route IPv6 par défaut (accept_ra 0 refuse les annonces du routeur, et il
-    n'y a pas de gateway). Ajoutez la passerelle (l'adresse de lien local du
-    routeur), ou laissez accept_ra tranquille.
+    n'y a pas de gateway). Ajoute la passerelle (l'adresse de lien local du
+    routeur), ou laisse accept_ra tranquille.
 new-card-event-no-route =
     quai n'a plus de route IPv6 par défaut : il ne joint plus que son propre
-    lien. Rétablissez les annonces du routeur (accept_ra), ou donnez une
+    lien. Rétablis les annonces du routeur (accept_ra), ou donne une
     passerelle : ip -6 route add default via fe80::200:5eff:fe00:5301 dev eth0.
 new-card-event-zone-loaded =
     named a chargé la nouvelle zone : dig @localhost donne la nouvelle
     adresse. Et le reste d'internet ? Il interroge aussi ns2.islenet.example.
 new-card-event-serial =
-    Votre serveur donne la nouvelle adresse, mais ns2.islenet.example, le
+    Ton serveur donne la nouvelle adresse, mais ns2.islenet.example, le
     secondaire, donne toujours l'ancienne : il ne recopie la zone que si
     son numéro de série (le premier nombre du SOA) augmente.
-    Augmentez-le (la convention : la date et un compteur, 2029041001),
-    vérifiez le fichier (named-checkzone), rndc reload.
+    Augmente-le (la convention : la date et un compteur, 2029041001),
+    vérifie le fichier (named-checkzone), rndc reload.
 new-card-event-slaac-record =
     Le DNS donne maintenant l'adresse construite par la nouvelle carte. Ça
     marche aujourd'hui, et ça recassera au prochain changement de carte (ou
@@ -147,9 +147,9 @@ new-card-event-seen-outside =
 new-card-event-end =
     Amaru : « Sur mon téléphone, les horaires s'affichent tout de suite
     maintenant. Merci ! » (Entre nous, son téléphone reçoit encore la page
-    en IPv4 : essayez curl -6 depuis la vigie. Ce sera pour un autre jour.)
+    en IPv4 : essaie curl -6 depuis la vigie. Ce sera pour un autre jour.)
 
-    Bravo ! Vous avez terminé le chapitre 1 du Bac. (La suite vous attend :
+    Bravo ! Tu as terminé le chapitre 1 du Bac. (La suite t'attend :
     ssh quai.)
 
     CE QUI S'EST PASSÉ
@@ -158,9 +158,9 @@ new-card-event-end =
     l'adresse MAC de la carte réseau (EUI-64 modifié). La nouvelle carte a
     apporté une nouvelle adresse, mais les enregistrements AAAA nommaient
     toujours l'ancienne : les clients IPv6 frappaient à une adresse que
-    personne n'avait. Vous avez donné à quai une adresse fixe,
+    personne n'avait. Tu as donné à quai une adresse fixe,
     { $address }, tout de suite (ip -6 addr add) et au démarrage (iface
-    eth0 inet6 static), et vous l'avez publiée : les enregistrements AAAA,
+    eth0 inet6 static), et tu l'as publiée : les enregistrements AAAA,
     un numéro de série plus grand, named-checkzone, rndc reload.
 
     LA BONNE PRATIQUE

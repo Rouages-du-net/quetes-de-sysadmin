@@ -5,7 +5,7 @@
 ### chemins et sorties ne sont pas traduits.
 
 chapter-other-door = L'autre porte
-    .summary = Le scan mensuel de la coopérative de fibre trouve la base de données et les pages d'administration de l'appli de réservation ouvertes sur le serveur du bac, mais seulement en IPv6. Comparez les deux vues depuis l'extérieur, trouvez pourquoi le pare-feu laisse passer l'IPv6, et écrivez une seule politique pour les deux familles sans couper l'IPv6.
+    .summary = Le scan mensuel de la coopérative de fibre trouve la base de données et les pages d'administration de l'appli de réservation ouvertes sur le serveur du bac, mais seulement en IPv6. Compare les deux vues depuis l'extérieur, trouve pourquoi le pare-feu laisse passer l'IPv6, et écris une seule politique pour les deux familles sans couper l'IPv6.
 
 ## Fichiers
 
@@ -16,7 +16,7 @@ other-door-message-amaru =
     Re-bonjour,
 
     Rangi nous a transmis le scan mensuel qu'islenet fait des serveurs de
-    ses membres (il est dans votre dossier personnel). Depuis l'IPv6, ils
+    ses membres (il est dans ton dossier personnel). Depuis l'IPv6, ils
     scannent les deux. Il a écrit une phrase au-dessus : « Votre base de
     données est ouverte à tout internet en IPv6. Pas en IPv4. »
 
@@ -25,7 +25,7 @@ other-door-message-amaru =
     réservation, ici au bureau du port (198.51.100.40). Et les pages
     d'administration de l'appli sont pour nous, pas pour le monde.
 
-    Vous pouvez regarder ? La vigie est toujours là pour voir depuis
+    Tu peux regarder ? La vigie est toujours là pour voir depuis
     l'extérieur.
 
     Amaru
@@ -65,7 +65,7 @@ other-door-event-sockets =
     et [::]:5432 (toutes les adresses IPv6). Les pages d'administration
     écoutent sur *:8080 : une seule socket IPv6 qui prend aussi l'IPv4
     (IPV6_V6ONLY désactivé). Rien d'anormal : le bureau a besoin de la
-    base. C'est au pare-feu de choisir qui entre. Lisez ses règles (nft
+    base. C'est au pare-feu de choisir qui entre. Lis ses règles (nft
     list ruleset).
 other-door-event-ruleset =
     « table ip filter » : une table de la famille ip ne voit que les
@@ -83,7 +83,7 @@ other-door-event-disabled =
 other-door-event-nd-dropped =
     quai ne répond plus du tout en IPv6, pas même au ping ni à ssh : le
     routeur demande « qui a 2001:db8:4e1:20::80 ? » par une sollicitation
-    de voisin ICMPv6, et votre chaîne input la jette. L'IPv4 a ARP, hors du
+    de voisin ICMPv6, et ta chaîne input la jette. L'IPv4 a ARP, hors du
     pare-feu ; l'IPv6 fait la même chose en ICMPv6, donc les règles doivent
     le laisser entrer :
     icmpv6 type {"{"} nd-neighbor-solicit, nd-neighbor-advert, nd-router-advert {"}"}
@@ -95,9 +95,9 @@ other-door-event-v6-stricter =
     deux.
 other-door-event-office-cut =
     Le poste de réservation (198.51.100.40, IPv4) n'atteint plus la base :
-    gardez sa règle (ip saddr 198.51.100.40 tcp dport 5432 accept).
+    garde sa règle (ip saddr 198.51.100.40 tcp dport 5432 accept).
 other-door-event-ssh-cut =
-    Le poste de travail n'atteindrait plus ssh : gardez le port 22 ouvert.
+    Le poste de travail n'atteindrait plus ssh : garde le port 22 ouvert.
 other-door-event-closed-now =
     Le jeu de règles chargé tient maintenant dans les deux familles : ssh,
     le DNS et le site passent, la base et les pages d'administration non,
@@ -107,8 +107,8 @@ other-door-event-closed-now =
 other-door-event-not-saved =
     Les règles chargées ne sont pas celles de /etc/nftables.conf : au
     prochain redémarrage (ou systemctl reload nftables), la porte IPv6 se
-    rouvre. Écrivez-les dans le fichier, nft -c -f pour le vérifier, puis
-    chargez-le.
+    rouvre. Écris-les dans le fichier, nft -c -f pour le vérifier, puis
+    charge-le.
 other-door-event-closed-boot =
     /etc/nftables.conf contient la politique pour les deux familles, et le
     service nftables est actif : il la chargera au démarrage.
@@ -117,14 +117,14 @@ other-door-event-end =
     IPv6. Propre. » Amaru : « Et le poste de réservation marche toujours.
     Parfait. »
 
-    Bravo ! Vous avez terminé le chapitre 2 du Bac. (La suite vous attend :
+    Bravo ! Tu as terminé le chapitre 2 du Bac. (La suite t'attend :
     ssh quai.)
 
     CE QUI S'EST PASSÉ
     Le pare-feu de quai était une table de la famille ip : il n'a jamais vu
     que l'IPv4. Quand l'IPv6 est arrivé, tout service qui écoutait sur [::]
     ou * est devenu joignable en IPv6 sans aucun filtre : la base de
-    données, les pages d'administration. Vous avez comparé les deux
+    données, les pages d'administration. Tu as comparé les deux
     familles depuis l'extérieur (nmap, nmap -6), vu les sockets (ss -tlnp),
     et écrit une seule politique pour les deux, dans une table inet, avec
     l'ICMPv6 sans lequel l'IPv6 ne vit pas, dans le fichier et chargée.
@@ -137,7 +137,7 @@ other-door-event-end =
     - Ne jamais jeter tout l'ICMPv6 : la découverte des voisins et les
       annonces des routeurs passent par lui (RFC 4890).
     - Couper l'IPv6 pour cacher un trou casse ce qui en dépend (les
-      enregistrements AAAA) : corrigez le filtre.
+      enregistrements AAAA) : corrige le filtre.
     - ufw : IPV6=yes dans /etc/default/ufw ; les règles ajoutées quand il
       valait « no » n'existent qu'en IPv4.
     - Mieux vaut un service qui n'écoute que là où il faut (127.0.0.1, ::1)
