@@ -133,7 +133,7 @@ for (const language of languagesFor('climbing-wall'))
       expect(all).toContain('Set chassis power restore policy to always-on');
       all = run('sudo upsmon -c fsd');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé La Dernière Coupure.');
+      contains(everything(), 'Tu as terminé La Dernière Coupure.');
     });
 
     it('chapter 1 — false leads: MINSUPPLIES 0, a drill while upsmon is blind, upsdrvctl shutdown by hand; another solution: the section renamed', () => {
@@ -200,7 +200,7 @@ for (const language of languagesFor('climbing-wall'))
       edit('sudo nano /etc/nut/ups.conf', delays);
       all = run('sudo upsmon -c fsd');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé Chacun son tour.');
+      contains(everything(), 'Tu as terminé Chacun son tour.');
     });
 
     it('chapter 2 — false leads: LISTEN 0.0.0.0 open to all, harness as a primary, nut-monitor not enabled, ondelay too short', () => {
@@ -272,7 +272,7 @@ for (const language of languagesFor('climbing-wall'))
       // Blips go on; the mailbox no longer grows.
       run('true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true', 'true');
       expect(run('sudo grep -c ^From /var/mail/thandiwe').trim()).toBe(box.trim());
-      contains(everything(), 'Vous avez terminé Vieille Batterie.');
+      contains(everything(), 'Tu as terminé Vieille Batterie.');
     });
 
     it('chapter 3 — false leads: a deep test, upssched without PIPEFN, silence, a mail at every ONLINE', () => {

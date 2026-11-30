@@ -153,7 +153,7 @@ for (const language of languagesFor('choir'))
       contains(all, 'journald garde maintenant trente jours');
       expect(finished()).toBe(true);
       expect(shell().find('/var/log/choir/audit.log.11.gz')).not.toBeNull();
-      contains(everything(), 'Vous avez terminé Gardé pour toujours.');
+      contains(everything(), 'Tu as terminé Gardé pour toujours.');
     });
 
     it('chapter 1 — false leads: today\'s log only, a blanket find, access_log off, IPv6 kept whole, a vacuum only; another solution: maxage', () => {
@@ -217,7 +217,7 @@ for (const language of languagesFor('choir'))
       all = run("sudo grep -r 'Priya Raman' /srv/choir", `sudo grep 'Priya Raman' /srv/choir/exports/phone-tree-2030-10.csv > ${R}/phone-tree.txt`);
       contains(all, 'Une copie oubliée');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé La Demande d\'accès.');
+      contains(everything(), 'Tu as terminé La Demande d\'accès.');
     });
 
     it('chapter 2 — false leads: the members table only, a whole dump copied; another solution: one file', () => {
@@ -276,7 +276,7 @@ for (const language of languagesFor('choir'))
       expect(finished()).toBe(false);
       all = edit('sudo nano /usr/local/sbin/choir-backup', (x) => x.replace('restic backup /var/backups/choir.sql /srv/choir/uploads', 'restic backup /var/backups/choir.sql /srv/choir/uploads\nrestic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 3 --prune'));
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé Oubliez-moi.');
+      contains(everything(), 'Tu as terminé Oubliez-moi.');
     });
 
     it('chapter 3 — false leads: the payments deleted (and put back), a purge that deletes too much, forget without prune; another solution: --keep-within', () => {

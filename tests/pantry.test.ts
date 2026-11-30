@@ -90,7 +90,7 @@ for (const language of languagesFor('pantry'))
       expect(all).toContain('/dev/mapper/offsite is inactive.');
       expect(done('lost-disk')).toBe(false);
       all = play(['rm note_from_mei.txt']);
-      contains(all, 'Vous avez terminé le chapitre 1 de L\'Épicerie solidaire');
+      contains(all, 'Tu as terminé le chapitre 1 de L\'Épicerie solidaire');
       expect(done('lost-disk')).toBe(true);
     });
 
@@ -114,7 +114,7 @@ for (const language of languagesFor('pantry'))
       contains(all, 'sda est le disque de cagette');
       all = play(['sudo cryptsetup luksFormat /dev/sdb1']);
       expect(all).toContain('Device /dev/sdb1 is in use. Can not proceed with format operation.');
-      contains(all, 'démontez-le d\'abord');
+      contains(all, 'démonte-le d\'abord');
       all = play(['sudo umount /mnt/offsite', 'sudo cryptsetup luksFormat /dev/sdb1', 'yes']);
       expect(all).toContain('Operation aborted.');
       contains(all, 'en majuscules');
@@ -177,7 +177,7 @@ for (const language of languagesFor('pantry'))
       play(['rm note_from_mei.txt', 'sudo umount /mnt/offsite']);
       expect(done('spare-key')).toBe(false);
       all = play(['sudo cryptdisks_stop offsite']);
-      contains(all, 'Vous avez terminé le chapitre 2');
+      contains(all, 'Tu as terminé le chapitre 2');
       expect(done('spare-key')).toBe(true);
     });
 
@@ -245,7 +245,7 @@ for (const language of languagesFor('pantry'))
       play(['cd', 'sudo umount /mnt/offsite', 'sudo cryptsetup close offsite', 'exit']);
       expect(done('restore-drill')).toBe(false);
       all = edit('sudo nano /usr/local/sbin/nightly-backup', (x) => x.replace(/^restic backup (\S+)$/m, 'restic backup $1 /var/backups/pantry.sql'));
-      contains(all, 'Vous avez terminé L\'Épicerie solidaire');
+      contains(all, 'Tu as terminé L\'Épicerie solidaire');
       expect(done('restore-drill')).toBe(true);
     });
 

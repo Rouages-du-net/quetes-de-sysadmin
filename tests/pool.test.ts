@@ -157,7 +157,7 @@ for (const language of languagesFor('pool'))
       all = play(['kubectl apply -f manifests/', 'kubectl rollout status deployment/booking -n swim']);
       expect(all).toContain('deployment "booking" successfully rolled out');
       expect(done('wont-start')).toBe(true);
-      contains(all, 'Vous avez terminé Le Pod qui ne démarre pas');
+      contains(all, 'Tu as terminé Le Pod qui ne démarre pas');
       all = play(['kubectl apply -f manifests/', 'kubectl get pods -n swim']);
       expect(all).toContain('deployment.apps/booking unchanged');
       expect(all.match(/1\/1 +Running +0/g)).toHaveLength(2);
@@ -253,7 +253,7 @@ for (const language of languagesFor('pool'))
       expect(flag('probe-fixed')).toBe(true);
       expect(all).toContain('<h1>');
       expect(done('front-desk')).toBe(true);
-      contains(all, "Vous avez terminé L'Accueil");
+      contains(all, "Tu as terminé L'Accueil");
       all = play(['kubectl get endpoints booking -n swim', 'curl -s http://booking.pool.example/']);
       expect(all).toMatch(/^booking +10\.42\.0\.\d+:8080,10\.42\.0\.\d+:8080/m);
       expect(all).toContain('booking 2.3.1');
@@ -274,7 +274,7 @@ for (const language of languagesFor('pool'))
       let all = play(['kubectl apply -f manifests/booking.yaml']);
       expect(all).toMatch(/spec\.selector: Invalid value: v1\.LabelSelector\{MatchLabels:map\[string\]string\{"app":"booking-web"\}, MatchExpressions:\[\]v1\.LabelSelectorRequirement\(nil\)\}: field is immutable/);
       expect(flag('labels-changed')).toBe(true);
-      contains(all, "Laissez les étiquettes des pods tranquilles");
+      contains(all, "Laisse les étiquettes des pods tranquilles");
       edit('nano manifests/booking.yaml', (x) => x.replace(/app: booking-web\n/g, 'app: booking\n'));
       all = play(['kubectl port-forward deploy/booking -n swim 8080:8080']);
       expect(all).toContain('Forwarding from 127.0.0.1:8080 -> 8080');
@@ -340,7 +340,7 @@ for (const language of languagesFor('pool'))
       all = play(['git push']);
       expect(all).toContain('main -> main');
       expect(done('locker-room')).toBe(true);
-      contains(all, 'Vous avez terminé Le Vestiaire');
+      contains(all, 'Tu as terminé Le Vestiaire');
       expect(c.execute("curl -s -H 'Host: booking.pool.example' http://localhost/")).toContain('booking 2.3.1');
     });
 
@@ -436,7 +436,7 @@ for (const language of languagesFor('pool'))
       expect(all).toContain('deployment.apps/booking configured');
       expect(flag('limit-raised') && flag('requests')).toBe(true);
       expect(done('deep-end')).toBe(true);
-      contains(all, 'Vous avez terminé Le Grand Bain');
+      contains(all, 'Tu as terminé Le Grand Bain');
       all = play(['sleep 600', 'kubectl get pods -n swim', 'kubectl apply -f manifests/']);
       expect(all.match(/1\/1 +Running +0 /g)).toHaveLength(2);
       expect(all).toContain('deployment.apps/booking unchanged');

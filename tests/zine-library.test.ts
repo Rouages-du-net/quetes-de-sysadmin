@@ -156,7 +156,7 @@ for (const language of languagesFor('zine-library'))
       expect(all).toContain('riso-dreams-04.pdf');
       expect(all).toContain('apparmor="STATUS" operation="profile_replace" profile="unconfined" name="php-fpm"');
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé Refusé.');
+      contains(everything(), 'Tu as terminé Refusé.');
     });
 
     it('chapter 1 — false leads: chmod 777, the vendor\'s file, complain, disable; another solution: a file of php-fpm.d and systemctl reload apparmor', () => {
@@ -239,7 +239,7 @@ for (const language of languagesFor('zine-library'))
       all = run('sudo systemctl start zine-backup', 'sudo journalctl -u zine-backup | grep written');
       expect(all).toMatch(/written/);
       expect(finished()).toBe(true);
-      contains(everything(), 'Vous avez terminé Un profil à nous.');
+      contains(everything(), 'Tu as terminé Un profil à nous.');
     });
 
     it('chapter 2 — false leads: enforced too early, /** rwix; another solution: a profile by hand', () => {
