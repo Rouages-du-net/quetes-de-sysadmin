@@ -70,6 +70,8 @@ function check(game: Shell, target: string, temp: string): string {
 }
 
 export const COMMANDS_SUDOERS: Record<string, Command> = {
+  // A manual page from section 5 (files): it isn't a command (man sudoers).
+  sudoers: { section: 5, launch: () => '' },
   visudo: {
     section: 8,
     launch: ({ args, game }) => {

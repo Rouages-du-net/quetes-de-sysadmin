@@ -419,6 +419,8 @@ function signing(game: Shell, args: string[], input: string | null): string {
 }
 
 export const SSH: Record<string, Command> = {
+  // A manual page from section 5 (files): it isn't a command (man ssh_config).
+  ssh_config: { section: 5, launch: () => '' },
   ssh: {
     launch: ({ args, game }) => {
       const identities: string[] = [];
