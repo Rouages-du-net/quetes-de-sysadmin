@@ -5,7 +5,7 @@
 ### DN, chemins, mots de passe et sorties ne sont pas traduits.
 
 chapter-comings-and-goings = Arrivées et départs
-    .summary = Votre premier vendredi sur le contrôleur de domaine des bibliothèques : créez le compte du bibliothécaire qui commence lundi, avec les droits de son poste et pas plus, et fermez le compte de celui qui est parti aujourd'hui, sans le supprimer.
+    .summary = Ton premier vendredi sur le contrôleur de domaine des bibliothèques : crée le compte du bibliothécaire qui commence lundi, avec les droits de son poste et pas plus, et ferme le compte de celui qui est parti aujourd'hui, sans le supprimer.
 
 ## Les fichiers partagés de l'histoire
 
@@ -17,14 +17,14 @@ card-catalogue-handover =
     bord de l'eau, celle de la colline).
       - registre.internal (192.0.2.46) : le contrôleur de domaine,
         Windows Server 2022 (Active Directory, DNS). OpenSSH arrive ici
-        dans PowerShell, avec votre clé. Le module ActiveDirectory est
+        dans PowerShell, avec ta clé. Le module ActiveDirectory est
         installé : Get-Command -Module ActiveDirectory.
       - rayons (192.0.2.47) : le serveur de fichiers (partages Staff,
         Events, Archives, Finance, Scans). Depuis registre : ssh rayons
-        (votre clé est dans %USERPROFILE%\.ssh, et autorisée là-bas).
+        (ta clé est dans %USERPROFILE%\.ssh, et autorisée là-bas).
 
-    Vous êtes dans Domain Admins : tous les comptes, tous les groupes,
-    tous les serveurs. Avec douceur. Lisez Documents\conventions.txt
+    Tu es dans Domain Admins : tous les comptes, tous les groupes,
+    tous les serveurs. Avec douceur. Lis Documents\conventions.txt
     avant de créer quoi que ce soit.
 
     Ce que je n'ai pas fini :
@@ -38,7 +38,7 @@ card-catalogue-handover =
         depuis des mois).
 
     Bon courage. Je suis au service informatique de la ville
-    maintenant, vous pouvez m'appeler.
+    maintenant, tu peux m'appeler.
     Tomas
 
 card-catalogue-conventions =
@@ -94,11 +94,11 @@ card-catalogue-conventions =
 
 comings-and-goings-email-nandini =
     De :   Nandini Mukherjee (directrice du réseau)
-    À :    vous
+    À :    toi
 
     Bonjour, et bienvenue !
 
-    Deux tickets RH pour vous avant le week-end, tous deux dans vos
+    Deux tickets RH pour toi avant le week-end, tous deux dans tes
     Documents :
 
       - rh-0112-arrivee.txt : Kofi Mensah commence lundi à Riverside.
@@ -123,7 +123,7 @@ comings-and-goings-ticket-arrival =
     Manager :       Ines Duarte (iduarte)
 
     Accès : « les mêmes qu'Amara Okoye, même poste, même bibliothèque ».
-    Si c'est plus simple, copiez le compte d'Amara.
+    Si c'est plus simple, copie le compte d'Amara.
 
     Exceptions : aucune.
 
@@ -152,7 +152,7 @@ comings-and-goings-event-colleague =
     GG_Management (adjointe par intérim à Riverside depuis l'automne)
     et, directement, dans DL_Finance_RW, une exception le temps qu'elle
     gère le budget. « Les mêmes qu'Amara » donnerait à Kofi le partage
-    des finances dès son premier jour. Donnez-lui le groupe de son
+    des finances dès son premier jour. Donne-lui le groupe de son
     poste, pas l'historique de sa collègue.
 comings-and-goings-event-agdlp =
     Le voilà, AGDLP : DL_Events_RW, le groupe des permissions NTFS du
@@ -164,16 +164,16 @@ comings-and-goings-event-complexity =
     Policy) veut au moins 10 caractères, trois sortes de caractères, et
     rien du nom du compte ni du nom de la personne. Attention :
     New-ADUser a quand même créé le compte, sans mot de passe et
-    désactivé. Donnez-lui un mot de passe avec Set-ADAccountPassword
-    -Reset, ou supprimez ce compte à moitié fait et recommencez.
+    désactivé. Donne-lui un mot de passe avec Set-ADAccountPassword
+    -Reset, ou supprime ce compte à moitié fait et recommence.
 comings-and-goings-event-other-name =
     Ce compte n'est pas nommé comme le disent les conventions : la
     première lettre du prénom et le nom, en minuscules, kmensah. Tous
-    les scripts et tous les collègues chercheront kmensah. Renommez-le
+    les scripts et tous les collègues chercheront kmensah. Renomme-le
     (Set-ADUser -SamAccountName, et son UserPrincipalName), ou
-    supprimez-le et recréez-le.
+    supprime-le et recrée-le.
 comings-and-goings-event-created =
-    Le compte de Kofi existe. Vérifiez-le comme le ticket se lit :
+    Le compte de Kofi existe. Vérifie-le comme le ticket se lit :
     Get-ADUser kmensah -Properties Department, Title, Manager, Enabled.
 comings-and-goings-event-created-disabled =
     Le compte est désactivé : New-ADUser crée un compte désactivé, sauf
@@ -187,24 +187,24 @@ comings-and-goings-event-copied =
     Kofi a maintenant les extras d'Amara : GG_Management, ou
     DL_Finance_RW, les budgets et les factures. C'est le piège de la
     copie d'une collègue : on copie son historique, ses exceptions, ses
-    intérims, pas son poste. Retirez-le de ces groupes
+    intérims, pas son poste. Retire-le de ces groupes
     (Remove-ADGroupMember, ou Remove-ADPrincipalGroupMembership).
 comings-and-goings-event-direct-dl =
     Kofi est directement dans un groupe DL_. Ça marche aujourd'hui, mais
     les conventions disent AGDLP : les personnes dans les groupes GG_
     seulement, les GG_ dans les DL_. Une personne dans un groupe DL_ est
     une exception que personne ne verra quand les droits du service
-    changeront. Retirez-l'en, et mettez-le dans GG_Children.
+    changeront. Retire-l'en, et mets-le dans GG_Children.
 comings-and-goings-event-admin =
     Kofi est maintenant administrateur du domaine, ou de ses serveurs. Un
     bibliothécaire jeunesse a besoin de l'heure du conte, pas des clés
-    de tous les comptes. Retirez-le de ce groupe tout de suite.
+    de tous les comptes. Retire-le de ce groupe tout de suite.
 comings-and-goings-event-no-change =
     Le compte de Kofi a un mot de passe, mais il n'aura pas à le
-    changer : celui que vous avez choisi, qu'Ines remettra sur papier,
+    changer : celui que tu as choisi, qu'Ines remettra sur papier,
     resterait le sien. Set-ADUser kmensah -ChangePasswordAtLogon $true.
 comings-and-goings-event-details =
-    Presque : comparez le compte au ticket, champ par champ : GivenName,
+    Presque : compare le compte au ticket, champ par champ : GivenName,
     Surname, Department, Title, Manager (Get-ADUser kmensah -Properties
     Department, Title, Manager). Set-ADUser corrige ce qui diffère.
 comings-and-goings-event-arrival =
@@ -218,9 +218,9 @@ comings-and-goings-event-deleted =
     décembre ? » n'a plus de réponse, et un nouveau compte du même nom
     serait quelqu'un d'autre, avec un autre SID. Heureusement, Tomas a
     activé la corbeille AD (Get-ADOptionalFeature 'Recycle Bin Feature') :
-    le compte attend dans CN=Deleted Objects, entier. Trouvez-le avec
-    Get-ADObject -IncludeDeletedObjects, ramenez-le avec Restore-ADObject
-    (Get-Help Restore-ADObject -Examples), puis fermez-le comme le disent
+    le compte attend dans CN=Deleted Objects, entier. Trouve-le avec
+    Get-ADObject -IncludeDeletedObjects, ramène-le avec Restore-ADObject
+    (Get-Help Restore-ADObject -Examples), puis ferme-le comme le disent
     les conventions.
 comings-and-goings-event-restored =
     Mateo est revenu là où il était, avec le même SID, ses attributs et
@@ -245,14 +245,14 @@ comings-and-goings-event-end =
     Nandini : « Kofi commence lundi, Mateo est fermé. Merci, et bon
     week-end ! »
 
-    Bravo ! Vous avez terminé le chapitre « Arrivées et départs ».
+    Bravo ! Tu as terminé le chapitre « Arrivées et départs ».
 
     CE QUI S'EST PASSÉ
-    Deux tickets RH un vendredi. Vous avez créé le compte de Kofi là où
+    Deux tickets RH un vendredi. Tu as créé le compte de Kofi là où
     le domaine l'attend (OU=Riverside,OU=Branches), avec ce que dit le
     ticket (Department, Title, Manager), un premier mot de passe qu'il
     devra changer, et un seul groupe, GG_Children : celui de son
-    service. Vous avez fermé le compte de Mateo sans le supprimer :
+    service. Tu as fermé le compte de Mateo sans le supprimer :
     désactivé, sorti de ses groupes, déplacé dans OU=Leavers.
 
     AGDLP
@@ -260,15 +260,15 @@ comings-and-goings-event-end =
     service, GG_), les groupes globaux dans des groupes de Domaine Locaux
     (un par partage et par niveau, DL_), et seuls les groupes de domaine
     locaux reçoivent des Permissions sur les fichiers. Quand les droits
-    d'un service changent, vous changez une imbrication, pas quarante
+    d'un service changent, tu changes une imbrication, pas quarante
     comptes ; quand quelqu'un arrive, un seul groupe suffit. Copier une
-    collègue copie ses exceptions avec son poste : partez du poste.
+    collègue copie ses exceptions avec son poste : pars du poste.
 
     COMME « L'ANNUAIRE », EN ACTIVE DIRECTORY
     Active Directory est un annuaire LDAP : le DN de Kofi,
     CN=Kofi Mensah,OU=Riverside,OU=Branches,DC=lending,DC=internal,
     se lit comme uid=…,ou=…,dc=… dans OpenLDAP, et les filtres LDAP que
-    vous écriviez avec ldapsearch marchent ici aussi :
+    tu écrivais avec ldapsearch marchent ici aussi :
     Get-ADUser -LDAPFilter '(&(department=Children)(title=Youth*))'.
     Get-ADUser -Filter "Department -eq 'Children'" est la même recherche
     dans le langage propre de PowerShell.
@@ -280,7 +280,7 @@ comings-and-goings-event-end =
     - Un départ est désactivé, pas supprimé : le SID possède des
       fichiers, les journaux le nomment, et un compte supprimé ne
       revient pas sans la corbeille AD (ici, elle est active :
-      Restore-ADObject vous a sauvé, mais elle ne garde un objet supprimé
+      Restore-ADObject t'a sauvé, mais elle ne garde un objet supprimé
       que 180 jours).
     - Hors des groupes, avec une description qui dit quand et pourquoi.
 

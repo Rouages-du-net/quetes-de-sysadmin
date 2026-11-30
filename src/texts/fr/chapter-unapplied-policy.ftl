@@ -6,13 +6,13 @@
 ### sorties ne sont pas traduits.
 
 chapter-unapplied-policy = La stratégie qui ne s'applique pas
-    .summary = Les affiches des heures du conte du printemps sont sur le partage Events, mais la moitié des personnes qui en ont besoin n'ont pas de lecteur E:. Lisez ce que la stratégie de groupe a appliqué sur leurs postes, trouvez pourquoi la GPO ne les atteint pas, et corrigez sans donner le lecteur à tout le monde.
+    .summary = Les affiches des heures du conte du printemps sont sur le partage Events, mais la moitié des personnes qui en ont besoin n'ont pas de lecteur E:. Lis ce que la stratégie de groupe a appliqué sur leurs postes, trouve pourquoi la GPO ne les atteint pas, et corrige sans donner le lecteur à tout le monde.
 
 ## Fichiers
 
 unapplied-policy-email-nandini =
     De :  Nandini Mukherjee (directrice du réseau)
-    À :   vous
+    À :   toi
 
     Bonjour,
 
@@ -29,7 +29,7 @@ unapplied-policy-email-nandini =
     s'en sert jamais. Thanh n'en a pas besoin, il est au prêt.
 
     Tout le monde est connecté en ce moment. Tomas a dit que le lecteur
-    vient « d'une GPO ». Vous pourriez regarder ?
+    vient « d'une GPO ». Tu pourrais regarder ?
 
     Nandini
 
@@ -43,7 +43,7 @@ unapplied-policy-event-no-rsop =
     /user), Get-GPResultantSetOfPolicy aussi.
 unapplied-policy-event-gpupdate-here =
     Cela a rafraîchi la stratégie de registre lui-même : le contrôleur
-    de domaine, et vous. Les postes des bibliothécaires se rafraîchissent
+    de domaine, et toi. Les postes des bibliothécaires se rafraîchissent
     seuls (toutes les 90 minutes, ou à la prochaine connexion), ou quand
     on le leur demande d'ici : Get-Help Invoke-GPUpdate.
 unapplied-policy-event-josephine =
@@ -64,16 +64,16 @@ unapplied-policy-event-root =
     actualisation, contrôleur de domaine et serveurs compris, et seul le
     filtrage de sécurité sépare le lecteur de tout le monde. Les
     conventions réservent la racine à la Default Domain Policy :
-    liez-la plutôt à OU=Branches (Remove-GPLink, New-GPLink).
+    lie-la plutôt à OU=Branches (Remove-GPLink, New-GPLink).
 unapplied-policy-event-enforced =
     Enforced (appliqué) ne l'emporte que sur un héritage bloqué et sur
     les GPO liées plus bas. Il ne fait pas atteindre une OU au-dessus de
     laquelle la GPO n'est pas liée, ni passer le filtrage de sécurité.
-    Rien ici ne bloque l'héritage : retirez-le (Set-GPLink … -Enforced
+    Rien ici ne bloque l'héritage : retire-le (Set-GPLink … -Enforced
     No).
 unapplied-policy-event-linked =
     Chaque bibliothèque est maintenant sous un lien d'Events Drive.
-    Est-ce assez ? Rafraîchissez un poste et relisez son résultat ;
+    Est-ce assez ? Rafraîchis un poste et relis son résultat ;
     celui de Nandini aussi.
 unapplied-policy-event-nandini =
     À Central, où le lien a toujours été, le poste de Nandini range
@@ -107,13 +107,13 @@ unapplied-policy-event-right =
     Dans l'annuaire, la stratégie est juste : chaque bibliothécaire
     jeunesse et chaque responsable des trois bibliothèques recevrait E:,
     personne d'autre. Mais les postes l'appliquent à leur prochaine
-    actualisation : demandez-le à l'un d'eux maintenant (Get-Help
-    Invoke-GPUpdate -Examples), puis vérifiez avec gpresult.
+    actualisation : demande-le à l'un d'eux maintenant (Get-Help
+    Invoke-GPUpdate -Examples), puis vérifie avec gpresult.
 unapplied-policy-event-end =
     Josephine, une minute plus tard : « E: est là ! J'imprime les
     affiches. »
 
-    Bravo ! Vous avez terminé le chapitre « La stratégie qui ne
+    Bravo ! Tu as terminé le chapitre « La stratégie qui ne
     s'applique pas ».
 
     CE QUI S'EST PASSÉ
@@ -122,8 +122,8 @@ unapplied-policy-event-end =
     sur GG_Children. Deux couches, deux symptômes. À Riverside et
     Hilltop, gpresult ne citait pas du tout la GPO : aucun lien au-dessus
     de leur OU. À Central, il la donnait « Denied (Security) » pour
-    Nandini : atteinte, mais pas autorisée. Vous l'avez liée là où est
-    le personnel, avez donné à GG_Management le droit de l'appliquer, et
+    Nandini : atteinte, mais pas autorisée. Tu l'as liée là où est
+    le personnel, as donné à GG_Management le droit de l'appliquer, et
     demandé à un poste de se rafraîchir.
 
     LA BONNE PRATIQUE
@@ -149,7 +149,7 @@ unapplied-policy-event-end =
     une OU la désigne par son attribut gPLink, que le module montre sous
     le nom LinkedGroupPolicyObjects : Get-ADOrganizationalUnit
     'OU=Branches,DC=lending,DC=internal' | Select-Object -ExpandProperty
-    LinkedGroupPolicyObjects montre le lien que vous avez ajouté.
+    LinkedGroupPolicyObjects montre le lien que tu as ajouté.
 
     LA DOCUMENTATION
     - gpresult : https://learn.microsoft.com/windows-server/administration/windows-commands/gpresult

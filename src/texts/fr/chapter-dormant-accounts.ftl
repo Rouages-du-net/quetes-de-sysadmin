@@ -7,22 +7,22 @@
 ### pas traduits.
 
 chapter-dormant-accounts = Portes et comptes dormants
-    .summary = L'équipe sécurité informatique de la ville a trouvé le Bureau à distance ouvert sur Internet sur le serveur de fichiers, et veut que les comptes inutilisés depuis 90 jours soient fermés, avec un rapport. Fermez la porte sans vous enfermer dehors, puis écrivez un petit script qui ferme les comptes dormants, et seulement eux.
+    .summary = L'équipe sécurité informatique de la ville a trouvé le Bureau à distance ouvert sur Internet sur le serveur de fichiers, et veut que les comptes inutilisés depuis 90 jours soient fermés, avec un rapport. Ferme la porte sans t'enfermer dehors, puis écris un petit script qui ferme les comptes dormants, et seulement eux.
 
 ## Fichiers
 
 dormant-accounts-email-nandini =
     De :  Nandini Mukherjee (directrice du réseau)
-    À :   vous
+    À :   toi
 
     Bonjour,
 
     L'équipe sécurité informatique de la ville nous a envoyé son audit
-    annuel (dans vos Documents). Deux choses pour nous, d'ici vendredi.
+    annuel (dans tes Documents). Deux choses pour nous, d'ici vendredi.
     Attention à la deuxième : l'an dernier, Tomas a fermé un compte dont
     les archives avaient encore besoin, et on ne l'a su qu'en avril.
 
-    Le rapport qu'ils demandent va aussi dans vos Documents, en fichier
+    Le rapport qu'ils demandent va aussi dans tes Documents, en fichier
     CSV : il part directement dans leur tableur.
 
     Nandini
@@ -64,18 +64,18 @@ dormant-accounts-event-rdp-found =
     sur Internet peut essayer des mots de passe sur le Bureau à distance
     de rayons, et n'importe qui devant une borne publique aussi. Les
     règles Remote Desktop d'origine sont désactivées ; celle-ci non.
-    Quelqu'un utilise-t-il encore le Bureau à distance ? Vous, vous
-    entrez par ssh.
+    Quelqu'un utilise-t-il encore le Bureau à distance ? Toi, tu
+    entres par ssh.
 dormant-accounts-event-profile-off =
     Un profil du pare-feu est désactivé : sur ce réseau, rayons accepte
     maintenant tout, tous les ports, de tout le monde. La porte qu'on
-    vous demandait de fermer est grande ouverte, et toutes les autres
-    aussi. Réactivez-le (Set-NetFirewallProfile -Enabled True) et
-    occupez-vous de la seule règle.
+    te demandait de fermer est grande ouverte, et toutes les autres
+    aussi. Réactive-le (Set-NetFirewallProfile -Enabled True) et
+    occupe-toi de la seule règle.
 dormant-accounts-event-ssh-cut =
     Attention : le pare-feu de rayons ne laisse plus entrer registre sur
-    le port 22. Votre session tient (une connexion ouverte le reste),
-    mais le prochain ssh rayons expirera. Rétablissez-le maintenant
+    le port 22. Ta session tient (une connexion ouverte le reste),
+    mais le prochain ssh rayons expirera. Rétablis-le maintenant
     (Get-NetFirewallRule -Name OpenSSH-Server-In-TCP,
     Enable-NetFirewallRule, Set-NetFirewallRule -RemoteAddress), avant
     de sortir.
@@ -87,13 +87,13 @@ dormant-accounts-event-lan-wide =
     informatique ».
 dormant-accounts-event-rdp-closed =
     Port 3389 fermé à tout le monde : depuis Internet et depuis les
-    bornes. Vous entrez toujours par ssh. (La redirection du routeur
+    bornes. Tu entres toujours par ssh. (La redirection du routeur
     devrait disparaître aussi : une note pour le fournisseur de Nandini.)
 dormant-accounts-event-rdp-narrowed =
     Port 3389 ouvert seulement au poste informatique : pas depuis
-    Internet, pas depuis les bornes. Vous entrez toujours par ssh.
+    Internet, pas depuis les bornes. Tu entres toujours par ssh.
 dormant-accounts-event-inactive =
-    Les comptes inactifs du domaine. Regardez bien avant d'agir : Guest
+    Les comptes inactifs du domaine. Regarde bien avant d'agir : Guest
     et krbtgt sont des comptes intégrés (désactivés, jamais
     « connectés »), oadeyemi est parti en mai, svc_backup est un compte
     de service. Les personnes sont ychen et pmorel. -SearchBase peut
@@ -113,17 +113,17 @@ dormant-accounts-event-service-touched =
     la tâche Offsite Copy de rayons tourne sous svc_backup le 1er avril :
     désactivé, sorti de son groupe ou déplacé, la copie échoue
     (0x80070533, le compte est désactivé), et les Archives ne sont plus
-    sauvegardées hors site. Remettez-le comme il était :
+    sauvegardées hors site. Remets-le comme il était :
     Enable-ADAccount, son groupe, OU=Service Accounts.
 dormant-accounts-event-builtin-touched =
     Un compte intégré a été déplacé ou modifié (Guest, krbtgt,
     Administrator…). Ils sont désactivés ou nécessaires au domaine
-    lui-même : l'audit concerne les personnes. Remettez-le où il était
+    lui-même : l'audit concerne les personnes. Remets-le où il était
     (Move-ADObject).
 # { $accounts } : des noms de comptes (non traduits).
 dormant-accounts-event-active-touched =
     Le compte d'une personne active a été modifié : { $accounts }. Elle
-    s'est connectée dans les 90 derniers jours : remettez le compte comme
+    s'est connectée dans les 90 derniers jours : remets le compte comme
     il était (activé, son OU, ses groupes).
 # { $accounts } : des noms de comptes (non traduits).
 dormant-accounts-event-deleted =
@@ -145,7 +145,7 @@ dormant-accounts-event-leftover =
     Olu est sorti de ses groupes aussi : Leavers est propre.
 dormant-accounts-event-report-active =
     Un rapport CSV liste une personne active : les auditeur·rices
-    fermeraient un compte utilisé. Écrivez-le à partir de la bonne
+    fermeraient un compte utilisé. Écris-le à partir de la bonne
     recherche (-TimeSpan 90.00:00:00, les personnes des bibliothèques).
 dormant-accounts-event-report =
     Le rapport est là, et Import-Csv le relit : les auditeur·rices
@@ -154,36 +154,36 @@ dormant-accounts-event-end =
     Nandini : « Le scan est propre, l'audit a sa liste, et les archives
     seront copiées en avril. Merci ! »
 
-    Bravo ! Vous avez terminé le chapitre « Portes et comptes dormants »,
+    Bravo ! Tu as terminé le chapitre « Portes et comptes dormants »,
     et l'histoire « Le Catalogue ».
 
     CE QUI S'EST PASSÉ
     Tomas avait ouvert le Bureau à distance à tous (Any) sur rayons en
     2028 pour travailler de chez lui ; le routeur redirigeait toujours
     le port, et le scan de la ville l'a trouvé depuis Internet. Personne
-    n'utilise plus le Bureau à distance : vous avez fermé la règle sans
-    toucher aux profils ni à votre propre ssh. Puis l'audit :
+    n'utilise plus le Bureau à distance : tu as fermé la règle sans
+    toucher aux profils ni à ton propre ssh. Puis l'audit :
     Search-ADAccount a trouvé les comptes inutilisés depuis 90 jours,
     mais parmi eux des comptes intégrés, un départ, et un compte de
-    service qui ne travaille que deux fois par an. Vous avez fermé les
+    service qui ne travaille que deux fois par an. Tu as fermé les
     comptes des deux personnes avec un script, nettoyé les groupes de
     l'ancien départ, et écrit la liste avec Export-Csv.
 
     LA BONNE PRATIQUE
     - Le Bureau à distance ne fait jamais face à Internet : un VPN ou une
       passerelle devant, et au minimum une règle de pare-feu limitée aux
-      adresses des admins (-RemoteAddress). Préférez désactiver une
+      adresses des admins (-RemoteAddress). Préfère désactiver une
       règle que personne n'utilise : elle dit ce qu'elle était, et peut
       revenir.
     - Restreindre une règle, jamais un profil entier. Avant de modifier
-      la règle par laquelle vous êtes entré·e, vérifiez ce qui vous
+      la règle par laquelle tu es entré·e, vérifie ce qui te
       laisse encore entrer.
     - Un script d'audit lit d'abord et agit ensuite : garder la
       recherche dans une variable, la regarder, l'exporter (Export-Csv
       -NoTypeInformation), puis agir dessus, avec -WhatIf la première
       fois.
     - LastLogonDate, c'est lastLogonTimestamp : répliqué avec jusqu'à 14
-      jours de retard, et seule une connexion compte. Excluez ce qui
+      jours de retard, et seule une connexion compte. Exclus ce qui
       n'est pas une personne : -SearchBase sur l'OU des personnes, les
       comptes de service dans leur propre OU, les comptes intégrés.
     - Désactiver, pas supprimer : un compte désactivé revient en une
