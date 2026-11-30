@@ -27,7 +27,7 @@ stories-locked = { $count ->
 button-next = Next chapter →
 end-done = ✓ Chapter complete.
 button-restart = Restart this chapter
-tips = Tips: Tab completes command, folder and file names, ↑ recalls commands, "help" lists the ones you know, "man command" opens the manual, "exit" takes you back to your workstation. As in most Linux terminals, selecting text copies it and right-clicking pastes it. Your progress is saved in this browser.
+tips = Tips: Tab completes command, directory and file names, ↑ recalls commands, "help" lists the ones you know, "man command" opens the manual, "exit" takes you back to your workstation. As in most Linux terminals, selecting text copies it and right-clicking pastes it. Your progress is saved in this browser.
 # { $lines }: number of lines not shown
 output-cut =
     { $lines ->
@@ -125,7 +125,7 @@ exam-finished-record = Exam passed in { $time }: that's your best time on this c
 map-button = Map
 # { $machine }: the name of the machine you are on (kingdom, desk…).
 map-title = Map of { $machine }
-map-caption = The places (folders) you know on this machine: the ones you have entered, and in italics the ones you have only glimpsed. Files are not shown: for those, use ls.
+map-caption = The places (directories) you know on this machine: the ones you have entered, and in italics the ones you have only glimpsed. Files are not shown: for those, use ls.
 map-here = ← you are here
 map-home = your home, ~
 map-closed = locked for now
@@ -505,7 +505,7 @@ difficulty-title = Difficulty level
 tip-label = Tip
 tip-silence = No message? On Linux, a command that succeeds usually says nothing. Check the result yourself: ls shows where things are now.
 tip-up-twice = Going up several levels? cd ../.. goes up two in one go (and ../../.. three).
-tip-cd-back = Back where you just were? cd - takes you to the previous folder, whatever its path.
+tip-cd-back = Back where you just were? cd - takes you to the previous directory, whatever its path.
 tip-cd-home = Going home? cd alone, or cd ~, takes you there from anywhere.
 tip-tab = Long names to type? Press Tab: it completes the name for you. Pressed twice, it lists the possible choices.
 tip-net-tools = ifconfig, route and netstat belong to net-tools, no longer installed on Debian: ip a shows the addresses, ip r the routes, ss -tlnp who listens.
@@ -522,9 +522,9 @@ notebook-close = Close
 ## The navigation cheat sheet, at the top of the notebook
 
 shortcuts-title = Shortcuts worth knowing
-shortcuts-home = your home folder (cd ~, or cd alone)
-shortcuts-back = the previous folder (cd -)
-shortcuts-up = the folder above (cd ..); two levels up: cd ../..
+shortcuts-home = your home directory (cd ~, or cd alone)
+shortcuts-back = the previous directory (cd -)
+shortcuts-up = the directory above (cd ..); two levels up: cd ../..
 shortcuts-tab = completes a name; pressed twice, lists the choices
 shortcuts-history = the previous commands; Ctrl-R searches them
 shortcuts-cancel = abandons the line, or stops a command that keeps running
@@ -540,7 +540,7 @@ tour-input = Type your commands here, then press Enter. It's a real terminal: th
 tour-mission = Mission: what you have to do in this chapter, what has already happened, and hints if you are stuck.
 tour-map = Map: the places you have already visited, to find your way back.
 tour-notebook = Notebook: every command you run is written here, with what it does. Your cheat sheet.
-tour-tab = Tab completes the names of commands, folders and files for you: type their first letters, then Tab. Pressed twice, it lists the choices.
+tour-tab = Tab completes the names of commands, directories (folders) and files for you: type their first letters, then Tab. Pressed twice, it lists the choices.
 
 # A story loads the first time it is opened (its chapters and texts).
 loading-story = Loading {$story}…

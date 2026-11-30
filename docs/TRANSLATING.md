@@ -181,8 +181,13 @@ Each language is **complete** or a **draft**, in `src/texts/languages.json`.
 | `es` | Spanish | draft: the interface, the dialogs, the shell's and the commands' messages (from the Spanish catalogues of the [Translation Project](https://translationproject.org/team/es.html) and of git: `ls: no se puede acceder a…`, `No existe el fichero o el directorio`), the names of places, objects, machines and passwords, the workstation, The Eraser, the stories' titles and summaries, the whole manual (every page; command names, options, paths and quoted tool messages stay as the tools write them). `npm run coverage:texts -- es` says what is left |
 | `de` | German | draft: the interface, the dialogs, the shell's and the commands' messages (from the German catalogues of the [Translation Project](https://translationproject.org/team/de.html) and of git: `ls: Zugriff auf '…' nicht möglich`, `Datei oder Verzeichnis nicht gefunden`), the names of places, objects, machines and passwords of every story, the workstation, The Eraser (`Der Radierer`) and its manual pages, the stories' titles and summaries. The term choices are in [glossary-de.md](glossary-de.md). `npm run coverage:texts -- de` says what is left |
 
-English calls a directory a *folder* in the stories' prose and the
-interface, and a *directory* in the manual pages, as real man pages do.
+English says *directory*, the word every Unix tool uses (`mkdir`, `pwd`,
+"No such file or directory"): in the interface, the hints, the error
+explainer and the manual. The first explanations (the manual's `cd`,
+`mkdir` and `pwd`, the tour's Tab step) add once that a desktop calls it a
+*folder*, so a beginner meets both words and learns the one the tools use.
+The stories' characters may say either, as people do. Windows says
+*folder*, and so do the texts about Windows machines.
 
 French addresses the player with "tu" everywhere: the interface, the
 narrator, the hints, the debriefs, the menu's summaries, the manual and
