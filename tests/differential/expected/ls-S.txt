@@ -1,0 +1,25 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: ls -S
+status: 0
+=== stdout
+big.dat
+docs
+locked
+src
+sys
+app.log
+users.csv
+fruits.txt
+notes.txt
+run.sh
+sizes.txt
+numbers.txt
+readonly.txt
+tabs.txt
+link
+empty.txt
+=== stderr
+=== terminal
+big.dat  src	  users.csv   run.sh	   readonly.txt  empty.txt
+docs	 sys	  fruits.txt  sizes.txt    tabs.txt
+locked	 app.log  notes.txt   numbers.txt  link

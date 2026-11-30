@@ -1,0 +1,14 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: grep -n beta notes.txt docs/guide.md
+status: 0
+=== stdout
+notes.txt:2:beta
+notes.txt:4:alpha beta
+notes.txt:6:betamax
+docs/guide.md:3:beta step
+=== stderr
+=== terminal
+notes.txt:2:beta
+notes.txt:4:alpha beta
+notes.txt:6:betamax
+docs/guide.md:3:beta step

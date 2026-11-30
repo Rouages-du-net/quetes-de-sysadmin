@@ -1206,7 +1206,12 @@ man-top = les processus qui prennent le plus de ressources, avec en tête l'éta
     .example-1 = les processus les plus gourmands en mémoire
     .example-2 = un instantané, pour un script
 man-touch = crée un fichier vide (ou met à jour sa date s'il existe déjà).
-    .synopsis = touch fichier
+    .synopsis = touch [-c] [-d date | -t horodatage] fichier...
+    .option-c = ne crée pas un fichier absent.
+    .option-d = la date à donner au lieu de maintenant : « 2025-05-05 » ou « 2025-05-05 08:15 ».
+    .option-t = la date en [[SS]AA]MMJJhhmm[.ss] : 202505050815 pour le 5 mai 2025 à 08:15.
+    .option-a = ne change que la date d'accès (le jeu garde une seule date).
+    .option-m = ne change que la date de modification.
     .example-1 = créer un fichier vide
 man-traceroute = montre le chemin des paquets, routeur par routeur (« saut » par « saut »), avec le temps de réponse de chacun. « * * * » : ce saut n'a pas répondu.
     .synopsis = traceroute machine
@@ -1774,6 +1779,9 @@ manual-option-invalid =
 # Une option longue inconnue (--frobnicate), comme getopt dans les coreutils. { $option } : l'option tapée
 manual-option-long-unknown =
     { $command } : option non reconnue « { $option } »
+    Saisissez « { $command } --help » pour plus d'informations.
+manual-option-argument =
+    { $command } : l'option nécessite un argument — « { $letter } »
     Saisissez « { $command } --help » pour plus d'informations.
 
 man-nmap = l'explorateur de réseau : il envoie des paquets à une machine (ou à toute une plage d'adresses) et dit, pour chaque port TCP, s'il est ouvert (un programme répond), fermé (la machine répond « personne ici ») ou filtré (un pare-feu jette le paquet : aucune réponse). Les ports sont « vus d'internet » : c'est ce que voit un attaquant, ou une auditrice. -sV demande aussi la version du service qui répond (utile pour repérer un logiciel périmé) ; -p choisit les ports (-p 22,80 ; -p 1-1024 ; -p- pour tous) ; -sn ne fait que dire quelles machines répondent ; -Pn ne tient pas compte de l'absence de réponse au ping ; -oN garde le résultat dans un fichier (une preuve à joindre au rapport) ; -F ne regarde que les ports les plus courants ; -n ne cherche pas les noms. N'utilise nmap que sur ce qui est dans ta lettre de mission : sonder une machine qu'on n'a pas le droit de sonder est une faute, parfois une infraction. 127.0.0.1 désigne la machine elle-même, vue de l'intérieur (le pare-feu ne s'y applique pas). -6 scanne en IPv6 (l'enregistrement AAAA d'un nom, ou une adresse IPv6, que nmap n'accepte qu'avec -6) : une machine peut être fermée en IPv4 et ouverte en IPv6.

@@ -420,6 +420,50 @@ says "error de sintaxis" where 5.2's, the one Debian 13 installs, says
 | ``only meaningful in a `for', `while', or `until' loop`` in French and German, the syntax error near `\|` in French | corrected: "ceci n'a un sens que dans une boucle…", "nur in einer for-, while- oder until-Schleife sinnvoll." (lower case), "…près du symbole inattendu « \| »" |
 | dash's messages | confirmed: dash has no NLS, English in every language; FreeBSD's and Solaris's sh are played in English too |
 
+## Everyday commands, run against the real tools
+
+Not read in the sources but run: `tests/differential.test.ts` builds the
+same small tree (`tests/differential/fixture.json`) in a game and on a real
+system, runs the lines of `tests/differential/cases.json` (`ls`, `cat`,
+`head`, `tail`, `wc`, `grep`, `sort`, `uniq`, `cut`, `tr`, `sed`, `find`,
+`xargs`, `tar`, `du`, `df`, `mkdir`, `rmdir`, `rm`, `mv`, `cp`, `touch`,
+`chmod`, `echo`, `printf`, `test`/`[`, `basename`, `dirname`, pipes,
+redirections, `$?`) and compares the screen and the exit code. The real
+side is a snapshot (`tests/differential/expected/`), recorded by
+`npm run differential:record` (as root, with faketime at the game's date,
+LANG=C, on an 80-column pseudo-terminal): Ubuntu 24.04's coreutils 9.4,
+grep 3.11, findutils 4.9.0, tar 1.35, sed 4.9, bash 5.2.21, close to Debian
+13's (coreutils 9.7, findutils 4.10, bash 5.2.37); the snapshots' first line
+names what they came from, and re-recording them on Debian 13 is welcome.
+The order of `find`, `grep -r`, `tar` and `cp -r` is compared sorted (a
+directory's own order on disk is not meaningful); the accepted differences
+are in `tests/differential/accepted.json`, each in the table of
+differences.
+
+| Item | Result |
+| --- | --- |
+| A text file's size (`ls -l`, `ls -S`, `du`, `find -size`, `tar -tv`) | corrected: the final newline counts (`wc -c` already counted it), so a WireGuard key file is 45 bytes, as on Linux |
+| `ls`: a missing operand, an unknown option | corrected: exit code 2 (LS_FAILURE); so do `grep`, `sort`, `tar`, `diff`, `cmp` and `test` for an unknown option |
+| `ls` in columns | corrected: a layout is kept only if its lines stay shorter than 80 columns (GNU's `line_len < line_length`) |
+| `ls -F` and `ls -d` of a link | corrected: the link itself (`link@`), as with `-l` |
+| `ls -S` | corrected: a link's size is its target's length |
+| `ls -l` of several files | corrected: their columns aligned together |
+| `wc` | corrected: GNU's widths (one count of one input: none; otherwise the digits of the regular files' total size, at least 7 when reading a pipe; `wc < file` reads a regular file) and the `total` line for several files |
+| `head`, `tail`: a missing file, a directory | corrected: "cannot open 'x' for reading: …", "error reading 'x': Is a directory" |
+| `sort`: a missing file | corrected: "sort: cannot read: x: …", "open failed", "read failed", exit code 2 |
+| `touch`, `mkdir`, `cp`: a place that isn't there or can't be written | corrected: "cannot touch 'x'", "cannot create directory 'x'", "cannot create regular file 'x'", named as typed (not the absolute path) |
+| `touch -d`, `-t`, `-c` | corrected: they were read as file names |
+| `cp`, `touch`, `mkdir`, `chmod`, `cut`, `grep` without their operands | corrected: coreutils' "missing operand" (and "missing destination file operand after 'x'", "you must specify a list of bytes, characters, or fields"), grep's usage line (exit code 2), and "Try 'x --help' for more information." (they printed the game's own usage line) |
+| `chmod` with a wrong mode | corrected: "invalid mode: 'x'" and the `--help` line, once, before any file |
+| `cat -n` of several files, `cat -` | corrected: the numbers go on from one file to the next; `-` is the standard input |
+| `grep -y` | corrected: the obsolete synonym of `-i` |
+| `find -empty` | corrected: a symbolic link is never empty |
+| `mv x x` | corrected: "'x' and 'x' are the same file", exit code 1 |
+| `[ a -eq 1 ]` | corrected: "-bash: [: a: integer expression expected", exit code 2 (the text stays in English in every language, like the game's other `test` messages: not checked against bash's catalogues) |
+| `tar` on a missing archive, `-C` a missing place, a file that is not an archive, an empty archive | corrected: GNU tar's lines (with `-z`, those of its child), "Error is not recoverable: exiting now", "Exiting with failure status due to previous errors", the `--help`/`--usage` line, exit code 2; "Child returned status 2" is English in every language (not found in tar's catalogues) |
+| `df` | corrected: "1K-blocks" and "Available" without `-h` (it said "Size"), the table's columns as wide as their widest cell |
+| The other cases | confirmed: of 269 cases, 197 matched at the first run and 248 now (3 of them but for the errors shown before the output); the 21 left are the accepted differences |
+
 ## Not checked against sources
 
 These stay in the table of differences as they were: the IBM i messages

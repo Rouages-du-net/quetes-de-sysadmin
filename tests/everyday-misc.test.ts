@@ -50,7 +50,7 @@ describe('df -T, du -a and -c', () => {
   it('df -T adds the type after the name', () => {
     const s = shell();
     const lines = (s.execute('df -hT') ?? '').split('\n');
-    expect(lines[0]).toBe('Filesystem         Type      Size    Used  Avail Use% Mounted on');
+    expect(lines[0]).toBe('Filesystem     Type  Size  Used Avail Use% Mounted on');
     expect(lines[1]).toMatch(/^\/dev\/vda1 +ext4 +20G +\S+ +\S+ +\d+% \/$/);
     expect(lines[2]).toMatch(/^\/dev\/vdb1 +xfs +10G/);
   });
@@ -58,8 +58,8 @@ describe('df -T, du -a and -c', () => {
   it('du -a lists the files, -c adds a total', () => {
     const s = shell();
     // -b: the apparent sizes (a directory counts its own 4096 bytes).
-    expect(s.execute('du -ab d')).toBe('2\td/a\n2\td/b\n4100\td');
-    expect(s.execute('du -sbc d out')).toBe('4100\td\n4096\tout\n8196\ttotal');
+    expect(s.execute('du -ab d')).toBe('3\td/a\n3\td/b\n4102\td');
+    expect(s.execute('du -sbc d out')).toBe('4102\td\n4096\tout\n8198\ttotal');
     // Without it, like GNU du on ext4: whole 4 KiB blocks, counted in KiB.
     expect(s.execute('du -a d')).toBe('4\td/a\n4\td/b\n12\td');
     expect(s.execute('du -sh d')).toBe('12K\td');

@@ -11,7 +11,17 @@ export const content = (n: File, game: Game) =>
 export const immutable = (n: { attributes?: string } | null | undefined) => !!n?.attributes?.includes('i');
 /** chattr +a: it may only grow (>>), never be rewritten, renamed or deleted. */
 export const appendOnly = (n: { attributes?: string } | null | undefined) => !!n?.attributes?.includes('a');
-export const sizeFor = (n: File, game: Game) => n.size ?? (n.charset === 'binary' ? content(n, game).length : new TextEncoder().encode(content(n, game)).length);
+/**
+ * A file's size in bytes: its simulated size, or its bytes. A text keeps no
+ * final newline in the game (cat, wc -c and head -c add it), so a non-empty
+ * text counts one byte more, the newline the real file ends with.
+ */
+export const sizeFor = (n: File, game: Game) => {
+  if (n.size !== undefined) return n.size;
+  const text = content(n, game);
+  if (n.charset === 'binary') return text.length;
+  return text === '' ? 0 : new TextEncoder().encode(text).length + 1;
+};
 
 // Wildcard pattern (*, ?) → regular expression.
 export function wildcard(pattern: string): RegExp {

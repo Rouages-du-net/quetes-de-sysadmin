@@ -23,10 +23,16 @@ mv-missing = mv: impossible d'évaluer '{ $target }': Aucun fichier ou dossier d
 # Simplification du jeu : on ne déplace pas les lieux.
 mv-place = mv: impossible de déplacer '{ $target }': un lieu de l'histoire s'y trouve, et le jeu garde les lieux de l'histoire à leur place
 mv-permission = mv: impossible de déplacer '{ $target }': Permission non accordée
-cp-usage = Usage : cp source destination
+cp-usage =
+    cp: opérande de fichier manquant
+    Saisissez « cp --help » pour plus d'informations.
+cp-destination-missing =
+    cp: opérande de fichier cible manquant après '{ $target }'
+    Saisissez « cp --help » pour plus d'informations.
 cp-missing = cp: impossible d'évaluer '{ $target }': Aucun fichier ou dossier de ce nom
 cp-directory = cp: -r non spécifié ; omission du répertoire '{ $target }'
 cp-same-file = cp: '{ $source }' et '{ $destination }' identifient le même fichier
+mv-same-file = mv: '{ $source }' et '{ $destination }' identifient le même fichier
 cp-read-permission = cp: impossible d'ouvrir '{ $target }' en lecture: Permission non accordée
 rm-usage = Usage : rm fichier
 # ln (messages de coreutils en français)
@@ -43,18 +49,30 @@ ln-physical-directory = ln: { $target } : lien direct non permis pour un répert
 rm-missing = rm: impossible de supprimer '{ $target }': Aucun fichier ou dossier de ce nom
 rm-directory = rm: impossible de supprimer '{ $target }': est un dossier
 rm-permission = rm: impossible de supprimer '{ $target }': Permission non accordée
-touch-usage = Usage : touch fichier
-mkdir-usage = Usage : mkdir lieu
+touch-usage =
+    touch: opérande de fichier manquant
+    Saisissez « touch --help » pour plus d'informations.
+touch-date-invalid = touch: format de date '{ $date }' incorrect
+mkdir-usage =
+    mkdir: opérande manquant
+    Saisissez « mkdir --help » pour plus d'informations.
 mkdir-exists = mkdir: impossible de créer le répertoire '{ $target }': Le fichier existe
 
 ## chmod
 
-chmod-usage = Usage : chmod droits fichier (ex. : chmod o-w souvenirs, chmod 755 souvenirs)
+chmod-usage =
+    chmod: opérande manquant
+    Saisissez « chmod --help » pour plus d'informations.
+chmod-operand-missing =
+    chmod: opérande manquant après '{ $mode }'
+    Saisissez « chmod --help » pour plus d'informations.
 chmod-access-missing = chmod: impossible d'accéder à '{ $target }': Aucun fichier ou dossier de ce nom
 chmod-access-permission = chmod: impossible d'accéder à '{ $target }': Permission non accordée
 chmod-not-allowed = chmod: modification des droits de '{ $target }': Opération non permise
 # { $permissions } : ce qui a été tapé (ex. o-w)
-chmod-mode-incorrect = chmod: mode incorrect : « { $permissions } » (voir man chmod)
+chmod-mode-incorrect =
+    chmod: mode incorrect : « { $permissions } »
+    Saisissez « chmod --help » pour plus d'informations.
 
 ## find
 
@@ -71,10 +89,20 @@ find-remove-permission = find: impossible de supprimer '{ $target }': Permission
 ## du, df
 
 missing = du: impossible d'accéder à '{ $target }': Aucun fichier ou dossier de ce nom
-# En-tête des colonnes de df : les largeurs doivent rester alignées avec
-# les colonnes (18, 6, 7, 6 et 4 caractères).
-df-header = Sys. de fichiers   Taille Utilisé  Dispo Uti% Monté sur
-df-header-inodes = Sys. de fichiers    Inœuds  IUtil.  ILibre IUti% Monté sur
+# Les titres des colonnes de df (coreutils en français), un par colonne :
+# le tableau élargit chaque colonne à sa plus large cellule.
+df-filesystem = Sys. de fichiers
+df-blocks = blocs de 1K
+df-size = Taille
+df-used = Utilisé
+df-available = Disponible
+df-avail = Dispo
+df-use = Uti%
+df-mounted = Monté sur
+df-inodes = Inœuds
+df-iused = IUtil.
+df-ifree = ILibre
+df-iuse = IUti%
 # df -T : le titre de la colonne du type.
 df-type = Type
 depth = du: profondeur maximale non valable
@@ -82,15 +110,20 @@ depth = du: profondeur maximale non valable
 ## tar
 
 tar-usage = Usage : tar -czf archive.tar.gz lieu  |  tar -tzf archive.tar.gz  |  tar -xzf archive.tar.gz [-C lieu]
-tar-archive-empty = tar: Je refuse de créer un fichier d'archive vide (oui je suis lâche)
+tar-archive-empty =
+    tar: Je refuse de créer un fichier d'archive vide (oui je suis lâche)
+    Pour en savoir davantage, faites : « tar --help » ou « tar --usage ».
 tar-open-impossible = tar: { $target } : open impossible: Aucun fichier ou dossier de ce nom
-tar-not-one-archive = tar: { $target }: ne ressemble pas à une archive tar
+tar-fatal = tar: Erreur non récupérable : arrêt immédiat
+tar-child-status = tar: Child returned status { $status }
+tar-not-one-archive =
+    tar: Ceci ne ressemble pas à une archive de type « tar »
+    tar: Arrêt avec code d'échec à cause des erreurs précédentes
 # Une archive coupée en cours d'écriture (gzip, puis tar, comme GNU tar).
 tar-truncated =
     gzip: stdin: unexpected end of file
     tar: Fin prématurée rencontrée dans l'archive.
     tar: Erreur non récupérable : arrêt immédiat
-tar-place-missing = tar: { $target } : chdir impossible: Aucun fichier ou dossier de ce nom
 tar-option-missing = tar: Vous devez choisir une option parmi « -Acdtrux », « --delete » ou « --test-label »
 
 ## cp, mv, rm et rmdir : options (messages de coreutils 9.4 en français)

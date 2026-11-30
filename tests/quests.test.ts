@@ -1541,7 +1541,7 @@ for (const language of LANGUAGES)
           'sudo truncate -s 0 /var/log/radio/stream.log',
           'df -h',
         ]);
-        expect(all).toMatch(/\/dev\/vda1 +19G +19G +0 100% \//);
+        expect(all).toMatch(/\/dev\/vda1 +19G +19G +0 +100% \//);
         expect(all).toMatch(/^15G\t\/var\/log\/radio$/m);
         expect(all).toContain('DEBUG relay: packet');
         contains(all, 'Le disque respire');

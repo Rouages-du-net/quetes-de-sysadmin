@@ -1,0 +1,10 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: cp notes.txt
+status: 1
+=== stdout
+=== stderr
+cp: missing destination file operand after 'notes.txt'
+Try 'cp --help' for more information.
+=== terminal
+cp: missing destination file operand after 'notes.txt'
+Try 'cp --help' for more information.

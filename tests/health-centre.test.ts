@@ -107,7 +107,7 @@ for (const language of languagesFor('health-centre'))
       all = run('virsh domstate ledger --reason', 'virsh domblkerror ledger', 'df -h /var');
       expect(all).toContain('paused (I/O error)');
       expect(all).toContain('vda: no space');
-      expect(all).toMatch(/\/dev\/sda3 +240G +240G +0 100% \/var/);
+      expect(all).toMatch(/\/dev\/sda3 +240G +240G +0 +100% \/var/);
       all = run('virsh domblklist ledger', 'sudo qemu-img info --backing-chain /var/lib/libvirt/images/ledger.before-upgrade');
       expect(all).toContain('Failed to get shared "write" lock');
       contains(all, '--force-share');
@@ -151,7 +151,7 @@ for (const language of languagesFor('health-centre'))
       run('virsh start ledger', 'virsh list');
       let all = run('sudo rm /var/lib/libvirt/images/ledger.before-update', 'df -h /var', 'sudo lsof +L1');
       contains(all, 'lsof');
-      expect(all).toMatch(/\/dev\/sda3 +240G +240G +0 100% \/var/);
+      expect(all).toMatch(/\/dev\/sda3 +240G +240G +0 +100% \/var/);
       expect(all).toContain('/var/lib/libvirt/images/ledger.before-update (deleted)');
       all = run('virsh shutdown ledger', 'virsh list');
       contains(all, 'bouton');

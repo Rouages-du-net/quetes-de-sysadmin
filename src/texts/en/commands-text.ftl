@@ -3,11 +3,19 @@
 
 # { $command }: the command (grep, wc…)
 text-without-input = { $command }: a file is needed (or text coming through a pipe |)
-grep-usage = Usage: grep pattern file (e.g. grep poivre livre.txt)
+# wc's last line for several files (coreutils' "total").
+wc-total = total
+grep-usage =
+    Usage: grep [OPTION]... PATTERNS [FILE]...
+    Try 'grep --help' for more information.
 # Deliberate difference: the real grep says nothing when it finds nothing.
 grep-nothing = (no line contains "{ $pattern }")
-cut-fields = cut: you must specify a list of fields with -f (e.g. cut -d " " -f 1)
-cut-separator = cut: the delimiter must be a single character
+cut-fields =
+    cut: you must specify a list of bytes, characters, or fields
+    Try 'cut --help' for more information.
+cut-separator =
+    cut: the delimiter must be a single character
+    Try 'cut --help' for more information.
 
 awk-usage =
     usage: awk [-F value] [-v var=value] [--] 'program text' [file ...]

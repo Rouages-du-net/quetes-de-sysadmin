@@ -8,8 +8,22 @@
 error-missing = { $command }: { $target }: No existe el fichero o el directorio
 error-is-one-directory = { $command }: { $target }: Es un directorio
 error-permission = { $command }: { $target }: Permiso denegado
+# head y tail (coreutils: «no se puede abrir %s para lectura», «error al leer %s»).
+error-open-missing = { $command }: no se puede abrir '{ $target }' para lectura: No existe el fichero o el directorio
+error-open-permission = { $command }: no se puede abrir '{ $target }' para lectura: Permiso denegado
+error-open-directory = { $command }: error al leer '{ $target }': Es un directorio
+# sort (coreutils: «no se puede leer», «fallo al abrir», «fallo al leer»).
+sort-read-missing = sort: no se puede leer: { $target }: No existe el fichero o el directorio
+sort-read-permission = sort: fallo al abrir: { $target }: Permiso denegado
+sort-read-directory = sort: fallo al leer: { $target }: Es un directorio
 error-binary = { $command }: { $target }: fichero binario (un archivo comprimido: para ver lo que contiene, tar -tf { $target })
 error-creation-permission = { $command }: no se puede crear '{ $target }': Permiso denegado
+place-touch-missing = touch: no se puede efectuar `touch' sobre '{ $target }': No existe el fichero o el directorio
+place-touch-permission = touch: no se puede efectuar `touch' sobre '{ $target }': Permiso denegado
+place-mkdir-missing = mkdir: no se puede crear el directorio '{ $target }': No existe el fichero o el directorio
+place-mkdir-permission = mkdir: no se puede crear el directorio '{ $target }': Permiso denegado
+place-cp-missing = cp: no se puede crear el fichero regular '{ $target }': No existe el fichero o el directorio
+place-cp-permission = cp: no se puede crear el fichero regular '{ $target }': Permiso denegado
 error-space = { $command }: error de escritura: No queda espacio en el dispositivo
 
 ## sudo
@@ -91,6 +105,7 @@ manual-not-page = Ninguna entrada del manual para { $command }
 # { $operator }: lo que se le dio a test (dash no está traducido)
 test-operator = { $operator }: unexpected operator
 test-too-arguments = too many arguments
+test-integer = { $value }: integer expression expected
 # { $file }: el script pedido
 sh-missing = sh: 0: cannot open { $file }: No such file
 sh-interactive = (En este juego, sh ejecuta un script: sh archivo. La shell interactiva es la que ya estás usando.)

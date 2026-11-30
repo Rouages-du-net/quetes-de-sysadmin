@@ -285,6 +285,7 @@ export const PAGES: Record<string, Page> = {
   unxz: { options: ['c', 'f', 'k', 't', 'v'] },
   zip: { options: ['r', 'q'] },
   unzip: { options: ['l', 'd', 'o', 'n', 'q'] },
+  touch: { long: { 'no-create': 'c', date: '' }, options: ['a', 'c', 'd', 'm', 't'], values: ['d', 't'] },
   tee: { long: { append: 'a' }, options: ['a'] },
   uniq: { long: { count: 'c', repeated: 'd', unique: 'u', 'ignore-case': 'i' }, options: ['c', 'd', 'u', 'i', 'f', 's'], values: ['f', 's'] },
   ufw: { section: 8 },

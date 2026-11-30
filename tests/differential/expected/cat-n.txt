@@ -1,0 +1,20 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: cat -n fruits.txt
+status: 0
+=== stdout
+     1	pear
+     2	apple
+     3	banana
+     4	apple
+     5	cherry
+     6	banana
+     7	apple
+=== stderr
+=== terminal
+     1	pear
+     2	apple
+     3	banana
+     4	apple
+     5	cherry
+     6	banana
+     7	apple

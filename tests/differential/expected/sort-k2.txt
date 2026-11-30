@@ -1,0 +1,16 @@
+# Ubuntu 24.04.5 LTS; ls (GNU coreutils) 9.4; grep (GNU grep) 3.11; find (GNU findutils) 4.9.0; tar (GNU tar) 1.35; sed (GNU sed) 4.9; GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+line: sort -t: -k2,2 users.csv
+status: 0
+=== stdout
+alice:1001:/bin/bash
+bob:1002:/bin/sh
+carol:1003:/bin/bash
+dave:1004:/usr/sbin/nologin
+name:uid:shell
+=== stderr
+=== terminal
+alice:1001:/bin/bash
+bob:1002:/bin/sh
+carol:1003:/bin/bash
+dave:1004:/usr/sbin/nologin
+name:uid:shell

@@ -3,11 +3,19 @@
 
 # { $command } : la commande (grep, wc…)
 text-without-input = { $command }: il faut un fichier (ou du texte qui arrive par un tube |)
-grep-usage = Usage : grep motif fichier (ex. : grep poivre livre.txt)
+# La dernière ligne de wc pour plusieurs fichiers (« total » de coreutils).
+wc-total = total
+grep-usage =
+    Usage : grep [OPTION]... MOTIFS [FICHIER]...
+    Exécutez « grep --help » pour obtenir des renseignements complémentaires.
 # Écart volontaire : le vrai grep ne dit rien quand il ne trouve rien.
 grep-nothing = (aucune ligne ne contient « { $pattern } »)
-cut-fields = cut: il faut préciser les champs avec -f (ex. : cut -d " " -f 1)
-cut-separator = cut: le délimiteur doit être un seul caractère
+cut-fields =
+    cut: une liste d'octets, de caractères ou de champs doit être indiquée
+    Saisissez « cut --help » pour plus d'informations.
+cut-separator =
+    cut: le délimiteur doit être un seul caractère
+    Saisissez « cut --help » pour plus d'informations.
 
 awk-usage =
     usage: awk [-F value] [-v var=value] [--] 'program text' [file ...]

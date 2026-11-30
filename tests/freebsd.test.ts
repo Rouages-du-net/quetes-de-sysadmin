@@ -49,8 +49,8 @@ describe('sed: GNU and BSD', () => {
 
 describe('stat and date: GNU and BSD', () => {
   it('stat -c on Linux, -f on FreeBSD; each refuses the other', () => {
-    expect(run(shell(false), 'stat', '-c', '%s', '/tmp/state.conf')).toBe('15');
-    expect(run(shell(true), 'stat', '-f', '%z', '/tmp/state.conf')).toBe('15');
+    expect(run(shell(false), 'stat', '-c', '%s', '/tmp/state.conf')).toBe('16');
+    expect(run(shell(true), 'stat', '-f', '%z', '/tmp/state.conf')).toBe('16');
     expect(run(shell(true), 'stat', '-c', '%s', '/tmp/state.conf')).toContain('stat: illegal option -- c');
   });
   it('date -d on Linux, -v on FreeBSD; each refuses the other', () => {
@@ -80,8 +80,8 @@ describe('ps, ls, grep, find, du: GNU and BSD', () => {
     const s = shell(false);
     s.place('test', '/tmp/log', f('sent 512 bytes\nnothing', { lines: true }));
     expect(run(s, 'grep', '-P', '\\d+ bytes', '/tmp/log')).toBe('sent 512 bytes');
-    expect(run(s, 'find', '/tmp', '-name', 'state.conf', '-printf', '%f %s\\n')).toBe('state.conf 15');
-    expect(run(s, 'du', '-b', '/tmp/state.conf')).toBe('15\t/tmp/state.conf');
+    expect(run(s, 'find', '/tmp', '-name', 'state.conf', '-printf', '%f %s\\n')).toBe('state.conf 16');
+    expect(run(s, 'du', '-b', '/tmp/state.conf')).toBe('16\t/tmp/state.conf');
   });
 });
 
