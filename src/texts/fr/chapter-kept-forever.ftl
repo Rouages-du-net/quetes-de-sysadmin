@@ -5,7 +5,7 @@
 ### options, chemins et sorties ne sont pas traduits.
 
 chapter-kept-forever = Gardé pour toujours
-    .summary = Le bureau de la chorale a écrit, il y a deux ans, combien de temps il garde les données personnelles. Le serveur ne l'a jamais lu : ses journaux gardent l'adresse de chaque visiteur·se depuis 2027. Mettez les journaux en accord avec la politique, sans jeter ce qu'elle demande de garder.
+    .summary = Le bureau de la chorale a écrit, il y a deux ans, combien de temps il garde les données personnelles. Le serveur ne l'a jamais lu : ses journaux gardent l'adresse de chaque visiteur·se depuis 2027. Mets les journaux en accord avec la politique, sans jeter ce qu'elle demande de garder.
 
 ## Fichiers
 
@@ -20,15 +20,15 @@ kept-forever-message-amara =
     l'avons adoptée en 2029 (elle est dans
     /srv/choir/docs/politique-de-conservation.txt), Ruben avait installé le
     serveur avant, et j'ai peur que personne n'ait jamais vérifié. Ruben est
-    parti vivre à Glasgow ; il vous a laissé un mot.
+    parti vivre à Glasgow ; il t'a laissé un mot.
 
-    Pourriez-vous regarder les journaux du serveur et leur faire suivre la
+    Pourrais-tu regarder les journaux du serveur et leur faire suivre la
     politique ? Garder ce qu'elle dit de garder, et rien de plus longtemps.
     Je préfère que nous le découvrions nous-mêmes plutôt qu'un·e choriste à
     notre place.
 
-    Vous êtes sur baguette, le serveur de la chorale ; sudo marche avec
-    votre mot de passe.
+    Tu es sur baguette, le serveur de la chorale ; sudo marche avec
+    ton mot de passe.
 
     Amara
 
@@ -53,7 +53,7 @@ kept-forever-note-ruben =
 kept-forever-event-policy =
     Voilà la promesse du bureau : trente jours de journaux d'accès web avec
     les adresses tronquées, douze mois pour le journal de sécurité de
-    l'espace choristes, trente jours pour le journal du système. Regardez
+    l'espace choristes, trente jours pour le journal du système. Regarde
     maintenant ce que le serveur garde vraiment : /var/log/nginx,
     /var/log/choir, le journal.
 kept-forever-event-forever =
@@ -66,28 +66,28 @@ kept-forever-event-today-only =
     Le journal du jour a disparu, mais les années d'archives sont toujours
     là : le problème n'a jamais été le fichier du jour. Et la politique
     demande de garder trente jours de journaux, pour enquêter sur un
-    incident : supprimez ce qui est plus vieux, pas ce qui est récent.
+    incident : supprime ce qui est plus vieux, pas ce qui est récent.
 kept-forever-event-too-much =
-    Vous avez supprimé des journaux que la politique demande de garder : les
+    Tu as supprimé des journaux que la politique demande de garder : les
     dernières semaines de journaux web (trente jours, pour enquêter sur un
     incident) ou le journal de sécurité des douze derniers mois. Une
     politique de conservation est un maximum et un minimum. Sur un vrai
     serveur, il faudrait les restaurer depuis une sauvegarde ; ici,
-    recommencez le chapitre (ou revenez à l'instantané de secours) et ne
-    supprimez que ce qui est plus vieux que ce que la politique permet.
+    recommence le chapitre (ou reviens à l'instantané de secours) et ne
+    supprime que ce qui est plus vieux que ce que la politique permet.
 kept-forever-event-rotation =
     logrotate ne garde plus que trente jours de journaux d'accès. Mais
     logrotate n'agit qu'à la prochaine rotation, et il ne supprime que le
     journal qui dépasse son compte : les années d'archives laissées par un
-    compte plus grand restent où elles sont. Regardez-les à nouveau (ls, ou
+    compte plus grand restent où elles sont. Regarde-les à nouveau (ls, ou
     find -mtime).
 kept-forever-event-leftovers =
     logrotate est passé avec le nouveau compte, et { $count } anciennes
     archives sont toujours là : il ne supprime que l'archive qui dépasse le
     compte (et, avec maxage, les vieilles parmi compte + 1), jamais les
-    centaines de fichiers laissés au-delà. Supprimez vous-même ce qui a plus
+    centaines de fichiers laissés au-delà. Supprime toi-même ce qui a plus
     de trente jours, prudemment : find /var/log/nginx -mtime +30 les liste
-    avant que vous ne supprimiez quoi que ce soit.
+    avant que tu ne supprimes quoi que ce soit.
 kept-forever-event-purged =
     Plus rien de plus de trente jours dans /var/log/nginx, et les semaines
     récentes sont toujours là. Le passé est en règle ; reste le présent :
@@ -96,17 +96,17 @@ kept-forever-event-purged =
 kept-forever-event-log-off =
     access_log off : nginx n'écrit plus aucun journal d'accès. Plus
     d'adresses, certes, mais plus moyen d'enquêter sur un incident non plus,
-    et la politique en demande trente jours. Gardez le journal, avec
+    et la politique en demande trente jours. Garde le journal, avec
     l'adresse tronquée (man nginx : map, log_format).
 kept-forever-event-v6-whole =
     Les adresses IPv4 sont tronquées, mais les visiteur·ses en IPv6
     gardent leur adresse complète : une partie des visites de la chorale
-    arrive en IPv6 (2001:db8:…). Votre map doit traiter les deux, ou se
+    arrive en IPv6 (2001:db8:…). Ta map doit traiter les deux, ou se
     rabattre sur une valeur par défaut qui ne révèle rien.
 kept-forever-event-not-loaded =
     La configuration des fichiers tronque les adresses, mais le nginx qui
     tourne utilise toujours la configuration qu'il a chargée : nginx -t,
-    puis rechargez-le (systemctl reload nginx).
+    puis recharge-le (systemctl reload nginx).
 kept-forever-event-anonymised =
     Les nouvelles visites apparaissent dans access.log avec une adresse
     tronquée (le dernier octet d'une adresse IPv4, tout ce qui suit le
@@ -119,7 +119,7 @@ kept-forever-event-vacuum-only =
     place dans sa configuration (man journald.conf : MaxRetentionSec=).
 kept-forever-event-journal-not-loaded =
     MaxRetentionSec= est dans le fichier, mais journald lit sa configuration
-    à son démarrage : redémarrez-le (systemctl restart systemd-journald).
+    à son démarrage : redémarre-le (systemctl restart systemd-journald).
 kept-forever-event-journal =
     journald garde maintenant trente jours, et a supprimé les fichiers
     archivés plus anciens.
@@ -128,13 +128,13 @@ kept-forever-event-end =
     que nous disons. Je me demande ce que nous gardons d'autre sans le
     savoir… »
 
-    Bravo ! Vous avez terminé Gardé pour toujours.
+    Bravo ! Tu as terminé Gardé pour toujours.
 
     CE QUI S'EST PASSÉ
     La politique du bureau promettait trente jours de journaux web aux
     adresses tronquées, et trente jours de journal du système. Le logrotate
     de Ruben gardait dix ans de journaux hebdomadaires, avec l'adresse IP
-    complète de chaque visite, et le journal remontait à 2027. Vous avez
+    complète de chaque visite, et le journal remontait à 2027. Tu as
     réglé logrotate sur trente jours, supprimé les archives qu'il n'aurait
     jamais supprimées lui-même, tronqué les adresses qu'écrit nginx avec une
     map et un log_format, et donné à journald un MaxRetentionSec=, en
@@ -149,11 +149,11 @@ kept-forever-event-end =
       (logrotate, journald), pas dans un pense-bête : elle s'applique alors
       chaque jour.
     - Changer le compte de logrotate ne nettoie pas le passé : il ne
-      supprime que l'archive qui dépasse le compte. Vérifiez avec find
+      supprime que l'archive qui dépasse le compte. Vérifie avec find
       -mtime avant de supprimer.
     - Minimiser à la source : une adresse tronquée dans le journal plutôt
       qu'une adresse complète nettoyée plus tard. Le journal d'erreurs garde
-      encore des adresses complètes : gardez-le court lui aussi, ou à un
+      encore des adresses complètes : garde-le court lui aussi, ou à un
       niveau qui en écrit moins.
     - Une politique est aussi un minimum : le journal de sécurité des douze
       derniers mois reste, pour répondre à « qui s'est connecté ? » après un

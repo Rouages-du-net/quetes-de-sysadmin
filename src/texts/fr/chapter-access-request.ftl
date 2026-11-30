@@ -5,7 +5,7 @@
 ### traduits.
 
 chapter-access-request = La Demande d'accès
-    .summary = Une alto demande à la chorale une copie de tout ce qu'elle détient sur elle. Sa ligne dans la table des choristes, c'est le plus facile : retrouvez-la partout où le serveur la garde, et envoyez-lui tout, et rien sur les autres.
+    .summary = Une alto demande à la chorale une copie de tout ce qu'elle détient sur elle. Sa ligne dans la table des choristes, c'est le plus facile : retrouve-la partout où le serveur la garde, et envoie-lui tout, et rien sur les autres.
 
 ## Fichiers
 
@@ -16,13 +16,13 @@ access-request-message-amara =
     Re-bonjour,
 
     Priya Raman, une de nos altos, nous a écrit (son message est dans
-    votre dossier personnel). C'est son droit, et nous avons un mois pour
+    ton dossier personnel). C'est son droit, et nous avons un mois pour
     répondre.
 
-    Pourriez-vous rassembler tout ce que le serveur détient sur elle dans
+    Pourrais-tu rassembler tout ce que le serveur détient sur elle dans
     /srv/choir/demandes-rgpd/priya-raman/ ? N'importe quel format, pourvu
     qu'elle puisse le lire ; je le lui enverrai par l'espace choristes avec
-    un courrier. Seulement ses données, s'il vous plaît : rien sur les
+    un courrier. Seulement ses données, s'il te plaît : rien sur les
     autres.
 
     Amara
@@ -55,11 +55,11 @@ access-request-event-her-row =
 access-request-event-tables =
     Ses répétitions et ses cotisations sont à elle aussi : chaque ligne qui
     pointe vers son identifiant est une donnée la concernant. psql peut les
-    écrire directement dans un fichier (redirigez sa sortie, ou --csv pour
+    écrire directement dans un fichier (redirige sa sortie, ou --csv pour
     un tableur).
 access-request-event-backups =
     La sauvegarde de la nuit contient encore ses données, comme toute
-    sauvegarde. Vous ne lui envoyez pas les sauvegardes elles-mêmes (elles
+    sauvegarde. Tu ne lui envoies pas les sauvegardes elles-mêmes (elles
     contiennent les données de tout le monde), mais la réponse doit dire
     qu'elles existent et combien de temps elles sont gardées : la politique
     dit trois mois.
@@ -82,13 +82,13 @@ access-request-event-members-only =
     La réponse contient sa fiche de la table des choristes, et rien
     d'autre. La table des choristes est un endroit parmi d'autres : ses
     répétitions, ses cotisations, la lettre d'information, ses fichiers, les
-    journaux… Cherchez plus large : grep -r sur son adresse électronique,
+    journaux… Cherche plus large : grep -r sur son adresse électronique,
     les tables de la base.
 access-request-event-leak =
     La réponse contient des données d'autres choristes (une adresse
     électronique ou un numéro de téléphone qui n'est pas le sien) : un
     fichier copié en entier, une table sans WHERE, un journal sans grep.
-    L'envoyer serait une violation de données à elle seule. Ne gardez que
+    L'envoyer serait une violation de données à elle seule. Ne garde que
     ses lignes.
 access-request-event-incomplete =
     La réponse prend forme. Il manque encore : { $missing }.
@@ -106,7 +106,7 @@ access-request-event-end =
     nous en savions autant sur nos choristes. Priya a déjà répondu :
     "Impressionnant, et rien sur personne d'autre. Merci !" »
 
-    Bravo ! Vous avez terminé La Demande d'accès.
+    Bravo ! Tu as terminé La Demande d'accès.
 
     CE QUI S'EST PASSÉ
     Priya a exercé son droit d'accès. Ses données n'étaient pas seulement
@@ -114,7 +114,7 @@ access-request-event-end =
     deux autres tables, la lettre d'information, sa photo et son formulaire
     de consentement dans les fichiers envoyés, ses lignes dans deux journaux
     (dont un compressé), et un export de la chaîne téléphonique avec son
-    ancienne adresse dont personne ne se souvenait. Vous avez tout
+    ancienne adresse dont personne ne se souvenait. Tu as tout
     rassemblé, et seulement ce qui la concerne.
 
     LA BONNE PRATIQUE
