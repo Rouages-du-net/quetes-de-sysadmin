@@ -388,13 +388,13 @@ on-call-already = Done today: { $percent }% of the budget kept.
 # { $date }: today's date, spelled out
 on-call-title = On call, { $date }
 on-call-intro = The on-call phone rings: an incident to fix. The same one for everyone today; tomorrow, another.
-on-call-rules = You have an error budget of 30 minutes, like a service's availability objective (SLA): it melts with time, each hint costs 3 minutes, each command that fails 20 seconds. No exam mode; the restore point is still allowed (time, though, does not come back).
+on-call-rules = You have an error budget of 30 minutes, like a service's availability objective (SLO): it melts with time, each hint costs 3 minutes, each command that fails 20 seconds. No exam mode; the restore point is still allowed (time, though, does not come back).
 on-call-take = Take the call
 on-call-cancel = Not now
 on-call-start = 🚨 On call: the error budget starts melting.
 # { $time }: "24:10"; { $percent }: a number
 on-call-gauge = Budget: { $time } ({ $percent }%)
-on-call-exhausted = Budget spent: SLA breached. Finish anyway, the incident must be fixed.
+on-call-exhausted = Budget spent: SLO missed. Finish anyway, the incident must be fixed.
 on-call-abandon = On-call abandoned: you left the incident.
 on-call-end-title = End of on-call
 on-call-end-intro = The incident is fixed. Here is your score card, to share (nothing is sent: you copy it wherever you like).

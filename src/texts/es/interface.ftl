@@ -388,13 +388,13 @@ on-call-already = Hecho hoy: { $percent } % del presupuesto conservado.
 # { $date }: la fecha de hoy, en letras
 on-call-title = De guardia, { $date }
 on-call-intro = Suena el teléfono de guardia: un incidente que resolver. El mismo para todo el mundo hoy; mañana, otro.
-on-call-rules = Tienes un presupuesto de errores de 30 minutos, como el objetivo de disponibilidad de un servicio (SLA): se derrite con el tiempo, cada pista cuesta 3 minutos, cada comando que falla 20 segundos. Sin modo examen; el punto de restauración sigue permitido (el tiempo, en cambio, no vuelve).
+on-call-rules = Tienes un presupuesto de errores de 30 minutos, como el objetivo de disponibilidad de un servicio (SLO): se derrite con el tiempo, cada pista cuesta 3 minutos, cada comando que falla 20 segundos. Sin modo examen; el punto de restauración sigue permitido (el tiempo, en cambio, no vuelve).
 on-call-take = Atender la llamada
 on-call-cancel = Ahora no
 on-call-start = 🚨 De guardia: el presupuesto de errores empieza a derretirse.
 # { $time }: «24:10»; { $percent }: un número
 on-call-gauge = Presupuesto: { $time } ({ $percent } %)
-on-call-exhausted = Presupuesto agotado: SLA incumplido. Termina de todos modos, hay que resolver el incidente.
+on-call-exhausted = Presupuesto agotado: SLO no cumplido. Termina de todos modos, hay que resolver el incidente.
 on-call-abandon = Guardia abandonada: has dejado el incidente.
 on-call-end-title = Fin de la guardia
 on-call-end-intro = El incidente está resuelto. Aquí tienes tu tarjeta de puntuación, para compartir (no se envía nada: la copias donde quieras).
