@@ -531,4 +531,19 @@ export const PAGES: Record<string, Page> = {
   ausearch: { section: 8, options: ['m', 'ts', 'c', 'i'] },
   audit2why: { options: ['a'] },
   audit2allow: { options: ['a', 'M', 'w'] },
-};
+  searchsploit: {
+    section: 8,
+    options: ['s', 'v', 'l', 'h', 'V'],
+    examples: ['searchsploit apache 2.4.53', 'searchsploit -s nginx -v 1.18', 'searchsploit -l'],
+    see: ['nmap', 'curl', 'grep'],
+  },
+  rkhunter: {
+    section: 8,
+    examples: ['sudo rkhunter --check', 'sudo rkhunter --list', 'sudo rkhunter --version'],
+    see: ['lynis', 'fail2ban', 'ufw'],
+  },
+  msfconsole: {
+    section: 8,
+    examples: ['msfconsole', 'msfconsole -q -x "use exploit/unix/webapp/cve_2099_1234; set RHOSTS 192.0.2.29; exploit"', 'msfconsole -V'],
+    see: ['searchsploit', 'nmap', 'curl'],
+  },};

@@ -5335,3 +5335,18 @@ man-apparmor_d = la syntaxe des profils AppArmor : /etc/apparmor.d. Un fichier c
     .example-6 = lire au-delà des droits des fichiers, comme le fait root
     .example-7 = refuser, même en mode complain
     .example-8 = les règles propres au site, à part de celles du paquet
+man-searchsploit = cherche des vulnérabilités connues dans la base de données Exploit-DB : searchsploit <service> [version] ou searchsploit -s <service> -v <version>. La recherche s'effectue contre une base de données simulée de CVE fictifs (format CVE-2099-NNNN) qui correspondent aux services du chapitre actuel. Aucune connexion réseau réelle n'est établie. À utiliser pour la recherche de vulnérabilités lors de tests d'intrusion autorisés.
+    .synopsis = searchsploit [options] <service> [version]
+    .option-s = nom du service à rechercher.
+    .option-v = version à rechercher.
+    .option-l = lister toutes les vulnérabilités disponibles.
+    .example-1 = rechercher les vulnérabilités d'Apache 2.4.53
+    .example-2 = rechercher les vulnérabilités d'OpenSSH
+    .example-3 = lister toutes les vulnérabilités
+
+man-rkhunter = vérifie la présence de rootkits et de fichiers suspects : rkhunter --check effectue une analyse complète (en lecture seule, sans rien modifier) et signale les avertissements, les éléments suspects et les éléments OK. L'analyse vérifie : les problèmes de configuration SSH, les processus suspects, les fichiers suspects, les comptes utilisateurs suspects et les ports d'écoute suspects. Tous les résultats sont simulés en fonction de l'état du chapitre. À utiliser pour l'investigation d'incidents et le durcissement du système.
+    .synopsis = rkhunter --check
+    .example-1 = lancer une analyse complète du système
+    .example-2 = vérifier le résumé des résultats de l'analyse
+man-metasploit = le framework d'exploitation (SIMULÉ) : msfconsole démarre une session interactive où vous pouvez utiliser des exploits contre des CVE fictifs (CVE-2099-NNNN). Il s'agit d'un environnement SÛR et SIMULÉ - aucune exploitation réelle n'a lieu. Commandes : use <exploit>, search <cve>, set <option> <value>, exploit, sessions. À utiliser uniquement dans le cadre de tests d'intrusion autorisés.
+
