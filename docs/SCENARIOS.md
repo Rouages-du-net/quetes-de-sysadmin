@@ -5797,3 +5797,135 @@ defenders' side keeps both: a beacon's config is a keyring, the
 defensible version of the chapter is one command shorter, and
 publishing a name is a one-way door — the case file, the checksums and
 the verified mirror are what let anyone else swear to the same files.
+## Story 20: Red Team (four chapters)
+
+Red Team is an authorized penetration testing simulation that teaches offensive
+security concepts in a safe, controlled environment. The story opens after
+"Le périmétre" (The Audit) to ensure players understand the importance of
+proper authorization and scope.
+
+All CVEs used in this story are FICTITIOUS (CVE-2099-NNNN format) to ensure
+no real vulnerabilities are disclosed. All actions are within an authorized,
+simulated penetration test.
+
+### Tools introduced
+
+| Tool | Simulated differences |
+|---|---|
+| `searchsploit` | Only searches a predefined database of fictitious CVEs; no real Exploit-DB access; no -x (download) or -m (mirror) options |
+| `msfconsole` | Only works with fictitious CVEs; no real exploitation; only modifies simulated game state; limited exploit modules available |
+
+### Chapter 1 … Reconnaissance
+
+| Step | Command learnt |
+|---|---|
+| Read scope | `cat scope.txt` |
+| Scan target | `nmap redfort.internal`, `nmap -sV redfort.internal` |
+| Save results | `nmap -sV -oN scan-results.txt redfort.internal` |
+| Document | Edit `notes.md` |
+
+Goal checked on the state: A successful nmap scan of redfort.internal (192.0.2.29)
+with scan results saved to a file. Expected findings: Ports 22 (OpenSSH 8.9), 80
+(Apache 2.4.53), 443 (Apache 2.4.53), 445 (Samba 4.15.0).
+
+### Chapter 2 … Vulnerability Research
+
+| Step | Command learnt |
+|---|---|
+| Search vulnerabilities | `searchsploit apache 2.4.53`, `searchsploit openssh 8.9` |
+| List services | `searchsploit -l` |
+| Document | Edit `vulnerabilities.txt` |
+
+Goal checked on the state: Use of searchsploit to identify vulnerabilities for
+the services discovered in Chapter 1. Expected findings: CVE-2099-5001 (Apache),
+CVE-2099-5002 (OpenSSH), CVE-2099-5003 (Custom Web App), CVE-2099-5004 (Samba).
+
+### Chapter 3 … Exploitation
+
+| Step | Command learnt |
+|---|---|
+| Start msfconsole | `msfconsole` |
+| Search exploits | `search cve_2099` |
+| Select exploit | `use exploit/unix/webapp/cve_2099_5003` |
+| Set options | `set RHOSTS 192.0.2.29` |
+| Run exploit | `exploit` |
+
+Goal checked on the state: Successful exploitation of CVE-2099-5003 using
+msfconsole with a session established on the target.
+
+### Chapter 4 … Post-Exploitation
+
+| Step | Command learnt |
+|---|---|
+| Review findings | `cat scan-results.txt`, `cat vulnerabilities.txt` |
+| Document attack chain | Edit `report.md` |
+| Clean up | Remove test files |
+
+Goal checked on the state: Comprehensive report created in report.md documenting
+the complete attack chain from reconnaissance to exploitation.
+
+## Story 21: Blue Team (four chapters)
+
+Blue Team is an incident response and detection simulation that teaches defensive
+security concepts. The story opens after Red Team to allow players to see both
+sides of the security equation.
+
+### Tools introduced
+
+| Tool | Simulated differences |
+|---|---|
+| `rkhunter` | Only checks a predefined set of indicators; no real file system scans; limited checks available |
+
+### Chapter 1 … Detection
+
+| Step | Command learnt |
+|---|---|
+| Check auth logs | `cat /var/log/auth.log`, `grep "Failed password" /var/log/auth.log` |
+| Check system logs | `cat /var/log/syslog` |
+| Identify IPs | `grep "198.51.100.5" /var/log/auth.log` |
+| Document | Edit `incident-log.md` |
+
+Goal checked on the state: Identification of suspicious activity from logs including
+failed SSH login attempts, successful login for user 'hacker', and suspicious
+process execution. Expected IPs: 198.51.100.5.
+
+### Chapter 2 … Investigation
+
+| Step | Command learnt |
+|---|---|
+| Run rkhunter | `sudo rkhunter --check` |
+| Check /tmp | `ls -la /tmp/` |
+| Check users | `grep hacker /etc/passwd` |
+| Document | Edit `scan-results.md` |
+
+Goal checked on the state: rkhunter scan completed with findings documented.
+Expected findings: Root login allowed, suspicious process (/tmp/.malicious_script.sh),
+suspicious file (/tmp/.hacker), suspicious user (hacker), suspicious port (31337).
+
+### Chapter 3 … Containment
+
+| Step | Command learnt |
+|---|---|
+| Enable firewall | `sudo ufw enable` |
+| Block IP | `sudo ufw deny from 198.51.100.5` |
+| Enable fail2ban | `sudo systemctl enable --now fail2ban` |
+| Remove user | `sudo userdel hacker` |
+| Remove files | `sudo rm /tmp/.hacker /tmp/.malicious_script.sh` |
+| Document | Edit `containment-steps.md` |
+
+Goal checked on the state: Firewall enabled, attacker IP blocked, fail2ban enabled,
+hacker user removed, malicious files removed.
+
+### Chapter 4 … Hardening
+
+| Step | Command learnt |
+|---|---|
+| Update packages | `sudo apt update && sudo apt upgrade` |
+| Configure SSH | Edit `/etc/ssh/sshd_config` |
+| Configure firewall | `sudo ufw allow 22,80,443` |
+| Verify | `sudo rkhunter --check` |
+| Document | Edit `hardening-report.md` |
+
+Goal checked on the state: All packages updated, SSH configured securely (root
+login disabled), firewall configured to allow only necessary ports, final rkhunter
+scan shows 0 warnings.

@@ -111,3 +111,8 @@ story-hostel = The Hostel
 
 story-ghost-net = The Ghost Net
     .summary = Veloce-IT pays its ransomware in silence, and you found the ledger. Follow the trail from a hidden partition to the attackers' own infrastructure: exfiltrate the evidence, trace the payments, walk the lateral path, and hold the line when the counter-attack comes. The one offensive story of the game — replaying an attack to understand it, on an entirely simulated network.
+story-red-team = Red Team
+    .summary = An authorized penetration test: perform reconnaissance with nmap, research vulnerabilities with searchsploit, exploit targets with metasploit (simulated), and document your findings. All CVEs are fictitious, all actions are within an authorized scope.
+
+story-blue-team = Blue Team
+    .summary = Incident response and detection: detect attacks in logs, investigate with rkhunter, contain threats with firewall rules, and harden systems against future attacks. Learn defensive security in a safe, simulated environment.

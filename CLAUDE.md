@@ -423,6 +423,14 @@ presents them for people.
   by the story (`state.scan`: machines, services, scope; `state.scans` keeps
   each scan); `src/engine/lynis.ts` and `commands/lynis.ts`: Lynis
   (findings read from the machine's state, `/var/log/lynis-report.dat`).
+- `src/engine/searchsploit.ts` and `commands/searchsploit.ts`: searchsploit
+  (vulnerability database with fictitious CVEs, `state.searchsploit`:
+  vulnerabilities, searches).
+- `src/engine/rkhunter.ts` and `commands/rkhunter.ts`: rkhunter
+  (rootkit detection simulation, `state.rkhunter`: findings, scan results).
+- `src/engine/metasploit.ts` and `commands/metasploit.ts`: metasploit-lite
+  (simplified exploitation framework, `state.metasploit`: exploits, attempts,
+  sessions).
 - `chapters/watch.ts`: what the chapters of "The Watch" share (the
   `kneader` server (`petrin` in French), six months after "The Audit": accounts, `watchWorld`, the
   fictitious `CVE-2099-NNNNN` of the bulletin); `bulletin.ts`,

@@ -42,7 +42,11 @@ export const PATH: Path[] = [
   },
   { id: 'production', chapters: ['reboot-night', 'full-disk', 'memory', 'inodes', 'clock', 'probe', 'post-mortem', 'bottleneck', 'tired-disk', 'new-disk', 'more-room', 'stuck-boot', 'boot-order', 'restart-loop', 'slow-boot', 'late-disk', 'heavy-load', 'quota', 'too-many-files', 'stuck-process', 'portable-script', 'rc-services', 'last-rule', 'read-first', 'byte-order', 'switch-over', 'copybook', 'return-code', 'late-file', 'inquiry', 'spooled', 'save-file', 'line-endings', 'service-logon', 'log-flood', 'too-many-clients', 'slow-query', 'read-only', 'failover', 'central-logs', 'journal-full', 'ssh-alerts', 'blind-spot', 'threshold', 'quiet-hours', 'stuck-queue', 'paper-trail', 'cold-start', 'wrong-side', 'tight-fit', 'no-failover', 'sick-server', 'split-brain', 'sleeping-connections', 'broken-replica', 'mailbox-full', 'last-cut', 'down-in-order', 'old-battery', 'what-we-have', 'rebuild', 'switch-and-learn'] },
   { id: 'identities', chapters: ['second-day', 'departure', 'shared-rights', 'keys', 'directory', 'wifi', 'nfs-export', 'nfs-owners', 'samba-share', 'smb-mount', 'full-volume', 'two-locks', 'service-logon', 'comings-and-goings', 'stale-password', 'unapplied-policy', 'dormant-accounts'] },
-];
+    chapters: ['red-team-recon', 'red-team-vuln-research', 'red-team-exploitation', 'red-team-post-exploit'],
+    chapters: ['blue-team-detection', 'blue-team-investigation', 'blue-team-containment', 'blue-team-hardening'],
+      'scope', 'report', 'exposure', 'traces', 'follow-up',
+      'red-team-recon', 'red-team-vuln-research', 'red-team-exploitation', 'red-team-post-exploit',
+      'blue-team-detection', 'blue-team-investigation', 'blue-team-containment', 'blue-team-hardening',];
 
 export type StepState = 'done' | 'open' | 'locked' | 'no-key';
 

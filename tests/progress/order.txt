@@ -191,3 +191,11 @@ nuclear-option
 impersonation
 meltdown
 endgame-leak
+red-team-recon
+red-team-vuln-research
+red-team-exploitation
+red-team-post-exploit
+blue-team-detection
+blue-team-investigation
+blue-team-containment
+blue-team-hardening

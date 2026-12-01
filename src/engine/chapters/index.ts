@@ -60,6 +60,8 @@ import { chapters as tenantsUnion } from '../stories/tenants-union';
 import { chapters as hostel } from '../stories/hostel';
 import { chapters as ghostNet } from '../stories/ghost-net';
 
+import { redTeam } from './red-team';
+import { blueTeam } from './blue-team';
 // Stories open little by little: each one says, in `after`, the chapters
 // to finish before receiving its key (see unlocking.ts and docs/SCENARIOS.md).
 export const STORIES: Story[] = [
@@ -118,6 +120,16 @@ export const STORIES: Story[] = [
   { id: 'hostel', after: ['spare-key', 'first-plan'], chapters: hostel },
   { id: 'ghost-net', after: ['eradication', 'spare-key'], chapters: ghostNet },
 ];
+{
+    id: 'red-team',
+    after: ['scope'], // Requires understanding of audit scope first
+    chapters: redTeam,
+  },
+{
+    id: 'blue-team',
+    after: ['red-team-post-exploit'], // Blue Team builds on Red Team knowledge
+    chapters: blueTeam,
+  },];
 
 // All chapters, across all stories (unique identifiers).
 export const CHAPTERS: Chapter[] = STORIES.flatMap((h) => h.chapters);
