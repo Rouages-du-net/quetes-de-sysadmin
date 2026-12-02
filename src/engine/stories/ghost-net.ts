@@ -3,5 +3,6 @@
 // the stories, and what it opens after, are in chapters/index.ts.
 import type { Chapter } from '../world';
 import { shadowExfil } from '../chapters/shadow-exfil';
+import { backupRoom } from '../chapters/backup-room';
 
-export const chapters: Chapter[] = [shadowExfil];
+export const chapters: Chapter[] = [shadowExfil, backupRoom];

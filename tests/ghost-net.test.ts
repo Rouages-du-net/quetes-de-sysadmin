@@ -10,7 +10,7 @@ import { prerequisites } from '../src/engine/unlocking';
 import { translator } from '../src/texts';
 import { languagesFor, machinesInLanguage } from './names';
 import { name } from '../src/engine/world';
-import { PAYMENTS_CSV, PHOBOS_NOTE, ATTACKER, LEDGER_MARKER, LOG_MARKER, NOTE_MARKER } from '../src/engine/chapters/ghost-net';
+import { PAYMENTS_CSV, PHOBOS_NOTE, ATTACKER, BACKUP_PASSWORD, LEDGER_MARKER, LOG_MARKER, NOTE_MARKER, VAULT } from '../src/engine/chapters/ghost-net';
 
 const PASSWORD = 'nightshift-11';
 const USB = '/media/usb';
@@ -18,8 +18,10 @@ const USB = '/media/usb';
 describe('The Ghost Net: the world', () => {
   it('keeps its fiction in documentation space', () => {
     expect(ATTACKER).toMatch(/^198\.51\.100\.\d+$/);
+    expect(VAULT).toMatch(/^192\.0\.2\.\d+$/);
     expect(PAYMENTS_CSV).toContain('PHOBOS_GROUP-');
     expect(PHOBOS_NOTE).toContain('72 hours');
+    expect(BACKUP_PASSWORD).toMatch(/^[A-Za-z0-9-]+$/);
   });
 });
 
@@ -30,8 +32,8 @@ for (const language of languagesFor('ghost-net'))
     const L = (line: string) => machinesInLanguage(t, line);
     const contains = (all: string, text: string) => fr && expect(all).toContain(text);
 
-    function play() {
-      const c = new Console({ language, finished: [...STORIES[0].chapters.map((x) => x.id), ...prerequisites('ghost-net')] });
+    function play(...done: string[]) {
+      const c = new Console({ language, finished: [...STORIES[0].chapters.map((x) => x.id), ...prerequisites('ghost-net'), ...done] });
       const sh = () => c.remote?.shell ?? c.shell;
       const one = (l: string) => {
         const o = c.execute(L(l));
@@ -107,6 +109,59 @@ for (const language of languagesFor('ghost-net'))
       const stillThere = run('sudo ls /var/lib/.sysupdate');
       expect(stillThere).toContain('payments.csv');
       expect(finished()).toBe(false);
+    });
+
+    // ——— Chapter 2: The Backup Room ———
+
+    it('chapter 2 — solution: the job, the script, the room, the synced ledger, the invoices', () => {
+      const { run, finished, everything } = play('shadow-exfil');
+      let all = run('sudo crontab -l');
+      expect(all).toContain('offsite-sync');
+
+      all = run('sudo cat /usr/local/bin/offsite-sync');
+      expect(all).toContain('backup@vault.internal');
+      expect(finished()).toBe(false);
+
+      all = run('ssh backup@vault.internal');
+      expect(all).toContain('authenticity of host');
+      all = run(BACKUP_PASSWORD);
+      expect(all).toContain('Linux vault');
+
+      all = run('ls -la /srv/vault/prod-srv-04');
+      expect(all).toContain('.sysupdate');
+      all = run('cat /srv/vault/prod-srv-04/.sysupdate/payments.csv');
+      expect(all).toContain('amount_btc');
+      expect(finished()).toBe(false);
+
+      all = run('cat /srv/vault/invoices/stor-2026-12.txt');
+      expect(all).toContain('offsite storage');
+      expect(all).toContain('PHOBOS_GROUP');
+      expect(finished()).toBe(true);
+      contains(everything(), 'Tu as terminé La salle des coffres.');
+      expect(everything()).toContain('offsite-sync');
+    });
+
+    it('chapter 2 — false leads: the wrong password, and the invoice alone', () => {
+      const { run, finished } = play('shadow-exfil');
+      run('sudo crontab -l');
+      run('sudo cat /usr/local/bin/offsite-sync');
+      run('ssh backup@vault.internal');
+      const refused = run('hunter2');
+      expect(refused).toContain('Permission denied, please try again.');
+      const inside = run(BACKUP_PASSWORD);
+      expect(inside).toContain('Linux vault');
+
+      // A plain ls hides the synced folder, again.
+      const listed = run('ls /srv/vault/prod-srv-04');
+      expect(listed).not.toContain('.sysupdate');
+
+      // The invoice alone does not close the chapter: the synced ledger is the other half.
+      run('cat /srv/vault/invoices/stor-2027-03.txt');
+      expect(finished()).toBe(false);
+      run('cat /srv/vault/prod-srv-04/.sysupdate/phobos-note.txt');
+      expect(finished()).toBe(false);
+      run('cat /srv/vault/prod-srv-04/.sysupdate/payments.csv');
+      expect(finished()).toBe(true);
     });
 
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {

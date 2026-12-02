@@ -25,3 +25,24 @@ hint-shadow-exfil-purge =
 hint-shadow-exfil-end =
     .lead = Le chapitre se termine quand les trois copies sont sur la clé USB, leurs empreintes prises, et que les originaux ont disparu avec la purge. Vérifie ce que tu as gardé.
     .solution = ls -la /media/usb/evidence, puis sudo sha256sum /media/usb/evidence/*
+
+## Chapitre 2 — La salle des coffres
+
+hint-backup-room-job =
+    .lead = Une tâche dont personne ne se souvient vivre là où vit le travail planifié : la crontab de root, ou /etc/cron.d (man crontab, sudo pour lire celle de root).
+    .solution = sudo crontab -l, puis sudo cat /usr/local/bin/offsite-sync
+hint-backup-room-script =
+    .lead = Lis le script que la tâche lance : une commande planifiée n'est calme que si ce qu'elle lance l'est. Certains scripts transportent plus que des commandes (sudo cat).
+    .solution = sudo cat /usr/local/bin/offsite-sync — le compte de la salle et son mot de passe sont dans les commentaires, et les lignes rsync disent où vont les copies
+hint-backup-room-connected =
+    .lead = Le script nomme la salle : backup@vault.internal. Connecte-toi avec le compte de la tâche, avec le mot de passe que le script contient (ssh demande ; la question de la clé d'hôte se répond yes, comme au premier contact).
+    .solution = ssh backup@vault.internal, puis le mot de passe du script
+hint-backup-room-ledger-copy =
+    .lead = La tâche pousse /var/lib/.sysupdate vers la salle : le dossier caché existe donc ici aussi, sous /srv/vault/prod-srv-04 (encore un nom à point : ls -la).
+    .solution = ls -la /srv/vault/prod-srv-04, puis cat /srv/vault/prod-srv-04/.sysupdate/payments.csv
+hint-backup-room-invoice =
+    .lead = La salle facture son client : une facture par trimestre, dans /srv/vault/invoices. Compare leur contenu avec le grand livre de ta clé USB.
+    .solution = cat /srv/vault/invoices/stor-2026-12.txt
+hint-backup-room-end =
+    .lead = Le chapitre se termine quand la session vault a montré le grand livre synchronisé et une facture. Lis, note, sors : ne touche à rien.
+    .solution = cat /srv/vault/prod-srv-04/.sysupdate/phobos-note.txt et cat /srv/vault/invoices/stor-2027-03.txt, puis exit

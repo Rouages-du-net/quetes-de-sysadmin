@@ -6478,6 +6478,7 @@
     "spare-key"
    ],
    "texts": [
+    "chapter-backup-room.ftl",
     "chapter-departure.ftl",
     "chapter-shadow-exfil.ftl",
     "hints-ghost-net.ftl"
@@ -6511,6 +6512,29 @@
       "exit"
      ],
      "events": 7,
+     "minutes": 30
+    },
+    {
+     "id": "backup-room",
+     "number": 2,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 6,
      "minutes": 30
     }
    ]

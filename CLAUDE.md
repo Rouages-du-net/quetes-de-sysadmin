@@ -1056,8 +1056,10 @@ presents them for people.
   addresses, fictitious CVEs; `shadow`, the prod server, built by
   `ghostWorld()`, the evidence markers and `usbHas()` for the copies on
   the USB key, `said()` for what a command showed); `shadow-exfil.ts`
-  (chapter 1, the hidden directory and the purge), the later chapters
-  landing as scaffolds one PR each. Tests: `tests/ghost-net.test.ts`.
+  (chapter 1, the hidden directory and the purge); `backup-room.ts`
+  (chapter 2, the nightly job's leaked credentials and `vault`, the
+  story's first internal host, reached with ssh from shadow), the later
+  chapters landing as scaffolds one PR each. Tests: `tests/ghost-net.test.ts`.
 - `src/interface/`: the interface. `game.ts`: `mount()`, the entry, builds
   each part with a shared context (`context.ts`: the options, texts,
   console, progress, display settings, and what one part asks of another;
