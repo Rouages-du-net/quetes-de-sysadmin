@@ -6470,6 +6470,50 @@
      "minutes": 30
     }
    ]
+  },
+  {
+   "id": "ghost-net",
+   "after": [
+    "eradication",
+    "spare-key"
+   ],
+   "texts": [
+    "chapter-departure.ftl",
+    "chapter-shadow-exfil.ftl",
+    "hints-ghost-net.ftl"
+   ],
+   "chapters": [
+    {
+     "id": "shadow-exfil",
+     "number": 1,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "cp",
+      "mkdir",
+      "mv",
+      "sha256sum",
+      "sudo",
+      "nano",
+      "df",
+      "du",
+      "ps",
+      "ss",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 7,
+     "minutes": 30
+    }
+   ]
   }
  ]
 }

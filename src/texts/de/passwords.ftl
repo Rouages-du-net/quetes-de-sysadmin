@@ -108,3 +108,5 @@ password-switchback-27 = serpentine-27
 password-mind-the-damp-24 = vorsicht-feuchtigkeit-24
 ## The Hostel
 password-bunk-bed-42 = etagenbett-42
+## The Ghost Net
+password-nightshift-11 = nachtschicht-11
