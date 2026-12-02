@@ -5445,3 +5445,39 @@ start), the database password changed in OpenBao only (it no longer matches
 the database; the log shows it wasn't read), Bunks restarted with the
 revoked token, a new token too wide, Bunks restarted before the rotation.
 
+
+## Story 54: The Ghost Net (seven chapters, scaffolds)
+
+The game's one offensive story (see `docs/OFFENSIVE-STORY.md` for why it
+exists and what its author owns): you play an ethical sysadmin at
+Veloce-IT who finds the ledger of the company's ransom payments, and
+follows the trail into the attackers' own infrastructure with the help of
+Ghost_Net, a contact met in the logs. Replaying an attack to understand
+it. Everything is fictional — Veloce-IT, Phobos_Group, Ghost_Net,
+Captain Igor Karenin — the machines and addresses are documentation ones
+(RFC 5737: 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), and the
+vulnerabilities, when they appear, keep the game's fictitious form
+(CVE-2099-NNNNN). No real network, no real tool output beyond what the
+simulated commands already answer; the story is played on `shadow`
+(prod-srv-04, 192.0.2.240), Veloce-IT's production server, and on the
+internal hosts its chapters declare. It opens after "Eradication"
+(containing an implant) and "The Spare Key" (accounts and their keys),
+and extends the security path.
+
+The chapters land as scaffolds first (world, objectives, texts, hints,
+simplified checks) and deepen in later passes. The titles below are the
+arc's; the mechanics named in the design brief (Threat Level, Suspicion
+Index, countdowns) arrive with their chapter's deepening.
+
+| # | Chapter (planned id) | What it teaches |
+|---|---|---|
+| 1 | The Hidden Partition (`shadow-exfil`) | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
+| 2 | The Backup Room (`backup-room`) | Recon of the backups that know too much (`find`, `grep`, `zgrep`), a first note that anchors the trail |
+| 3 | The Lateral Move (`lateral-move`) | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
+| 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
+| 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
+| 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
+| 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
+
+Each chapter's sheet (steps, goal checked on the state, several
+solutions, expected traps) is filled here as the chapter lands.
