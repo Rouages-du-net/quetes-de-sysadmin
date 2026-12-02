@@ -126,6 +126,11 @@ export const MACHINES: Machine[] = [
   machine('latch', '192.0.2.196', 'tenants-union'),
   // The Hostel: a cooperative hostel's secrets server (OpenBao), behind its booking site Bunks.
   machine('padlock', '192.0.2.226', 'hostel'),
+  // The Ghost Net: Veloce-IT's production server (prod-srv-04), where an
+  // ethical sysadmin finds what the company hides. The offensive story's
+  // other machines (its backup environment, Phobos_Group's nodes) are
+  // internal hosts of its chapters. See docs/OFFENSIVE-STORY.md.
+  machine('shadow', '192.0.2.240', 'ghost-net'),
 ];
 
 /**

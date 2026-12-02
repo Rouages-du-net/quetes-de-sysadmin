@@ -108,3 +108,6 @@ story-tenants-union = El Sindicato de Inquilinos
     .summary = La aplicación de reparaciones de un sindicato de inquilinos guarda la contraseña de su base de datos en git, en claro, y el repositorio fue público durante tres días. Cifra los secretos con sops y age para que puedan quedarse en git, descífralos al desplegar, cambia lo que se filtró; luego da la bienvenida a un voluntario y despide a otro, claves incluidas.
 story-hostel = El Albergue
     .summary = Un albergue juvenil cooperativo guarda las contraseñas de su sitio de reservas en OpenBao, una caja fuerte de secretos. Un corte de luz nocturno la deja sellada; luego resulta que el sitio lee sus secretos con el todopoderoso token root; luego su token acaba en un foro público. Desella con fragmentos de clave, escribe una política, ponles límites a los tokens y rastrea una fuga en el registro de auditoría.
+
+story-ghost-net = La Red Fantasma
+    .summary = Veloce-IT paga en silencio a su banda de ransomware y has encontrado el libro de cuentas. Sigue el rastro desde una partición oculta hasta la propia infraestructura de los atacantes: exfiltra las pruebas, rastrea los pagos, avanza lateralmente y resiste cuando llegue el contraataque. La única historia ofensiva del juego: reproducir un ataque para entenderlo, en una red totalmente simulada.

@@ -108,3 +108,6 @@ story-tenants-union = Le Syndicat des locataires
     .summary = L'appli de réparations d'un syndicat de locataires garde le mot de passe de sa base dans git, en clair, et le dépôt a été public trois jours. Chiffre les secrets avec sops et age pour qu'ils puissent rester dans git, déchiffre-les au déploiement, change ce qui a fuité ; puis accueille un bénévole et dis au revoir à un autre, clés comprises.
 story-hostel = L'Auberge
     .summary = Une auberge de jeunesse coopérative garde les mots de passe de son site de réservation dans OpenBao, un coffre-fort à secrets. Une coupure de courant nocturne le laisse scellé ; puis on découvre que le site lit ses secrets avec le jeton root tout-puissant ; puis son jeton finit sur un forum public. Desceller avec des parts de clé, écrire une politique, borner les jetons et retracer une fuite dans le journal d'audit.
+
+story-ghost-net = Le Filet fantôme
+    .summary = Veloce-IT paie ses rançongiciels en silence, et tu as trouvé le registre. Suis la piste, d'une partition cachée jusqu'aux propres infrastructures des attaquants : exfiltre les preuves, trace les paiements, avance par bonds latéraux, et tiens la ligne quand la contre-attaque vient. La seule histoire offensive du jeu — rejouer une attaque pour la comprendre, sur un réseau entièrement simulé.
