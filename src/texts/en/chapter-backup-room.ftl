@@ -91,6 +91,17 @@ backup-room-event-invoice =
     same crew your incident team negotiated with. You are reading the
     subscription's paperwork from the provider's side.
 
+backup-room-event-warning =
+    The room's telemetry is taking notice: every command of this session
+    lands in a log somebody reads, and a sweep from / is a shout. Finish
+    the reads you came for, and go — a quiet guest does not wander.
+
+backup-room-event-watched =
+    The SOC closed your session on vault: the connection was cut from the
+    other side. They are watching the backup account now, so the next
+    visit starts already noticed — keep it short, keep it quiet, and take
+    only what you still need.
+
 backup-room-event-end =
     Ghost_Net: "Good. Same wallet on both sides: the ledger's payments
     and the room's invoices. That is the trail from the books to the

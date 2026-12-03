@@ -164,6 +164,37 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    it('chapter 2 — threat level: the telemetry counts, a sweep is loud, the SOC cuts at 100', () => {
+      const { run, finished } = play('shadow-exfil');
+      run('sudo crontab -l');
+      run('sudo cat /usr/local/bin/offsite-sync');
+      run('ssh backup@vault.internal');
+      run(BACKUP_PASSWORD);
+
+      // Every command of the session lands in the room's logs; a sweep from / is louder.
+      const quiet = run('cat /srv/vault/README.txt');
+      expect(quiet).toContain('[THREAT LEVEL: 25%]');
+      const loud = run('find / -name stor-2026-12.txt');
+      expect(loud).toContain('[THREAT LEVEL: 45%]');
+      expect(finished()).toBe(false);
+
+      // At 100, the SOC closes the session from the other side.
+      let cut = '';
+      for (let i = 0; i < 11; i++) cut = run('hostname');
+      expect(cut).toContain('SOC TELEMETRY');
+      expect(cut).toContain('Connection to vault.internal closed.');
+      expect(finished()).toBe(false);
+
+      // The account is watched now: the next visit starts already noticed.
+      run('ssh backup@vault.internal');
+      const again = run(BACKUP_PASSWORD);
+      expect(again).toContain('Linux vault');
+      const watched = run('cat /srv/vault/prod-srv-04/.sysupdate/payments.csv');
+      expect(watched).toContain('[THREAT LEVEL: 65%]');
+      expect(watched).toContain('amount_btc');
+      expect(finished()).toBe(false);
+    });
+
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {
       const { run, finished } = play();
       run(`sudo grep ${ATTACKER} /var/log/auth.log`);
