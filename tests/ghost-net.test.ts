@@ -292,7 +292,7 @@ for (const language of languagesFor('ghost-net'))
       contains(everything(), 'Tu as terminé La voix sur le canal.');
     });
 
-    it('chapter 5 — false leads: generic answers climb the index, the lockout, the redial', () => {
+    it('chapter 5 — false leads: generic answers climb the index, the lockout is terminal', () => {
       const { run, finished } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option');
       run('cat ~/osint.md');
       const vague = run('echo "[YOU] It is urgent, I need access now, trust me." >> ~/comms/channel-04.log');
@@ -304,13 +304,15 @@ for (const language of languagesFor('ghost-net'))
       expect(third).toContain('SUSPICION INDEX: 100%');
       expect(finished()).toBe(false);
 
-      // A fresh channel (a luxury the deepening will take away), then the anchored answers.
+      // The lockout is terminal: no redial, no answer, the log stays frozen.
       const redial = run('echo "[REDIAL]" >> ~/comms/channel-04.log');
-      expect(redial).toContain('reopened');
-      run('echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log');
-      const last = run('echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log');
-      expect(last).toContain('svc-maint');
-      expect(finished()).toBe(true);
+      expect(redial).not.toContain('reopened');
+      const after = run('echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log');
+      expect(after).not.toContain('matches the shift log');
+      const frozen = run('tail -n 3 ~/comms/channel-04.log');
+      expect(frozen).toContain('CHANNEL LOCKED');
+      expect(frozen).toContain('[YOU] Meridian Mechanical');
+      expect(finished()).toBe(false);
     });
 
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {

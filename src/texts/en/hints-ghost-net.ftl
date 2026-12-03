@@ -92,5 +92,5 @@ hint-impersonation-handover =
     .lead = The door is held open — keep it brief, and anchor on the dossier: the window and the scope, in the crew's own words. The handover rides in the transcript.
     .solution = echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log
 hint-impersonation-end =
-    .lead = The chapter ends when the coordinator hands the maintenance access over: the relay, the account, the one-time code. If the index climbs, read the dossier again before answering; if the channel locks, [REDIAL] reopens one.
+    .lead = The chapter ends when the coordinator hands the maintenance access over: the relay, the account, the one-time code. If the index climbs, read the dossier again before answering; if the channel locks, the window is over — leave the chapter and come back for a fresh call.
     .solution = cat ~/comms/channel-04.log — the handover is the last lines

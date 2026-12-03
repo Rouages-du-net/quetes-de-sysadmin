@@ -62,8 +62,10 @@ impersonation-comms-readme =
     - Appuie chaque réponse sur le dossier (~/osint.md) : le
       prestataire, le ticket, la fenêtre, le périmètre. Les réponses
       génériques montent l'indice ; à 100 % le canal se verrouille.
-    - S'il se verrouille, ajouter [REDIAL] ouvre un canal neuf — un
-      luxe que l'approfondissement retirera.
+    - S'il se verrouille, la fenêtre est perdue : le coordinateur ne
+      rappelle pas une ligne signalée. Quitte le chapitre et reviens
+      passer un nouvel appel — l'habitude à prendre, c'est de ne pas en
+      avoir besoin.
 
 ## Events
 
@@ -95,11 +97,10 @@ impersonation-event-warning =
 impersonation-event-locked =
     Le canal s'est verrouillé : à 100 %, le coordinateur renvoie les
     appels de maintenance au bureau du prestataire, en heures
-    ouvrées — et un bureau garde des traces. L'échafaudage te laisse
-    rappeler : ajouter [REDIAL] rouvre un canal neuf avec l'indice de
-    retour au départ. L'approfondissement rendra le verrouillage
-    définitif ; l'habitude à prendre maintenant, c'est de ne pas en
-    avoir besoin.
+    ouvrées — et un bureau garde des traces. Le verrouillage est
+    définitif : personne ne rappelle une ligne signalée, et la fenêtre
+    se ferme avec lui. Quitte le chapitre et reviens passer un nouvel
+    appel ; l'habitude à prendre, c'est de ne pas en avoir besoin.
 
 impersonation-event-handover =
     Remise : la passerelle a dégagé « l'équipage Meridian » pour le VLAN

@@ -5595,9 +5595,10 @@ contractor (Meridian Mechanical), the ticket in the public duty board
 (ML-0417), the window (02:00-04:00, second Tuesday), the scope (loop B
 pump sensor swap). The Suspicion Index of the design brief, scaffold
 grown: it starts at 25%, an anchored answer lowers it by 15, a generic
-one raises it by 25, and at 100% the channel locks — the scaffold lets
-the player redial (`[REDIAL]`), the deepening will not. Two anchored
-answers and the coordinator hands the maintenance access over (relay
+one raises it by 25, and at 100% the channel locks, terminally (the
+deepening): the coordinator does not call back into a flagged line, and
+the run ends unwon — re-opening the chapter makes a fresh call. Two
+anchored answers and the coordinator hands the maintenance access over (relay
 10.105.4.20, account `svc-maint`, one-time code), which is the door
 to chapter 6's SCADA gateway.
 
