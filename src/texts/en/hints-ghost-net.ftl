@@ -35,8 +35,8 @@ hint-backup-room-script =
     .lead = Read the script the job runs: scheduled commands are only as quiet as what they run. Some scripts carry more than commands (sudo cat).
     .solution = sudo cat /usr/local/bin/offsite-sync — the room's account and its password are in the comments, and the rsync lines say where the copies go
 hint-backup-room-connected =
-    .lead = The script names the room: backup@vault.internal. Connect as the job's account, with the password the script holds (ssh asks; the host key question is answered yes, as always on first contact).
-    .solution = ssh backup@vault.internal, then the password from the script
+    .lead = The script names the room: vault.internal. Connect with the password the script holds (ssh asks; the host key question is answered yes, as always on first contact).
+    .solution = ssh vault.internal, then the password from the script
 hint-backup-room-ledger-copy =
     .lead = The job pushes /var/lib/.sysupdate to the room: the hidden folder exists here too, under /srv/vault/prod-srv-04 (a dot name again: ls -la).
     .solution = ls -la /srv/vault/prod-srv-04, then cat /srv/vault/prod-srv-04/.sysupdate/payments.csv
@@ -50,7 +50,7 @@ hint-backup-room-end =
 ## Chapter 3 — The Lateral Move
 
 hint-lateral-move-notes =
-    .lead = Back to the backup room: the Ghost_Net message says to look under the synced copy of prod-srv-04, for what should never have been there (ssh backup@vault.internal, password from the job's script).
+    .lead = Back to the backup room: the Ghost_Net message says to look under the synced copy of prod-srv-04, for what should never have been there (ssh vault.internal, password from the job's script).
     .solution = ssh vault.internal, then ls -la /srv/vault/prod-srv-04 and cat /srv/vault/prod-srv-04/consultant/staging-access.txt
 hint-lateral-move-connected =
     .lead = The notes give the crew's ops box and its password: connect from where you are (from vault, or exit and connect from shadow).
@@ -64,3 +64,18 @@ hint-lateral-move-published =
 hint-lateral-move-end =
     .lead = The chapter ends when a key has been read and key files sit in the publish folder. Check the folder, then leave the box as it was.
     .solution = ls /srv/staging/publish, then exit
+
+## Chapter 4 — The Nuclear Option
+
+hint-nuclear-option-sizes =
+    .lead = Measure before touching anything: size the repositories while the window is open (du -sh on the staging node, du or df on the room). The trace climbs all the same — the deepening will make it tick; today it only watches.
+    .solution = ssh 198.51.100.77, then du -sh /srv/staging; from the room, df -h /srv/vault
+hint-nuclear-option-staging =
+    .lead = The staging repository holds the keys' masters and the published copies: remove both folders, the keys are already out with the victims and the press relay (man rm).
+    .solution = rm -r /srv/staging/keys /srv/staging/publish
+hint-nuclear-option-room =
+    .lead = The room's copy of prod-srv-04 is the other repository: the stolen data must not stay within the crew's reach (ssh vault.internal, password from the job's script).
+    .solution = rm -r /srv/vault/prod-srv-04
+hint-nuclear-option-end =
+    .lead = The chapter ends when both repositories are gone: nothing to rebuild from, whatever the trace finds. Check what is left, then leave the boxes.
+    .solution = ls /srv/staging and ls /srv/vault, then exit

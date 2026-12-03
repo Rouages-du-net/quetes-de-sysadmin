@@ -1061,8 +1061,11 @@ presents them for people.
   story's first internal host, reached with ssh from shadow);
   `lateral-move.ts` (chapter 3, the consultant's notes under the synced
   copy on `vault` and `stage`, the crew's staging node, reached with ssh
-  from vault or shadow), the later chapters landing as scaffolds one PR
-  each. Internal-host ssh sessions always run as the player's account
+  from vault or shadow); `nuclear-option.ts` (chapter 4, the two
+  repositories the crew would rebuild from — the staging node's and the
+  room's copy of the stolen data — measured with `du`/`df` then removed
+  with `rm`, the countdown narrated until its deepening), the later
+  chapters landing as scaffolds one PR each. Internal-host ssh sessions always run as the player's account
   (`you`), so the leaked credentials are passwords for it, not usernames.
   Tests: `tests/ghost-net.test.ts`.
 - `src/interface/`: the interface. `game.ts`: `mount()`, the entry, builds

@@ -5,5 +5,6 @@ import type { Chapter } from '../world';
 import { shadowExfil } from '../chapters/shadow-exfil';
 import { backupRoom } from '../chapters/backup-room';
 import { lateralMove } from '../chapters/lateral-move';
+import { nuclearOption } from '../chapters/nuclear-option';
 
-export const chapters: Chapter[] = [shadowExfil, backupRoom, lateralMove];
+export const chapters: Chapter[] = [shadowExfil, backupRoom, lateralMove, nuclearOption];

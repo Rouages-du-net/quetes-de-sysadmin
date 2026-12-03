@@ -139,6 +139,7 @@ export const CODE_ORDER = [
   'shadow-exfil',
   'backup-room',
   'lateral-move',
+  'nuclear-option',
 ];
 
 // Crockford's Base32: no I, L, O nor U, which would be confused when copying.

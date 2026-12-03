@@ -107,7 +107,7 @@ export const lateralMove: Chapter = {
   steps: ['notes', 'connected', 'keys', 'published', 'end'],
   password: PASSWORD,
   hosts: {
-    vault: vaultHost(() => ({ consultant: d({ 'staging-access.txt': f(STAGING_NOTES, { lines: true, owner: 'backup' }) }, undefined, { owner: 'backup' }) })),
+    vault: vaultHost(() => ({ consultant: d({ 'staging-access.txt': f(STAGING_NOTES, { lines: true, owner: 'you' }) }, undefined, { owner: 'you' }) })),
     stage: stageHost(),
   },
   state: () => ({}),

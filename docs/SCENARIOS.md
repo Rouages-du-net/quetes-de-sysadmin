@@ -5474,7 +5474,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
 | 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
-| 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
+| 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
@@ -5558,6 +5558,31 @@ copied one by one or with the glob. Expected traps: the notes are under
 the synced copy, not announced in the message; reading the keys without
 publishing leaves the leverage unused; publishing without reading
 anything closes nothing; the README alone is not a key.
+
+### Chapter 4 — The Nuclear Option (scaffold)
+
+Still before dawn. The publication rang the bell: the handler started a
+trace from his side (38% and climbing in the scaffold — the ticking
+meter arrives with the deepening). While it runs, the two repositories
+the crew would rebuild from go away: the staging node's
+(`/srv/staging/keys`, the keys' masters, and `/srv/staging/publish`, the
+published copies — already out with the victims and the press relay) and
+the room's copy of what they took (`/srv/vault/prod-srv-04`).
+
+| Step | Command learnt |
+|---|---|
+| The measure | `du -sh /srv/staging` on the staging node, `df -h /srv/vault` on the room |
+| The staging repository | `rm -r /srv/staging/keys /srv/staging/publish` |
+| The room's copy | `ssh vault.internal` (password from the job's script), `rm -r /srv/vault/prod-srv-04` |
+| The exit | `ls` both places, `exit` |
+
+Goal checked on the state: both repositories gone or empty, whatever
+the order (one `rm` per repository, or the whole tree at once). The
+invoices stay: they are evidence now. Expected traps: removing without
+measuring (the events still guide); the masters without the published
+copies, or the reverse; the room alone does not close the chapter; a
+partial `rm` (a permission failure halfway) leaves a repository that
+still counts as standing.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

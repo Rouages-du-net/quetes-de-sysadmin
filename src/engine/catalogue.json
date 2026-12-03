@@ -6481,6 +6481,7 @@
     "chapter-backup-room.ftl",
     "chapter-departure.ftl",
     "chapter-lateral-move.ftl",
+    "chapter-nuclear-option.ftl",
     "chapter-shadow-exfil.ftl",
     "hints-ghost-net.ftl"
    ],
@@ -6563,6 +6564,35 @@
      ],
      "events": 5,
      "minutes": 25
+    },
+    {
+     "id": "nuclear-option",
+     "number": 4,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 4,
+     "minutes": 20
     }
    ]
   }

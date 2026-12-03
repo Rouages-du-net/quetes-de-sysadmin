@@ -213,6 +213,57 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    // ——— Chapter 4: The Nuclear Option ———
+
+    it('chapter 4 — solution: the sizes, the staging repository, the room\'s copy', () => {
+      const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move');
+      let all = run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
+      expect(all).toMatch(/38 ?%/);
+      contains(all, 'trace');
+
+      // The measure comes first, on the staging node.
+      all = run(`ssh ${STAGE}`);
+      all = run(STAGE_PASSWORD);
+      expect(all).toContain('Linux stage');
+      all = run('du -sh /srv/staging');
+      expect(all).toContain('/srv/staging');
+      expect(finished()).toBe(false);
+
+      // The staging repository goes: the masters and the published copies.
+      all = run('rm -r /srv/staging/keys /srv/staging/publish');
+      all = run('ls /srv/staging');
+      expect(all).toContain('README.txt');
+      expect(finished()).toBe(false);
+
+      // The room's copy of the stolen data, measured then removed too.
+      run('exit');
+      all = run('ssh vault.internal');
+      all = run(BACKUP_PASSWORD);
+      expect(all).toContain('Linux vault');
+      run('df -h /srv/vault');
+      all = run('rm -r /srv/vault/prod-srv-04');
+      all = run('ls /srv/vault');
+      expect(all).toContain('invoices');
+      expect(finished()).toBe(true);
+      contains(everything(), 'Tu as terminé L\'option nucléaire.');
+    });
+
+    it('chapter 4 — false leads: the room alone, the masters without the copies', () => {
+      const { run, finished } = play('shadow-exfil', 'backup-room', 'lateral-move');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+      run('rm -r /srv/vault/prod-srv-04');
+      expect(finished()).toBe(false);
+      run('exit');
+      run(`ssh ${STAGE}`);
+      run(STAGE_PASSWORD);
+      // The masters without the published copies: the folder served still holds them.
+      run('rm -r /srv/staging/keys');
+      expect(finished()).toBe(false);
+      run('rm -r /srv/staging/publish');
+      expect(finished()).toBe(true);
+    });
+
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {
       const { run, finished } = play();
       run(`sudo grep ${ATTACKER} /var/log/auth.log`);

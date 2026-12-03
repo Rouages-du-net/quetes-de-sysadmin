@@ -35,8 +35,8 @@ hint-backup-room-script =
     .lead = Lis le script que la tâche lance : une commande planifiée n'est calme que si ce qu'elle lance l'est. Certains scripts transportent plus que des commandes (sudo cat).
     .solution = sudo cat /usr/local/bin/offsite-sync — le compte de la salle et son mot de passe sont dans les commentaires, et les lignes rsync disent où vont les copies
 hint-backup-room-connected =
-    .lead = Le script nomme la salle : backup@vault.internal. Connecte-toi avec le compte de la tâche, avec le mot de passe que le script contient (ssh demande ; la question de la clé d'hôte se répond yes, comme au premier contact).
-    .solution = ssh backup@vault.internal, puis le mot de passe du script
+    .lead = Le script nomme la salle : vault.internal. Connecte-toi avec le mot de passe que le script contient (ssh demande ; la question de la clé d'hôte se répond yes, comme au premier contact).
+    .solution = ssh vault.internal, puis le mot de passe du script
 hint-backup-room-ledger-copy =
     .lead = La tâche pousse /var/lib/.sysupdate vers la salle : le dossier caché existe donc ici aussi, sous /srv/vault/prod-srv-04 (encore un nom à point : ls -la).
     .solution = ls -la /srv/vault/prod-srv-04, puis cat /srv/vault/prod-srv-04/.sysupdate/payments.csv
@@ -50,7 +50,7 @@ hint-backup-room-end =
 ## Chapitre 3 — Le mouvement latéral
 
 hint-lateral-move-notes =
-    .lead = Retour dans la salle de sauvegarde : le message de Ghost_Net dit de chercher sous la copie synchronisée de prod-srv-04, ce qui n'aurait jamais dû s'y trouver (ssh backup@vault.internal, mot de passe du script de la tâche).
+    .lead = Retour dans la salle de sauvegarde : le message de Ghost_Net dit de chercher sous la copie synchronisée de prod-srv-04, ce qui n'aurait jamais dû s'y trouver (ssh vault.internal, mot de passe du script de la tâche).
     .solution = ssh vault.internal, puis ls -la /srv/vault/prod-srv-04 et cat /srv/vault/prod-srv-04/consultant/staging-access.txt
 hint-lateral-move-connected =
     .lead = Les notes donnent la machine de l'équipage et son mot de passe : connecte-toi d'où tu es (depuis vault, ou exit puis depuis shadow).
@@ -64,3 +64,18 @@ hint-lateral-move-published =
 hint-lateral-move-end =
     .lead = Le chapitre se termine quand une clé a été lue et que des fichiers de clés sont dans le dossier de publication. Vérifie le dossier, puis laisse la machine comme elle était.
     .solution = ls /srv/staging/publish, puis exit
+
+## Chapitre 4 — L'option nucléaire
+
+hint-nuclear-option-sizes =
+    .lead = Mesure avant de toucher à quoi que ce soit : évalue les dépôts pendant que la fenêtre est ouverte (du -sh sur le nœud de staging, du ou df sur la salle). La trace monte quand même — l'approfondissement la fera tourner ; aujourd'hui elle ne fait qu'observer.
+    .solution = ssh 198.51.100.77, puis du -sh /srv/staging ; depuis la salle, df -h /srv/vault
+hint-nuclear-option-staging =
+    .lead = Le dépôt de staging contient les originaux des clés et leurs copies publiées : supprime les deux dossiers, les clés sont déjà parties avec les victimes et le relais de presse (man rm).
+    .solution = rm -r /srv/staging/keys /srv/staging/publish
+hint-nuclear-option-room =
+    .lead = La copie de prod-srv-04 dans la salle est l'autre dépôt : les données volées ne doivent pas rester à portée de l'équipage (ssh vault.internal, mot de passe du script de la tâche).
+    .solution = rm -r /srv/vault/prod-srv-04
+hint-nuclear-option-end =
+    .lead = Le chapitre se termine quand les deux dépôts sont partis : rien à reconstruire, quoi que trouve la trace. Vérifie ce qui reste, puis quitte les machines.
+    .solution = ls /srv/staging et ls /srv/vault, puis exit

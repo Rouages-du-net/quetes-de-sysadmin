@@ -187,3 +187,4 @@ leaked-token
 shadow-exfil
 backup-room
 lateral-move
+nuclear-option
