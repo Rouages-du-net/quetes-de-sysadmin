@@ -6482,6 +6482,7 @@
     "chapter-departure.ftl",
     "chapter-impersonation.ftl",
     "chapter-lateral-move.ftl",
+    "chapter-meltdown.ftl",
     "chapter-nuclear-option.ftl",
     "chapter-shadow-exfil.ftl",
     "hints-ghost-net.ftl"
@@ -6624,6 +6625,40 @@
      ],
      "events": 6,
      "minutes": 20
+    },
+    {
+     "id": "meltdown",
+     "number": 6,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "echo",
+      "ps",
+      "ss",
+      "systemctl",
+      "tee",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 8,
+     "minutes": 30
     }
    ]
   }

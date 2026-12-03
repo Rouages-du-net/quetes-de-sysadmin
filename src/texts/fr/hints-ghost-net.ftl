@@ -94,3 +94,27 @@ hint-impersonation-handover =
 hint-impersonation-end =
     .lead = Le chapitre se termine quand le coordinateur remet l'accès maintenance : le relais, le compte, le code à usage unique. Si l'indice monte, relis le dossier avant de répondre ; si le canal se verrouille, [REDIAL] en rouvre un.
     .solution = cat ~/comms/channel-04.log — la remise est dans les dernières lignes
+
+## Chapitre 6 — Meltdown
+
+hint-meltdown-implant =
+    .lead = Ta machine d'abord : le processus hors de place se voit dans ps aux, sa configuration vit sous /var/lib/.sysupdate (sudo cat), et ss -t montre où il est connecté en ce moment.
+    .solution = ps aux, puis sudo cat /var/lib/.sysupdate/.beacon, puis ss -t
+hint-meltdown-contained =
+    .lead = Piège avant d'arrêter : pointe le nom du relais vers ta propre machine dans /etc/hosts (echo pipé vers sudo tee -a), puis arrête et désactive le service — contenu, pas supprimé.
+    .solution = echo "127.0.0.1 cdn-updates.example" | sudo tee -a /etc/hosts, puis sudo systemctl stop systemupd && sudo systemctl disable systemupd
+hint-meltdown-gateway =
+    .lead = Puis l'installation : le relais de maintenance de la remise ouvre la passerelle SCADA. Le code à usage unique est le mot de passe que la session prend.
+    .solution = ssh 10.105.4.20, puis le code à usage unique de la remise
+hint-meltdown-interlocks =
+    .lead = La boucle est debout sur ses protections : lis d'abord la note d'exploitation et les verrouillages. Une consigne est refusée tant qu'ils sont armés — accuse réception avant de toucher à quoi que ce soit.
+    .solution = cat /opt/scada/README.txt et cat /opt/scada/interlocks, puis echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks
+hint-meltdown-ramp =
+    .lead = La pompe suit son inertie : descends-la par paliers, jamais plus de 40 points en un geste (la protection refuse les sauts et garde la vitesse précédente).
+    .solution = echo 60 > /opt/scada/pump-speed, puis echo 30 > /opt/scada/pump-speed
+hint-meltdown-shutdown =
+    .lead = Sous 40 %, la vanne est un geste contrôlé : ferme la vanne d'entrée, puis termine les derniers paliers jusqu'à 0.
+    .solution = echo closed > /opt/scada/valve-inlet, puis echo 0 > /opt/scada/pump-speed
+hint-meltdown-end =
+    .lead = Le chapitre se termine quand les deux fronts sont réglés : l'implant arrêté et désactivé avec son relais piégé, et la boucle au repos (verrouillages accusés, pompe à 0, vanne fermée). Relis ce que tu as fait.
+    .solution = cat /opt/scada/loop-telemetry, et systemctl status systemupd sur ta propre machine

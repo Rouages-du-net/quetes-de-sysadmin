@@ -5476,7 +5476,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) — done as a scaffold | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
-| 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
+| 6 | Meltdown (`meltdown`) — done as a scaffold | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
 
 ### Chapter 1 — The Hidden Partition (scaffold)
@@ -5614,5 +5614,36 @@ names, pressure) climb the index three times to a lockout; answering
 before reading the dossier; the window without the scope (or the
 scope without the window) reads as generic.
 
-Each remaining chapter's sheet (steps, goal checked on the state, several
-solutions, expected traps) is filled here as the chapter lands.
+### Chapter 6 — Meltdown (scaffold)
+
+Morning, 7:15. Two fronts. On `shadow`, the sponsor's implant woke up
+when the repositories went dark: `systemupd` (pid 1988, pidfile under
+`/var/lib/.sysupdate`) beacons to `cdn-updates.example`, which resolves
+to the handler's relay (203.0.113.9, TEST-NET-3 — the address the
+endgame pulls). Contain, don't delete: trap the name in `/etc/hosts`,
+then `systemctl stop` and `disable` the service. Only then the
+industrial front: the maintenance access from chapter 5 opens the SCADA
+gateway (10.105.4.20, the facility's own address space), where loop B
+is standing on its protections (interlocks tripped, pump at 100,
+inlet valve open) while the implant probed it.
+
+| Step | Command learnt |
+|---|---|
+| The implant | `ps aux`, `sudo cat /var/lib/.sysupdate/.beacon`, `ss -t` (the relay's row) |
+| The containment | `echo "127.0.0.1 cdn-updates.example" \| sudo tee -a /etc/hosts`, then `sudo systemctl stop systemupd && sudo systemctl disable systemupd` |
+| The gateway | `ssh 10.105.4.20` (the one-time code from the handover is the password) |
+| The interlocks | `cat /opt/scada/README.txt`, `cat /opt/scada/interlocks`, then `echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks` |
+| The ramp | `echo 60 > /opt/scada/pump-speed`, then `echo 30 > /opt/scada/pump-speed` (never more than 40 points per write) |
+| The shutdown | `echo closed > /opt/scada/valve-inlet`, then `echo 0 > /opt/scada/pump-speed` |
+| The reading | `cat /opt/scada/loop-telemetry` on the gateway, `systemctl status systemupd` at home |
+
+Goal checked on the state: the implant contained (service inactive and
+disabled, its name trapped in `/etc/hosts`) and the loop at rest
+(interlocks acknowledged, pump at 0, inlet valve closed). Several
+solutions: the stages of the ramp in any split below the 40-point
+cap, the valve closed at any speed at or under 40. Expected traps: a
+setpoint written while the interlocks are armed (refused, reverted);
+a jump of more than 40 points (held at the previous speed — the
+protection counts a fault); the valve closed while the pump is above
+40 (reverted — cavitation); the loop brought to rest without the
+containment (the chapter stays open).

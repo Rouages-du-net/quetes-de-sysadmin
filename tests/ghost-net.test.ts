@@ -313,6 +313,81 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    // ——— Chapter 6: Meltdown ———
+
+    it('chapter 6 — solution: the implant trapped and contained, the loop at rest', () => {
+      const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation');
+      let all = run('ps aux');
+      expect(all).toContain('systemupd');
+      all = run('sudo cat /var/lib/.sysupdate/.beacon');
+      expect(all).toContain('cdn-updates.example');
+      all = run('ss -t');
+      expect(all).toContain('203.0.113.9');
+      expect(finished()).toBe(false);
+
+      // The trap first, then the containment: the beacon lands at home.
+      all = run('echo "127.0.0.1 cdn-updates.example" | sudo tee -a /etc/hosts');
+      expect(all).toContain('cdn-updates.example');
+      run('sudo systemctl stop systemupd');
+      run('sudo systemctl disable systemupd');
+      all = run('ss -t');
+      expect(all).not.toContain('203.0.113.9');
+      expect(finished()).toBe(false);
+
+      // The facility: the gateway takes the one-time code as its password.
+      all = run('ssh 10.105.4.20');
+      all = run('K4RL-2207');
+      expect(all).toContain('Linux gateway');
+      all = run('cat /opt/scada/interlocks');
+      expect(all).toContain('ARMED');
+
+      // A setpoint while armed is refused and the speed is held.
+      run('echo 60 > /opt/scada/pump-speed');
+      all = run('cat /opt/scada/pump-speed');
+      expect(all).toContain('100');
+
+      // Acknowledge, ramp in stages, close the valve slow, finish the ramp.
+      run('echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks');
+      run('echo 60 > /opt/scada/pump-speed');
+      run('echo 30 > /opt/scada/pump-speed');
+      run('echo closed > /opt/scada/valve-inlet');
+      run('echo 0 > /opt/scada/pump-speed');
+      all = run('cat /opt/scada/loop-telemetry');
+      expect(finished()).toBe(true);
+      contains(everything(), 'Tu as terminé Meltdown.');
+    });
+
+    it('chapter 6 — false leads: the valve at full speed, the abrupt ramp, the loop without the implant', () => {
+      const { run, finished } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation');
+      run('ssh 10.105.4.20');
+      run('K4RL-2207');
+      run('echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks');
+      // Closing the valve at full speed: the protection slams it back open.
+      run('echo closed > /opt/scada/valve-inlet');
+      let all = run('cat /opt/scada/valve-inlet');
+      expect(all).toContain('open');
+      expect(finished()).toBe(false);
+      // A jump of more than 40 points: the drive refuses it and holds.
+      run('echo 0 > /opt/scada/pump-speed');
+      all = run('cat /opt/scada/pump-speed');
+      expect(all).toContain('100');
+      expect(finished()).toBe(false);
+
+      // The loop at rest is not the chapter: the implant still beacons.
+      run('echo 60 > /opt/scada/pump-speed');
+      run('echo 30 > /opt/scada/pump-speed');
+      run('echo closed > /opt/scada/valve-inlet');
+      run('echo 0 > /opt/scada/pump-speed');
+      expect(finished()).toBe(false);
+
+      // Then the host, and the chapter closes.
+      run('exit');
+      run('echo "127.0.0.1 cdn-updates.example" | sudo tee -a /etc/hosts');
+      run('sudo systemctl stop systemupd');
+      run('sudo systemctl disable systemupd');
+      expect(finished()).toBe(true);
+    });
+
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {
       const { run, finished } = play();
       run(`sudo grep ${ATTACKER} /var/log/auth.log`);

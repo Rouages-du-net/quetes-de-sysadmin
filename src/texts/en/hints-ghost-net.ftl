@@ -94,3 +94,27 @@ hint-impersonation-handover =
 hint-impersonation-end =
     .lead = The chapter ends when the coordinator hands the maintenance access over: the relay, the account, the one-time code. If the index climbs, read the dossier again before answering; if the channel locks, [REDIAL] reopens one.
     .solution = cat ~/comms/channel-04.log — the handover is the last lines
+
+## Chapter 6 — Meltdown
+
+hint-meltdown-implant =
+    .lead = Your machine first: the process out of place shows in ps aux, its config lives under /var/lib/.sysupdate (sudo cat), and ss -t shows where it is connected right now.
+    .solution = ps aux, then sudo cat /var/lib/.sysupdate/.beacon, then ss -t
+hint-meltdown-contained =
+    .lead = Trap before you stop: point the relay's name at your own machine in /etc/hosts (echo piped to sudo tee -a), then stop and disable the service — contained, not deleted.
+    .solution = echo "127.0.0.1 cdn-updates.example" | sudo tee -a /etc/hosts, then sudo systemctl stop systemupd && sudo systemctl disable systemupd
+hint-meltdown-gateway =
+    .lead = Then the facility: the maintenance relay from the handover opens the SCADA gateway. The one-time code is the password the session takes.
+    .solution = ssh 10.105.4.20, then the one-time code from the handover
+hint-meltdown-interlocks =
+    .lead = The loop is standing on its protections: read the operating note and the interlocks first. A setpoint is refused while they are armed — acknowledge the trips before touching anything.
+    .solution = cat /opt/scada/README.txt and cat /opt/scada/interlocks, then echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks
+hint-meltdown-ramp =
+    .lead = The pump follows its inertia: ramp it down in stages, never more than 40 points in one move (the protection refuses jumps and holds the previous speed).
+    .solution = echo 60 > /opt/scada/pump-speed, then echo 30 > /opt/scada/pump-speed
+hint-meltdown-shutdown =
+    .lead = Below 40%, the valve is a controlled move: close the inlet valve, then take the last stages of the ramp to 0.
+    .solution = echo closed > /opt/scada/valve-inlet, then echo 0 > /opt/scada/pump-speed
+hint-meltdown-end =
+    .lead = The chapter ends when both fronts are settled: the implant stopped and disabled with its relay trapped, and the loop at rest (interlocks acknowledged, pump at 0, valve closed). Read back what you did.
+    .solution = cat /opt/scada/loop-telemetry, and systemctl status systemupd on your own machine

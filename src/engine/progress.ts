@@ -141,6 +141,7 @@ export const CODE_ORDER = [
   'lateral-move',
   'nuclear-option',
   'impersonation',
+  'meltdown',
 ];
 
 // Crockford's Base32: no I, L, O nor U, which would be confused when copying.
