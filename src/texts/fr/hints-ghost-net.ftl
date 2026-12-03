@@ -118,3 +118,30 @@ hint-meltdown-shutdown =
 hint-meltdown-end =
     .lead = Le chapitre se termine quand les deux fronts sont réglés : l'implant arrêté et désactivé avec son relais piégé, et la boucle au repos (verrouillages accusés, pompe à 0, vanne fermée). Relis ce que tu as fait.
     .solution = cat /opt/scada/loop-telemetry, et systemctl status systemupd sur ta propre machine
+
+## Chapitre 7 — Le doxxing d'État
+
+hint-endgame-leak-relay =
+    .lead = Le piège a gardé le relais, et la configuration du beacon porte comment son compte de dépôt se connecte : relis le fichier que tu connais déjà, jusqu'au bout cette fois (sudo cat), puis ouvre le relais avec l'identifiant du callback comme mot de passe.
+    .solution = sudo cat /var/lib/.sysupdate/.beacon, puis ssh 203.0.113.9 (le callback est le mot de passe)
+hint-endgame-leak-mirror =
+    .lead = Lis avant de copier : lis les fichiers du responsable sur le relais (le runbook, les contacts, les parts, le fichier du capitaine), reviens, fais de la case un dossier, et ramène tout le dépôt avec une copie récursive.
+    .solution = ssh 203.0.113.9, lis les fichiers, exit ; puis mkdir -p ~/case, puis scp -r 203.0.113.9:karenin ~/case/
+hint-endgame-leak-verify =
+    .lead = Le dépôt garde un manifeste de son propre livre : contrôle ton miroir contre lui, depuis l'intérieur du dossier, et chaque ligne doit répondre OK.
+    .solution = cd ~/case/karenin, puis sha256sum -c SHA256SUMS
+hint-endgame-leak-bundle =
+    .lead = Un fichier voyage mieux qu'un dossier : empaquette la case en une archive compressée — la structure du dossier voyage dedans, et le manifeste avec.
+    .solution = tar -czf ~/case/karenin-archive.tar.gz -C ~/case karenin
+hint-endgame-leak-encrypt =
+    .lead = L'intake ne devrait tenir que ce qu'elle ne peut pas lire : chiffre l'archive en symétrique — gpg demande la phrase secrète deux fois, et la phrase secrète voyage par un autre chemin que le fichier.
+    .solution = gpg -c ~/case/karenin-archive.tar.gz (la même phrase secrète deux fois)
+hint-endgame-leak-transmit =
+    .lead = L'intake prend des fichiers, et elle ne compte que ce qu'elle ne peut pas lire : envoie le paquet chiffré vers le dossier incoming de l'intake — l'adresse et le mot de passe sont dans le message de Ghost_Net.
+    .solution = scp ~/case/karenin-archive.tar.gz.gpg 198.51.100.250:incoming/
+hint-endgame-leak-wipe =
+    .lead = La contre-trace lit ce qui traîne, pas les pas : maintenant que l'intake tient le paquet, le miroir, l'archive lisible et le dossier de l'implant s'en vont — la case vidée, /var/lib/.sysupdate avec.
+    .solution = rm -r ~/case, puis sudo rm -r /var/lib/.sysupdate
+hint-endgame-leak-end =
+    .lead = Le chapitre se ferme quand la chaîne est complète : le livre en miroir et vérifié, empaqueté, chiffré, à l'intake, et plus rien à lire sur ta machine. Relis ce que les événements t'ont dit.
+    .solution = ls ~/case (il devrait être vide ou parti), et ls dans le dossier incoming de l'intake

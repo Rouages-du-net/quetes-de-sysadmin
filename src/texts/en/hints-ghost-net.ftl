@@ -118,3 +118,30 @@ hint-meltdown-shutdown =
 hint-meltdown-end =
     .lead = The chapter ends when both fronts are settled: the implant stopped and disabled with its relay trapped, and the loop at rest (interlocks acknowledged, pump at 0, valve closed). Read back what you did.
     .solution = cat /opt/scada/loop-telemetry, and systemctl status systemupd on your own machine
+
+## Chapter 7 — The Endgame Leak
+
+hint-endgame-leak-relay =
+    .lead = The trap kept the relay, and the beacon's config carries how its drop account logs in: read the file you already know, to the end this time (sudo cat), then open the relay with the callback credential as the password.
+    .solution = sudo cat /var/lib/.sysupdate/.beacon, then ssh 203.0.113.9 (the callback is the password)
+hint-endgame-leak-mirror =
+    .lead = Look before you copy: read the handler's files on the relay (the runbook, the contacts, the splits, the captain's file), come back, make the case a folder, and bring the whole drop back with a recursive copy.
+    .solution = ssh 203.0.113.9, read the files, exit; then mkdir -p ~/case, then scp -r 203.0.113.9:karenin ~/case/
+hint-endgame-leak-verify =
+    .lead = The drop keeps a manifest of its own book: check your mirror against it, from inside the folder, and every line should answer OK.
+    .solution = cd ~/case/karenin, then sha256sum -c SHA256SUMS
+hint-endgame-leak-bundle =
+    .lead = One file travels better than a folder: pack the case into a compressed archive — the folder's layout rides inside it, and the manifest with it.
+    .solution = tar -czf ~/case/karenin-archive.tar.gz -C ~/case karenin
+hint-endgame-leak-encrypt =
+    .lead = The intake should hold what it cannot read: encrypt the archive symmetrically — gpg asks for the passphrase twice, and the passphrase travels by a different road than the file.
+    .solution = gpg -c ~/case/karenin-archive.tar.gz (the same passphrase twice)
+hint-endgame-leak-transmit =
+    .lead = The intake takes files, and it only counts what it cannot read: send the encrypted bundle to the intake's incoming folder — the address and the password are in Ghost_Net's message.
+    .solution = scp ~/case/karenin-archive.tar.gz.gpg 198.51.100.250:incoming/
+hint-endgame-leak-wipe =
+    .lead = The counter-trace reads leftovers, not footsteps: now that the intake holds the bundle, the mirror, the readable archive and the implant's folder all go — the case emptied, /var/lib/.sysupdate with it.
+    .solution = rm -r ~/case, then sudo rm -r /var/lib/.sysupdate
+hint-endgame-leak-end =
+    .lead = The chapter ends when the chain is complete: the book mirrored and verified, packed, encrypted, at the intake, and nothing left to read on your machine. Read back what the events told you.
+    .solution = ls ~/case (it should be empty or gone), and ls on the intake's incoming folder

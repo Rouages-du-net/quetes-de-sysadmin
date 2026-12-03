@@ -11,6 +11,8 @@ import { translator } from '../src/texts';
 import { languagesFor, machinesInLanguage } from './names';
 import { name } from '../src/engine/world';
 import { PAYMENTS_CSV, PHOBOS_NOTE, ATTACKER, BACKUP_PASSWORD, LEDGER_MARKER, LOG_MARKER, NOTE_MARKER, STAGE_PASSWORD, STAGE, VAULT } from '../src/engine/chapters/ghost-net';
+import { BEACON_CONFIG, CAPTAIN_MARKER, PRESS_RELAY, PRESS_PASSWORD, RELAY_PASSWORD, RUNBOOK_MARKER } from '../src/engine/chapters/endgame-leak';
+import { HANDLER_RELAY } from '../src/engine/chapters/meltdown';
 
 const PASSWORD = 'nightshift-11';
 const USB = '/media/usb';
@@ -22,6 +24,16 @@ describe('The Ghost Net: the world', () => {
     expect(PAYMENTS_CSV).toContain('PHOBOS_GROUP-');
     expect(PHOBOS_NOTE).toContain('72 hours');
     expect(BACKUP_PASSWORD).toMatch(/^[A-Za-z0-9-]+$/);
+  });
+
+  it('keeps the endgame on documentation addresses too', () => {
+    expect(HANDLER_RELAY).toMatch(/^203\.0\.113\.\d+$/);
+    expect(PRESS_RELAY).toMatch(/^198\.51\.100\.\d+$/);
+    expect(RELAY_PASSWORD).toMatch(/^[A-Za-z0-9-]+$/);
+    expect(PRESS_PASSWORD).toMatch(/^[A-Za-z0-9-]+$/);
+    expect(BEACON_CONFIG).toContain('rotate the relay');
+    expect(BEACON_CONFIG).toContain(RELAY_PASSWORD);
+    expect(RUNBOOK_MARKER).not.toBe(CAPTAIN_MARKER);
   });
 });
 
@@ -386,6 +398,86 @@ for (const language of languagesFor('ghost-net'))
       run('sudo systemctl stop systemupd');
       run('sudo systemctl disable systemupd');
       expect(finished()).toBe(true);
+    });
+
+    // ———— Chapter 7: The Endgame Leak ————
+
+    it('chapter 7 — solution: mirrored, verified, packed, encrypted, sent, wiped', () => {
+      const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation', 'meltdown');
+      // The beacon's config, read to the end: the callback credential.
+      let all = run('sudo cat /var/lib/.sysupdate/.beacon');
+      expect(all).toContain(RELAY_PASSWORD);
+      expect(finished()).toBe(false);
+
+      // The relay: read the handler's book before copying it.
+      all = run('ssh 203.0.113.9');
+      all = run(RELAY_PASSWORD);
+      expect(all).toContain('Linux edge-04');
+      all = run('ls karenin');
+      expect(all).toContain('captain.txt');
+      all = run('cat karenin/captain.txt');
+      expect(all).toContain('Igor Karenin');
+      run('exit');
+
+      // Mirror, then prove the mirror against the drop's own manifest.
+      run('mkdir -p ~/case');
+      run('scp -r 203.0.113.9:karenin ~/case/');
+      run(RELAY_PASSWORD);
+      all = run('cd ~/case/karenin');
+      all = run('sha256sum -c SHA256SUMS');
+      expect(all).toContain(': OK');
+      expect(finished()).toBe(false);
+
+      // Pack, encrypt (the passphrase asked twice), then send.
+      all = run('tar -czf ~/case/karenin-archive.tar.gz -C ~/case karenin');
+      all = run('ls ~/case');
+      expect(all).toContain('karenin-archive.tar.gz');
+      run('gpg -c ~/case/karenin-archive.tar.gz');
+      run(PASSWORD);
+      run(PASSWORD);
+      all = run('ls ~/case');
+      expect(all).toContain('karenin-archive.tar.gz.gpg');
+      expect(finished()).toBe(false);
+
+      run('scp ~/case/karenin-archive.tar.gz.gpg 198.51.100.250:incoming/');
+      run(PRESS_PASSWORD);
+      all = run('ssh 198.51.100.250');
+      all = run(PRESS_PASSWORD);
+      expect(all).toContain('Linux press');
+      all = run('ls incoming');
+      expect(all).toContain('.gpg');
+      run('exit');
+      expect(finished()).toBe(false);
+
+      // Only the wipe is missing: the case, then the implant's folder.
+      run('rm -r ~/case');
+      run('sudo rm -r /var/lib/.sysupdate');
+      expect(finished()).toBe(true);
+      contains(everything(), "Tu as terminé Le doxxing d'État.");
+    });
+
+    it('chapter 7 — false leads: a readable archive at the intake, the wipe that forgets the implant', () => {
+      const { run, finished } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation', 'meltdown');
+      run('sudo cat /var/lib/.sysupdate/.beacon');
+      run('mkdir -p ~/case');
+      run('scp -r 203.0.113.9:karenin ~/case/');
+      run(RELAY_PASSWORD);
+      run('cd ~/case/karenin');
+      run('sha256sum -c SHA256SUMS');
+      run('tar -czf ~/case/karenin-archive.tar.gz -C ~/case karenin');
+
+      // A readable archive at the intake is not a submission.
+      run('scp ~/case/karenin-archive.tar.gz 198.51.100.250:incoming/');
+      run(PRESS_PASSWORD);
+      expect(finished()).toBe(false);
+
+      // The wipe that forgets the implant's folder is not a wipe.
+      run('rm -r ~/case');
+      expect(finished()).toBe(false);
+
+      // And the folder alone, with nothing at the intake, closes nothing.
+      run('sudo rm -r /var/lib/.sysupdate');
+      expect(finished()).toBe(false);
     });
 
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {

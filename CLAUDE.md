@@ -1072,8 +1072,14 @@ presents them for people.
   service, beacon config and `ss` row — contained with a hosts trap and
   `systemctl stop`/`disable`, then the SCADA gateway as an internal host
   whose setpoint files are guarded (interlock refusals, ramp cap,
-  cavitation reverts), the loop at rest closing the chapter), the later
-  chapters landing as scaffolds one PR each. Internal-host ssh sessions always run as the player's account
+  cavitation reverts), the loop at rest closing the chapter);
+  `endgame-leak.ts` (chapter 7, the handler's drop behind the trapped
+  relay reached with the beacon's callback credential, the book
+  mirrored with `scp -r`, proven with `sha256sum -c` against the
+  drop's own manifest, packed with `tar`, encrypted with `gpg -c`,
+  sent to the press intake (a second internal host), then wiped — the
+  end reads the steps' flags, not the files, since the wipe removes
+  the mirror it would re-check). Internal-host ssh sessions always run as the player's account
   (`you`), so the leaked credentials are passwords for it, not usernames.
   Tests: `tests/ghost-net.test.ts`.
 - `src/interface/`: the interface. `game.ts`: `mount()`, the entry, builds
