@@ -1058,8 +1058,13 @@ presents them for people.
   the USB key, `said()` for what a command showed); `shadow-exfil.ts`
   (chapter 1, the hidden directory and the purge); `backup-room.ts`
   (chapter 2, the nightly job's leaked credentials and `vault`, the
-  story's first internal host, reached with ssh from shadow), the later
-  chapters landing as scaffolds one PR each. Tests: `tests/ghost-net.test.ts`.
+  story's first internal host, reached with ssh from shadow);
+  `lateral-move.ts` (chapter 3, the consultant's notes under the synced
+  copy on `vault` and `stage`, the crew's staging node, reached with ssh
+  from vault or shadow), the later chapters landing as scaffolds one PR
+  each. Internal-host ssh sessions always run as the player's account
+  (`you`), so the leaked credentials are passwords for it, not usernames.
+  Tests: `tests/ghost-net.test.ts`.
 - `src/interface/`: the interface. `game.ts`: `mount()`, the entry, builds
   each part with a shared context (`context.ts`: the options, texts,
   console, progress, display settings, and what one part asks of another;

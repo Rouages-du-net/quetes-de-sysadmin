@@ -35,11 +35,18 @@ export const NOTE_MARKER = '72 hours';
 // invoice says what the books call "offsite storage". The password is
 // written once, like a credential found in a script: it never changes.
 export const VAULT = '192.0.2.241';
-export const BACKUP_ACCOUNT = 'backup';
 export const BACKUP_PASSWORD = 'Vx4mTq9wL2ZpR7kD-h3Ns';
 export const SYNC_SCRIPT = '/usr/local/bin/offsite-sync';
 export const VAULT_DIR = '/srv/vault';
 export const INVOICE_MARKER = 'offsite storage';
+// Chapter 3: the crew's staging node — their ops box, on the same TEST-NET-2
+// range as the address of the auth.log line. The keys that unlock the
+// victims' files live there; publishing them is the end of the chapter.
+export const STAGE = '198.51.100.77';
+export const STAGE_PASSWORD = 'Kq2mRw8xT5nZp3vL-d7Jt';
+export const KEYS_DIR = '/srv/staging/keys';
+export const PUBLISH_DIR = '/srv/staging/publish';
+export const KEY_MARKER = 'PHOBOS-DECRYPT-KEY';
 
 export const file = (content: string, owner = 'root', mode?: string) => f(content, { lines: true, owner, ...(mode ? { mode } : {}) });
 

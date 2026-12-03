@@ -41,10 +41,11 @@ backup-room-night-log =
 backup-room-offsite-sync =
     #!/bin/sh
     # The offsite copy, nightly — installed by "the consultant" (2025).
-    # The room's account, for when the job changes: backup / Vx4mTq9wL2ZpR7kD-h3Ns
+    # The room takes one password for whoever holds it, job or person:
+    # Vx4mTq9wL2ZpR7kD-h3Ns
     # (J. says never put this in a ticket. So it is here instead.)
-    rsync -a --delete /srv/volatile/ backup@vault.internal:/srv/vault/prod-srv-04/
-    rsync -a /var/lib/.sysupdate/ backup@vault.internal:/srv/vault/prod-srv-04/.sysupdate/
+    rsync -a --delete /srv/volatile/ vault.internal:/srv/vault/prod-srv-04/
+    rsync -a /var/lib/.sysupdate/ vault.internal:/srv/vault/prod-srv-04/.sysupdate/
 
 backup-room-vault-readme =
     The room takes what the job sends, keeps it as long as the invoice is
@@ -62,20 +63,21 @@ backup-room-event-job =
     as quiet as whatever they run.
 
 backup-room-event-script =
-    There it is: the room's account and its password, written in the
-    script itself, two lines below the comment that says never to write
-    it in a ticket. This is how credentials leak on real fleets — not
-    through the front door, but through a file someone had to hand to a
-    consultant in 2025. The job pushes /srv/volatile, and one more
-    folder: /var/lib/.sysupdate. The company copies the folder it denies
-    off the premises, every night.
+    There it is: the room's password, written in the script itself, two
+    lines below the comment that says never to write it in a ticket.
+    This is how credentials leak on real fleets — not through the front
+    door, but through a file someone had to hand to a consultant in
+    2025. The job pushes /srv/volatile, and one more folder:
+    /var/lib/.sysupdate. The company copies the folder it denies off
+    the premises, every night.
 
 backup-room-event-connected =
-    You are in. The backup room — a machine the documentation does not
-    name, that answers on the internal network, that keeps whatever the
-    job sends. You hold the job's account, not yours: read with its
-    eyes, and remember that everything you type here is a guest's
-    keystrokes in someone else's house.
+    You are in — the leaked password opened the room. A machine the
+    documentation does not name, that answers on the internal network,
+    that keeps whatever the job sends. You walked in with a credential
+    that was never yours: read with its eyes, and remember that
+    everything you type here is a guest's keystrokes in someone else's
+    house.
 
 backup-room-event-ledger-copy =
     The room keeps its own copy of .sysupdate: the ledger, the note, the

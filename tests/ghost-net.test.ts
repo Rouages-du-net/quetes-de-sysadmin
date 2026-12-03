@@ -10,7 +10,7 @@ import { prerequisites } from '../src/engine/unlocking';
 import { translator } from '../src/texts';
 import { languagesFor, machinesInLanguage } from './names';
 import { name } from '../src/engine/world';
-import { PAYMENTS_CSV, PHOBOS_NOTE, ATTACKER, BACKUP_PASSWORD, LEDGER_MARKER, LOG_MARKER, NOTE_MARKER, VAULT } from '../src/engine/chapters/ghost-net';
+import { PAYMENTS_CSV, PHOBOS_NOTE, ATTACKER, BACKUP_PASSWORD, LEDGER_MARKER, LOG_MARKER, NOTE_MARKER, STAGE_PASSWORD, STAGE, VAULT } from '../src/engine/chapters/ghost-net';
 
 const PASSWORD = 'nightshift-11';
 const USB = '/media/usb';
@@ -119,10 +119,10 @@ for (const language of languagesFor('ghost-net'))
       expect(all).toContain('offsite-sync');
 
       all = run('sudo cat /usr/local/bin/offsite-sync');
-      expect(all).toContain('backup@vault.internal');
+      expect(all).toContain('vault.internal');
       expect(finished()).toBe(false);
 
-      all = run('ssh backup@vault.internal');
+      all = run('ssh vault.internal');
       expect(all).toContain('authenticity of host');
       all = run(BACKUP_PASSWORD);
       expect(all).toContain('Linux vault');
@@ -145,7 +145,7 @@ for (const language of languagesFor('ghost-net'))
       const { run, finished } = play('shadow-exfil');
       run('sudo crontab -l');
       run('sudo cat /usr/local/bin/offsite-sync');
-      run('ssh backup@vault.internal');
+      run('ssh vault.internal');
       const refused = run('hunter2');
       expect(refused).toContain('Permission denied, please try again.');
       const inside = run(BACKUP_PASSWORD);
@@ -161,6 +161,55 @@ for (const language of languagesFor('ghost-net'))
       run('cat /srv/vault/prod-srv-04/.sysupdate/phobos-note.txt');
       expect(finished()).toBe(false);
       run('cat /srv/vault/prod-srv-04/.sysupdate/payments.csv');
+      expect(finished()).toBe(true);
+    });
+
+    // ——— Chapter 3: The Lateral Move ———
+
+    it('chapter 3 — solution: the consultant\'s notes, the staging node, the keys, the publication', () => {
+      const { run, finished, everything } = play('shadow-exfil', 'backup-room');
+      // Back to the room: the consultant's folder sits under the synced copy.
+      let all = run('ssh vault.internal');
+      all = run(BACKUP_PASSWORD);
+      expect(all).toContain('Linux vault');
+      all = run('ls -la /srv/vault/prod-srv-04');
+      expect(all).toContain('consultant');
+      all = run('cat /srv/vault/prod-srv-04/consultant/staging-access.txt');
+      expect(all).toContain(STAGE);
+      expect(all).toContain('ops');
+      expect(finished()).toBe(false);
+
+      // Across, with the found account: the crew's ops box.
+      all = run(`ssh ${STAGE}`);
+      all = run(STAGE_PASSWORD);
+      expect(all).toContain('Linux stage');
+
+      all = run('ls /srv/staging/keys');
+      expect(all).toContain('veloce-it-2026.key');
+      all = run('cat /srv/staging/keys/veloce-it-2026.key');
+      expect(all).toContain('PHOBOS-DECRYPT-KEY');
+      expect(finished()).toBe(false);
+
+      all = run('cp /srv/staging/keys/*.key /srv/staging/publish/');
+      all = run('ls /srv/staging/publish');
+      expect(all).toContain('.key');
+      expect(finished()).toBe(true);
+      contains(everything(), 'Tu as terminé Le mouvement latéral.');
+      expect(everything()).toContain('198.51.100.77');
+    });
+
+    it('chapter 3 — false leads: the keys read but not published, and the publish folder without a read', () => {
+      const { run, finished } = play('shadow-exfil', 'backup-room');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+      run('cat /srv/vault/prod-srv-04/consultant/staging-access.txt');
+      run(`ssh ${STAGE}`);
+      run(STAGE_PASSWORD);
+      // The README alone is not a key: the leverage is not yet understood.
+      run('cat /srv/staging/README.txt');
+      run('cp /srv/staging/keys/*.key /srv/staging/publish/');
+      expect(finished()).toBe(false);
+      run('cat /srv/staging/keys/saint-michel-clinic.key');
       expect(finished()).toBe(true);
     });
 

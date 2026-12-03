@@ -6480,6 +6480,7 @@
    "texts": [
     "chapter-backup-room.ftl",
     "chapter-departure.ftl",
+    "chapter-lateral-move.ftl",
     "chapter-shadow-exfil.ftl",
     "hints-ghost-net.ftl"
    ],
@@ -6536,6 +6537,32 @@
      ],
      "events": 6,
      "minutes": 30
+    },
+    {
+     "id": "lateral-move",
+     "number": 3,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 5,
+     "minutes": 25
     }
    ]
   }

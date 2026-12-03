@@ -46,3 +46,21 @@ hint-backup-room-invoice =
 hint-backup-room-end =
     .lead = Le chapitre se termine quand la session vault a montré le grand livre synchronisé et une facture. Lis, note, sors : ne touche à rien.
     .solution = cat /srv/vault/prod-srv-04/.sysupdate/phobos-note.txt et cat /srv/vault/invoices/stor-2027-03.txt, puis exit
+
+## Chapitre 3 — Le mouvement latéral
+
+hint-lateral-move-notes =
+    .lead = Retour dans la salle de sauvegarde : le message de Ghost_Net dit de chercher sous la copie synchronisée de prod-srv-04, ce qui n'aurait jamais dû s'y trouver (ssh backup@vault.internal, mot de passe du script de la tâche).
+    .solution = ssh vault.internal, puis ls -la /srv/vault/prod-srv-04 et cat /srv/vault/prod-srv-04/consultant/staging-access.txt
+hint-lateral-move-connected =
+    .lead = Les notes donnent la machine de l'équipage et son mot de passe : connecte-toi d'où tu es (depuis vault, ou exit puis depuis shadow).
+    .solution = ssh 198.51.100.77, puis le mot de passe des notes
+hint-lateral-move-keys =
+    .lead = Les notes disent où vivent les clés : un fichier par victime. Lis-en une (et le README qui explique la règle de publication).
+    .solution = ls /srv/staging/keys, puis cat /srv/staging/keys/veloce-it-2026.key et cat /srv/staging/README.txt
+hint-lateral-move-published =
+    .lead = Les pages d'état servent /srv/staging/publish : mets-y les clés, avec le compte que tu tiens (cp ; mkdir d'abord si tu veux un sous-dossier).
+    .solution = cp /srv/staging/keys/*.key /srv/staging/publish/
+hint-lateral-move-end =
+    .lead = Le chapitre se termine quand une clé a été lue et que des fichiers de clés sont dans le dossier de publication. Vérifie le dossier, puis laisse la machine comme elle était.
+    .solution = ls /srv/staging/publish, puis exit

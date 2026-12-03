@@ -138,6 +138,7 @@ export const CODE_ORDER = [
   'leaked-token',
   'shadow-exfil',
   'backup-room',
+  'lateral-move',
 ];
 
 // Crockford's Base32: no I, L, O nor U, which would be confused when copying.

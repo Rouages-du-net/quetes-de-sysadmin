@@ -46,3 +46,21 @@ hint-backup-room-invoice =
 hint-backup-room-end =
     .lead = The chapter ends when the vault session has shown both the synced ledger and an invoice. Read, note, leave: touch nothing.
     .solution = cat /srv/vault/prod-srv-04/.sysupdate/phobos-note.txt and cat /srv/vault/invoices/stor-2027-03.txt, then exit
+
+## Chapter 3 — The Lateral Move
+
+hint-lateral-move-notes =
+    .lead = Back to the backup room: the Ghost_Net message says to look under the synced copy of prod-srv-04, for what should never have been there (ssh backup@vault.internal, password from the job's script).
+    .solution = ssh vault.internal, then ls -la /srv/vault/prod-srv-04 and cat /srv/vault/prod-srv-04/consultant/staging-access.txt
+hint-lateral-move-connected =
+    .lead = The notes give the crew's ops box and its password: connect from where you are (from vault, or exit and connect from shadow).
+    .solution = ssh 198.51.100.77, then the password from the notes
+hint-lateral-move-keys =
+    .lead = The notes say where the keys live: one file per victim. Read one (and the README that explains the publication rule).
+    .solution = ls /srv/staging/keys, then cat /srv/staging/keys/veloce-it-2026.key and cat /srv/staging/README.txt
+hint-lateral-move-published =
+    .lead = The status pages serve /srv/staging/publish: put the keys there, with the account you hold (cp; mkdir first if you want a subfolder).
+    .solution = cp /srv/staging/keys/*.key /srv/staging/publish/
+hint-lateral-move-end =
+    .lead = The chapter ends when a key has been read and key files sit in the publish folder. Check the folder, then leave the box as it was.
+    .solution = ls /srv/staging/publish, then exit

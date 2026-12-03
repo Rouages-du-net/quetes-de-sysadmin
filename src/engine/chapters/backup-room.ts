@@ -16,10 +16,11 @@
 // https://man7.org/linux/man-pages/man5/crontab.5.html,
 // https://man7.org/linux/man-pages/man1/rsync.1.html
 
-import { d, f, type Chapter, type Directory, type InternalHost } from '../world';
+import { d, f, type Chapter, type Directory, type InternalHost, type Node } from '../world';
 import type { Translate } from '../../texts';
 import type { Game, Shell } from '../shell';
-import { ghostWorld, said, file, BACKUP_PASSWORD, INVOICE_MARKER, LEDGER_MARKER, PASSWORD, PAYMENTS_CSV, VAULT, PHOBOS_NOTE } from './ghost-net';
+import { ghostWorld, said, file, BACKUP_PASSWORD, INVOICE_MARKER, LEDGER_MARKER, PASSWORD, PAYMENTS_CSV, STAGE, VAULT, PHOBOS_NOTE } from './ghost-net';
+
 
 const CRON_LINE = `# The offsite copy, every night (installed by "the consultant", 2025 — nobody remembers signing this)
 30 2 * * * /usr/local/bin/offsite-sync`;
@@ -39,31 +40,35 @@ Reference: PHOBOS_GROUP-${quarter}
 Routing: through the Cayman wallet
 Notes: payment window 72 hours, then the copies expire`;
 
-/** vault: the machine the nightly job pushes to (reached from shadow: ssh backup@vault.internal). */
-export function vaultHost(): InternalHost {
+/**
+ * vault: the machine the nightly job pushes to (reached from shadow: ssh
+ * backup@vault.internal). Later chapters add what else the room kept, under
+ * /srv/vault/prod-srv-04 (the consultant synced his own working folder there).
+ */
+export function vaultHost(extra?: (t: Translate) => Record<string, Node>): InternalHost {
   return {
     address: VAULT,
     domain: 'vault.internal',
-    home: '/home/backup',
-    commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'find', 'hostname', 'date', 'exit'],
+    commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'find', 'ssh', 'hostname', 'date', 'exit'],
     accounts: () => ({
-      users: { root: { uid: 0, group: 'root', home: '/root' }, backup: { uid: 1000, group: 'backup', home: '/home/backup', gecos: 'offsite sync' } },
-      groups: { root: { gid: 0, members: [] }, backup: { gid: 1000, members: [] } },
+      users: { root: { uid: 0, group: 'root', home: '/root' }, you: { uid: 1000, group: 'you', home: '/home/you', gecos: 'offsite caretaker' } },
+      groups: { root: { gid: 0, members: [] }, you: { gid: 1000, members: [] } },
     }),
-    state: () => ({
+    state: (t) => ({
       sshd: { load: { passwordauthentication: 'yes', pubkeyauthentication: 'yes' } },
-      passwords: { backup: BACKUP_PASSWORD },
+      passwords: { you: BACKUP_PASSWORD },
     }),
     afterCommand: (j) => {
       const out = `${j.last.output}\n${j.last.errors.join('\n')}`;
       if (out.includes(LEDGER_MARKER)) j.state.ledger = true;
       if (out.includes(INVOICE_MARKER)) j.state.invoice = true;
+      if (out.includes(STAGE)) j.state.staging = true;
     },
     createWorld: (t): Directory =>
       d(
         {
           etc: d({ hostname: file('vault') }, undefined, { owner: 'root' }),
-          home: d({ backup: d({}, undefined, { owner: 'backup', mode: 'rwx------' }) }, undefined, { owner: 'root' }),
+          home: d({ you: d({}, undefined, { owner: 'you', mode: 'rwx------' }) }, undefined, { owner: 'root' }),
           root: d({}, undefined, { owner: 'root', mode: 'rwx------' }),
           srv: d(
             {
@@ -72,25 +77,26 @@ export function vaultHost(): InternalHost {
                   'prod-srv-04': d(
                     {
                       '.sysupdate': d(
-                        { 'payments.csv': f(PAYMENTS_CSV, { lines: true, owner: 'backup' }), 'phobos-note.txt': f(PHOBOS_NOTE, { lines: true, owner: 'backup' }) }, undefined, { owner: 'backup', mode: 'rwxr-xr-x' },
+                        { 'payments.csv': f(PAYMENTS_CSV, { lines: true, owner: 'you' }), 'phobos-note.txt': f(PHOBOS_NOTE, { lines: true, owner: 'you' }) }, undefined, { owner: 'you', mode: 'rwxr-xr-x' },
                       ),
-                      'etc-copy': d({ passwd: f('root:x:0:0:root:/root:/bin/bash\nyou:x:1000:1000:,,,:/home/you:/bin/bash', { lines: true, owner: 'backup' }) }, undefined, { owner: 'backup' }),
+                      'etc-copy': d({ passwd: f('root:x:0:0:root:/root:/bin/bash\nyou:x:1000:1000:,,,:/home/you:/bin/bash', { lines: true, owner: 'you' }) }, undefined, { owner: 'you' }),
+                      ...(extra?.(t) ?? {}),
                     },
                     undefined,
-                    { owner: 'backup', mode: 'rwxr-xr-x' },
+                    { owner: 'you', mode: 'rwxr-xr-x' },
                   ),
                   invoices: d(
                     {
-                      'stor-2026-12.txt': f(invoice('Q4-2026', '4.970'), { lines: true, owner: 'backup' }),
-                      'stor-2027-03.txt': f(invoice('Q1-2027', '6.415'), { lines: true, owner: 'backup' }),
+                      'stor-2026-12.txt': f(invoice('Q4-2026', '4.970'), { lines: true, owner: 'you' }),
+                      'stor-2027-03.txt': f(invoice('Q1-2027', '6.415'), { lines: true, owner: 'you' }),
                     },
                     undefined,
-                    { owner: 'backup' },
+                    { owner: 'you' },
                   ),
-                  'README.txt': f(t('backup-room-vault-readme'), { lines: true, owner: 'backup' }),
+                  'README.txt': f(t('backup-room-vault-readme'), { lines: true, owner: 'you' }),
                 },
                 undefined,
-                { owner: 'backup', mode: 'rwxr-xr-x' },
+                { owner: 'you', mode: 'rwxr-xr-x' },
               ),
             },
             undefined,
@@ -127,7 +133,7 @@ export const backupRoom: Chapter = {
     }),
   events: [
     { id: 'job', condition: (j) => said(j, 'offsite-sync'), message: (j) => j.t('backup-room-event-job') },
-    { id: 'script', condition: (j) => said(j, 'backup@'), message: (j) => j.t('backup-room-event-script') },
+    { id: 'script', condition: (j) => said(j, 'rsync -a'), message: (j) => j.t('backup-room-event-script') },
     { id: 'connected', condition: (j) => !!(j as Shell).internal('vault'), message: (j) => j.t('backup-room-event-connected') },
     { id: 'ledger-copy', condition: ledgerSeen, message: (j) => j.t('backup-room-event-ledger-copy') },
     { id: 'invoice', condition: invoiceSeen, message: (j) => j.t('backup-room-event-invoice') },

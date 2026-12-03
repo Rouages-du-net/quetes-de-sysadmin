@@ -5473,7 +5473,7 @@ Index, countdowns) arrive with their chapter's deepening.
 |---|---|---|
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
-| 3 | The Lateral Move (`lateral-move`) | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
+| 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
@@ -5510,16 +5510,17 @@ waits for them), touching the originals.
 Still the night of 4 November. Ghost_Net quotes the note's line back:
 "booked as offsite storage services" — so find the storage. Root's
 crontab runs `/usr/local/bin/offsite-sync` nightly; the script holds the
-backup account's password in a comment, and one of its rsync lines ships
-`/var/lib/.sysupdate` itself. `vault` (192.0.2.241, TEST-NET-1) is the
-story's first internal host, reached with `ssh backup@vault.internal`
-from `shadow`; the Threat Level meter of the design brief arrives with
-the chapter's deepening — the scaffold asks for a quiet, read-only visit.
+room's password in a comment (one password for whoever holds it, job or
+person), and one of its rsync lines ships `/var/lib/.sysupdate` itself.
+`vault` (192.0.2.241, TEST-NET-1) is the story's first internal host,
+reached with `ssh vault.internal` from `shadow`; the Threat Level meter of
+the design brief arrives with the chapter's deepening — the scaffold asks
+for a quiet, read-only visit.
 
 | Step | Command learnt |
 |---|---|
 | The job | `sudo crontab -l`, `sudo cat /usr/local/bin/offsite-sync` |
-| The room | `ssh backup@vault.internal` (password from the script) |
+| The room | `ssh vault.internal` (password from the script) |
 | The synced copy | `ls -la /srv/vault/prod-srv-04`, `cat` of the ledger copy |
 | The invoices | `cat /srv/vault/invoices/stor-2026-12.txt` (same wallet, same references as the ledger) |
 | The exit | `exit` back to `shadow`, having touched nothing |
@@ -5531,6 +5532,32 @@ Expected traps: the credentials are in the script, not in the message; a
 plain `ls` of `/srv/vault/prod-srv-04` hides the dot folder again; the
 invoice alone (or the ledger alone) does not close the chapter; a wrong
 password spends ssh's three tries.
+
+### Chapter 3 — The Lateral Move (scaffold)
+
+Still the same night. The consultant's folder sits under the synced copy
+on `vault` (`/srv/vault/prod-srv-04/consultant/`): personal notes with
+the staging node's address (198.51.100.77, TEST-NET-2) and the room's
+twin habit — a password in plain text. `stage` is the crew's ops box;
+its `/srv/staging/keys` holds a decryption key per victim, and the status
+pages serve `/srv/staging/publish`.
+
+| Step | Command learnt |
+|---|---|
+| The notes | `ssh vault.internal`, `cat /srv/vault/prod-srv-04/consultant/staging-access.txt` |
+| The crossing | `ssh 198.51.100.77` (password from the notes) |
+| The keys | `ls /srv/staging/keys`, `cat /srv/staging/keys/veloce-it-2026.key` |
+| The publication | `cp /srv/staging/keys/*.key /srv/staging/publish/` |
+| The exit | `exit` back, having read but not deleted |
+
+Goal checked on the state: the staging session has shown a key
+(`PHOBOS-DECRYPT-KEY`) and a `.key` file sits in the publish folder —
+detected on the internal host's own commands, like chapter 2. Several
+solutions: any key file (the clinic's, the town hall's, Veloce-IT's own),
+copied one by one or with the glob. Expected traps: the notes are under
+the synced copy, not announced in the message; reading the keys without
+publishing leaves the leverage unused; publishing without reading
+anything closes nothing; the README alone is not a key.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

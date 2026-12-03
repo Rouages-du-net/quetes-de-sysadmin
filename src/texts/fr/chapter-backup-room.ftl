@@ -45,10 +45,11 @@ backup-room-night-log =
 backup-room-offsite-sync =
     #!/bin/sh
     # La copie externe, chaque nuit — installée par « le consultant » (2025).
-    # Le compte de la salle, pour quand la tâche changera : backup / Vx4mTq9wL2ZpR7kD-h3Ns
+    # La salle n'accepte qu'un mot de passe, pour la tâche comme pour une
+    # personne : Vx4mTq9wL2ZpR7kD-h3Ns
     # (J. dit de ne jamais mettre ça dans un ticket. Alors c'est ici, à la place.)
-    rsync -a --delete /srv/volatile/ backup@vault.internal:/srv/vault/prod-srv-04/
-    rsync -a /var/lib/.sysupdate/ backup@vault.internal:/srv/vault/prod-srv-04/.sysupdate/
+    rsync -a --delete /srv/volatile/ vault.internal:/srv/vault/prod-srv-04/
+    rsync -a /var/lib/.sysupdate/ vault.internal:/srv/vault/prod-srv-04/.sysupdate/
 
 backup-room-vault-readme =
     La salle prend ce que la tâche envoie, le garde tant que la facture
@@ -67,21 +68,22 @@ backup-room-event-job =
     que si ce qu'elle lance l'est.
 
 backup-room-event-script =
-    Le voilà : le compte de la salle et son mot de passe, écrits dans
-    le script lui-même, deux lignes sous le commentaire qui dit de ne
-    jamais le mettre dans un ticket. C'est comme ça que les identifiants
-    fuient sur les vraies parcs — pas par la porte d'entrée, mais par un
+    Le voilà : le mot de passe de la salle, écrit dans le script
+    lui-même, deux lignes sous le commentaire qui dit de ne jamais le
+    mettre dans un ticket. C'est comme ça que les identifiants fuient
+    sur les vraies parcs — pas par la porte d'entrée, mais par un
     fichier que quelqu'un a bien dû remettre à un consultant en 2025.
     La tâche pousse /srv/volatile, et un dossier de plus :
     /var/lib/.sysupdate. L'entreprise copie hors site, chaque nuit, le
     dossier dont elle nie l'existence.
 
 backup-room-event-connected =
-    Tu es dedans. La salle des coffres — une machine absente de la
-    documentation, qui répond sur le réseau interne, qui garde tout ce
-    que la tâche envoie. Tu tiens le compte de la tâche, pas le tien :
-    lis avec ses yeux, et souviens-toi que tout ce que tu tapes ici est
-    la frappe d'un invité dans la maison de quelqu'un d'autre.
+    Tu es dedans — le mot de passe qui fuyait a ouvert la salle. Une
+    machine absente de la documentation, qui répond sur le réseau
+    interne, qui garde tout ce que la tâche envoie. Tu es entré avec un
+    secret qui n'a jamais été le tien : lis avec ses yeux, et
+    souviens-toi que tout ce que tu tapes ici est la frappe d'un invité
+    dans la maison de quelqu'un d'autre.
 
 backup-room-event-ledger-copy =
     La salle garde sa propre copie de .sysupdate : le grand livre, la
