@@ -264,6 +264,55 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    // ——— Chapter 5: The Voice on the Channel ———
+
+    it('chapter 5 — solution: the dossier, the anchored answers, the handover', () => {
+      const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option');
+      let all = run('cat ~/osint.md');
+      expect(all).toContain('ML-0417');
+      expect(finished()).toBe(false);
+
+      all = run('cat ~/comms/channel-04.log');
+      expect(all).toContain('DISPATCH_OPS');
+      expect(all).toContain('SUSPICION INDEX: 25%');
+
+      // The identity, anchored: the contractor and the ticket from the duty board.
+      all = run('echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log');
+      expect(all).toContain('matches the shift log');
+      expect(all).toContain('SUSPICION INDEX: 10%');
+      expect(finished()).toBe(false);
+
+      // The window and the scope, in the crew's own words.
+      all = run('echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log');
+      expect(all).toContain('10.105.4.20');
+      expect(all).toContain('svc-maint');
+      expect(finished()).toBe(true);
+      all = run('cat ~/comms/channel-04.log');
+      expect(all).toContain('K4RL-2207');
+      contains(everything(), 'Tu as terminé La voix sur le canal.');
+    });
+
+    it('chapter 5 — false leads: generic answers climb the index, the lockout, the redial', () => {
+      const { run, finished } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option');
+      run('cat ~/osint.md');
+      const vague = run('echo "[YOU] It is urgent, I need access now, trust me." >> ~/comms/channel-04.log');
+      expect(vague).toContain('SUSPICION INDEX: 50%');
+      expect(finished()).toBe(false);
+      run('echo "[YOU] Come on, you know me, we spoke last week." >> ~/comms/channel-04.log');
+      const third = run('echo "[YOU] Just open the gate, no more questions." >> ~/comms/channel-04.log');
+      expect(third).toContain('CHANNEL LOCKED');
+      expect(third).toContain('SUSPICION INDEX: 100%');
+      expect(finished()).toBe(false);
+
+      // A fresh channel (a luxury the deepening will take away), then the anchored answers.
+      const redial = run('echo "[REDIAL]" >> ~/comms/channel-04.log');
+      expect(redial).toContain('reopened');
+      run('echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log');
+      const last = run('echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log');
+      expect(last).toContain('svc-maint');
+      expect(finished()).toBe(true);
+    });
+
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {
       const { run, finished } = play();
       run(`sudo grep ${ATTACKER} /var/log/auth.log`);

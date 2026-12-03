@@ -79,3 +79,18 @@ hint-nuclear-option-room =
 hint-nuclear-option-end =
     .lead = Le chapitre se termine quand les deux dépôts sont partis : rien à reconstruire, quoi que trouve la trace. Vérifie ce qui reste, puis quitte les machines.
     .solution = ls /srv/staging et ls /srv/vault, puis exit
+
+## Chapitre 5 — La voix sur le canal
+
+hint-impersonation-osint =
+    .lead = Avant d'appeler, lis le dossier à côté de la transcription : le prestataire, le ticket du tableau de permanence, la fenêtre, le périmètre (cat ~/osint.md, et cat ~/comms/channel-04.log pour entendre le canal).
+    .solution = cat ~/osint.md, puis cat ~/comms/channel-04.log et cat ~/comms/README
+hint-impersonation-identity =
+    .lead = Réponds en ajoutant ta ligne à la transcription (echo, avec >>), comme parlerait un équipage : le nom du prestataire et la référence du ticket, rien de vague. La réponse du coordinateur et la ligne [SUSPICION INDEX] suivent ta commande.
+    .solution = echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log
+hint-impersonation-handover =
+    .lead = La porte est tenue ouverte — reste bref, et appuie-toi sur le dossier : la fenêtre et le périmètre, avec les mots de l'équipage. La remise arrive dans la transcription.
+    .solution = echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log
+hint-impersonation-end =
+    .lead = Le chapitre se termine quand le coordinateur remet l'accès maintenance : le relais, le compte, le code à usage unique. Si l'indice monte, relis le dossier avant de répondre ; si le canal se verrouille, [REDIAL] en rouvre un.
+    .solution = cat ~/comms/channel-04.log — la remise est dans les dernières lignes

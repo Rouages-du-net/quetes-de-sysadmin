@@ -79,3 +79,18 @@ hint-nuclear-option-room =
 hint-nuclear-option-end =
     .lead = The chapter ends when both repositories are gone: nothing to rebuild from, whatever the trace finds. Check what is left, then leave the boxes.
     .solution = ls /srv/staging and ls /srv/vault, then exit
+
+## Chapter 5 — The Voice on the Channel
+
+hint-impersonation-osint =
+    .lead = Before dialing, read the dossier next to the transcript: the contractor, the ticket in the duty board, the window, the scope (cat ~/osint.md, and cat ~/comms/channel-04.log to hear the channel).
+    .solution = cat ~/osint.md, then cat ~/comms/channel-04.log and cat ~/comms/README
+hint-impersonation-identity =
+    .lead = Answer by appending your line to the transcript (echo, with >>), the way a crew would speak: the contractor's name and the ticket reference, nothing vague. The coordinator's reply and the [SUSPICION INDEX] line follow your command.
+    .solution = echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log
+hint-impersonation-handover =
+    .lead = The door is held open — keep it brief, and anchor on the dossier: the window and the scope, in the crew's own words. The handover rides in the transcript.
+    .solution = echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log
+hint-impersonation-end =
+    .lead = The chapter ends when the coordinator hands the maintenance access over: the relay, the account, the one-time code. If the index climbs, read the dossier again before answering; if the channel locks, [REDIAL] reopens one.
+    .solution = cat ~/comms/channel-04.log — the handover is the last lines

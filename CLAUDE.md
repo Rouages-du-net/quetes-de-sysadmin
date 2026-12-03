@@ -1064,8 +1064,11 @@ presents them for people.
   from vault or shadow); `nuclear-option.ts` (chapter 4, the two
   repositories the crew would rebuild from — the staging node's and the
   room's copy of the stolen data — measured with `du`/`df` then removed
-  with `rm`, the countdown narrated until its deepening), the later
-  chapters landing as scaffolds one PR each. Internal-host ssh sessions always run as the player's account
+  with `rm`, the countdown narrated until its deepening);
+  `impersonation.ts` (chapter 5, the on-call dispatch channel as a
+  transcript log the player answers into with `echo >>`, the suspicion
+  index in the chapter's state, the handover of the maintenance
+  access), the later chapters landing as scaffolds one PR each. Internal-host ssh sessions always run as the player's account
   (`you`), so the leaked credentials are passwords for it, not usernames.
   Tests: `tests/ghost-net.test.ts`.
 - `src/interface/`: the interface. `game.ts`: `mount()`, the entry, builds

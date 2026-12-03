@@ -27,7 +27,7 @@ export const PATH: Path[] = [
       'denied-upload', 'backup-profile',
       'out-of-the-open', 'keys-change-hands',
       'sealed', 'need-to-know', 'leaked-token', 'shadow-exfil', 'backup-room',
-      'lateral-move', 'nuclear-option',
+      'lateral-move', 'nuclear-option', 'impersonation',
     ],
   },
   {

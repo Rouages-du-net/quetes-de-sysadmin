@@ -5475,7 +5475,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
 | 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
-| 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
+| 5 | The Voice on the Channel (`impersonation`) — done as a scaffold | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
 
@@ -5583,6 +5583,36 @@ measuring (the events still guide); the masters without the published
 copies, or the reverse; the room alone does not close the chapter; a
 partial `rm` (a permission failure halfway) leaves a repository that
 still counts as standing.
+
+### Chapter 5 — The Voice on the Channel (scaffold)
+
+Dawn. No exploit: a conversation. Ghost_Net opens the facility's
+on-call dispatch channel as a local relay — a transcript log under
+`~/comms` the player answers into (`echo "[YOU] …" >>
+~/comms/channel-04.log`), the coordinator replying in the same file and
+after each command. The dossier (`~/osint.md`) holds the anchors: the
+contractor (Meridian Mechanical), the ticket in the public duty board
+(ML-0417), the window (02:00-04:00, second Tuesday), the scope (loop B
+pump sensor swap). The Suspicion Index of the design brief, scaffold
+grown: it starts at 25%, an anchored answer lowers it by 15, a generic
+one raises it by 25, and at 100% the channel locks — the scaffold lets
+the player redial (`[REDIAL]`), the deepening will not. Two anchored
+answers and the coordinator hands the maintenance access over (relay
+10.105.4.20, account `svc-maint`, one-time code), which is the door
+to chapter 6's SCADA gateway.
+
+| Step | Command learnt |
+|---|---|
+| The dossier | `cat ~/osint.md`, `cat ~/comms/channel-04.log`, `cat ~/comms/README` |
+| The identity | `echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log` |
+| The handover | `echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log` |
+| The reading | `cat ~/comms/channel-04.log` (the relay, the account, the code) |
+
+Goal checked on the state: the coordinator's handover received
+(`state.handover`). Expected traps: generic answers (urgency, dropped
+names, pressure) climb the index three times to a lockout; answering
+before reading the dossier; the window without the scope (or the
+scope without the window) reads as generic.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

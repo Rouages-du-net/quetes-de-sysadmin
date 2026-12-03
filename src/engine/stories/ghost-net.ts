@@ -6,5 +6,6 @@ import { shadowExfil } from '../chapters/shadow-exfil';
 import { backupRoom } from '../chapters/backup-room';
 import { lateralMove } from '../chapters/lateral-move';
 import { nuclearOption } from '../chapters/nuclear-option';
+import { impersonation } from '../chapters/impersonation';
 
-export const chapters: Chapter[] = [shadowExfil, backupRoom, lateralMove, nuclearOption];
+export const chapters: Chapter[] = [shadowExfil, backupRoom, lateralMove, nuclearOption, impersonation];

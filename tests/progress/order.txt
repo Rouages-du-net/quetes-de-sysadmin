@@ -188,3 +188,4 @@ shadow-exfil
 backup-room
 lateral-move
 nuclear-option
+impersonation
