@@ -6,9 +6,10 @@
 // fictional, the addresses are documentation ones (RFC 5737), and the
 // story plays on shadow (prod-srv-04, 192.0.2.240), a Debian 13 server.
 // Chapter 1: a hidden directory keeps the payments ledger; a purge comes;
-// the evidence leaves the machine first. Later chapters (recon of the
-// backup environment, the lateral move into Phobos_Group's staging node,
-// the countdown, the voice on the dispatch channel, the implant and the
+// the evidence leaves the machine first. Chapter 2: the nightly job ships
+// the hidden folder to the backup room, and the room bills its tenant.
+// Later chapters (the lateral move into Phobos_Group's staging node, the
+// countdown, the voice on the dispatch channel, the implant and the
 // industrial loop, the endgame leak) deepen from these scaffolds.
 
 import { d, f, accountsFiles, type Directory, type Node, type File } from '../world';
@@ -28,6 +29,17 @@ export const ATTACKER = '198.51.100.89';
 export const LOG_MARKER = 'port 54322';
 export const LEDGER_MARKER = 'amount_btc';
 export const NOTE_MARKER = '72 hours';
+// Chapter 2: the backup room. vault (192.0.2.241) is the machine the
+// nightly job pushes to, an internal host reached with ssh from shadow;
+// the job's account and its password sit in the script itself. The
+// invoice says what the books call "offsite storage". The password is
+// written once, like a credential found in a script: it never changes.
+export const VAULT = '192.0.2.241';
+export const BACKUP_ACCOUNT = 'backup';
+export const BACKUP_PASSWORD = 'Vx4mTq9wL2ZpR7kD-h3Ns';
+export const SYNC_SCRIPT = '/usr/local/bin/offsite-sync';
+export const VAULT_DIR = '/srv/vault';
+export const INVOICE_MARKER = 'offsite storage';
 
 export const file = (content: string, owner = 'root', mode?: string) => f(content, { lines: true, owner, ...(mode ? { mode } : {}) });
 
@@ -83,14 +95,19 @@ export const usbHas = (j: Game, marker: string) => filesUnder(j, USB).some((x) =
 export const evidenceCopied = (j: Game) => usbHas(j, LOG_MARKER) && usbHas(j, LEDGER_MARKER) && usbHas(j, NOTE_MARKER);
 
 /** The world of the story, with each chapter's additions. */
-export function ghostWorld(t: Translate, o: { home: Record<string, Node>; var?: { lib?: Record<string, Node> }; media?: { usb?: Record<string, Node> } }): Directory {
+export function ghostWorld(
+  t: Translate,
+  o: { home: Record<string, Node>; etc?: Record<string, Node>; usr?: Record<string, Node>; var?: { lib?: Record<string, Node> }; media?: { usb?: Record<string, Node> } },
+): Directory {
   const shadow = storyMachine('ghost-net')!;
   return d(
     {
       etc: d(
         {
           ...accountsFiles(),
+          ...(o.etc ?? {}),
           hostname: file('shadow'),
+          hosts: file(`127.0.0.1\tlocalhost\n${IP}\tshadow.internal shadow\n${VAULT}\tvault.internal vault\n::1\tlocalhost ip6-localhost ip6-loopback`, 'root', 'rw-r--r--'),
           sudoers: file(SUDOERS, 'root', 'r--r-----'),
           'sudoers.d': d({ README: file('# See sudoers(5): files here are read unless their name has a dot or ends in ~.', 'root', 'r--r-----') }, undefined, { owner: 'root', mode: 'rwxr-xr-x' }),
         },
@@ -121,6 +138,7 @@ export function ghostWorld(t: Translate, o: { home: Record<string, Node>; var?: 
       ),
       media: d({ usb: d(o.media?.usb ?? {}, undefined, { owner: 'you', mode: 'rwx------' }) }, undefined, root),
       tmp: d({}, undefined, { owner: 'root', mode: 'rwxrwxrwt' }),
+      usr: d(o.usr ? { local: d(o.usr, undefined, root) } : {}, undefined, root),
     },
     undefined,
     root,

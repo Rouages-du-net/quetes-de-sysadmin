@@ -5472,7 +5472,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | # | Chapter (planned id) | What it teaches |
 |---|---|---|
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
-| 2 | The Backup Room (`backup-room`) | Recon of the backups that know too much (`find`, `grep`, `zgrep`), a first note that anchors the trail |
+| 2 | The Backup Room (`backup-room`) — scaffold deepened with the Threat Level | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps, quietly enough |
 | 3 | The Lateral Move (`lateral-move`) | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
@@ -5504,6 +5504,42 @@ folder, checksums before or after the last copy. Expected traps: a plain
 `ls /var/lib` (empty: the directory holds only dot names), copying before
 reading nothing (the events guide the read), checksums skipped (the purge
 waits for them), touching the originals.
+
+### Chapter 2 — The Backup Room (scaffold, deepened with the Threat Level)
+
+Still the night of 4 November. Ghost_Net quotes the note's line back:
+"booked as offsite storage services" — so find the storage. Root's
+crontab runs `/usr/local/bin/offsite-sync` nightly; the script holds the
+backup account's password in a comment, and one of its rsync lines ships
+`/var/lib/.sysupdate` itself. `vault` (192.0.2.241, TEST-NET-1) is the
+story's first internal host, reached with `ssh backup@vault.internal`
+from `shadow`. The Threat Level of the design brief watches the visit
+(the deepening pass): the room's telemetry logs the session — the meter
+starts at 20%, each command of the vault session adds 5 (a sweep from
+`/` adds 15 more), the display `[THREAT LEVEL: n%]` rides with the
+session's output, an event warns at 75%, and at 100% the SOC closes the
+connection from the other side; it then watches the account, and the
+next visit restarts the meter at 60%. Later chapters that reuse the
+vault host keep their own clocks (the mechanic is scoped to this
+chapter's visit).
+
+| Step | Command learnt |
+|---|---|
+| The job | `sudo crontab -l`, `sudo cat /usr/local/bin/offsite-sync` |
+| The room | `ssh backup@vault.internal` (password from the script) |
+| The synced copy | `ls -la /srv/vault/prod-srv-04`, `cat` of the ledger copy |
+| The invoices | `cat /srv/vault/invoices/stor-2026-12.txt` (same wallet, same references as the ledger) |
+| The exit | `exit` back to `shadow`, having touched nothing |
+
+Goal checked on the state: the vault session has shown the synced ledger
+(`amount_btc`) and an invoice (`offsite storage`) — detected on the
+internal host's own commands, like the other stories' internal hosts.
+Expected traps: the credentials are in the script, not in the message; a
+plain `ls` of `/srv/vault/prod-srv-04` hides the dot folder again; the
+invoice alone (or the ledger alone) does not close the chapter; a wrong
+password spends ssh's three tries; a noisy visit (a `find /`, too much
+wandering) climbs the meter, and at 100% the SOC drops the session — the
+remaining reads happen on a watched account, with a much shorter budget.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

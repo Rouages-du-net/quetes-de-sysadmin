@@ -25,3 +25,24 @@ hint-shadow-exfil-purge =
 hint-shadow-exfil-end =
     .lead = The chapter ends when the three copies are on the USB key, their digests are taken, and the originals are gone with the purge. Check what you kept.
     .solution = ls -la /media/usb/evidence, then sudo sha256sum /media/usb/evidence/*
+
+## Chapter 2 — The Backup Room
+
+hint-backup-room-job =
+    .lead = A job nobody remembers signing lives where scheduled work lives: root's crontab, or /etc/cron.d (man crontab, sudo to read root's).
+    .solution = sudo crontab -l, then sudo cat /usr/local/bin/offsite-sync
+hint-backup-room-script =
+    .lead = Read the script the job runs: scheduled commands are only as quiet as what they run. Some scripts carry more than commands (sudo cat).
+    .solution = sudo cat /usr/local/bin/offsite-sync — the room's account and its password are in the comments, and the rsync lines say where the copies go
+hint-backup-room-connected =
+    .lead = The script names the room: backup@vault.internal. Connect as the job's account, with the password the script holds (ssh asks; the host key question is answered yes, as always on first contact).
+    .solution = ssh backup@vault.internal, then the password from the script
+hint-backup-room-ledger-copy =
+    .lead = The job pushes /var/lib/.sysupdate to the room: the hidden folder exists here too, under /srv/vault/prod-srv-04 (a dot name again: ls -la).
+    .solution = ls -la /srv/vault/prod-srv-04, then cat /srv/vault/prod-srv-04/.sysupdate/payments.csv
+hint-backup-room-invoice =
+    .lead = The room bills its tenant: one invoice per quarter, in /srv/vault/invoices. Compare what they say with the ledger on your USB key.
+    .solution = cat /srv/vault/invoices/stor-2026-12.txt
+hint-backup-room-end =
+    .lead = The chapter ends when the vault session has shown both the synced ledger and an invoice. Read, note, leave: touch nothing.
+    .solution = cat /srv/vault/prod-srv-04/.sysupdate/phobos-note.txt and cat /srv/vault/invoices/stor-2027-03.txt, then exit
