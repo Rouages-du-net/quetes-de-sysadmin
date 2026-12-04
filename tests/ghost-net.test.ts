@@ -58,7 +58,7 @@ for (const language of languagesFor('ghost-net'))
 
     // ——— Chapter 1: The Hidden Partition ———
 
-    it('chapter 1 — solution: the log line, the hidden folder, the copies, the checksums, the purge', () => {
+    it('chapter 1 — solution: the log line, the hidden folder, the copies, the checksums, out before the sweep', () => {
       const { run, finished, everything } = play();
       let all = run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
       expect(all).toContain('prod-srv-04');
@@ -84,12 +84,37 @@ for (const language of languagesFor('ghost-net'))
 
       all = run(`sudo sha256sum ${USB}/evidence/*`);
       expect(all).toMatch(/[0-9a-f]{64}/);
+      // Out before the SOC's sweep: the chapter closes on the checksums,
+      // while the originals are still on the machine for the purge to take.
+      expect(all).toContain('[SOC PURGE: ');
+      expect(finished()).toBe(true);
+      contains(everything(), 'normaliser');
+      contains(everything(), 'Tu as terminé La partition cachée.');
+    });
 
+    it('chapter 1 — the purge clock: it advances with the night, and the landing erases the folder and the account', () => {
+      const { run, everything, finished } = play();
+      // The sweep rides the output from the first command on.
+      let all = run(`sudo grep -n ${ATTACKER} /var/log/auth.log`);
+      expect(all).toContain('[SOC PURGE: 8%]');
+      expect(finished()).toBe(false);
+
+      // The clock lands while the copies are not out: 8% + 23 × 4 = 100.
+      let last = '';
+      for (let i = 0; i < 23; i++) last = run('date');
+      expect(last).toContain('[SOC PURGE: 100%]');
+      expect(last).toContain('[PURGE COMPLETE]');
+      expect(last).toContain('[SESSION DROPPED]');
+      contains(everything(), fr ? 'La nuit est perdue' : 'The night is lost');
+
+      // The originals are gone: back on the machine, the ledger cannot
+      // be copied any more, and the night cannot be won.
+      all = run('ssh shadow');
       all = run('ls /var/lib');
       expect(all).not.toContain('.sysupdate');
-      contains(everything(), 'normaliser');
-      expect(finished()).toBe(true);
-      contains(everything(), 'Tu as terminé La partition cachée.');
+      all = run(`sudo cp /var/lib/.sysupdate/payments.csv ${USB}/`);
+      contains(all, fr ? 'Aucun fichier' : 'No such file');
+      expect(finished()).toBe(false);
     });
 
     it('chapter 1 — false leads: a plain ls misses the folder, the copies incomplete, the checksums missing', () => {
@@ -98,11 +123,12 @@ for (const language of languagesFor('ghost-net'))
       const listed = run('sudo ls -la /var/lib');
       expect(listed).toContain('.sysupdate');
 
-      // One piece of evidence missing: the purge still waits for a complete set.
+      // One piece of evidence missing: the chapter stays open.
       run(`sudo cp /var/log/auth.log ${USB}/`);
       run(`sudo cp /var/lib/.sysupdate/payments.csv ${USB}/`);
       expect(finished()).toBe(false);
-      // All three copied, but no checksums yet: the originals are still there.
+      // All three copied, but no checksums yet: the originals are still there,
+      // and the sweep is still far from done.
       run(`sudo cp /var/lib/.sysupdate/phobos-note.txt ${USB}/`);
       const stillThere = run('sudo ls /var/lib/.sysupdate');
       expect(stillThere).toContain('payments.csv');

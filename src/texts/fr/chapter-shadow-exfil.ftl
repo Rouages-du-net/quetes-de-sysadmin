@@ -26,9 +26,15 @@ shadow-exfil-message-ghost-net =
     c'est-à-dire effacer tout ce qui ne lui plaît pas, y compris ce que
     tu viens de trouver.
 
-    Tu as la nuit. Une clé USB est montée sur /media/usb. Copie tout
-    avant de toucher au reste, et calcule les empreintes des copies pour
-    pouvoir prouver qu'elles sont bien ce que la machine contenait.
+    Tu as la nuit, mais pas toute la nuit : leur balayage tourne déjà,
+    et chaque commande tapée atterrit dans son journal — surveille le
+    compteur qui voyage avec. Une clé USB est montée sur /media/usb.
+    Copie tout avant de toucher au reste, et calcule les empreintes des
+    copies pour pouvoir prouver qu'elles sont bien ce que la machine
+    contenait. Quand le balayage sera terminé, le dossier disparaîtra,
+    la session avec, et le compte sera « normalisé » : le mot de passe
+    est tourné, et sudo ne te connaît plus. Ce que tu n'auras pas pris
+    d'ici là, tu ne le prendras jamais.
 
     — g_n
 
@@ -72,11 +78,27 @@ shadow-exfil-event-checksum =
     empreintes des originaux, elles prouvent que la copie n'a pas été
     touchée entre la machine et la salle où tu la remettras.
 
+shadow-exfil-event-warning =
+    Le balayage est à 60 % et la nuit n'est pas finie : chaque commande
+    le fait avancer, et l'horloge du SOC n'attend pas tes empreintes.
+    Termine les copies, lance sha256sum, et aies fini avant le compteur
+    — l'afficheur voyage avec tes sorties ; surveille-le.
+
 shadow-exfil-event-purge =
     Le travail du SOC est passé : /var/lib/.sysupdate a disparu — le
-    dossier, le registre, la note, tout. C'est ça, « normaliser ». La
-    machine est propre, officiellement. Ce que tu as copié est la seule
-    copie restante dans le bâtiment.
+    dossier, le registre, la note, tout. C'est ça, « normaliser ». Et
+    le compte est parti avec : le mot de passe est tourné, la session
+    est fermée, et sudo ne te connaît plus. Officiellement, il ne s'est
+    rien passé ici.
+
+shadow-exfil-event-lost =
+    La purge a atterri avant les preuves : le registre et la note sont
+    partis avec le dossier, et il n'en existe aucune copie. La nuit est
+    perdue — quitte la machine et reviens : une nuit neuve remet le
+    balayage à zéro, et la lecture déjà faite va plus vite la deuxième
+    fois. La ligne du journal a survécu (les journaux sont la piste du
+    SOC), mais une ligne sans le registre prouve une visite, pas un
+    abonnement.
 
 shadow-exfil-event-end =
     Ghost_Net : « Bien. Le registre, la note, la ligne du journal : trois
@@ -92,9 +114,10 @@ shadow-exfil-event-end =
     répertoire caché sous /var/lib contenait le registre des paiements et
     les conditions de la rançon : « l'incident » du printemps dernier
     était un abonnement, payé chaque trimestre et comptabilisé en
-    prestations de stockage. Avant que la purge du SOC n'efface le
-    répertoire, tu as copié la ligne du journal, le registre et la note
-    sur la clé USB, et calculé les empreintes des copies.
+    prestations de stockage. Pendant que le balayage du SOC montait
+    encore, tu as copié la ligne du journal, le registre et la note sur
+    la clé USB, et calculé les empreintes des copies : quand la purge
+    atterrit, elle efface la copie de la machine, pas les preuves.
 
     LA BONNE PRATIQUE
     - Les preuves d'abord, l'analyse ensuite : copie l'original en
