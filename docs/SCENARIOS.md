@@ -5473,7 +5473,7 @@ Index, countdowns) arrive with their chapter's deepening.
 |---|---|---|
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
-| 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
+| 3 | The Lateral Move (`lateral-move`) — scaffold deepened with the ops watch | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
 | 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
@@ -5533,7 +5533,7 @@ plain `ls` of `/srv/vault/prod-srv-04` hides the dot folder again; the
 invoice alone (or the ledger alone) does not close the chapter; a wrong
 password spends ssh's three tries.
 
-### Chapter 3 — The Lateral Move (scaffold)
+### Chapter 3 — The Lateral Move (scaffold, deepened with the ops watch)
 
 Still the same night. The consultant's folder sits under the synced copy
 on `vault` (`/srv/vault/prod-srv-04/consultant/`): personal notes with
@@ -5541,6 +5541,16 @@ the staging node's address (198.51.100.77, TEST-NET-2) and the room's
 twin habit — a password in plain text. `stage` is the crew's ops box;
 its `/srv/staging/keys` holds a decryption key per victim, and the status
 pages serve `/srv/staging/publish`.
+
+The ops box watches its visit (the deepening pass): the crew's watcher
+logs the session — the meter starts at 15%, each command of the stage
+session adds 5 (a sweep from `/` adds 15 more, and publishing the keys
+adds 10 more: the loudest move of all), the display `[OPS WATCH: n%]`
+rides with the session's output, an event warns at 75%, and at 100% the
+box closes the link from the other side; it then watches the account,
+and the next visit restarts the meter at 60%. Later chapters that reuse
+the stage host keep their own clocks (the mechanic is scoped to this
+chapter's visit).
 
 | Step | Command learnt |
 |---|---|
@@ -5557,7 +5567,10 @@ solutions: any key file (the clinic's, the town hall's, Veloce-IT's own),
 copied one by one or with the glob. Expected traps: the notes are under
 the synced copy, not announced in the message; reading the keys without
 publishing leaves the leverage unused; publishing without reading
-anything closes nothing; the README alone is not a key.
+anything closes nothing; the README alone is not a key. The watch adds
+its own trap: wandering on the ops box (sweeps, a long session) gets
+the link dropped before the keys are out — the plan is to know what to
+read, read it, publish it, and go.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

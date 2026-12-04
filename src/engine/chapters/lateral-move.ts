@@ -8,6 +8,10 @@
 // The chapter ends when a key has been read and at least one key file sits
 // in the publish folder (the cleanup that follows, and the countdown of
 // the design brief, arrive with the later chapters).
+// The ops box watches its visit: the meter of the design brief counts the
+// session's commands (a sweep from / is louder, publishing the keys is the
+// loudest move of all), and at 100% the link is dropped — the crew then
+// watches the account, and the next visit starts already noticed.
 // Objective checked on the state: a key file read on the staging node, and
 // key files copied into /srv/staging/publish.
 // Sources: https://man.openbsd.org/ssh,
@@ -42,6 +46,21 @@ export const keysPublished = (j: Game) => {
   return !!dir && dir.type === 'directory' && Object.keys(dir.children).some((n) => n.endsWith('.key'));
 };
 
+// The ops watch of the design brief: the crew's box counts every command
+// of the session, a broad sweep from / is louder, publishing the keys is
+// the loudest move of all, and at 100% the link is dropped (it then
+// watches the account: the meter restarts high, and the display rides
+// with the session's output).
+export const WATCH_START = 15;
+export const WATCH_STEP = 5;
+export const WATCH_SWEEP = 15;
+export const WATCH_KEYS = 10;
+export const WATCH_WARN = 75;
+export const WATCH_LOCK = 100;
+export const WATCH_FLOOR = 60;
+export const watchOf = (j: Game) => (stageState(j).watch as number | undefined) ?? WATCH_START;
+const CREW_CUT = `[OPS WATCH] The staging node's watcher flags the session — the link is closed from the other side.\n[OPS WATCH: ${WATCH_LOCK}%]\n[SESSION DROPPED]`;
+
 /** The crew's staging node: the ops box, reached with ssh from vault or from shadow. */
 export function stageHost(): InternalHost {
   return {
@@ -53,12 +72,25 @@ export function stageHost(): InternalHost {
       groups: { root: { gid: 0, members: [] }, you: { gid: 1000, members: [] } },
     }),
     state: (t) => ({
+      watch: WATCH_START,
       sshd: { load: { passwordauthentication: 'yes', pubkeyauthentication: 'yes' } },
       passwords: { you: STAGE_PASSWORD },
     }),
     afterCommand: (j) => {
       const out = `${j.last.output}\n${j.last.errors.join('\n')}`;
       if (out.includes(KEY_MARKER)) j.state.keys = true;
+      // The watch only runs the lateral move's visit: the later chapter
+      // that reuses this host keeps its own clock.
+      if (!(j as Shell).chapter.id.startsWith('lateral-move:')) return;
+      const sweep = /^find\s+\/(\s|$)/.test(j.last.line.trim());
+      j.state.watch = watchOf(j) + WATCH_STEP + (sweep ? WATCH_SWEEP : 0) + (keysPublished(j) ? WATCH_KEYS : 0);
+      if (j.state.watch >= WATCH_LOCK) {
+        j.state.watch = WATCH_FLOOR;
+        j.state.watched = true;
+        (j as Shell).output = true;
+        return CREW_CUT;
+      }
+      return `[OPS WATCH: ${j.state.watch}%]`;
     },
     createWorld: (t): Directory =>
       d(
@@ -125,6 +157,8 @@ export const lateralMove: Chapter = {
     { id: 'connected', condition: (j) => !!(j as Shell).internal('stage'), message: (j) => j.t('lateral-move-event-connected') },
     { id: 'keys', condition: keySeen, message: (j) => j.t('lateral-move-event-keys') },
     { id: 'published', condition: keysPublished, message: (j) => j.t('lateral-move-event-published') },
+    { id: 'warning', condition: (j) => watchOf(j) >= WATCH_WARN && !stageState(j).watched, message: (j) => j.t('lateral-move-event-warning') },
+    { id: 'watched', condition: (j) => stageState(j).watched === true, message: (j) => j.t('lateral-move-event-watched') },
     { id: 'end', condition: (j) => keySeen(j) && keysPublished(j), message: (j) => j.t('lateral-move-event-end') },
   ],
 };

@@ -213,6 +213,46 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    it('chapter 3 — ops watch: the crew counts the session, publishing is loud, the box drops you at 100', () => {
+      const { run, everything, finished } = play('shadow-exfil', 'backup-room');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+      run('cat /srv/vault/prod-srv-04/consultant/staging-access.txt');
+      run(`ssh ${STAGE}`);
+      run(STAGE_PASSWORD);
+
+      // Every command of the session lands in the crew's logs; a sweep from / is loud.
+      const quiet = run('cat /srv/staging/README.txt');
+      expect(quiet).toContain('[OPS WATCH: 20%]');
+      const loud = run('find / -name veloce-it-2026.key');
+      expect(loud).toContain('[OPS WATCH: 40%]');
+      expect(finished()).toBe(false);
+
+      // At 100, the box closes the link from the other side.
+      let cut = '';
+      for (let i = 0; i < 12; i++) cut = run('hostname');
+      expect(cut).toContain('[OPS WATCH: 100%]');
+      expect(cut).toContain('[SESSION DROPPED]');
+      expect(cut).toContain('Connection to stage.phobos.example closed.');
+      expect(finished()).toBe(false);
+      expect(everything()).toContain(fr ? 'journalise chaque commande' : 'watcher logs every command');
+
+      // The crew watches the account now: the next visit starts already noticed.
+      run(`ssh ${STAGE}`);
+      const again = run(STAGE_PASSWORD);
+      expect(again).toContain('Linux stage');
+      const read = run('cat /srv/staging/keys/veloce-it-2026.key');
+      expect(read).toContain('[OPS WATCH: 65%]');
+      expect(read).toContain('PHOBOS-DECRYPT-KEY');
+      expect(finished()).toBe(false);
+
+      // Publishing is the loudest move of all — and it closes the chapter.
+      const published = run('cp /srv/staging/keys/*.key /srv/staging/publish/');
+      expect(published).toContain('[OPS WATCH: 80%]');
+      expect(finished()).toBe(true);
+      expect(everything()).toContain(fr ? 'surveille désormais le compte' : 'watches the account now');
+    });
+
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {
       const { run, finished } = play();
       run(`sudo grep ${ATTACKER} /var/log/auth.log`);

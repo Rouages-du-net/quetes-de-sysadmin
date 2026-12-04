@@ -58,6 +58,10 @@ lateral-move-stage-readme =
 
 ## Events
 
+## The ops watch: the meter of the design brief rides the staging
+## session's output ([OPS WATCH: n%]); the thresholds live in the engine.
+
+
 lateral-move-event-notes =
     Le dossier du consultant, dans la copie synchronisée de
     prod-srv-04 : l'adresse du nœud de staging et son mot de passe, sous
@@ -87,6 +91,19 @@ lateral-move-event-published =
     rétablit sans payer — et le « communiqué de bonne volonté » que
     l'équipage gardait comme une carotte ne vaut plus rien, parce que
     la presse a déjà tout. L'autre bout de l'abonnement vient de sauter.
+
+lateral-move-event-warning =
+    Le nœud de staging commence à remarquer : l'observateur de l'équipe
+    journalise chaque commande de cette session, un balayage depuis /
+    est un cri, et publier les clés est le geste le plus bruyant de
+    tous. Finis ce pour quoi tu es venu, et pars — un invité indésirable
+    ne s'attarde pas sur la boîte ops.
+
+lateral-move-event-watched =
+    Le nœud de staging a coupé ta session : le lien a été fermé de
+    l'autre côté. L'équipe surveille désormais le compte, donc la
+    prochaine visite commence déjà remarquée — reste court, ne prends
+    que ce qu'il te manque encore, et ne laisse aucun nom.
 
 lateral-move-event-end =
     Ghost_Net : « Le fil est bouclé de bout en bout : les visites dans

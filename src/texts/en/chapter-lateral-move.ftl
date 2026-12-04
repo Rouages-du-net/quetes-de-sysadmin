@@ -53,6 +53,9 @@ lateral-move-stage-readme =
 
 ## Events
 
+## The ops watch: the meter of the design brief rides the staging
+## session's output ([OPS WATCH: n%]); the thresholds live in the engine.
+
 lateral-move-event-notes =
     The consultant's folder, inside the synced copy of prod-srv-04: the
     staging node's address and its password, under a heading that says
@@ -79,6 +82,18 @@ lateral-move-event-published =
     their files without paying — and the "goodwill press release" the
     crew kept as a carrot is worthless, because the press already has
     everything. The subscription's other end just came off.
+
+lateral-move-event-warning =
+    The staging node is taking notice: the crew's watcher logs every
+    command of this session, a sweep from / is a shout, and publishing
+    the keys is the loudest move of all. Finish what you came for, and
+    go — an unwelcome guest does not linger on the ops box.
+
+lateral-move-event-watched =
+    The staging node dropped your session: the link was closed from the
+    other side. The crew watches the account now, so the next visit
+    starts already noticed — keep it short, take only what you still
+    need, and leave no name.
 
 lateral-move-event-end =
     Ghost_Net: "That is the trail closed end to end: the visits in the
