@@ -89,6 +89,14 @@ meltdown-fault-cavitation =
     d'entrée à cette vitesse la rouvre en claquant. Ralentis d'abord
     la pompe sous 40 %.
 
+meltdown-fault-lockout =
+    verrouillage du variateur : la troisième faute mécanique fait
+    sauter le variateur pour de bon — la pompe s'arrête sur son élan,
+    la vanne d'entrée reste ouverte, et la boucle ignore son opérateur
+    jusqu'à ce que la clé du panneau le réarme. Le relais de maintenance
+    n'emporte pas la clé : la boucle est hors d'atteinte pour cette
+    partie. Quitte le chapitre et reviens pour un nouvel essai.
+
 ## Events
 
 meltdown-event-implant =
@@ -113,10 +121,17 @@ meltdown-event-contained =
 meltdown-event-fault =
     La protection mécanique a déclenché et annulé ce que tu as fait :
     la boucle protège son matériel contre son propre opérateur. Rien
-    n'est cassé — cette fois. L'ordre de la note d'exploitation n'est
-    pas de la décoration : accuse réception, rampe par paliers, ferme
-    la vanne lentement. L'approfondissement comptera les
-    déclenchements ; le matériel garde les cicatrices.
+    n'est cassé — cette fois. Les protections comptent, et à la
+    troisième faute mécanique le variateur se verrouille pour de bon.
+    L'ordre de la note d'exploitation n'est pas de la décoration :
+    accuse réception, rampe par paliers, ferme la vanne lentement.
+
+meltdown-event-tripped =
+    La troisième faute mécanique fait sauter le variateur pour de bon :
+    la pompe s'arrête sur son élan, la vanne d'entrée reste ouverte, et
+    le verrouillage ignore tout ce que le relais envoie. La boucle ne
+    peut plus atteindre son état de repos dans cette partie — quitte le
+    chapitre et reviens pour un nouvel essai.
 
 meltdown-event-gateway =
     Le VLAN de maintenance, par la porte que le chapitre 5 a ouverte :

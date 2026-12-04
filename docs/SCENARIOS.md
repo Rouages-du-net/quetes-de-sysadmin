@@ -5614,7 +5614,7 @@ names, pressure) climb the index three times to a lockout; answering
 before reading the dossier; the window without the scope (or the
 scope without the window) reads as generic.
 
-### Chapter 6 — Meltdown (scaffold)
+### Chapter 6 — Meltdown (scaffold, deepened with the fault count)
 
 Morning, 7:15. Two fronts. On `shadow`, the sponsor's implant woke up
 when the repositories went dark: `systemupd` (pid 1988, pidfile under
@@ -5641,9 +5641,15 @@ Goal checked on the state: the implant contained (service inactive and
 disabled, its name trapped in `/etc/hosts`) and the loop at rest
 (interlocks acknowledged, pump at 0, inlet valve closed). Several
 solutions: the stages of the ramp in any split below the 40-point
-cap, the valve closed at any speed at or under 40. Expected traps: a
-setpoint written while the interlocks are armed (refused, reverted);
-a jump of more than 40 points (held at the previous speed — the
-protection counts a fault); the valve closed while the pump is above
-40 (reverted — cavitation); the loop brought to rest without the
+cap, the valve closed at any speed at or under 40. The protections
+keep count (the deepening): each reverted fault shows
+`[PROTECTION FAULTS: n/3]`, and the third mechanical fault trips the
+drive for good — the pump coasts down, the inlet valve stays open,
+and the lockout ignores every further write (the loop cannot reach
+its rest state; the run ends unwon, and re-opening the chapter makes
+a fresh one). Expected traps: a setpoint written while the interlocks
+are armed (refused, reverted); a jump of more than 40 points (held at
+the previous speed — the protection counts a fault); the valve closed
+while the pump is above 40 (reverted — cavitation); three faults in
+one run (the lockout); the loop brought to rest without the
 containment (the chapter stays open).

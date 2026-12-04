@@ -10,7 +10,9 @@
 // its protections while the implant probed it. Acknowledge the trips,
 // ramp the pump down in stages, close the inlet valve only when the pump
 // is slow — the protections revert anything done too fast (cavitation,
-// locked rotors) and the deepening will keep count.
+// locked rotors) and keep count: the third mechanical fault trips the
+// drive for good, and the chapter ends unwon (re-opening the chapter
+// makes a fresh run).
 // Objective checked on the state: the implant contained (service stopped
 // and disabled, its name trapped), and the loop at rest (interlocks
 // acknowledged, pump at 0, inlet valve closed).
@@ -34,9 +36,11 @@ const INTERLOCKS = `${SCADA}/interlocks`;
 const PUMP = `${SCADA}/pump-speed`;
 const VALVE = `${SCADA}/valve-inlet`;
 // The protections' rules: nothing above 40% closes the valve, and the
-// pump does not jump more than 40 points in one write.
+// pump does not jump more than 40 points in one write. And they keep
+// count: the third mechanical fault trips the drive for good.
 const VALVE_LIMIT = 40;
 const RAMP_LIMIT = 40;
+const FAULT_LIMIT = 3;
 
 const proc = (pid: number, user: string, command: string) => ({ pid, user, cpu: 0, mem: 0.3, command });
 const BOOT = Date.UTC(2027, 10, 3, 21, 2, 0);
@@ -106,7 +110,7 @@ function gatewayHost(): InternalHost {
   };
 }
 
-/** The protections: refuse what the interlocks block, revert what would break the loop. */
+/** The protections: refuse what the interlocks block, revert what would break the loop, and count the faults they revert. */
 function scadaGuard(j: Game): string | void {
   const line = j.last.line;
   if (!line.includes('>')) return;
@@ -119,6 +123,33 @@ function scadaGuard(j: Game): string | void {
     if (n?.type === 'file') n.content = `${v}\n`;
   };
   const armed = () => read(INTERLOCKS).includes('ARMED');
+  // The drive's lockout, after the third mechanical fault: the loop
+  // ignores its operator until the panel key resets it (the relay does
+  // not carry the key), so the loop cannot reach its rest state again.
+  if (j.state.tripped === true) {
+    if (/pump-speed/.test(line)) {
+      write(PUMP, String((j.state.lastPump as number) ?? 0));
+      return j.t('meltdown-fault-lockout');
+    }
+    if (/valve-inlet/.test(line)) {
+      write(VALVE, 'open');
+      return j.t('meltdown-fault-lockout');
+    }
+    if (/interlocks/.test(line)) return j.t('meltdown-fault-lockout');
+    return;
+  }
+  const fault = (message: string) => {
+    const n = ((j.state.faults as number | undefined) ?? 0) + 1;
+    j.state.faults = n;
+    j.state.faulted = true;
+    if (n >= FAULT_LIMIT) {
+      write(PUMP, '0');
+      j.state.lastPump = 0;
+      j.state.tripped = true;
+      return `${message}\n${j.t('meltdown-fault-lockout')}`;
+    }
+    return `${message}\n[PROTECTION FAULTS: ${n}/${FAULT_LIMIT}]`;
+  };
   if (/interlocks/.test(line)) {
     j.state.acked = !armed();
     return;
@@ -133,8 +164,7 @@ function scadaGuard(j: Game): string | void {
     const prev = (j.state.lastPump as number) ?? 100;
     if (prev - value > RAMP_LIMIT) {
       write(PUMP, String(prev));
-      j.state.faulted = true;
-      return j.t('meltdown-fault-ramp');
+      return fault(j.t('meltdown-fault-ramp'));
     }
     j.state.lastPump = value;
     return;
@@ -142,8 +172,7 @@ function scadaGuard(j: Game): string | void {
   if (/valve-inlet/.test(line)) {
     if (read(VALVE).includes('closed') && ((j.state.lastPump as number) ?? 100) > VALVE_LIMIT) {
       write(VALVE, 'open');
-      j.state.faulted = true;
-      return j.t('meltdown-fault-cavitation');
+      return fault(j.t('meltdown-fault-cavitation'));
     }
   }
 }
@@ -162,6 +191,10 @@ export const interlocksAcked = (j: Game) => readOn(j, INTERLOCKS).includes('ACKN
 export const pumpAt = (j: Game) => parseInt(readOn(j, PUMP).trim(), 10);
 export const valveClosed = (j: Game) => readOn(j, VALVE).includes('closed');
 export const loopAtRest = (j: Game) => pumpAt(j) === 0 && valveClosed(j) && interlocksAcked(j);
+
+/** The mechanical faults the loop's protections have counted, and the drive's lockout. */
+export const faultsOf = (j: Game) => (gateway(j)?.state.faults as number | undefined) ?? 0;
+export const tripped = (j: Game) => gateway(j)?.state.tripped === true;
 
 export const meltdown: Chapter = {
   id: 'meltdown',
@@ -216,7 +249,8 @@ export const meltdown: Chapter = {
   events: [
     { id: 'implant', condition: (j) => j.last.output.includes('systemupd'), message: (j) => j.t('meltdown-event-implant') },
     { id: 'contained', condition: contained, message: (j) => j.t('meltdown-event-contained') },
-    { id: 'fault', condition: (j) => j.state.faulted === true, message: (j) => j.t('meltdown-event-fault') },
+    { id: 'fault', condition: (j) => faultsOf(j) >= 1, message: (j) => j.t('meltdown-event-fault') },
+    { id: 'tripped', condition: tripped, message: (j) => j.t('meltdown-event-tripped') },
     { id: 'gateway', condition: (j) => !!gateway(j), message: (j) => j.t('meltdown-event-gateway') },
     { id: 'interlocks', condition: interlocksAcked, message: (j) => j.t('meltdown-event-interlocks') },
     { id: 'ramp', condition: (j) => pumpAt(j) <= 40 && pumpAt(j) > 0, message: (j) => j.t('meltdown-event-ramp') },

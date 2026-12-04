@@ -362,13 +362,15 @@ for (const language of languagesFor('ghost-net'))
       run('ssh 10.105.4.20');
       run('K4RL-2207');
       run('echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks');
-      // Closing the valve at full speed: the protection slams it back open.
-      run('echo closed > /opt/scada/valve-inlet');
+      // Closing the valve at full speed: the protection slams it back open, and counts.
+      const cavitation = run('echo closed > /opt/scada/valve-inlet');
+      expect(cavitation).toContain('[PROTECTION FAULTS: 1/3]');
       let all = run('cat /opt/scada/valve-inlet');
       expect(all).toContain('open');
       expect(finished()).toBe(false);
-      // A jump of more than 40 points: the drive refuses it and holds.
-      run('echo 0 > /opt/scada/pump-speed');
+      // A jump of more than 40 points: the drive refuses it, holds, and counts.
+      const abrupt = run('echo 0 > /opt/scada/pump-speed');
+      expect(abrupt).toContain('[PROTECTION FAULTS: 2/3]');
       all = run('cat /opt/scada/pump-speed');
       expect(all).toContain('100');
       expect(finished()).toBe(false);
@@ -386,6 +388,34 @@ for (const language of languagesFor('ghost-net'))
       run('sudo systemctl stop systemupd');
       run('sudo systemctl disable systemupd');
       expect(finished()).toBe(true);
+    });
+
+    it('chapter 6 — the fault count: the third mechanical fault trips the drive for good', () => {
+      const { run, finished } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation');
+      run('ssh 10.105.4.20');
+      run('K4RL-2207');
+      run('echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks');
+      const first = run('echo closed > /opt/scada/valve-inlet');
+      expect(first).toContain('[PROTECTION FAULTS: 1/3]');
+      const second = run('echo 0 > /opt/scada/pump-speed');
+      expect(second).toContain('[PROTECTION FAULTS: 2/3]');
+      const third = run('echo closed > /opt/scada/valve-inlet');
+      expect(third).toContain(fr ? 'verrouillage' : 'lockout');
+      expect(finished()).toBe(false);
+
+      // The pump coasts down, the valve stays open, and the loop ignores
+      // its operator: even a perfect rest sequence cannot reach the rest.
+      let all = run('cat /opt/scada/pump-speed');
+      expect(all).toContain('0');
+      all = run('echo 60 > /opt/scada/pump-speed');
+      expect(all).toContain(fr ? 'verrouillage' : 'lockout');
+      all = run('cat /opt/scada/pump-speed');
+      expect(all).toContain('0');
+      all = run('echo closed > /opt/scada/valve-inlet');
+      expect(all).toContain(fr ? 'verrouillage' : 'lockout');
+      all = run('cat /opt/scada/valve-inlet');
+      expect(all).toContain('open');
+      expect(finished()).toBe(false);
     });
 
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {

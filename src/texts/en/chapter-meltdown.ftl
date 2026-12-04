@@ -80,6 +80,13 @@ meltdown-fault-cavitation =
     mechanical protection: cavitation risk — closing the inlet valve
     at this speed slams it back open. Slow the pump below 40% first.
 
+meltdown-fault-lockout =
+    drive lockout: the third mechanical fault trips the VFD for good —
+    the pump coasts down, the inlet valve stays open, and the loop
+    ignores its operator until the panel key resets it. The maintenance
+    relay does not carry the key: the loop is beyond reach this run.
+    Leave the chapter and come back for a fresh one.
+
 ## Events
 
 meltdown-event-implant =
@@ -102,9 +109,16 @@ meltdown-event-contained =
 meltdown-event-fault =
     The mechanical protection tripped and reverted what you did: the
     loop protects its hardware against its own operator. Nothing is
-    broken — this time. The operating note's order is not decoration:
-    acknowledge, ramp in stages, close the valve slow. The deepening
-    will keep count of the trips; the hardware keeps the scars.
+    broken — this time. The protections keep count, and at the third
+    mechanical fault the drive locks out for good. The operating note's
+    order is not decoration: acknowledge, ramp in stages, close the
+    valve slow.
+
+meltdown-event-tripped =
+    The third mechanical fault trips the drive for good: the pump
+    coasts down, the inlet valve stays open, and the lockout ignores
+    everything the relay sends. The loop cannot reach its rest state in
+    this run — leave the chapter and come back for a fresh one.
 
 meltdown-event-gateway =
     The maintenance VLAN, through the door chapter 5 opened: the SCADA
