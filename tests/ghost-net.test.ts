@@ -43,6 +43,9 @@ for (const language of languagesFor('ghost-net'))
     const t = translator(language);
     const L = (line: string) => machinesInLanguage(t, line);
     const contains = (all: string, text: string) => fr && expect(all).toContain(text);
+    // The meter display goes through prose(): in fr the colon takes a
+    // non-breaking space.
+    const tracer = (line: string) => (fr ? line.replace(/ : /g, '\u00a0: ') : line);
 
     function play(...done: string[]) {
       const c = new Console({ language, finished: [...STORIES[0].chapters.map((x) => x.id), ...prerequisites('ghost-net'), ...done] });
@@ -405,8 +408,11 @@ for (const language of languagesFor('ghost-net'))
     it('chapter 7 — solution: mirrored, verified, packed, encrypted, sent, wiped', () => {
       const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation', 'meltdown');
       // The beacon's config, read to the end: the callback credential.
+      // And the counter-trace riding the output: ssh counted (+1), the
+      // read counts (+1), 18 + 2.
       let all = run('sudo cat /var/lib/.sysupdate/.beacon');
       expect(all).toContain(RELAY_PASSWORD);
+      expect(all).toContain(tracer('[TRACEUR GOUVERNEMENTAL : ACTIF - 20%]'));
       expect(finished()).toBe(false);
 
       // The relay: read the handler's book before copying it.
@@ -476,6 +482,45 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(false);
 
       // And the folder alone, with nothing at the intake, closes nothing.
+      run('sudo rm -r /var/lib/.sysupdate');
+      expect(finished()).toBe(false);
+    });
+
+    it('chapter 7 — the counter-trace: it advances with the work, and lands at 100', () => {
+      const { run, everything, finished } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation', 'meltdown');
+      // A misstep costs five, not one: ssh counted (+1), the failed
+      // command adds the step and the misstep (19 + 1 + 5).
+      let all = run('cat /no/such/file');
+      expect(all).toContain(tracer('[TRACEUR GOUVERNEMENTAL : ACTIF - 25%]'));
+      expect(finished()).toBe(false);
+
+      // Then the steady ticks: 25 + 75 = 100 on the last one. The
+      // warning event fires on the way, at 60.
+      let last = '';
+      for (let i = 0; i < 75; i++) last = run('date');
+      expect(last).toContain(tracer('[TRACEUR GOUVERNEMENTAL : 100%]'));
+      expect(last).toContain('[TRACE COMPLETE]');
+      contains(everything(), fr ? 'se rapproche' : 'closing in');
+      expect(finished()).toBe(false);
+
+      // Even the full pipeline cannot close a traced run: the sequence
+      // that wins a fresh run only feeds the meter here.
+      run('mkdir -p ~/case');
+      run('scp -r 203.0.113.9:karenin ~/case/');
+      run(RELAY_PASSWORD);
+      run('cd ~/case/karenin');
+      run('sha256sum -c SHA256SUMS');
+      run('tar -czf ~/case/karenin-archive.tar.gz -C ~/case karenin');
+      run('gpg -c ~/case/karenin-archive.tar.gz');
+      run(PASSWORD);
+      run(PASSWORD);
+      run('scp ~/case/karenin-archive.tar.gz.gpg 198.51.100.250:incoming/');
+      run(PRESS_PASSWORD);
+      run('ssh 198.51.100.250');
+      run(PRESS_PASSWORD);
+      run('ls incoming');
+      run('exit');
+      run('rm -r ~/case');
       run('sudo rm -r /var/lib/.sysupdate');
       expect(finished()).toBe(false);
     });

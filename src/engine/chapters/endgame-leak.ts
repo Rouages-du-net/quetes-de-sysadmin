@@ -7,8 +7,11 @@
 // (tar), make it unreadable (gpg -c), send it to the press intake
 // (198.51.100.250, TEST-NET-2, scp again) — and only then leave nothing
 // behind (rm -r of the mirror and of the implant's folder). The counter-
-// trace is narrated at the milestones; its meter arrives with the
-// deepening, and with it the rules about what a wipe may still miss.
+// trace of the design brief ticks with the work: it starts at 18%, every
+// command the chapter's machines see advances it by one (a misstep by
+// five more), the display rides with the output, and at 100% the trace
+// lands — the run ends unwon, whatever the pipeline had reached
+// (re-opening the chapter makes a fresh one).
 // Objective checked on the state: the handler's files mirrored under
 // ~/case, the manifest verified, an encrypted archive at the intake,
 // and the machine cleaned (the case gone, /var/lib/.sysupdate gone).
@@ -31,6 +34,15 @@ export const PRESS_RELAY = '198.51.100.250';
 export const PRESS_PASSWORD = 'Wq5rT8yU2oP7aS9d-f1Gx';
 // The working folder, on shadow.
 export const CASE = '~/case';
+// The counter-trace of the design brief: the military trackers advance on
+// every command the chapter's machines see, a misstep costs five more,
+// and at 100% the trace lands (the run is over, whatever the pipeline
+// had reached). The display rides with the output.
+export const TRACE_START = 18;
+export const TRACE_STEP = 1;
+export const TRACE_MISSTEP = 5;
+export const TRACE_WARN = 60;
+export const TRACE_LANDS = 100;
 // What proves each piece of the handler's book, wherever the mirror sits.
 export const RUNBOOK_MARKER = 'one rotation';
 export const CONTACTS_MARKER = 'the fixer';
@@ -148,6 +160,27 @@ export const wiped = (j: Game) => {
   return caseClean && !j.find(STASH);
 };
 
+/** The counter-trace's progress, and the trace that landed. */
+export const traceOf = (j: Game) => (((j as Shell).principal.state.trace as number | undefined) ?? TRACE_START);
+export const burned = (j: Game) => (j as Shell).principal.state.burned === true;
+
+/**
+ * The counter-trace, ticking on every command of the chapter, on every
+ * machine it runs on (the principal and both relays): the display rides
+ * with the output, and at 100% the trace lands and closes the run.
+ */
+function counterTrace(j: Game): string | void {
+  const p = (j as Shell).principal;
+  const misstep = j.last.errors.length > 0;
+  const trace = traceOf(j) + TRACE_STEP + (misstep ? TRACE_MISSTEP : 0);
+  p.state.trace = Math.min(trace, TRACE_LANDS);
+  if (trace >= TRACE_LANDS) {
+    p.state.burned = true;
+    return `[TRACEUR GOUVERNEMENTAL : ${TRACE_LANDS}%]\n[TRACE COMPLETE]`;
+  }
+  return `[TRACEUR GOUVERNEMENTAL : ACTIF - ${p.state.trace}%]`;
+}
+
 /** The relay, as the callback session sees it: the drop, nothing else. */
 function relayHost(): InternalHost {
   return {
@@ -159,6 +192,7 @@ function relayHost(): InternalHost {
       sshd: { load: { passwordauthentication: 'yes', pubkeyauthentication: 'yes' } },
       passwords: { you: RELAY_PASSWORD },
     }),
+    afterCommand: counterTrace,
     createWorld: (): Directory =>
       d(
         {
@@ -206,6 +240,7 @@ function pressHost(): InternalHost {
       sshd: { load: { passwordauthentication: 'yes', pubkeyauthentication: 'yes' } },
       passwords: { you: PRESS_PASSWORD },
     }),
+    afterCommand: counterTrace,
     createWorld: (): Directory =>
       d(
         {
@@ -235,11 +270,13 @@ export const endgameLeak: Chapter = {
   final: 'end',
   steps: ['relay', 'mirror', 'verify', 'bundle', 'encrypt', 'transmit', 'wipe', 'end'],
   password: PASSWORD,
+  afterCommand: counterTrace,
   hosts: {
     'edge-04': relayHost(),
     press: pressHost(),
   },
   state: () => ({
+    trace: TRACE_START,
     systemd: newSystemd('shadow', BOOT, NOW, {
       ssh: { description: 'OpenBSD Secure Shell server', active: true, executable: 'sshd', process: [proc(642, 'root', 'sshd: /usr/sbin/sshd -D')] },
       cron: { description: 'Regular background program processing daemon', active: true, executable: 'cron', process: [proc(588, 'root', '/usr/sbin/cron -f')] },
@@ -283,14 +320,17 @@ export const endgameLeak: Chapter = {
   },
   events: [
     { id: 'relay', condition: (j) => j.last.output.includes(RELAY_PASSWORD), message: (j) => j.t('endgame-leak-event-relay') },
+    { id: 'warning', condition: (j) => traceOf(j) >= TRACE_WARN && !burned(j), message: (j) => j.t('endgame-leak-event-warning') },
     { id: 'mirror', condition: mirrored, message: (j) => j.t('endgame-leak-event-mirror') },
     { id: 'verify', condition: verified, message: (j) => j.t('endgame-leak-event-verify') },
     { id: 'bundle', condition: bundled, message: (j) => j.t('endgame-leak-event-bundle') },
     { id: 'encrypt', condition: encrypted, message: (j) => j.t('endgame-leak-event-encrypt') },
     { id: 'transmit', condition: transmitted, message: (j) => j.t('endgame-leak-event-transmit') },
     { id: 'wipe', condition: wiped, message: (j) => j.t('endgame-leak-event-wipe') },
+    { id: 'traced', condition: burned, message: (j) => j.t('endgame-leak-event-traced') },
     // The end reads the flags, not the files: the wipe that closes the
     // chapter is also what removes the mirror it would otherwise re-check.
-    { id: 'end', condition: (j) => ['mirror', 'verify', 'bundle', 'encrypt', 'transmit'].every((id) => (j as Shell).flags.has(id)) && wiped(j), message: (j) => j.t('endgame-leak-event-end') },
+    // And a landed counter-trace closes the run, whatever was reached.
+    { id: 'end', condition: (j) => !burned(j) && ['mirror', 'verify', 'bundle', 'encrypt', 'transmit'].every((id) => (j as Shell).flags.has(id)) && wiped(j), message: (j) => j.t('endgame-leak-event-end') },
   ],
 };

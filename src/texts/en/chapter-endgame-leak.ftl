@@ -50,6 +50,14 @@ endgame-leak-event-relay =
     203.0.113.9 still honours that credential; it does not know yet
     that its beacon has been quiet since dawn.
 
+endgame-leak-event-warning =
+    The counter-trace is at 60% and closing in: every command the
+    chapter's machines see advances it by one, and every misstep by
+    five more. Keep the run focused and sequential — read, copy,
+    pack, encrypt, send, wipe — and leave the idle lookups for a run
+    you can afford to lose. The display rides with your output;
+    watch it.
+
 endgame-leak-event-mirror =
     The handler's book, mirrored to your case: the runbook (rotate,
     collect, burn), the contacts (handles only, and one entry marked
@@ -95,6 +103,13 @@ endgame-leak-event-wipe =
     absence, an empty spool, a trap line in hosts that points at
     localhost. The counter-trace will keep climbing; it will find
     an empty room.
+
+endgame-leak-event-traced =
+    The trace landed: at 100% the trackers have your session, and
+    the run is over, whatever the pipeline had reached. Nothing you
+    send after the landing changes that. Leave the chapter and come
+    back — a fresh run starts the meter at 18% again, and the work
+    you know by heart costs fewer ticks the second time.
 
 endgame-leak-event-end =
     Ghost_Net: "The intake has the book, and the book has a name in

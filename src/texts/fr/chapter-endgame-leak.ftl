@@ -55,6 +55,15 @@ endgame-leak-event-relay =
     identifiant ; il ne sait pas encore que son beacon se tait
     depuis l'aube.
 
+endgame-leak-event-warning =
+    La contre-trace est à 60 % et elle se rapproche : chaque commande
+    que voient les machines du chapitre la fait avancer d'un cran, et
+    chaque faux pas de cinq de plus. Garde le run concentré et
+    séquentiel — lire, copier, empaqueter, chiffrer, envoyer,
+    nettoyer — et laisse les consultations oisives pour un run que tu
+    peux te permettre de perdre. L'afficheur voyage avec tes sorties ;
+    surveille-le.
+
 endgame-leak-event-mirror =
     Le livre du responsable, en miroir dans ta case : le runbook
     (tourner, collecter, brûler), les contacts (des pseudos, et une
@@ -104,6 +113,14 @@ endgame-leak-event-wipe =
     service arrêté qui ne réapparaîtra pas, un spool vide, une ligne
     de piège dans hosts qui pointe vers localhost. La contre-trace
     continuera de monter ; elle trouvera une salle vide.
+
+endgame-leak-event-traced =
+    La trace a atterri : à 100 %, les traqueurs tiennent ta session,
+    et le run est fini, quoi qu'ait atteint le pipeline. Rien de ce
+    que tu envoies après l'atterrissage n'y change rien. Quitte le
+    chapitre et reviens — un run neuf remet le compteur à 18 %, et le
+    travail que tu connais par cœur coûte moins de crans la deuxième
+    fois.
 
 endgame-leak-event-end =
     Ghost_Net : « L'intake a le livre, et le livre a un nom dedans.
