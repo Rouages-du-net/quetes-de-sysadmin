@@ -4,10 +4,13 @@
 // crew would rebuild from: the staging node's (the keys' masters and the
 // published copies) and the backup room's copy of the stolen data. The
 // chapter is measured first, removed second: du and df before rm, each
-// repository in one stroke. The scaffold narrates the countdown; the
-// ticking meter of the design brief arrives with the deepening.
+// repository in one stroke. The handler's trace of the design brief runs
+// on its own clock while the demolition happens: the display rides with
+// the output on every machine of the chapter, and when it lands the run
+// is over, whatever the removals had reached (a fresh chapter run starts
+// a fresh trace).
 // Objective checked on the state: both repositories gone (or empty),
-// whatever the order.
+// whatever the order, before the trace landed.
 // Sources: https://man7.org/linux/man-pages/man1/rm.1.html,
 // https://man7.org/linux/man-pages/man1/du.1.html,
 // https://man7.org/linux/man-pages/man1/df.1.html
@@ -39,6 +42,34 @@ export const roomWiped = (j: Game) => emptyOrGone((j as Shell).internal('vault')
 /** Measuring before removing: du or df, on either box. */
 const sized = (j: Game) => /\bdu\b|\bdf\b/.test(j.last.line);
 
+// The handler's trace of the design brief: the window the message opens
+// at 38% closes on its own clock. Every command of the chapter, on every
+// machine it runs on, advances it; the display rides with the output;
+// and at 100% the trace lands — the run ends unwon, whatever the
+// demolition had reached (re-opening the chapter makes a fresh one).
+export const TRACE_START = 38;
+export const TRACE_STEP = 4;
+export const TRACE_WARN = 75;
+export const TRACE_LANDS = 100;
+export const traceOf = (j: Game) => (((j as Shell).principal.state.trace as number | undefined) ?? TRACE_START);
+export const burned = (j: Game) => (j as Shell).principal.state.burned === true;
+
+/**
+ * The handler's trace, ticking on every command of the chapter, on every
+ * machine it runs on (the principal and both repositories' boxes).
+ */
+function handlerTrace(j: Game): string | void {
+  const p = (j as Shell).principal;
+  if (burned(j)) return `[HANDLER TRACE: ${TRACE_LANDS}%]`;
+  const trace = traceOf(j) + TRACE_STEP;
+  p.state.trace = Math.min(trace, TRACE_LANDS);
+  if (trace >= TRACE_LANDS) {
+    p.state.burned = true;
+    return `[HANDLER TRACE: ${TRACE_LANDS}%]\n[TRACE COMPLETE]\n[LOCATION BURNED]`;
+  }
+  return `[HANDLER TRACE: ${p.state.trace}%]`;
+}
+
 /** The room, with this chapter's tools: remove, and measure. */
 function vaultCh4(): InternalHost {
   const base = vaultHost(vaultExtras);
@@ -48,6 +79,7 @@ function vaultCh4(): InternalHost {
     afterCommand: (j) => {
       base.afterCommand?.(j);
       if (sized(j)) j.state.sized = true;
+      return handlerTrace(j);
     },
   };
 }
@@ -60,6 +92,7 @@ function stageCh4(): InternalHost {
     commands: [...(base.commands ?? []), 'du', 'df'],
     afterCommand: (j) => {
       if (sized(j)) j.state.sized = true;
+      return handlerTrace(j);
     },
     createWorld: (t): Directory => {
       const w = base.createWorld(t);
@@ -82,11 +115,12 @@ export const nuclearOption: Chapter = {
   final: 'end',
   steps: ['sizes', 'staging', 'room', 'end'],
   password: PASSWORD,
+  afterCommand: handlerTrace,
   hosts: {
     vault: vaultCh4(),
     stage: stageCh4(),
   },
-  state: () => ({}),
+  state: () => ({ trace: TRACE_START }),
   createWorld: (t) =>
     ghostWorld(t, {
       home: {
@@ -100,6 +134,10 @@ export const nuclearOption: Chapter = {
     { id: 'sizes', condition: (j) => !!((j as Shell).internal('stage')?.state.sized || (j as Shell).internal('vault')?.state.sized), message: (j) => j.t('nuclear-option-event-sizes') },
     { id: 'staging', condition: stagingWiped, message: (j) => j.t('nuclear-option-event-staging') },
     { id: 'room', condition: roomWiped, message: (j) => j.t('nuclear-option-event-room') },
-    { id: 'end', condition: (j) => stagingWiped(j) && roomWiped(j), message: (j) => j.t('nuclear-option-event-end') },
+    { id: 'warning', condition: (j) => traceOf(j) >= TRACE_WARN && !burned(j), message: (j) => j.t('nuclear-option-event-warning') },
+    { id: 'traced', condition: burned, message: (j) => j.t('nuclear-option-event-traced') },
+    // A landed trace closes the run: the repositories gone into a traced
+    // window is not the win the chapter asks for.
+    { id: 'end', condition: (j) => !burned(j) && stagingWiped(j) && roomWiped(j), message: (j) => j.t('nuclear-option-event-end') },
   ],
 };

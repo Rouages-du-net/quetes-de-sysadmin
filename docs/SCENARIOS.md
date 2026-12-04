@@ -5474,7 +5474,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
 | 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
-| 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
+| 4 | The Nuclear Option (`nuclear-option`) — scaffold deepened with the handler trace | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
@@ -5559,15 +5559,23 @@ the synced copy, not announced in the message; reading the keys without
 publishing leaves the leverage unused; publishing without reading
 anything closes nothing; the README alone is not a key.
 
-### Chapter 4 — The Nuclear Option (scaffold)
+### Chapter 4 — The Nuclear Option (scaffold, deepened with the handler trace)
 
 Still before dawn. The publication rang the bell: the handler started a
-trace from his side (38% and climbing in the scaffold — the ticking
-meter arrives with the deepening). While it runs, the two repositories
+trace from his side. While it runs, the two repositories
 the crew would rebuild from go away: the staging node's
 (`/srv/staging/keys`, the keys' masters, and `/srv/staging/publish`, the
 published copies — already out with the victims and the press relay) and
 the room's copy of what they took (`/srv/vault/prod-srv-04`).
+
+The trace runs on its own clock (the deepening pass): it starts at 38% —
+the number the message narrates — every command of the chapter, on every
+machine it runs on, adds 4, the display `[HANDLER TRACE: n%]` rides with
+the output, an event warns at 75%, and at 100% the trace lands: the run
+closes unwon, whatever the demolition had reached (re-opening the chapter
+starts a fresh trace at 38%). The clean path is twelve commands and
+finishes at 86% — measure first, order the removals, and there is no
+margin for wandering.
 
 | Step | Command learnt |
 |---|---|
@@ -5582,7 +5590,10 @@ invoices stay: they are evidence now. Expected traps: removing without
 measuring (the events still guide); the masters without the published
 copies, or the reverse; the room alone does not close the chapter; a
 partial `rm` (a permission failure halfway) leaves a repository that
-still counts as standing.
+still counts as standing. The trace adds its own trap: every wasted
+command (a wrong password, a second look, a hesitant order) brings the
+landing closer — at 100% even the finished demolition counts for
+nothing.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

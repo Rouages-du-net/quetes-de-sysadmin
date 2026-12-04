@@ -264,6 +264,59 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    it('chapter 4 — the handler trace: every command counts, and the clean run finishes under the landing', () => {
+      const { run, everything, finished } = play('shadow-exfil', 'backup-room', 'lateral-move');
+      // The window the message opens: the meter rides the output from the start.
+      let all = run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
+      expect(all).toContain('[HANDLER TRACE: 46%]');
+      expect(finished()).toBe(false);
+
+      // The demolition feeds the meter on both boxes. The clean path is
+      // twelve commands (38 + 12 × 4 = 86); this scripted one mistypes
+      // each host's password once (the harness answers the prompt before
+      // the right password), so it reaches 14 ticks — 94, under the
+      // landing, barely.
+      run(`ssh ${STAGE}`);
+      run(STAGE_PASSWORD);
+      run('du -sh /srv/staging');
+      run('rm -r /srv/staging/keys /srv/staging/publish');
+      run('ls /srv/staging');
+      run('exit');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+      run('df -h /srv/vault');
+      run('rm -r /srv/vault/prod-srv-04');
+      all = run('ls /srv/vault');
+      expect(all).toContain('[HANDLER TRACE: 94%]');
+      expect(all).not.toContain('[TRACE COMPLETE]');
+      expect(finished()).toBe(true);
+      expect(everything()).toContain(fr ? 'la fenêtre se referme' : 'the window is closing');
+    });
+
+    it('chapter 4 — the trace lands: the repositories gone into a closed window is not the win', () => {
+      const { run, everything, finished } = play('shadow-exfil', 'backup-room', 'lateral-move');
+      // Hesitation spends the window: 46 + 14 × 4 lands the meter.
+      run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
+      let last = '';
+      for (let i = 0; i < 14; i++) last = run('date');
+      expect(last).toContain('[HANDLER TRACE: 100%]');
+      expect(last).toContain('[TRACE COMPLETE]');
+      expect(last).toContain('[LOCATION BURNED]');
+      expect(everything()).toContain(fr ? 'cette manche est perdue' : 'this run is lost');
+      expect(finished()).toBe(false);
+
+      // Even the full demolition cannot close a traced run: the sequence
+      // that wins a fresh run only feeds the meter here.
+      run(`ssh ${STAGE}`);
+      run(STAGE_PASSWORD);
+      run('rm -r /srv/staging/keys /srv/staging/publish');
+      run('exit');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+      run('rm -r /srv/vault/prod-srv-04');
+      expect(finished()).toBe(false);
+    });
+
     it('chapter 1 — another layout: the whole hidden folder copied at once', () => {
       const { run, finished } = play();
       run(`sudo grep ${ATTACKER} /var/log/auth.log`);

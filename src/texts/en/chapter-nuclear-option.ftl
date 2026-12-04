@@ -50,8 +50,9 @@ nuclear-option-event-sizes =
     the size of what is about to stop existing. Removal is the one
     command that does not read before it writes. An order planned now —
     masters, copies, the room's stolen data — is an order that survives
-    the trace climbing. The deepening's countdown will price every
-    hesitation; the scaffold only asks for the measure first.
+    the trace climbing. The trace prices every hesitation: a command
+    typed on any box of this chapter advances it, so measure, order,
+    remove.
 
 nuclear-option-event-staging =
     The staging repository is gone: the keys' masters, the staged
@@ -66,6 +67,19 @@ nuclear-option-event-room =
     keeps nothing of yours — and nothing of anyone's. The invoices
     stay: they are the room's own books, and books are read by more
     people than their authors expect.
+
+nuclear-option-event-warning =
+    The trace passed 75%: the window is closing faster than the
+    demolition moves. Whatever still stands on the two boxes when the
+    meter lands is what the crew rebuilds from — finish the removals
+    in the order you planned, and start nothing new.
+
+nuclear-option-event-traced =
+    The trace completed: the handler knows where the demolition ran
+    from, and the window is shut. What the boxes kept is what the crew
+    rebuilds from — this run is lost. The next one starts with the
+    trace fresh at 38%: measure first, order the removals, and waste
+    nothing.
 
 nuclear-option-event-end =
     Ghost_Net: "The trace completes into an empty room: nothing on the

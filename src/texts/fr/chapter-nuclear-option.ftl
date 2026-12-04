@@ -56,8 +56,9 @@ nuclear-option-event-sizes =
     suppression est la seule commande qui n'écrit pas après avoir lu.
     Un ordre prévu maintenant — les originaux, les copies, les données
     volées de la salle — est un ordre qui survit à la trace qui monte.
-    Le compte à rebours de l'approfondissement chiffrera chaque
-    hésitation ; l'échafaudage demande seulement la mesure d'abord.
+    La trace chiffre chaque hésitation : une commande tapée sur
+    n'importe quelle machine du chapitre la fait avancer. Mesure,
+    ordre, suppression.
 
 nuclear-option-event-staging =
     Le dépôt de staging est parti : les originaux des clés, les charges
@@ -72,6 +73,20 @@ nuclear-option-event-room =
     L'équipage ne garde rien de toi — et rien de personne. Les factures
     restent : ce sont les propres livres de la salle, et les livres sont
     lus par plus de gens que leurs auteurs ne le pensent.
+
+nuclear-option-event-warning =
+    La trace a dépassé 75 % : la fenêtre se referme plus vite que la
+    démolition n'avance. Ce qui tient encore sur les deux machines
+    quand le compteur arrive au bout est ce dont l'équipage se
+    ressert — finis les suppressions dans l'ordre prévu, et ne
+    commence rien de neuf.
+
+nuclear-option-event-traced =
+    La trace est arrivée au bout : le handler sait d'où la démolition
+    est partie, et la fenêtre est fermée. Ce que les machines gardaient
+    est ce dont l'équipage se ressert — cette manche est perdue. La
+    prochaine repart avec une trace fraîche à 38 % : mesure d'abord,
+    ordre ensuite, et ne perds rien.
 
 nuclear-option-event-end =
     Ghost_Net : « La trace se termine dans une salle vide : rien sur le
