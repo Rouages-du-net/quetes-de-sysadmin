@@ -108,3 +108,9 @@ story-tenants-union = El Sindicato de Inquilinos
     .summary = La aplicación de reparaciones de un sindicato de inquilinos guarda la contraseña de su base de datos en git, en claro, y el repositorio fue público durante tres días. Cifra los secretos con sops y age para que puedan quedarse en git, descífralos al desplegar, cambia lo que se filtró; luego da la bienvenida a un voluntario y despide a otro, claves incluidas.
 story-hostel = El Albergue
     .summary = Un albergue juvenil cooperativo guarda las contraseñas de su sitio de reservas en OpenBao, una caja fuerte de secretos. Un corte de luz nocturno la deja sellada; luego resulta que el sitio lee sus secretos con el todopoderoso token root; luego su token acaba en un foro público. Desella con fragmentos de clave, escribe una política, ponles límites a los tokens y rastrea una fuga en el registro de auditoría.
+
+story-red-team = Equipo Rojo
+    .summary = Una prueba de intrusión autorizada: haz reconocimiento con nmap, busca vulnerabilidades con searchsploit, explota objetivos con metasploit (simulado) y documenta tus hallazgos. Todos los CVE son ficticios, todas las acciones están dentro de un alcance autorizado.
+
+story-blue-team = Equipo Azul
+    .summary = Respuesta a incidentes y detección: detecta ataques en los registros, investiga con rkhunter, contiene amenazas con reglas de cortafuegos y refuerza los sistemas contra futuros ataques. Aprende seguridad defensiva en un entorno seguro y simulado.

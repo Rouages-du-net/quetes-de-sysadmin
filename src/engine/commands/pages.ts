@@ -531,4 +531,14 @@ export const PAGES: Record<string, Page> = {
   ausearch: { section: 8, options: ['m', 'ts', 'c', 'i'] },
   audit2why: { options: ['a'] },
   audit2allow: { options: ['a', 'M', 'w'] },
+  searchsploit: {
+    section: 8,
+    options: ['s', 'v', 'l', 'h', 'V'],
+  },
+  rkhunter: {
+    section: 8,
+  },
+  msfconsole: {
+    section: 8,
+  },
 };

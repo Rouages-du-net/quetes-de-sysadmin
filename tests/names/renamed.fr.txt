@@ -2016,6 +2016,30 @@ leaked-token
   /home/you/forum_post.txt → /home/vous/message_du_forum.txt
   /home/you/.vault-token → /home/vous/.vault-token
 
+red-team-recon
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+red-team-vuln-research
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+red-team-exploitation
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+red-team-post-exploit
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+blue-team-detection
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+blue-team-investigation
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+blue-team-containment
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
+blue-team-hardening
+  /home/vous/welcome.txt → /home/vous/bienvenue.txt
+
 desk
   /home/you → /home/vous
   /home/you/welcome.txt → /home/vous/bienvenue.txt

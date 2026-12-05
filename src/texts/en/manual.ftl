@@ -5314,3 +5314,28 @@ man-apparmor_d = the syntax of AppArmor profiles: /etc/apparmor.d. A file usuall
     .example-6 = read past the files' rights, as root does
     .example-7 = refuse, even in complain mode
     .example-8 = the site's own rules, kept apart from the package's
+man-searchsploit = look up known vulnerabilities in the Exploit-DB database: searchsploit <service> [version] or searchsploit -s <service> -v <version>. The search is against a simulated database of fictitious CVEs (CVE-2099-NNNN format) that match the services in the current chapter. No real network connections are made. Use this for vulnerability research during authorized penetration tests.
+    .synopsis = searchsploit [options] <service> [version]
+    .option-s = service name to search for.
+    .option-v = version to search for.
+    .option-l = list all available vulnerabilities.
+    .option-h = this help.
+    .option-V = the version of searchsploit (simulated).
+    .example-1 = search for Apache 2.4.53 vulnerabilities
+    .example-2 = search for OpenSSH vulnerabilities
+    .example-3 = list all vulnerabilities
+
+man-rkhunter = check for rootkits and suspicious files: rkhunter --check runs a full scan (read-only, changes nothing) and reports warnings, suspicious findings, and OK items. The scan checks for: SSH configuration issues, suspicious processes, suspicious files, suspicious user accounts, and suspicious listening ports. All results are simulated based on the chapter's state. Use this for incident investigation and system hardening.
+    .synopsis = rkhunter --check
+    .example-1 = run a full system scan
+    .example-2 = check scan results summary
+
+man-msfconsole = the exploitation framework (SIMULATED): msfconsole starts an interactive session where you can use exploits against fictitious CVEs (CVE-2099-NNNN). This is a SAFE, SIMULATED environment - no real exploitation occurs. Commands: use <exploit>, search <cve>, set <option> <value>, exploit, sessions. Use only within authorized penetration tests.
+    .synopsis = msfconsole
+    .example-1 = start metasploit and search for exploits
+    .example-2 = use an exploit and set the target
+    .example-3 = run the exploit
+
+man-metasploit = another name for msfconsole: the same exploitation framework (SIMULATED), against fictitious CVEs (CVE-2099-NNNN) only. See the msfconsole page: the two names run the same simulated commands (use, search, set, exploit, sessions).
+    .synopsis = metasploit
+

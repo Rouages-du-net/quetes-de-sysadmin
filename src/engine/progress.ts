@@ -136,7 +136,8 @@ export const CODE_ORDER = [
   'sealed',
   'need-to-know',
   'leaked-token',
-];
+  'red-team-recon', 'red-team-vuln-research', 'red-team-exploitation', 'red-team-post-exploit',
+  'blue-team-detection', 'blue-team-investigation', 'blue-team-containment', 'blue-team-hardening',];
 
 // Crockford's Base32: no I, L, O nor U, which would be confused when copying.
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';

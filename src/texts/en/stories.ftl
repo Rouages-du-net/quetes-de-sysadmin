@@ -108,3 +108,8 @@ story-tenants-union = The Tenants' Union
     .summary = A tenants' union's repair app keeps its database password in git, in clear, and the repository was public for three days. Encrypt the secrets with sops and age so that they can stay in git, decrypt them at deploy time, rotate what leaked; then welcome a volunteer and see one off, keys and all.
 story-hostel = The Hostel
     .summary = A cooperative youth hostel keeps the passwords of its booking site in OpenBao, a vault for secrets. A night's power cut leaves it sealed; then the site turns out to read its secrets with the all-powerful root token; then its token ends up on a public forum. Unseal with key shares, write a policy, give tokens their limits, and trace a leak in the audit log.
+story-red-team = Red Team
+    .summary = An authorized penetration test: perform reconnaissance with nmap, research vulnerabilities with searchsploit, exploit targets with metasploit (simulated), and document your findings. All CVEs are fictitious, all actions are within an authorized scope.
+
+story-blue-team = Blue Team
+    .summary = Incident response and detection: detect attacks in logs, investigate with rkhunter, contain threats with firewall rules, and harden systems against future attacks. Learn defensive security in a safe, simulated environment.
