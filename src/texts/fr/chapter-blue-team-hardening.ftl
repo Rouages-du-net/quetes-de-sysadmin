@@ -42,16 +42,16 @@ blue-team-hardening-report-md =
   - Surveillance continue
 
 blue-team-hardening-debrief = 
-  Congratulations! You have completed the Blue Team story.
+  Félicitations ! Vous avez terminé le récit Blue Team.
   
-  Summary:
-  - Detected suspicious activity in logs
-  - Investigated the system with rkhunter
-  - Contained the threat
-  - Hardened the system
+  Résumé :
+  - Activité suspecte détectée dans les journaux
+  - Système analysé avec rkhunter
+  - Menace endiguée
+  - Système durci
   
-  You have demonstrated the complete incident response process in a safe,
-  educational environment.
+  Vous avez déroulé le processus complet de réponse à incident, dans un
+  environnement simulé et pédagogique.
 
 blue-team-hardening = Durcissement
     .summary = Durcissez le système en mettant à jour les paquets, en configurant des réglages sûrs et en vérifiant que le système est protégé contre les attaques futures.

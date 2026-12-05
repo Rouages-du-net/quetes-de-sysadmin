@@ -50,14 +50,14 @@ red-team-vulnerabilities-txt =
     Reference: EDB-ID:50003
 
 red-team-vuln-debrief = 
-  Excellent work! You have identified potential vulnerabilities.
+  Excellent travail ! Vous avez identifié des vulnérabilités potentielles.
   
-  Key points:
-  - You used searchsploit to find known vulnerabilities
-  - You identified CVE-2099-5001 and CVE-2099-5003
-  - You documented your findings
+  Points clés :
+  - Vous avez utilisé searchsploit pour trouver des vulnérabilités connues
+  - Vous avez identifié CVE-2099-5001 et CVE-2099-5003
+  - Vous avez documenté vos découvertes
   
-  Next: Use metasploit to exploit one of these vulnerabilities.
+  Suite : utilisez metasploit pour exploiter l'une de ces vulnérabilités.
 
 red-team-vuln-research = Recherche de vulnérabilités
     .summary = Utilisez searchsploit pour trouver des vulnérabilités connues pour les services découverts. Recherchez les CVE et identifiez les vecteurs d'attaque potentiels.
@@ -105,3 +105,15 @@ red-team-vuln-event-search = Une première recherche dans la base de vulnérabil
 red-team-vuln-event-analyze = Vous avez cherché plus d'un service. Comparez les résultats avant de choisir.
 
 red-team-vuln-event-document = Vos notes nomment les CVE à vérifier.
+
+## La base de CVE fictifs (affichée par searchsploit ; les textes anglais
+## stockés servent aux termes de recherche et de repli).
+
+red-team-cve-5001-title = Apache HTTP Server : exécution de code à distance
+red-team-cve-5001-description = Une vulnérabilité d'Apache HTTP Server permet à un attaquant distant d'exécuter du code arbitraire via des requêtes HTTP forgées
+red-team-cve-5002-title = OpenSSH : énumération d'utilisateurs
+red-team-cve-5002-description = OpenSSH permet à un attaquant distant d'énumérer les noms d'utilisateurs valides via des attaques temporelles
+red-team-cve-5003-title = Application web : injection SQL
+red-team-cve-5003-description = L'application web sur mesure est vulnérable à une injection SQL via le paramètre de connexion
+red-team-cve-5004-title = Samba : exécution de code à distance
+red-team-cve-5004-description = Une vulnérabilité de Samba permet l'exécution de code à distance via des paquets spécialement forgés

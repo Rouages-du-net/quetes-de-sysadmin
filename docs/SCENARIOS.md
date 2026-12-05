@@ -5445,7 +5445,6 @@ start), the database password changed in OpenBao only (it no longer matches
 the database; the log shows it wasn't read), Bunks restarted with the
 revoked token, a new token too wide, Bunks restarted before the rotation.
 
-
 ## Story 54: The Ghost Net (seven chapters, scaffolds)
 
 The game's one offensive story (see `docs/OFFENSIVE-STORY.md` for why it
@@ -5799,6 +5798,8 @@ publishing a name is a one-way door — the case file, the checksums and
 the verified mirror are what let anyone else swear to the same files.
 ## Story 20: Red Team (four chapters)
 
+## Story 54: Red Team (four chapters)
+
 Red Team is an authorized penetration testing simulation that teaches offensive
 security concepts in a safe, controlled environment. The story opens after
 "Le périmétre" (The Audit) to ensure players understand the importance of
@@ -5864,7 +5865,7 @@ msfconsole with a session established on the target.
 Goal checked on the state: Comprehensive report created in report.md documenting
 the complete attack chain from reconnaissance to exploitation.
 
-## Story 21: Blue Team (four chapters)
+## Story 55: Blue Team (four chapters)
 
 Blue Team is an incident response and detection simulation that teaches defensive
 security concepts. The story opens after Red Team to allow players to see both

@@ -10,6 +10,7 @@
 //   - No --update, --propupd, or --checksk options
 
 import type { Game } from './shell';
+import type { Translate } from '../texts';
 
 export const VERSION_RKHUNTER = '1.4.0';
 
@@ -39,6 +40,18 @@ export function rkhunterState(game: Game): RkhunterState | undefined {
   return game.state.rkhunter;
 }
 
+// A scan's finding stores the text keys of the tool's texts ('rkhunter-finding-…')
+// and the variables they take; the display translates them. A finding that a
+// chapter seeded with plain text (no such key) still shows that text.
+const finding = (id: string, type: RkhunterFinding['type'], key: string, vars: Record<string, string | number> = {}): RkhunterFinding =>
+  ({
+    id,
+    type,
+    test: key,
+    description: `${key}-description`,
+    ...(Object.keys(vars).length ? { detail: `${key}-detail`, ...vars } : {}),
+  }) as RkhunterFinding;
+
 /** Run a scan and return findings based on the system state. */
 export function runScan(game: Game): RkhunterFinding[] {
   const findings: RkhunterFinding[] = [];
@@ -46,13 +59,7 @@ export function runScan(game: Game): RkhunterFinding[] {
   // Check for suspicious SSH configuration
   const sshConfig = game.read('/etc/ssh/sshd_config');
   if (sshConfig && sshConfig.includes('PermitRootLogin yes')) {
-    findings.push({
-      id: 'SSH-ROOT-LOGIN',
-      type: 'warning',
-      test: 'Root login allowed',
-      description: 'SSH is configured to allow root login',
-      detail: 'Root login should be disabled for security',
-    });
+    findings.push(finding('SSH-ROOT-LOGIN', 'warning', 'rkhunter-finding-root-login'));
   }
 
   // Check for suspicious processes
@@ -63,13 +70,7 @@ export function runScan(game: Game): RkhunterFinding[] {
       // Check for known malicious process names
       const suspiciousNames = ['backdoor', 'hacker', 'malware', 'exploit', 'shellcode'];
       if (suspiciousNames.some((name) => procName.includes(name))) {
-        findings.push({
-          id: `PROC-${pid}`,
-          type: 'warning',
-          test: 'Suspicious process',
-          description: `Suspicious process found: ${proc.command}`,
-          detail: `PID: ${pid}, Command: ${proc.command}`,
-        });
+        findings.push(finding(`PROC-${pid}`, 'warning', 'rkhunter-finding-process', { pid: String(pid), command: proc.command ?? '' }));
       }
     }
   }
@@ -78,13 +79,7 @@ export function runScan(game: Game): RkhunterFinding[] {
   const suspiciousFiles = ['/tmp/.hacker', '/var/tmp/backdoor', '/etc/cron.d/malicious'];
   for (const file of suspiciousFiles) {
     if (game.exists(file)) {
-      findings.push({
-        id: `FILE-${file.replace(/\//g, '-')}`,
-        type: 'warning',
-        test: 'Suspicious file',
-        description: `Suspicious file found: ${file}`,
-        detail: `File exists and may be malicious`,
-      });
+      findings.push(finding(`FILE-${file.replace(/\//g, '-')}`, 'warning', 'rkhunter-finding-file', { file }));
     }
   }
 
@@ -96,33 +91,27 @@ export function runScan(game: Game): RkhunterFinding[] {
       if (line.trim() === '') continue;
       const username = line.split(':')[0];
       if (suspiciousUsers.includes(username)) {
-        findings.push({
-          id: `USER-${username}`,
-          type: 'warning',
-          test: 'Suspicious user account',
-          description: `Suspicious user account found: ${username}`,
-          detail: 'This account may have been created by an attacker',
-        });
+        findings.push(finding(`USER-${username}`, 'warning', 'rkhunter-finding-user', { user: username }));
       }
     }
   }
 
-  // Check for suspicious network connections
-  const listening = game.state.listening;
-  if (listening) {
-    for (const [portStr, service] of Object.entries(listening)) {
-      const port = parseInt(portStr);
-      // Check for unusual ports
-      const suspiciousPorts = [31337, 4444, 6667, 5555, 9999];
-      if (suspiciousPorts.includes(port)) {
-        findings.push({
-          id: `PORT-${port}`,
-          type: 'warning',
-          test: 'Suspicious listening port',
-          description: `Suspicious port open: ${port}`,
-          detail: `Service: ${service}`,
-        });
-      }
+  // Check for suspicious network connections. The listening state is either
+  // the sockets table (one entry per port, as ss reports it) or an older
+  // port → service record; both are read here.
+  const listening = game.state.listening as
+    | { port: number; process?: string }[]
+    | Record<string, string>
+    | undefined;
+  const sockets: { port: number; service: string }[] = Array.isArray(listening)
+    ? listening.map((l) => ({ port: l.port, service: l.process ?? '' }))
+    : Object.entries(listening ?? {}).map(([portStr, service]) => ({ port: parseInt(portStr), service: String(service) }));
+  for (const { port, service } of sockets) {
+    // Check for unusual ports
+    const suspiciousPorts = [31337, 4444, 6667, 5555, 9999];
+    if (suspiciousPorts.includes(port)) {
+      // The numbers go as strings: Fluent would group the digits (31,337).
+      findings.push(finding(`PORT-${port}`, 'warning', 'rkhunter-finding-port', { port: String(port), service }));
     }
   }
 
@@ -132,13 +121,7 @@ export function runScan(game: Game): RkhunterFinding[] {
     if (game.exists(binary)) {
       const content = game.read(binary);
       if (content && (content.includes('malicious') || content.includes('backdoor'))) {
-        findings.push({
-          id: `BIN-${binary.replace(/\//g, '-')}`,
-          type: 'warning',
-          test: 'Modified system binary',
-          description: `System binary may be tampered: ${binary}`,
-          detail: 'Binary contains suspicious content',
-        });
+        findings.push(finding(`BIN-${binary.replace(/\//g, '-')}`, 'warning', 'rkhunter-finding-binary', { binary }));
       }
     }
   }
@@ -146,23 +129,30 @@ export function runScan(game: Game): RkhunterFinding[] {
   // If no findings, add some OK checks
   if (findings.length === 0) {
     findings.push(
-      { id: 'SSH-CONFIG', type: 'ok', test: 'SSH configuration', description: 'SSH configuration appears secure' },
-      { id: 'PROCESSES', type: 'ok', test: 'Process list', description: 'No suspicious processes detected' },
-      { id: 'FILES', type: 'ok', test: 'File system', description: 'No suspicious files found' },
-      { id: 'USERS', type: 'ok', test: 'User accounts', description: 'No suspicious user accounts found' },
-      { id: 'NETWORK', type: 'ok', test: 'Network', description: 'No suspicious network activity detected' },
+      finding('SSH-CONFIG', 'ok', 'rkhunter-finding-ok-ssh'),
+      finding('PROCESSES', 'ok', 'rkhunter-finding-ok-processes'),
+      finding('FILES', 'ok', 'rkhunter-finding-ok-files'),
+      finding('USERS', 'ok', 'rkhunter-finding-ok-users'),
+      finding('NETWORK', 'ok', 'rkhunter-finding-ok-network'),
     );
   }
 
   return findings;
 }
 
+/** A finding's field, translated when it is a key of the tool's texts. */
+const field = (f: RkhunterFinding, t: Translate, name: 'test' | 'description' | 'detail'): string => {
+  const value = f[name];
+  if (!value) return '';
+  return t.exists(value) ? t(value, f as unknown as Record<string, never>) : value;
+};
+
 /** Format the scan results for display. */
-export function formatResults(findings: RkhunterFinding[]): string {
+export function formatResults(findings: RkhunterFinding[], t: Translate): string {
   const lines: string[] = [
-    '[ Rootkit Hunter version ' + VERSION_RKHUNTER + ' ]',
+    t('rkhunter-header', { version: VERSION_RKHUNTER }),
     '',
-    'Checking system...',
+    t('rkhunter-checking'),
     '',
   ];
 
@@ -171,19 +161,20 @@ export function formatResults(findings: RkhunterFinding[]): string {
   let okCount = 0;
 
   for (const f of findings) {
-    const prefix = f.type === 'warning' ? '[ WARNING ]' : f.type === 'suspicious' ? '[ SUSPICIOUS ]' : '[ OK ]';
-    lines.push(`${prefix} ${f.test}: ${f.description}`);
-    if (f.detail) {
-      lines.push(`        Detail: ${f.detail}`);
+    const prefix = t(f.type === 'warning' ? 'rkhunter-prefix-warning' : f.type === 'suspicious' ? 'rkhunter-prefix-suspicious' : 'rkhunter-prefix-ok');
+    lines.push(`${prefix} ${field(f, t, 'test')}: ${field(f, t, 'description')}`);
+    const detail = field(f, t, 'detail');
+    if (detail) {
+      lines.push(`        ${t('rkhunter-detail')}: ${detail}`);
     }
-    
+
     if (f.type === 'warning') warningCount++;
     else if (f.type === 'suspicious') suspiciousCount++;
     else okCount++;
   }
 
   lines.push('');
-  lines.push(`Scan Summary: ${okCount} OK, ${suspiciousCount} Suspicious, ${warningCount} Warnings`);
+  lines.push(t('rkhunter-summary', { ok: okCount, suspicious: suspiciousCount, warnings: warningCount }));
 
   return lines.join('\n');
 }

@@ -9,12 +9,14 @@
 //
 // Differences from the real Metasploit:
 //   - Only a few simulated exploits available
-//   - Exploits are defined per chapter (Chapter.etat.metasploit)
+//   - Exploits are defined per chapter (the chapter's metasploit state)
 //   - No real network connections
 //   - No payload generation (only simulated)
 //   - Results are predetermined by the chapter
 
 import type { Game } from './shell';
+import { nowOf } from './time';
+import type { Translate } from '../texts';
 
 export const VERSION_METASPLOIT = '6.3.0';
 
@@ -36,8 +38,10 @@ export interface Exploit {
 export interface MetasploitState {
   // Available exploits in this chapter
   exploits: Exploit[];
-  // Exploit attempts history
+  // Exploit attempts history (failures included)
   attempts?: ExploitAttempt[];
+  // Counter used to hand out deterministic session ids
+  sessionSeq?: number;
   // Whether a session has been established
   session?: {
     id: number;
@@ -72,11 +76,11 @@ export function metasploitState(game: Game): MetasploitState | undefined {
 export function findExploit(game: Game, identifier: string): Exploit | undefined {
   const state = metasploitState(game);
   if (!state) return undefined;
-  
+
   const idMatch = state.exploits.find((e) => e.id === identifier || e.id.endsWith('/' + identifier));
   if (idMatch) return idMatch;
-  
-  const nameMatch = state.exploits.find((e) => 
+
+  const nameMatch = state.exploits.find((e) =>
     e.name.toLowerCase() === identifier.toLowerCase() ||
     e.name.toLowerCase().includes(identifier.toLowerCase())
   );
@@ -89,6 +93,17 @@ export function listExploits(game: Game): Exploit[] {
   return state?.exploits || [];
 }
 
+/** The simulated clock, as an ISO timestamp. */
+const timestampOf = (game: Game): string => new Date(nowOf(game)).toISOString();
+
+/** Record an attempt (success or failure) in the state. */
+const record = (game: Game, attempt: ExploitAttempt): void => {
+  if (!game.state.metasploit) {
+    game.state.metasploit = { exploits: [] };
+  }
+  game.state.metasploit.attempts = [...(game.state.metasploit.attempts || []), attempt];
+};
+
 /** Run an exploit with the given options. */
 export function runExploit(
   game: Game,
@@ -96,84 +111,87 @@ export function runExploit(
   options: ExploitOptions = {},
 ): { success: boolean; message: string; session?: { id: number; type: string; target: string } } {
   const exploit = findExploit(game, exploitId);
-  
+
   if (!exploit) {
-    return { success: false, message: `Exploit '${exploitId}' not found. Use 'search' to list available exploits.` };
+    const message = game.t('msfconsole-exploit-not-found', { exploit: exploitId });
+    record(game, { exploitId, success: false, timestamp: timestampOf(game), message });
+    return { success: false, message };
   }
 
-  // Check if this exploit can succeed
+  // Check whether the target is in a state this exploit can succeed against
   if (!exploit.canExploit(game)) {
-    return { success: false, message: `Exploit '${exploit.name}' cannot be executed against the current target state.` };
+    const message = game.t('msfconsole-exploit-cannot', { exploit: exploit.name });
+    record(game, { exploitId: exploit.id, success: false, timestamp: timestampOf(game), message });
+    return { success: false, message };
   }
 
   // Check required options
   if (!options.RHOSTS) {
-    return { success: false, message: `Required option RHOSTS not specified.` };
+    const message = game.t('msfconsole-rhosts-required');
+    record(game, { exploitId: exploit.id, success: false, timestamp: timestampOf(game), message });
+    return { success: false, message };
   }
 
   // Simulate the exploit
   const successMessage = exploit.onSuccess(game);
-  
+
   // Record the attempt
-  const attempt: ExploitAttempt = {
+  record(game, {
     exploitId: exploit.id,
     success: true,
-    timestamp: new Date().toISOString(),
+    timestamp: timestampOf(game),
     message: successMessage,
-  };
+  });
 
-  if (!game.state.metasploit) {
-    game.state.metasploit = { exploits: [] };
-  }
-  game.state.metasploit.attempts = [...(game.state.metasploit.attempts || []), attempt];
-
-  // Establish a session
-  const sessionId = Math.floor(Math.random() * 10000);
+  // Establish a session (ids come from a counter kept in the state)
+  const state = game.state.metasploit!;
+  const sessionSeq = (state.sessionSeq ?? 0) + 1;
+  state.sessionSeq = sessionSeq;
   const session = {
-    id: sessionId,
-    type: 'shell',
+    id: sessionSeq,
+    type: 'shell' as const,
     target: options.RHOSTS,
-    establishedAt: new Date().toISOString(),
+    establishedAt: timestampOf(game),
   };
-  game.state.metasploit.session = session;
+  state.session = session;
 
   return { success: true, message: successMessage, session };
 }
 
 /** Format exploit list for display. */
-export function formatExploitList(exploits: Exploit[]): string {
-  if (exploits.length === 0) return 'No exploits available.';
+export function formatExploitList(exploits: Exploit[], t: Translate): string {
+  if (exploits.length === 0) return t('msfconsole-no-exploits');
 
-  const lines: string[] = ['Available exploits:', ''];
+  const lines: string[] = [t('msfconsole-exploits-list'), ''];
   for (const e of exploits) {
     lines.push(`  ${e.id}`);
-    lines.push(`      Name: ${e.name}`);
-    lines.push(`      CVE: ${e.cve}`);
-    lines.push(`      Target: ${e.target} ${e.targetVersion}`);
-    lines.push(`      Type: ${e.type}, Platform: ${e.platform}`);
-    lines.push(`      Description: ${e.description}`);
+    lines.push(`      ${t('msfconsole-field-name')}: ${e.name}`);
+    lines.push(`      ${t('msfconsole-field-cve')}: ${e.cve}`);
+    lines.push(`      ${t('msfconsole-field-target')}: ${e.target} ${e.targetVersion}`);
+    lines.push(`      ${t('msfconsole-field-type')}: ${e.type}, ${t('msfconsole-field-platform')}: ${e.platform}`);
+    lines.push(`      ${t('msfconsole-field-description')}: ${e.description}`);
     lines.push('');
   }
   return lines.join('\n');
 }
 
 /** Format exploit info for display. */
-export function formatExploitInfo(exploit: Exploit): string {
-  return `Exploit: ${exploit.id}
-Name: ${exploit.name}
-CVE: ${exploit.cve}
-Target: ${exploit.target} ${exploit.targetVersion}
-Type: ${exploit.type}
-Platform: ${exploit.platform}
+export function formatExploitInfo(exploit: Exploit, t: Translate): string {
+  return `${t('msfconsole-field-exploit')}: ${exploit.id}
+${t('msfconsole-field-name')}: ${exploit.name}
+${t('msfconsole-field-cve')}: ${exploit.cve}
+${t('msfconsole-field-target')}: ${exploit.target} ${exploit.targetVersion}
+${t('msfconsole-field-type')}: ${exploit.type}
+${t('msfconsole-field-platform')}: ${exploit.platform}
 
-Description:
+${t('msfconsole-field-description')}:
   ${exploit.description}
 
-Options:
-  RHOSTS (required): The target host
-  RPORT: The target port (default: varies by exploit)
-  LHOST: The local host for reverse shell
-  LPORT: The local port for reverse shell`;
+${t('msfconsole-options')}:
+  RHOSTS (${t('msfconsole-required')}): ${t('msfconsole-option-rhosts')}
+  RPORT: ${t('msfconsole-option-rport')}
+  LHOST: ${t('msfconsole-option-lhost')}
+  LPORT: ${t('msfconsole-option-lport')}`;
 }
 
 /** Get the current session info. */
@@ -183,15 +201,15 @@ export function getSession(game: Game): MetasploitState['session'] | undefined {
 }
 
 /** Close the current session. */
-export function closeSession(game: Game): string {
+export function closeSession(game: Game, t: Translate): string {
   const state = metasploitState(game);
   if (!state?.session) {
-    return 'No active session.';
+    return t('msfconsole-no-session');
   }
-  
+
   const session = state.session;
   state.session = undefined;
-  return `Session ${session.id} (${session.type}) with ${session.target} closed.`;
+  return t('msfconsole-session-closed', { id: session.id, type: session.type, target: session.target });
 }
 
 /** List available payloads. */

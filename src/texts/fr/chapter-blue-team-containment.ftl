@@ -39,15 +39,15 @@ blue-team-containment-steps-md =
   - Vérifier que le port 31337 est fermé
 
 blue-team-containment-debrief = 
-  Great job! You have contained the threat.
+  Bien joué ! Vous avez endigué la menace.
   
-  Key actions:
-  - Blocked malicious IP address
-  - Removed malicious user account
-  - Deleted malicious files
-  - Closed backdoor port
+  Actions clés :
+  - Adresse IP malveillante bloquée
+  - Compte utilisateur malveillant supprimé
+  - Fichiers malveillants supprimés
+  - Port porte dérobée fermé
   
-  Next: Harden the system against future attacks.
+  Suite : durcissez le système contre de futures attaques.
 
 blue-team-containment = Confinement
     .summary = Confiner la menace en isolant le système compromis, en supprimant l'accès de l'attaquant et en arrêtant les processus malveillants.

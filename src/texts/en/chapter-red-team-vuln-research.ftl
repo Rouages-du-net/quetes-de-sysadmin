@@ -117,3 +117,15 @@ red-team-vuln-event-search = A first search in the vulnerability database.
 red-team-vuln-event-analyze = You searched for more than one service. Compare the results before choosing.
 
 red-team-vuln-event-document = Your notes name the CVEs to verify.
+
+## The fictitious CVE database (shown by searchsploit; the stored English
+## strings are the search terms and the fallback).
+
+red-team-cve-5001-title = Apache HTTP Server Remote Code Execution
+red-team-cve-5001-description = A vulnerability in Apache HTTP Server allows remote attackers to execute arbitrary code via crafted HTTP requests
+red-team-cve-5002-title = OpenSSH User Enumeration
+red-team-cve-5002-description = OpenSSH allows remote attackers to enumerate valid usernames via timing attacks
+red-team-cve-5003-title = Custom Web Application SQL Injection
+red-team-cve-5003-description = The custom web application is vulnerable to SQL injection via the login parameter
+red-team-cve-5004-title = Samba Remote Code Execution
+red-team-cve-5004-description = A vulnerability in Samba allows remote code execution via specially crafted packets
