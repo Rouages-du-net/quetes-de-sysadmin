@@ -33,6 +33,14 @@ impersonation-message-ghost-net =
     What you are after: the maintenance access. The coordinator hands
     it over when your answers sound like the crew's own.
 
+    One line on the paper, because you will ask: the addendum covers
+    this conversation — a controlled engagement with the dispatch
+    channel, to obtain the maintenance access that bringing the loop
+    to rest needs. It covers the conversation, not the habit: what
+    this chapter teaches a dispatcher to check is exactly what you
+    are exploiting, and the transcript goes to the case file so the
+    channel's owner can harden against it.
+
     — g_n
 
 impersonation-night-log =

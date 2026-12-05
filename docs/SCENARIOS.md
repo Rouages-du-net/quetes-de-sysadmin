@@ -5597,7 +5597,11 @@ pump sensor swap). The Suspicion Index of the design brief, scaffold
 grown: it starts at 25%, an anchored answer lowers it by 15, a generic
 one raises it by 25, and at 100% the channel locks, terminally (the
 deepening): the coordinator does not call back into a flagged line, and
-the run ends unwon — re-opening the chapter makes a fresh call. Two
+the run ends unwon — re-opening the chapter makes a fresh call. The
+message puts the conversation inside the paper: the addendum covers a
+controlled engagement with the dispatch channel to obtain the access
+the loop's stabilization needs — and the transcript goes to the case
+file so the channel's owner can harden against exactly this. Two
 anchored answers and the coordinator hands the maintenance access over (relay
 10.105.4.20, account `svc-maint`, one-time code), which is the door
 to chapter 6's SCADA gateway.

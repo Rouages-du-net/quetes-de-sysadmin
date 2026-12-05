@@ -268,6 +268,9 @@ for (const language of languagesFor('ghost-net'))
 
     it('chapter 5 — solution: the dossier, the anchored answers, the handover', () => {
       const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option');
+      // The conversation is in the paper: a controlled engagement, transcript to the case file.
+      expect(t('impersonation-message-ghost-net')).toContain(fr ? 'couvre cette conversation' : 'addendum covers');
+
       let all = run('cat ~/osint.md');
       expect(all).toContain('ML-0417');
       expect(finished()).toBe(false);

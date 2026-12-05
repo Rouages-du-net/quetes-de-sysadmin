@@ -37,6 +37,15 @@ impersonation-message-ghost-net =
     Ton objectif : l'accès maintenance. Le coordinateur le remettra
     quand tes réponses sonneront comme celles de l'équipage.
 
+    Une ligne sur le papier, parce que tu vas demander : l'avenant
+    couvre cette conversation — un engagement contrôlé avec le canal
+    d'astreinte, pour obtenir l'accès maintenance qu'il faut pour
+    ramener la boucle au repos. Il couvre la conversation, pas
+    l'habitude : ce que ce chapitre apprend à un répartiteur à
+    vérifier est exactement ce que tu exploites, et la transcription
+    part au dossier pour que le propriétaire du canal se durcisse
+    contre ça.
+
     — g_n
 
 impersonation-night-log =
