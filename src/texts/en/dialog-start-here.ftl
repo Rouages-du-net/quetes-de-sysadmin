@@ -57,6 +57,9 @@ start-here-why-backups = Backing up and restoring are basics every exam and ever
 start-here-why-deployment = You will deploy like a team at work: git, Docker, Compose, rollbacks and Kubernetes.
 start-here-why-production = Real incidents: full disks, stuck services, old Unix systems and mainframes, Windows servers.
 start-here-why-identities = Accounts and permissions, from Linux groups to Windows shares and Active Directory.
+start-here-why-offensive = You will play the attacker, inside an authorized scope: recon, known CVEs, a simulated exploit, and a written report.
+start-here-why-defensive = You will answer the intrusion: the logs, rkhunter, the firewall, and the hardening that follows.
+start-here-why-security-full = The audit, then the attack and its defence: the whole security round, from closing doors to answering an intrusion.
 
 ## The time per session
 start-here-note-short = A chapter takes about ten to twenty minutes, and the game keeps your place if you stop in the middle.

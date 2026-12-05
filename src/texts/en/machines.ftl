@@ -79,3 +79,9 @@ machine-latch = latch
 
 ## The Hostel
 machine-padlock = padlock
+
+## Red Team
+machine-redline = redline
+
+## Blue Team
+machine-blueshield = blueshield

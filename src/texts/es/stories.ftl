@@ -111,3 +111,9 @@ story-hostel = El Albergue
 
 story-ghost-net = La Red Fantasma
     .summary = Veloce-IT paga en silencio a su banda de ransomware y has encontrado el libro de cuentas. Sigue el rastro desde una partición oculta hasta la propia infraestructura de los atacantes: exfiltra las pruebas, rastrea los pagos, avanza lateralmente y resiste cuando llegue el contraataque. La única historia ofensiva del juego: reproducir un ataque para entenderlo, en una red totalmente simulada.
+
+story-red-team = Equipo Rojo
+    .summary = Una prueba de intrusión autorizada: haz reconocimiento con nmap, busca vulnerabilidades con searchsploit, explota objetivos con metasploit (simulado) y documenta tus hallazgos. Todos los CVE son ficticios, todas las acciones están dentro de un alcance autorizado.
+
+story-blue-team = Equipo Azul
+    .summary = Respuesta a incidentes y detección: detecta ataques en los registros, investiga con rkhunter, contiene amenazas con reglas de cortafuegos y refuerza los sistemas contra futuros ataques. Aprende seguridad defensiva en un entorno seguro y simulado.

@@ -79,3 +79,9 @@ machine-latch = loquet
 
 ## The Hostel
 machine-padlock = cadenas
+
+## Red Team
+machine-redline = redline
+
+## Blue Team
+machine-blueshield = blueshield

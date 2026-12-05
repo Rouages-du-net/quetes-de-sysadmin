@@ -79,3 +79,9 @@ machine-latch = riegel
 
 ## The Hostel
 machine-padlock = schloss
+
+## Red Team
+machine-redline = rotdraht
+
+## Blue Team
+machine-blueshield = blauschild

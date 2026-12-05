@@ -2043,6 +2043,30 @@ leaked-token
   /home/you/forum_post.txt → /home/tu/mensaje_del_foro.txt
   /home/you/.vault-token → /home/tu/.vault-token
 
+red-team-recon
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+red-team-vuln-research
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+red-team-exploitation
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+red-team-post-exploit
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+blue-team-detection
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+blue-team-investigation
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+blue-team-containment
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+blue-team-hardening
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
 desk
   /home/you → /home/tu
   /home/you/welcome.txt → /home/tu/bienvenida.txt

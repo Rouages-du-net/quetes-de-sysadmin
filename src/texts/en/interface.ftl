@@ -368,6 +368,12 @@ path-production = Troubleshooting in production
     .description = A service that won't restart, a full disk, memory, inodes, time, monitoring and the post-mortem.
 path-identities = Accounts and identities
     .description = Groups, a colleague leaving, shared permissions, SSH keys, LDAP directory and enterprise Wi-Fi.
+path-offensive = Attacking (in a lab)
+    .description = An authorized penetration test in a sandbox: recon, CVEs, a simulated exploit, then the report.
+path-defensive = Defending a server
+    .description = The attack's other side: reading the logs of an intrusion, investigating with rkhunter, containing it, then hardening the system.
+path-security-full = Security, the whole tour
+    .description = The closing audit, then a red team exercise and the blue team answer: attack and defence on the same machines.
 # { $finished } / { $total }: numbers
 path-progress = { $finished } of { $total } chapters done
 path-finished = ✓ Path complete
