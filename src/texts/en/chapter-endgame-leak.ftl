@@ -27,6 +27,17 @@ endgame-leak-message-ghost-net =
     the splits, and the file with a name in it. You will know the name
     when you see it.
 
+    Read the paper one last time. The mandate covers your side of the
+    glass: the trap, the captured relay, the case file. It does not
+    cover this. What follows — the drop read through its own door, the
+    book copied out — is the part of the night nobody signs for, and I
+    will not pretend otherwise. What keeps it honest: every file you
+    take documents a crime already in the unit's file, nothing leaves
+    unencrypted, and the name goes to the press because the
+    institutions move slower than the crew burns evidence. The
+    defensible road is handing the thread to the unit and letting them
+    pull it. You are not on it. Decide knowing that.
+
     I have set up an intake for the press: 198.51.100.250, account
     you, password Wq5rT8yU2oP7aS9d-f1Gx. The intake takes files, and
     it should only ever hold what it cannot read: pack the folder,
@@ -145,6 +156,24 @@ endgame-leak-event-end =
       working copies too — the originals, the readable archive,
       the implant's folder. A counter-trace reads leftovers, not
       footsteps.
+
+    THE DEFENDERS' SIDE
+    - The drop was read with a credential the implant left behind:
+      harvested secrets opening the adversary's own doors is a
+      reminder that a beacon's config is a keyring. Treat embedded
+      credentials as live secrets, rotate everything they reach, and
+      assume anything they opened was read.
+    - The thread ended in a press intake because the institutions
+      were slower than the evidence burn. The defensible version of
+      this chapter is one command shorter: stop at the relay address
+      and hand it to the cybercrime unit — their warrant reaches
+      further than your credential, and it does not need to stay
+      secret.
+    - Publishing a name is a one-way door. Journalists verify,
+      lawyers sue, and "it was in the handler's book" is a defence
+      of fact, not of law. The case file, the checksums, and the
+      verified mirror are what let anyone else swear to the same
+      files.
 
     DOCUMENTATION
     - scp: https://man.openbsd.org/scp

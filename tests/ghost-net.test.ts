@@ -407,6 +407,9 @@ for (const language of languagesFor('ghost-net'))
 
     it('chapter 7 — solution: mirrored, verified, packed, encrypted, sent, wiped', () => {
       const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation', 'meltdown');
+      // The message names the part of the night the mandate does not cover.
+      expect(t('endgame-leak-message-ghost-net')).toContain(fr ? 'personne ne signe' : 'nobody signs for');
+
       // The beacon's config, read to the end: the callback credential.
       // And the counter-trace riding the output: ssh counted (+1), the
       // read counts (+1), 18 + 2.
@@ -460,6 +463,9 @@ for (const language of languagesFor('ghost-net'))
       run('sudo rm -r /var/lib/.sysupdate');
       expect(finished()).toBe(true);
       contains(everything(), "Tu as terminé Le doxxing d'État.");
+      // The debrief names the defensible road, and what a harvested credential is worth.
+      expect(everything()).toContain(fr ? 'DU CÔTÉ DES DÉFENSEURS' : "THE DEFENDERS' SIDE");
+      expect(everything()).toContain(fr ? 'l\'unité cybercriminalité' : 'the cybercrime unit');
     });
 
     it('chapter 7 — false leads: a readable archive at the intake, the wipe that forgets the implant', () => {

@@ -30,6 +30,18 @@ endgame-leak-message-ghost-net =
     le fichier avec un nom dedans. Tu reconnaîtras le nom quand tu
     le verras.
 
+    Lis le papier une dernière fois. Le mandat couvre ton côté de la
+    vitre : le piège, le relais capturé, le dossier. Il ne couvre pas
+    ceci. Ce qui suit — le dépôt lu par sa propre porte, le livre copié
+    dehors — est la partie de la nuit que personne ne signe, et je ne
+    prétendrai pas le contraire. Ce qui la garde honnête : chaque
+    fichier que tu prends documente un crime déjà au dossier de
+    l'unité, rien ne part sans chiffrement, et le nom va à la presse
+    parce que les institutions vont moins vite que l'équipage ne brûle
+    les preuves. La route défendable, c'est de remettre le fil à
+    l'unité et de la laisser tirer. Tu n'es pas dessus. Décide en le
+    sachant.
+
     J'ai monté une intake pour la presse : 198.51.100.250, compte
     you, mot de passe Wq5rT8yU2oP7aS9d-f1Gx. L'intake prend des
     fichiers, et elle ne devrait jamais tenir ce qu'elle peut lire :
@@ -157,6 +169,25 @@ endgame-leak-event-end =
       aussi les copies de travail — les originaux, l'archive
       lisible, le dossier de l'implant. Une contre-trace lit ce qui
       traîne, pas les pas.
+
+    DU CÔTÉ DES DÉFENSEURS
+    - Le dépôt a été lu avec un identifiant laissé par l'implant :
+      des secrets récoltés qui ouvrent les portes de l'adversaire
+      lui-même rappellent qu'une configuration de beacon est un
+      trousseau. Traite les identifiants embarqués comme des secrets
+      vivants, fais tourner tout ce qu'ils atteignent, et suppose
+      que tout ce qu'ils ouvraient a été lu.
+    - Le fil a fini dans une intake de presse parce que les
+      institutions allaient moins vite que la brûlure des preuves.
+      La version défendable de ce chapitre est plus courte d'une
+      commande : arrête-toi à l'adresse du relais et remets-la à
+      l'unité cybercriminalité — leur mandat va plus loin que ton
+      identifiant, et il n'a pas besoin de rester secret.
+    - Publier un nom est une porte à sens unique. Les journalistes
+      vérifient, les avocats poursuivent, et « c'était dans le livre
+      du responsable » est une défense de fait, pas de droit. Le
+      dossier, les empreintes, et le miroir vérifié sont ce qui
+      permet à quiconque de jurer sur les mêmes fichiers.
 
     LA DOCUMENTATION
     - scp : https://man.openbsd.org/scp

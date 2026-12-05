@@ -5477,7 +5477,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) — done as a scaffold | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) — done as a scaffold | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
-| 7 | The Endgame Leak (`endgame-leak`) — done as a scaffold, deepened with the counter-trace | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind — while the government tracer reads every command |
+| 7 | The Endgame Leak (`endgame-leak`) — done as a scaffold, deepened with the counter-trace, safeguards added | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind — while the government tracer reads every command |
 
 ### Chapter 1 — The Hidden Partition (scaffold)
 
@@ -5692,3 +5692,14 @@ folder; the folder removed with nothing at the intake; the manifest
 checked from the wrong directory (the listed names are relative); the
 run that wanders (idle lookups, repeated mistakes) walks the meter to
 100 before the bundle is out.
+
+The safeguards do not pretend here: the message says outright that the
+mandate does not cover reading the handler's drop — it is the part of
+the night nobody signs for — and names what keeps it honest (every file
+documents a crime already in the unit's file, nothing leaves
+unencrypted) against the defensible road (stop at the relay address,
+hand it to the cybercrime unit, let their warrant pull). The debrief's
+defenders' side keeps both: a beacon's config is a keyring, the
+defensible version of the chapter is one command shorter, and
+publishing a name is a one-way door — the case file, the checksums and
+the verified mirror are what let anyone else swear to the same files.
