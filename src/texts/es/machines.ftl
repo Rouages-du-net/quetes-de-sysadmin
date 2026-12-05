@@ -81,3 +81,9 @@ machine-latch = pestillo
 
 ## The Hostel
 machine-padlock = candado
+
+## Red Team
+machine-redline = linearoja
+
+## Blue Team
+machine-blueshield = escudoazul

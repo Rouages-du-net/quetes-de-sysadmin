@@ -52,9 +52,12 @@ export const MACHINES: Machine[] = [
   // The Bakery, six months later (story 16): a new server (migration as the
   // business grew), same characters.
   machine('kneader', '192.0.2.24', 'watch'),
+  // The pentester's desk (Red Team): the target, redfort.internal, is only
+  // in the scan's scope (state.scan), not a machine of the game.
+  machine('redline', '192.0.2.36', 'red-team'),
+  machine('blueshield', '192.0.2.32', 'blue-team'),
   // The Shared Gardens: their server, with their public name gardens.example (same address).
-  machine('redfort', '192.0.2.29', 'red-team'),
-  machine('blueshield', '192.0.2.32', 'blue-team'),  machine('garden', '203.0.113.30', 'junk-mail'),
+  machine('garden', '203.0.113.30', 'junk-mail'),
   // The community centres' control station: Ansible, and behind it three servers.
   machine('pilot', '192.0.2.25', 'fleet'),
   // La Rustine, the bike workshop: its small public server (cycles.example), with Caddy.

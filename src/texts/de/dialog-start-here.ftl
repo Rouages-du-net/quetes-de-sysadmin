@@ -57,6 +57,9 @@ start-here-why-backups = Sichern und Wiederherstellen sind Grundlagen, die jede 
 start-here-why-deployment = Du deployst wie ein Team bei der Arbeit: git, Docker, Compose, Rollbacks und Kubernetes.
 start-here-why-production = Echte Vorfälle: volle Platten, hängende Dienste, alte Unix-Systeme und Großrechner, Windows-Server.
 start-here-why-identities = Konten und Rechte, von Linux-Gruppen bis zu Windows-Freigaben und Active Directory.
+start-here-why-offensive = Du spielst den Angreifer, in einem autorisierten Rahmen: Reconnaissance, bekannte CVEs, ein simulierter Exploit und ein geschriebener Bericht.
+start-here-why-defensive = Du antwortest auf den Einbruch: die Logs, rkhunter, die Firewall und die Härtung, die folgt.
+start-here-why-security-full = Das Audit, dann der Angriff und seine Verteidigung: die ganze Sicherheitsrunde, vom Schließen der Türen bis zur Antwort auf einen Einbruch.
 
 ## The time per session
 start-here-note-short = Ein Kapitel dauert etwa zehn bis zwanzig Minuten, und das Spiel merkt sich, wo du bist, wenn du mittendrin aufhörst.

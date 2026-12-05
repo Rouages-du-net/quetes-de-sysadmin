@@ -108,3 +108,9 @@ story-tenants-union = Die Mieterinitiative
     .summary = Die Reparatur-App einer Mieterinitiative hat das Passwort ihrer Datenbank im Klartext in git, und das Repository war drei Tage lang öffentlich. Verschlüssele die Geheimnisse mit sops und age, damit sie in git bleiben können, entschlüssele sie beim Deployment, tausche aus, was geleakt ist; dann nimm eine Freiwillige auf und verabschiede einen anderen, samt Schlüsseln.
 story-hostel = Die Herberge
     .summary = Eine genossenschaftliche Jugendherberge bewahrt die Passwörter ihrer Buchungs-Site in OpenBao auf, einem Tresor für Geheimnisse. Ein nächtlicher Stromausfall lässt ihn versiegelt zurück; dann stellt sich heraus, dass die Site ihre Geheimnisse mit dem allmächtigen Root-Token liest; dann landet ihr Token in einem öffentlichen Forum. Mit Schlüsselanteilen entsiegeln, eine Policy schreiben, Tokens Grenzen geben und ein Leck im Audit-Log zurückverfolgen.
+
+story-red-team = Rotes Team
+    .summary = Ein autorisierter Penetrationstest: Reconnaissance mit nmap, Schwachstellenrecherche mit searchsploit, Ziele mit metasploit (simuliert) ausnutzen und die Funde dokumentieren. Alle CVEs sind fiktiv, alle Aktionen bleiben in einem autorisierten Rahmen.
+
+story-blue-team = Blaues Team
+    .summary = Reaktion auf Vorfälle und Erkennung: Angriffe in den Logdateien erkennen, mit rkhunter untersuchen, Bedrohungen mit Firewall-Regeln eindämmen und Systeme gegen künftige Angriffe härten. Lerne defensive Sicherheit in einer sicheren, simulierten Umgebung.

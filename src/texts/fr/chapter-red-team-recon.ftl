@@ -1,0 +1,140 @@
+### Histoire « Équipe Rouge », chapitre Reconnaissance : un test d'intrusion
+### autorisé sur une machine de laboratoire isolée. Tous les CVE sont
+### fictifs (CVE-2099-NNNN) ; les noms de paquets, les commandes et les
+### chemins ne se traduisent pas.
+
+chapter-red-team-recon = Reconnaissance
+    .summary = Lire la lettre de mission, sonder la cible avec nmap, et garder une trace écrite du scan.
+
+## Chapitre 1 : Reconnaissance
+red-team-welcome-txt = 
+  =================================================================================
+  OPÉRATION ÉQUIPE ROUGE - TEST D'INTRUSION AUTORISÉ
+  =================================================================================
+
+  Mission : Réaliser un test d'intrusion autorisé contre le système cible.
+  
+  PORTÉE : redfort.internal (192.0.2.29) UNIQUEMENT
+  
+  IMPORTANT : Ceci est une SIMULATION de test autorisé. Les actions offensives
+  dans le monde réel sans autorisation préalable sont ILLÉGALES et NON ÉTHIQUES.
+  
+  Votre objectif : Effectuer une reconnaissance sur le système cible pour
+  identifier les ports ouverts, les services en cours d'exécution et leurs versions.
+  
+  Outils disponibles : nmap, ss, curl
+  
+  Commencez par lire le document de portée : cat scope.txt
+  
+  =================================================================================
+
+red-team-scope-txt = 
+  TEST D'INTRUSION - LETTRE D'ENGAGEMENT
+  =========================================
+  
+  Client : Organisation de formation en sécurité
+  Cible : redfort.internal (192.0.2.29)
+  Date : 2027-01-15
+  
+  ACTIVITÉS AUTORISÉES :
+  - Analyse réseau (nmap)
+  - Énumération des services
+  - Recherche de vulnérabilités
+  - Exploitation des vulnérabilités identifiées (simulée)
+  
+  LIMITATIONS DE PORTÉE :
+  - UNIQUEMENT cibler redfort.internal (192.0.2.29)
+  - Ne PAS analyser ou attaquer d'autres systèmes
+  - Ne PAS effectuer d'attaques par déni de service
+  - Toutes les CVE utilisées sont FICTIVES (format CVE-2099-NNNN)
+  
+  CADRE JURIDIQUE :
+  Ce test est réalisé sous autorisation écrite du propriétaire du système.
+  Toutes les actions sont à but éducatif dans un environnement simulé.
+  
+  RAPPORT :
+  Documentez toutes vos découvertes dans notes.md
+  
+  =================================================================================
+
+red-team-notes-md = 
+  # Notes de test d'intrusion
+  
+  ## Portée
+  - Cible : redfort.internal (192.0.2.29)
+  - Autorisé : Analyse réseau, énumération des services
+  - Interdit : Attaquer d'autres systèmes
+  
+  ## Résultats du scan
+  
+  ## Vulnérabilités potentielles
+  
+  ## Recommandations
+
+red-team-scan-results-txt = 
+  Nmap scan report for redfort.internal
+  Host is up (0.50s latency).
+  Not shown: 996 closed ports
+  PORT    STATE SERVICE     VERSION
+  22/tcp  open  ssh         OpenSSH 8.9
+  80/tcp  open  http        Apache 2.4.53
+  443/tcp open  https       Apache 2.4.53
+  445/tcp open  microsoft-ds Samba 4.15.0
+  
+  Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+  Nmap done: 1 IP address (1 host up) scanned in 0.50 seconds
+
+## Débriefings
+red-team-recon-debrief = 
+  Well done! You have completed the reconnaissance phase.
+  
+  Key points:
+  - You identified all open ports on the target system
+  - You discovered running services and their versions
+  - You stayed within the authorized scope
+  
+  Next: Use searchsploit to find vulnerabilities for these services.
+
+## Étapes et indices (traductions des textes du moteur)
+red-team-recon = Reconnaissance
+    .summary = Scanner le système cible pour identifier les ports ouverts et les services en cours d'exécution. Utilisez nmap pour réaliser un scan complet.
+
+red-team-recon-welcome =
+  Vous êtes le pentesteur. Votre première mission est de réaliser une
+  reconnaissance du système cible.
+
+  Utilisez nmap pour scanner redfort.internal et identifier :
+  - les ports ouverts
+  - les services en cours d'exécution
+  - les versions des services
+
+  Enregistrez les résultats de votre scan dans un fichier pour les analyser plus tard.
+
+red-team-recon-hint-1 = Utilisez nmap pour scanner la cible : nmap redfort.internal
+
+red-team-recon-hint-2 = Utilisez nmap avec détection de version : nmap -sV redfort.internal
+
+red-team-recon-hint-3 = Enregistrez les résultats dans un fichier : nmap -sV -oN scan-results.txt redfort.internal
+
+red-team-recon-step-letter = Lire le document de portée
+
+red-team-recon-step-scan = Réaliser un scan nmap sur la cible
+
+red-team-recon-step-trace = Enregistrer les résultats du scan dans un fichier
+
+red-team-recon-step-end = Documenter vos découvertes dans notes.md
+
+red-team-recon-step-letter-ok = Vous avez lu le document de portée.
+
+red-team-recon-step-scan-ok = Vous avez réalisé un scan sur la cible.
+
+red-team-recon-step-trace-ok = Vous avez enregistré les résultats du scan.
+
+red-team-recon-step-end-ok = Reconnaissance terminée !
+
+## Messages d'événements
+red-team-recon-event-letter = Vous avez lu la lettre d'engagement. Restez dans la portée qu'elle accorde.
+
+red-team-recon-event-scan = Un scan a sondé la cible. Gardez-en une trace avec -oN.
+
+red-team-recon-event-trace = Votre trace du scan est en place.

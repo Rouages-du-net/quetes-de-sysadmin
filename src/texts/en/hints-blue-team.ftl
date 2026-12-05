@@ -1,33 +1,69 @@
-### Blue Team Story - Hints
+### Blue Team Story - Hints (one message per step, with its lead and its solution)
 
-## Chapter 1: Detection
+hint-blue-team-detection-check-logs =
+    .lead = The authentication log and the system log are in /var/log. The failed passwords come from one address.
+    .solution = cat /var/log/auth.log
 
-hints-blue-team-detection-1 = Check authentication logs: cat /var/log/auth.log
-hints-blue-team-detection-2 = Check system logs: cat /var/log/syslog
-hints-blue-team-detection-3 = Search for failed password attempts: grep "Failed password" /var/log/auth.log
-hints-blue-team-detection-4 = Search for successful logins: grep "Accepted password" /var/log/auth.log
-hints-blue-team-detection-5 = Look for suspicious IPs: grep "198.51.100.5" /var/log/auth.log
+hint-blue-team-detection-identify-threats =
+    .lead = The same address tried three accounts, then got in. Write the address in incident-log.md.
+    .solution = grep "Failed password" /var/log/auth.log, then nano incident-log.md
 
-## Chapter 2: Investigation
+hint-blue-team-detection-document =
+    .lead = One login succeeded for an account nobody uses. Its name belongs in the log too.
+    .solution = grep Accepted /var/log/auth.log, then nano incident-log.md
 
-hints-blue-team-investigation-1 = Run rkhunter as root: sudo rkhunter --check
-hints-blue-team-investigation-2 = Check for suspicious files in /tmp: ls -la /tmp/
-hints-blue-team-investigation-3 = Check for suspicious users: grep hacker /etc/passwd
-hints-blue-team-investigation-4 = Check for suspicious processes: ps aux | grep malicious
-hints-blue-team-investigation-5 = Check for suspicious listening ports: ss -tlnp
+hint-blue-team-detection-end =
+    .lead = The goal checks incident-log.md: it must name the attacker's address and the account that got in.
+    .solution = nano incident-log.md
 
-## Chapter 3: Containment
+hint-blue-team-investigation-run-scan =
+    .lead = rkhunter checks the system for known indicators. Reserved for root, and --check runs everything.
+    .solution = sudo rkhunter --check
 
-hints-blue-team-containment-1 = Enable the firewall: sudo ufw enable
-hints-blue-team-containment-2 = Block the attacker's IP: sudo ufw deny from 198.51.100.5
-hints-blue-team-containment-3 = Enable fail2ban: sudo systemctl enable --now fail2ban
-hints-blue-team-containment-4 = Remove the hacker user: sudo userdel hacker
-ints-blue-team-containment-5 = Remove suspicious files: sudo rm /tmp/.hacker /tmp/.malicious_script.sh
+hint-blue-team-investigation-analyze-results =
+    .lead = The scan names a hidden file in /tmp and a strange account. Look at them with your own eyes.
+    .solution = ls -la /tmp/, then grep hacker /etc/passwd
 
-## Chapter 4: Hardening
+hint-blue-team-investigation-document =
+    .lead = scan-results.md is for the investigation: each warning, each suspicious item, what it means.
+    .solution = nano scan-results.md
 
-hints-blue-team-hardening-1 = Update all packages: sudo apt update && sudo apt upgrade
-hints-blue-team-hardening-2 = Configure SSH: sudo nano /etc/ssh/sshd_config
-hints-blue-team-hardening-3 = Configure firewall rules: sudo ufw allow 22,80,443
-hints-blue-team-hardening-4 = Run a final rkhunter scan: sudo rkhunter --check
-hints-blue-team-hardening-5 = Check for available updates: sudo apt list --upgradable
+hint-blue-team-investigation-end =
+    .lead = The goal checks that rkhunter ran and that scan-results.md holds your analysis.
+    .solution = sudo rkhunter --check, then nano scan-results.md
+
+hint-blue-team-containment-isolate =
+    .lead = ufw enables the firewall; a deny rule cuts the attacker's address off.
+    .solution = sudo ufw enable, then sudo ufw deny from 198.51.100.5
+
+hint-blue-team-containment-remove-threats =
+    .lead = The hacker account, the hidden file in /tmp and the malicious script must all go.
+    .solution = sudo userdel hacker, then sudo rm /tmp/.hacker /tmp/.malicious_script.sh
+
+hint-blue-team-containment-document =
+    .lead = containment-steps.md: what you blocked, what you deleted, in what order.
+    .solution = nano containment-steps.md
+
+hint-blue-team-containment-end =
+    .lead = The goal checks that the firewall is on and that the account and the files are gone.
+    .solution = sudo ufw enable, then sudo userdel hacker and sudo rm /tmp/.hacker /tmp/.malicious_script.sh
+
+hint-blue-team-hardening-update =
+    .lead = The pending security updates go first: apt update, then apt upgrade.
+    .solution = sudo apt update && sudo apt upgrade
+
+hint-blue-team-hardening-configure =
+    .lead = /etc/ssh/sshd_config still allows root logins (PermitRootLogin yes). Set it to no.
+    .solution = sudo nano /etc/ssh/sshd_config
+
+hint-blue-team-hardening-verify =
+    .lead = rkhunter --check again: with the account and the files gone, the warnings are gone too.
+    .solution = sudo rkhunter --check
+
+hint-blue-team-hardening-document =
+    .lead = hardening-report.md: what was updated, what was changed in sshd_config, what the final scan says.
+    .solution = nano hardening-report.md
+
+hint-blue-team-hardening-end =
+    .lead = The goal checks sshd_config (no root login) and the report you wrote.
+    .solution = sudo nano /etc/ssh/sshd_config, then nano hardening-report.md

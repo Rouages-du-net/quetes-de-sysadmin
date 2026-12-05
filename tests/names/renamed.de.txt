@@ -2023,6 +2023,30 @@ leaked-token
   /home/you/forum_post.txt → /home/du/forumsbeitrag.txt
   /home/you/.vault-token → /home/du/.vault-token
 
+red-team-recon
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-vuln-research
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-exploitation
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-post-exploit
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-detection
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-investigation
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-containment
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-hardening
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
 desk
   /home/you → /home/du
   /home/you/welcome.txt → /home/du/willkommen.txt

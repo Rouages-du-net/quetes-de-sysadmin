@@ -5340,6 +5340,8 @@ man-searchsploit = cherche des vulnérabilités connues dans la base de données
     .option-s = nom du service à rechercher.
     .option-v = version à rechercher.
     .option-l = lister toutes les vulnérabilités disponibles.
+    .option-h = cette aide.
+    .option-V = la version de searchsploit (simulée).
     .example-1 = rechercher les vulnérabilités d'Apache 2.4.53
     .example-2 = rechercher les vulnérabilités d'OpenSSH
     .example-3 = lister toutes les vulnérabilités
@@ -5348,5 +5350,13 @@ man-rkhunter = vérifie la présence de rootkits et de fichiers suspects : rkhun
     .synopsis = rkhunter --check
     .example-1 = lancer une analyse complète du système
     .example-2 = vérifier le résumé des résultats de l'analyse
-man-metasploit = le framework d'exploitation (SIMULÉ) : msfconsole démarre une session interactive où vous pouvez utiliser des exploits contre des CVE fictifs (CVE-2099-NNNN). Il s'agit d'un environnement SÛR et SIMULÉ - aucune exploitation réelle n'a lieu. Commandes : use <exploit>, search <cve>, set <option> <value>, exploit, sessions. À utiliser uniquement dans le cadre de tests d'intrusion autorisés.
+
+man-msfconsole = le framework d'exploitation (SIMULÉ) : msfconsole démarre une session interactive où vous pouvez utiliser des exploits contre des CVE fictifs (CVE-2099-NNNN). Il s'agit d'un environnement SÛR et SIMULÉ - aucune exploitation réelle n'a lieu. Commandes : use <exploit>, search <cve>, set <option> <value>, exploit, sessions. À utiliser uniquement dans le cadre de tests d'intrusion autorisés.
+    .synopsis = msfconsole
+    .example-1 = démarrer metasploit et rechercher des exploits
+    .example-2 = utiliser un exploit et configurer la cible
+    .example-3 = exécuter l'exploit
+
+man-metasploit = un autre nom de msfconsole : le même framework d'exploitation (SIMULÉ), contre des CVE fictifs (CVE-2099-NNNN) seulement. Voir la page de msfconsole : les deux noms lancent les mêmes commandes simulées (use, search, set, exploit, sessions).
+    .synopsis = metasploit
 

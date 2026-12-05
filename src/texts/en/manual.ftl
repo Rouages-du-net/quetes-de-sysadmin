@@ -5319,6 +5319,8 @@ man-searchsploit = look up known vulnerabilities in the Exploit-DB database: sea
     .option-s = service name to search for.
     .option-v = version to search for.
     .option-l = list all available vulnerabilities.
+    .option-h = this help.
+    .option-V = the version of searchsploit (simulated).
     .example-1 = search for Apache 2.4.53 vulnerabilities
     .example-2 = search for OpenSSH vulnerabilities
     .example-3 = list all vulnerabilities
@@ -5327,5 +5329,13 @@ man-rkhunter = check for rootkits and suspicious files: rkhunter --check runs a 
     .synopsis = rkhunter --check
     .example-1 = run a full system scan
     .example-2 = check scan results summary
-man-metasploit = the exploitation framework (SIMULATED): msfconsole starts an interactive session where you can use exploits against fictitious CVEs (CVE-2099-NNNN). This is a SAFE, SIMULATED environment - no real exploitation occurs. Commands: use <exploit>, search <cve>, set <option> <value>, exploit, sessions. Use only within authorized penetration tests.
+
+man-msfconsole = the exploitation framework (SIMULATED): msfconsole starts an interactive session where you can use exploits against fictitious CVEs (CVE-2099-NNNN). This is a SAFE, SIMULATED environment - no real exploitation occurs. Commands: use <exploit>, search <cve>, set <option> <value>, exploit, sessions. Use only within authorized penetration tests.
+    .synopsis = msfconsole
+    .example-1 = start metasploit and search for exploits
+    .example-2 = use an exploit and set the target
+    .example-3 = run the exploit
+
+man-metasploit = another name for msfconsole: the same exploitation framework (SIMULATED), against fictitious CVEs (CVE-2099-NNNN) only. See the msfconsole page: the two names run the same simulated commands (use, search, set, exploit, sessions).
+    .synopsis = metasploit
 

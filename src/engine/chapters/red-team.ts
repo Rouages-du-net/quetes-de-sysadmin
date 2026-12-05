@@ -1,26 +1,30 @@
-// Red Team story: authorized penetration testing simulation
-//
-// This story teaches offensive security concepts in a SAFE, SIMULATED environment:
-// - Reconnaissance with nmap
-// - Vulnerability research with searchsploit
-// - Exploitation with metasploit (simulated)
-// - Post-exploitation (simulated)
-//
-// All CVEs are fictitious (CVE-2099-NNNN format)
-// All actions are within an authorized, simulated penetration test
+// Story "Red Team" — an authorized penetration test, simulated end to end:
+// the player sits at their own desk (redline) with a letter of engagement,
+// and probes a target declared in the scope (redfort.internal, 192.0.2.29).
+//   - Reconnaissance: read the letter, scan with nmap, keep a record (-oN);
+//   - Vulnerability research: searchsploit against a fictitious database
+//     (CVE-2099-NNNN), findings written down;
+//   - Exploitation: msfconsole (simulated) runs one exploit and opens a session;
+//   - Post-exploitation: reread the evidence, write the report.
+// Every CVE is fictitious; nothing leaves the simulated network.
+// Tools: searchsploit.ts, metasploit.ts and their commands; nmap (scan.ts).
 
-import { path, f, name, d, type Chapter } from '../world';
+import { f, player, path, d, type Chapter } from '../world';
 import type { Game, Shell } from '../shell';
 import { PACKAGES, BASE_INSTALLED } from '../commands/apt';
-import { VERSION_NMAP } from '../scan';
-import { searchsploitState, type Vulnerability, type SearchsploitState } from '../searchsploit';
-import { metasploitState, type Exploit, type MetasploitState, listExploits } from '../metasploit';
+import { machineName } from '../machines';
+import { searchsploitState, type Vulnerability } from '../searchsploit';
+import { metasploitState, type Exploit } from '../metasploit';
+import { newSystemd } from '../systemd';
 
-// The Red Team target machine
-const M = '/home/penetration-tester';
-const TARGET = 'redfort';
+const M = '/home/you';
+const PASSWORD = 'scope-2027';
 const TARGET_IP = '192.0.2.29';
-const PASSWORD = 'RedTeam2024!';
+const TARGET_NAME = 'redfort.internal';
+const NOW = Date.UTC(2027, 0, 15, 9, 0, 0);
+
+const root = { owner: 'root' };
+const file = (content: string, owner = 'root', mode?: string) => f(content, { lines: true, owner, ...(mode ? { mode } : {}) });
 
 // Fictitious CVE database for the story
 const RED_TEAM_VULNS: Vulnerability[] = [
@@ -74,15 +78,11 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     type: 'remote',
     platform: 'unix',
     canExploit: (game: Game) => {
-      // Can exploit if we've scanned the target and found the vulnerability
       const state = searchsploitState(game);
       if (!state) return false;
       return state.searches?.some((s) => s.includes('custom-web-app') || s.includes('CVE-2099-5003')) ?? false;
     },
-    onSuccess: (game: Game) => {
-      // Mark that we've successfully exploited the target
-      return 'Successfully exploited CVE-2099-5003! A reverse shell has been established.';
-    },
+    onSuccess: () => 'Successfully exploited CVE-2099-5003! A reverse shell has been established.',
   },
   {
     id: 'exploit/multi/http/apache_mod_cgi_bash_env_exec',
@@ -98,169 +98,209 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
       if (!state) return false;
       return state.searches?.some((s) => s.includes('apache') || s.includes('CVE-2099-5001')) ?? false;
     },
-    onSuccess: (game: Game) => {
-      return 'Successfully exploited CVE-2099-5001! Command execution achieved on the target.';
-    },
+    onSuccess: () => 'Successfully exploited CVE-2099-5001! Command execution achieved on the target.',
   },
 ];
 
-// Chapter 1: Reconnaissance
-// Objective: Perform reconnaissance on the target using nmap
-const reconnaissanceSteps = ['welcome', 'scan', 'document', 'end'];
+// The scan state: the target, as seen from the desk, and the authorized scope.
+const redScan = () => ({
+  hosts: [
+    {
+      address: TARGET_IP,
+      names: [TARGET_NAME, 'redfort'],
+      local: false,
+      services: [
+        { port: 22, service: 'ssh', product: 'OpenSSH 8.9' },
+        { port: 80, service: 'http', product: 'Apache 2.4.53' },
+        { port: 443, service: 'https', product: 'Apache 2.4.53' },
+        { port: 445, service: 'microsoft-ds', product: 'Samba 4.15.0' },
+      ],
+      latency: 0.5,
+    },
+  ],
+  scope: [TARGET_IP, 'redfort', TARGET_NAME],
+});
 
-const reconnaissance: Chapter = {
+const scans = (j: Game): { addresses: string[] }[] => j.state.scans ?? [];
+const probed = (j: Game) => scans(j).some((s) => s.addresses.includes(TARGET_IP) || s.addresses.includes('redfort') || s.addresses.includes(TARGET_NAME));
+const searched = (j: Game) => searchsploitState(j)?.searches ?? [];
+const session = (j: Game) => metasploitState(j)?.session;
+
+// The files of the home folder, with their text (the nmap record can have any name).
+const texts = (j: Game): string[] => {
+  const home = j.find((j as Shell).home);
+  if (home?.type !== 'directory') return [];
+  return Object.entries(home.children)
+    .filter(([, n]) => n.type === 'file')
+    .map(([n]) => j.read(`${(j as Shell).home}/${n}`) ?? '');
+};
+const traceOk = (j: Game) =>
+  texts(j).some((t) => /nmap .*-sV/m.test(t) && t.includes(`Nmap scan report for ${TARGET_NAME}`) && /22\/tcp/.test(t) && /445\/tcp/.test(t));
+
+const read = (j: Game, key: string) => j.read(path(j.t, `${M}/${key}`)) ?? '';
+// A notes file counts as written once it differs from the template it starts with.
+const written = (j: Game, key: string) => j.state[`initial-${key}`] !== undefined && read(j, key) !== j.state[`initial-${key}`];
+
+// The desk: /etc (accounts, sudoers), the player's home, /tmp.
+const deskWorld = (t: Parameters<Chapter['createWorld']>[0], home: Record<string, ReturnType<typeof f>>) =>
+  d({
+    etc: d(
+      {
+        hostname: file(machineName(t, 'redline')),
+        hosts: file(`127.0.0.1\tlocalhost\n${TARGET_IP}\t${TARGET_NAME} redfort`),
+        sudoers: file('# See sudoers(5)\nroot ALL=(ALL:ALL) ALL\n%sudo ALL=(ALL:ALL) ALL', 'root', 'r--r-----'),
+        'sudoers.d': d({ README: file('# Files here are read unless their name has a dot or ends in ~.', 'root', 'r--r-----') }, undefined, root),
+      },
+      undefined,
+      root,
+    ),
+    home: d({ [player(t)]: d(home) }),
+    tmp: d({}, undefined, { owner: 'root', mode: 'rwxrwxrwt' }),
+  });
+
+const aptState = () => ({
+  lists: true,
+  installed: Object.fromEntries(BASE_INSTALLED.map((p) => [p, PACKAGES[p].version])),
+  updates: {},
+});
+
+// The notes are reread after each save (the state keeps the last text read).
+const reviewed = (j: Game, key: string) => {
+  const text = read(j, key);
+  if (text !== j.state[`read-${key}`]) j.state[`read-${key}`] = text;
+};
+
+// Chapter 1: Reconnaissance — read the letter, scan the target, keep the record.
+export const reconnaissance: Chapter = {
   id: 'red-team-recon',
   number: 1,
   commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'id', 'whoami', 'sudo', 'ss', 'nmap'],
   home: M,
-  welcome: 'red-team-welcome.txt',
+  welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: reconnaissanceSteps,
+  steps: ['letter', 'scan', 'trace', 'end'],
   password: PASSWORD,
-  events: [],
   state: () => ({
-    scan: {
-      hosts: [
-        {
-          address: TARGET_IP,
-          names: [TARGET, `${TARGET}.internal`],
-          local: false,
-          services: [
-            { port: 22, service: 'ssh', product: 'OpenSSH 8.9' },
-            { port: 80, service: 'http', product: 'Apache 2.4.53' },
-            { port: 443, service: 'https', product: 'Apache 2.4.53' },
-            { port: 445, service: 'microsoft-ds', product: 'Samba 4.15.0' },
-          ],
-          latency: 0.5,
-        },
-      ],
-      scope: [TARGET_IP, TARGET, `${TARGET}.internal`],
-    },
-    apt: {
-      lists: true,
-      installed: Object.fromEntries(BASE_INSTALLED.map((p) => [p, PACKAGES[p].version])),
-      updates: {},
-    },
-    searchsploit: {
-      vulnerabilities: RED_TEAM_VULNS,
-      searches: [],
-    },
+    systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
+    scan: redScan(),
+    apt: aptState(),
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: [] },
   }),
-  createWorld: () =>
-    d({
-      [M]: d({
-        'welcome.txt': f('red-team-welcome-txt', { lines: true }),
-        'scope.txt': f('red-team-scope-txt', { lines: true }),
-        'notes.md': f('red-team-notes-md', { lines: true, owner: 'penetration-tester' }),
-      }),
+  initialise: (j) => {
+    j.state['initial-notes.md'] = read(j, 'notes.md');
+    j.state['read-notes.md'] = read(j, 'notes.md');
+  },
+  createWorld: (t) =>
+    deskWorld(t, {
+      'welcome.txt': f('red-team-welcome-txt', { lines: true }),
+      'scope.txt': f('red-team-scope-txt', { lines: true }),
+      'notes.md': f('red-team-notes-md', { lines: true, owner: player(t) }),
     }),
+  afterCommand: (j) => reviewed(j, 'notes.md'),
+  events: [
+    {
+      id: 'letter',
+      condition: (j) => j.last.commands.some((c) => c.some((a) => a.endsWith('scope.txt'))),
+      message: (j) => j.t('red-team-recon-event-letter'),
+    },
+    { id: 'scan', condition: probed, message: (j) => j.t('red-team-recon-event-scan') },
+    { id: 'trace', condition: traceOk, message: (j) => j.t('red-team-recon-event-trace') },
+    {
+      id: 'end',
+      condition: (j) => probed(j) && traceOk(j) && written(j, 'notes.md'),
+      message: (j) => j.t('red-team-recon-debrief'),
+    },
+  ],
 };
 
-// Chapter 2: Vulnerability Research
-// Objective: Use searchsploit to find vulnerabilities for the services discovered
-const vulnerabilityResearchSteps = ['welcome', 'search', 'analyze', 'document', 'end'];
-
-const vulnerabilityResearch: Chapter = {
+// Chapter 2: Vulnerability research — searchsploit, then write the findings down.
+export const vulnerabilityResearch: Chapter = {
   id: 'red-team-vuln-research',
   number: 2,
   commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'searchsploit'],
   home: M,
-  welcome: 'red-team-vuln-welcome.txt',
+  welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: vulnerabilityResearchSteps,
+  steps: ['search', 'analyze', 'document', 'end'],
   password: PASSWORD,
-  events: [],
   state: () => ({
-    apt: {
-      lists: true,
-      installed: Object.fromEntries(BASE_INSTALLED.map((p) => [p, PACKAGES[p].version])),
-      updates: {},
-    },
-    searchsploit: {
-      vulnerabilities: RED_TEAM_VULNS,
-      searches: [],
-    },
+    systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
+    apt: aptState(),
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: [] },
   }),
-  createWorld: () =>
-    d({
-      [M]: d({
-        'welcome.txt': f('red-team-vuln-welcome-txt', { lines: true }),
-        'scope.txt': f('red-team-scope-txt', { lines: true }),
-        'notes.md': f('red-team-notes-md', { lines: true, owner: 'penetration-tester' }),
-        'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
-      }),
+  initialise: (j) => {
+    j.state['initial-notes.md'] = read(j, 'notes.md');
+    j.state['read-notes.md'] = read(j, 'notes.md');
+  },
+  createWorld: (t) =>
+    deskWorld(t, {
+      'welcome.txt': f('red-team-vuln-welcome-txt', { lines: true }),
+      'scope.txt': f('red-team-scope-txt', { lines: true }),
+      'notes.md': f('red-team-notes-md', { lines: true, owner: player(t) }),
+      'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
     }),
+  afterCommand: (j) => reviewed(j, 'notes.md'),
+  events: [
+    { id: 'search', condition: (j) => searched(j).length > 0, message: (j) => j.t('red-team-vuln-event-search') },
+    { id: 'analyze', condition: (j) => searched(j).length > 1, message: (j) => j.t('red-team-vuln-event-analyze') },
+    { id: 'document', condition: (j) => written(j, 'notes.md') && read(j, 'notes.md').includes('CVE-2099'), message: (j) => j.t('red-team-vuln-event-document') },
+    {
+      id: 'end',
+      condition: (j) => searched(j).length > 0 && written(j, 'notes.md') && read(j, 'notes.md').includes('CVE-2099'),
+      message: (j) => j.t('red-team-vuln-debrief'),
+    },
+  ],
 };
 
-// Chapter 3: Exploitation
-// Objective: Use metasploit to exploit a vulnerability
-const exploitationSteps = ['welcome', 'select', 'configure', 'exploit', 'verify', 'end'];
-
-const exploitation: Chapter = {
+// Chapter 3: Exploitation — msfconsole (simulated) runs one exploit, a session opens.
+export const exploitation: Chapter = {
   id: 'red-team-exploitation',
   number: 3,
   commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'msfconsole'],
   home: M,
-  welcome: 'red-team-exploit-welcome.txt',
+  welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: exploitationSteps,
+  steps: ['exploit', 'verify', 'end'],
   password: PASSWORD,
-  events: [],
   state: () => ({
-    apt: {
-      lists: true,
-      installed: Object.fromEntries(BASE_INSTALLED.map((p) => [p, PACKAGES[p].version])),
-      updates: {},
-    },
-    searchsploit: {
-      vulnerabilities: RED_TEAM_VULNS,
-      searches: ['apache 2.4.53', 'custom-web-app'],
-    },
-    metasploit: {
-      exploits: RED_TEAM_EXPLOITS,
-      attempts: [],
-    },
+    systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
+    apt: aptState(),
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'] },
+    metasploit: { exploits: RED_TEAM_EXPLOITS, attempts: [] },
   }),
-  createWorld: () =>
-    d({
-      [M]: d({
-        'welcome.txt': f('red-team-exploit-welcome-txt', { lines: true }),
-        'scope.txt': f('red-team-scope-txt', { lines: true }),
-        'notes.md': f('red-team-notes-md', { lines: true, owner: 'penetration-tester' }),
-        'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
-        'vulnerabilities.txt': f('red-team-vulnerabilities-txt', { lines: true }),
-      }),
+  createWorld: (t) =>
+    deskWorld(t, {
+      'welcome.txt': f('red-team-exploit-welcome-txt', { lines: true }),
+      'scope.txt': f('red-team-scope-txt', { lines: true }),
+      'notes.md': f('red-team-notes-md', { lines: true, owner: player(t) }),
+      'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
+      'vulnerabilities.txt': f('red-team-vulnerabilities-txt', { lines: true }),
     }),
+  events: [
+    { id: 'exploit', condition: (j) => (metasploitState(j)?.attempts?.length ?? 0) > 0, message: (j) => j.t('red-team-exploit-event-exploit') },
+    { id: 'verify', condition: (j) => !!session(j), message: (j) => j.t('red-team-exploit-event-verify') },
+    { id: 'end', condition: (j) => !!session(j), message: (j) => j.t('red-team-exploit-debrief') },
+  ],
 };
 
-// Chapter 4: Post-Exploitation
-// Objective: Document findings and clean up
-const postExploitationSteps = ['welcome', 'document', 'cleanup', 'report', 'end'];
-
-const postExploitation: Chapter = {
+// Chapter 4: Post-exploitation — reread the evidence, write the report.
+export const postExploitation: Chapter = {
   id: 'red-team-post-exploit',
   number: 4,
   commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano'],
   home: M,
-  welcome: 'red-team-post-welcome.txt',
+  welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: postExploitationSteps,
+  steps: ['document', 'report', 'end'],
   password: PASSWORD,
-  events: [],
   state: () => ({
-    apt: {
-      lists: true,
-      installed: Object.fromEntries(BASE_INSTALLED.map((p) => [p, PACKAGES[p].version])),
-      updates: {},
-    },
-    searchsploit: {
-      vulnerabilities: RED_TEAM_VULNS,
-      searches: ['apache 2.4.53', 'custom-web-app', 'samba 4.15.0'],
-    },
+    systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
+    apt: aptState(),
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'] },
     metasploit: {
       exploits: RED_TEAM_EXPLOITS,
       attempts: [
@@ -271,26 +311,33 @@ const postExploitation: Chapter = {
           message: 'Successfully exploited CVE-2099-5003!',
         },
       ],
-      session: {
-        id: 1,
-        type: 'shell',
-        target: TARGET_IP,
-        establishedAt: '2027-01-15T10:30:00Z',
-      },
+      session: { id: 1, type: 'shell', target: TARGET_IP, establishedAt: '2027-01-15T10:30:00Z' },
     },
   }),
-  createWorld: () =>
-    d({
-      [M]: d({
-        'welcome.txt': f('red-team-post-welcome-txt', { lines: true }),
-        'scope.txt': f('red-team-scope-txt', { lines: true }),
-        'notes.md': f('red-team-notes-md', { lines: true, owner: 'penetration-tester' }),
-        'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
-        'vulnerabilities.txt': f('red-team-vulnerabilities-txt', { lines: true }),
-        'exploitation-results.txt': f('red-team-exploitation-results-txt', { lines: true }),
-        'report.md': f('red-team-report-md', { lines: true, owner: 'penetration-tester' }),
-      }),
+  initialise: (j) => {
+    j.state['initial-report.md'] = read(j, 'report.md');
+    j.state['read-report.md'] = read(j, 'report.md');
+  },
+  createWorld: (t) =>
+    deskWorld(t, {
+      'welcome.txt': f('red-team-post-welcome-txt', { lines: true }),
+      'scope.txt': f('red-team-scope-txt', { lines: true }),
+      'notes.md': f('red-team-notes-md', { lines: true, owner: player(t) }),
+      'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
+      'vulnerabilities.txt': f('red-team-vulnerabilities-txt', { lines: true }),
+      'exploitation-results.txt': f('red-team-exploitation-results-txt', { lines: true }),
+      'report.md': f('red-team-report-md', { lines: true, owner: player(t) }),
     }),
+  afterCommand: (j) => reviewed(j, 'report.md'),
+  events: [
+    {
+      id: 'document',
+      condition: (j) => j.last.commands.some((c) => c.some((a) => /results\.txt$/.test(a))),
+      message: (j) => j.t('red-team-post-event-document'),
+    },
+    { id: 'report', condition: (j) => written(j, 'report.md') && read(j, 'report.md').includes('CVE-2099-5003'), message: (j) => j.t('red-team-post-event-report') },
+    { id: 'end', condition: (j) => written(j, 'report.md') && read(j, 'report.md').includes('CVE-2099-5003'), message: (j) => j.t('red-team-post-debrief') },
+  ],
 };
 
 export const redTeam = [reconnaissance, vulnerabilityResearch, exploitation, postExploitation];
