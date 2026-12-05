@@ -108,3 +108,5 @@ password-switchback-27 = lacet-27
 password-mind-the-damp-24 = gare-a-l-humidite-24
 ## The Hostel
 password-bunk-bed-42 = lits-superposes-42
+## Le Filet fantôme
+password-nightshift-11 = equipe-de-nuit-11

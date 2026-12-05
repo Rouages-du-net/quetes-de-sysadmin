@@ -103,3 +103,4 @@ machine-stile-motd = Le Club de marche — echalier, le serveur du club de rando
 machine-stapler-motd = La Fanzinothèque — agrafeuse, le serveur Debian de la fanzinothèque : nginx, l'appli du catalogue sous php-fpm (confinée par AppArmor), les scans des fanzines dans /srv/scans. sudo aa-status montre ce que confine AppArmor.
 machine-latch-motd = Le Syndicat des locataires — loquet, le serveur du syndicat des locataires de Larkspur (Repairline, son appli de réparations, et PostgreSQL). Le code est dans /srv/repairline, ses secrets gardés avec sops et age.
 machine-padlock-motd = L'Auberge — cadenas, le serveur de l'auberge coopérative : OpenBao, le coffre-fort des secrets de Bunks, son site de réservation. bao status avant toute chose.
+machine-shadow-motd = Le Filet fantôme — shadow, le serveur de production de Veloce-IT (prod-srv-04) : l'astreinte de nuit, les journaux de /var/log, et ce que l'entreprise cache sous /var/lib. Tout ce que l'histoire joue est fictif.

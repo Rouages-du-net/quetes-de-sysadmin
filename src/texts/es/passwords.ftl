@@ -108,3 +108,5 @@ password-switchback-27 = zigzag-27
 password-mind-the-damp-24 = ojo-con-la-humedad-24
 ## The Hostel
 password-bunk-bed-42 = litera-42
+## The Ghost Net
+password-nightshift-11 = turno-de-noche-11

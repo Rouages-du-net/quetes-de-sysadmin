@@ -104,3 +104,4 @@ machine-stile-motd = Der Wanderverein — zaunstieg, der Server des Wanderverein
 machine-stapler-motd = Die Zine-Bibliothek — hefter, der Debian-Server der Zine-Bibliothek: nginx, die Katalog-App unter php-fpm (von AppArmor eingesperrt), die Scans der Zines in /srv/scans. sudo aa-status zeigt, was AppArmor einsperrt.
 machine-latch-motd = Die Mieterinitiative — riegel, der Server der Larkspur Tenants' Union (Repairline, ihre Reparatur-App, und PostgreSQL). Der Code liegt in /srv/repairline, seine Geheimnisse mit sops und age verwahrt.
 machine-padlock-motd = Die Herberge — schloss, der Server der genossenschaftlichen Herberge: OpenBao, der Tresor für die Geheimnisse von Bunks, ihrer Buchungs-Site. bao status vor allem anderen.
+machine-shadow-motd = Das Geisternetz — shadow, der Produktionsserver von Veloce-IT (prod-srv-04): der Nachtdienst, die Logs unter /var/log und was die Firma unter /var/lib verbirgt. Alles, was die Geschichte spielt, ist fiktiv.

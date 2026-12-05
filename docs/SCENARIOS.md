@@ -5471,7 +5471,7 @@ Index, countdowns) arrive with their chapter's deepening.
 
 | # | Chapter (planned id) | What it teaches |
 |---|---|---|
-| 1 | The Hidden Partition (`shadow-exfil`) | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
+| 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold, deepened with the purge clock and the mandate's origin | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
 | 2 | The Backup Room (`backup-room`) | Recon of the backups that know too much (`find`, `grep`, `zgrep`), a first note that anchors the trail |
 | 3 | The Lateral Move (`lateral-move`) | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
@@ -5479,5 +5479,49 @@ Index, countdowns) arrive with their chapter's deepening.
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
 
-Each chapter's sheet (steps, goal checked on the state, several
+### Chapter 1 — The Hidden Partition (scaffold, deepened with the purge clock)
+
+Tuesday 4 November 2027, night shift on `shadow`. Ghost_Net writes: a root
+session from outside touched prod-srv-04 at 00:23:11 (auth.log, address
+198.51.100.89, TEST-NET-2), and the SOC comes at dawn to "normalize" the
+machine. The company's ransom ledger is in a hidden directory under
+`/var/lib/.sysupdate` (a dot directory: invisible to a plain `ls`). The
+purge of the design brief runs on its own clock: it starts at 0%, every
+command advances it by 4, the display (`[SOC PURGE: n%]`) rides with the
+output, the warning event fires at 60, and at 100% the sweep erases the
+hidden folder, closes the session and rotates the account's password
+(sudo stops knowing you). The chapter closes when the checksums are run
+on complete copies — out before the sweep. If the ledger's set was never
+copied by the time the sweep lands, the night is lost (a fresh run
+restarts it); the log line survives the purge (logs are the SOC's own
+trail), and copies that are out but not yet checksummed can still be
+sealed before the night ends.
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for start here, where the
+paper is born: g_n's message states that the night runs under Veloce-IT's
+signed incident mandate, filed with the cybercrime unit, scoped to the
+player's own side only (workstation, employer's server, its logs), with
+every copy going to the case file as evidence. The later chapters extend
+that mandate; this one only ever documents.
+
+| Step | Command learnt |
+|---|---|
+| The visit | `sudo grep -n 198.51.100.89 /var/log/auth.log` |
+| The hidden folder | `sudo ls -la /var/lib`, `sudo find /var/lib -name '.*'` |
+| The evidence | `sudo cat` of the ledger and the note (Phobos_Group, quarterly, booked as storage services) |
+| The copies | `mkdir -p /media/usb/evidence`, `sudo cp` of the log, the ledger and the note |
+| The proof | `sudo sha256sum /media/usb/evidence/*` (the copies kept the originals' rights) |
+| The purge | the sweep's clock: `date` (or any command) advances it, the display rides the output; at 100% the folder is erased, the session dropped, the password rotated |
+
+Goal checked on the state: a copy of each of the three pieces of evidence
+under `/media/usb` (whatever the names and layout) and the checksums run
+on the copies — before the sweep lands. Several solutions: any layout
+under the USB key, `cp` file by file or `cp -r` of the whole folder,
+checksums before or after the last copy. Expected traps: a plain
+`ls /var/lib` (empty: the directory holds only dot names), copying before
+reading nothing (the events guide the read), the night spent wandering
+(the sweep lands, the folder goes, the ledger's set can never be
+completed), touching the originals.
+
+Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.
