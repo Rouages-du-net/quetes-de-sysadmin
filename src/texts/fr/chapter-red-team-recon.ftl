@@ -86,14 +86,14 @@ red-team-scan-results-txt =
 
 ## Débriefings
 red-team-recon-debrief = 
-  Well done! You have completed the reconnaissance phase.
+  Bien joué ! La phase de reconnaissance est terminée.
   
-  Key points:
-  - You identified all open ports on the target system
-  - You discovered running services and their versions
-  - You stayed within the authorized scope
+  Points clés :
+  - Vous avez identifié tous les ports ouverts du système cible
+  - Vous avez découvert les services en cours d'exécution et leurs versions
+  - Vous êtes resté dans la portée autorisée
   
-  Next: Use searchsploit to find vulnerabilities for these services.
+  Suite : utilisez searchsploit pour chercher des vulnérabilités de ces services.
 
 ## Étapes et indices (traductions des textes du moteur)
 red-team-recon = Reconnaissance

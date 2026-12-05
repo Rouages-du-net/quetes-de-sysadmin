@@ -31,37 +31,45 @@ const RED_TEAM_VULNS: Vulnerability[] = [
   {
     id: 'CVE-2099-5001',
     title: 'Apache HTTP Server Remote Code Execution',
+    titleKey: 'red-team-cve-5001-title',
     service: 'apache',
     version: '2.4.53',
     type: 'remote',
     description: 'A vulnerability in Apache HTTP Server allows remote attackers to execute arbitrary code via crafted HTTP requests',
+    descriptionKey: 'red-team-cve-5001-description',
     reference: 'EDB-ID:50001',
   },
   {
     id: 'CVE-2099-5002',
     title: 'OpenSSH User Enumeration',
+    titleKey: 'red-team-cve-5002-title',
     service: 'openssh',
     version: '8.9',
     type: 'remote',
     description: 'OpenSSH allows remote attackers to enumerate valid usernames via timing attacks',
+    descriptionKey: 'red-team-cve-5002-description',
     reference: 'EDB-ID:50002',
   },
   {
     id: 'CVE-2099-5003',
     title: 'Custom Web Application SQL Injection',
+    titleKey: 'red-team-cve-5003-title',
     service: 'custom-web-app',
     version: '1.0',
     type: 'web',
     description: 'The custom web application is vulnerable to SQL injection via the login parameter',
+    descriptionKey: 'red-team-cve-5003-description',
     reference: 'EDB-ID:50003',
   },
   {
     id: 'CVE-2099-5004',
     title: 'Samba Remote Code Execution',
+    titleKey: 'red-team-cve-5004-title',
     service: 'samba',
     version: '4.15.0',
     type: 'remote',
     description: 'A vulnerability in Samba allows remote code execution via specially crafted packets',
+    descriptionKey: 'red-team-cve-5004-description',
     reference: 'EDB-ID:50004',
   },
 ];
@@ -82,7 +90,7 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
       if (!state) return false;
       return state.searches?.some((s) => s.includes('custom-web-app') || s.includes('CVE-2099-5003')) ?? false;
     },
-    onSuccess: () => 'Successfully exploited CVE-2099-5003! A reverse shell has been established.',
+    onSuccess: (game: Game) => game.t('red-team-exploit-success-5003'),
   },
   {
     id: 'exploit/multi/http/apache_mod_cgi_bash_env_exec',
@@ -98,7 +106,7 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
       if (!state) return false;
       return state.searches?.some((s) => s.includes('apache') || s.includes('CVE-2099-5001')) ?? false;
     },
-    onSuccess: () => 'Successfully exploited CVE-2099-5001! Command execution achieved on the target.',
+    onSuccess: (game: Game) => game.t('red-team-exploit-success-5001'),
   },
 ];
 

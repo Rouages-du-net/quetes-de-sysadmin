@@ -117,7 +117,9 @@ export const STORIES: Story[] = [
   { id: 'tenants-union', after: ['traces', 'bare-repo'], chapters: tenantsUnion },
   { id: 'hostel', after: ['spare-key', 'first-plan'], chapters: hostel },
   { id: 'red-team', after: ['scope'], chapters: redTeam },
-  { id: 'blue-team', after: ['red-team-post-exploit'], chapters: blueTeam },
+  // The two security stories run in parallel: the defensive one doesn't
+  // require finishing the offensive one (the paths guide the order).
+  { id: 'blue-team', after: ['scope'], chapters: blueTeam },
 ];
 
 // All chapters, across all stories (unique identifiers).

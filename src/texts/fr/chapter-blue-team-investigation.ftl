@@ -60,16 +60,16 @@ blue-team-malicious-script =
   nc -lvp 31337 -e /bin/bash
 
 blue-team-investigation-debrief = 
-  Excellent work! You have identified multiple threats.
+  Excellent travail ! Vous avez identifié plusieurs menaces.
   
-  Key findings:
-  - Root SSH login enabled
-  - Malicious process running
-  - Malicious files present
-  - Suspicious user account
-  - Backdoor port open
+  Constats clés :
+  - Connexion root par SSH activée
+  - Processus malveillant en cours d'exécution
+  - Fichiers malveillants présents
+  - Compte utilisateur suspect
+  - Port porte dérobée ouvert
   
-  Next: Contain the threat by isolating the system.
+  Suite : endiguez la menace en isolant le système.
 
 blue-team-investigation = Investigation
     .summary = Utilisez rkhunter pour investiguer le système à la recherche de rootkits, de logiciels malveillants et d'autres indicateurs de compromission.

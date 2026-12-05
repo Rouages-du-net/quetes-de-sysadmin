@@ -5446,7 +5446,7 @@ the database; the log shows it wasn't read), Bunks restarted with the
 revoked token, a new token too wide, Bunks restarted before the rotation.
 
 
-## Story 20: Red Team (four chapters)
+## Story 54: Red Team (four chapters)
 
 Red Team is an authorized penetration testing simulation that teaches offensive
 security concepts in a safe, controlled environment. The story opens after
@@ -5513,7 +5513,7 @@ msfconsole with a session established on the target.
 Goal checked on the state: Comprehensive report created in report.md documenting
 the complete attack chain from reconnaissance to exploitation.
 
-## Story 21: Blue Team (four chapters)
+## Story 55: Blue Team (four chapters)
 
 Blue Team is an incident response and detection simulation that teaches defensive
 security concepts. The story opens after Red Team to allow players to see both

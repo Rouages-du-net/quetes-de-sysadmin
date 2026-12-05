@@ -52,15 +52,15 @@ blue-team-incident-log-md =
 
 ## Débriefings
 blue-team-detection-debrief = 
-  Well done! You have detected suspicious activity.
+  Bien joué ! Vous avez détecté une activité suspecte.
   
-  Key findings:
-  - Multiple failed SSH login attempts from 198.51.100.5
-  - Successful login for 'hacker' user from 198.51.100.5
-  - Suspicious cron job detected
-  - Suspicious service started
+  Constats clés :
+  - Plusieurs tentatives de connexion SSH échouées depuis 198.51.100.5
+  - Connexion réussie du compte « hacker » depuis 198.51.100.5
+  - Tâche cron suspecte détectée
+  - Service suspect démarré
   
-  Next: Use rkhunter to investigate the system.
+  Suite : utilisez rkhunter pour analyser le système.
 
 ## Étapes et indices (traductions des textes du moteur)
 blue-team-detection = Détection

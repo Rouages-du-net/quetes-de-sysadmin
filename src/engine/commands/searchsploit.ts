@@ -4,7 +4,7 @@
 // Options: service name, version, -h, --help, -V, --version
 // Simplified: no -x (download), -m (mirror), -t (title search), -c (case sensitive)
 
-import { searchVulnerabilities, listServices, formatVulnerabilities, formatVulnerabilityDetail, VERSION_SEARCHSPLOIT, type Vulnerability } from '../searchsploit';
+import { searchVulnerabilities, listServices, formatVulnerabilities, VERSION_SEARCHSPLOIT } from '../searchsploit';
 import type { Command } from './index';
 import { help } from './manual';
 
@@ -32,26 +32,26 @@ export const SEARCHSPLOIT: Record<string, Command> = {
         const a = args[i];
         if (a === '-s' || a === '--service') {
           service = args[++i];
-          if (!service) return game.error('searchsploit: option requires an argument -- service', 1);
+          if (!service) return game.error(game.t('searchsploit-option-requires-arg', { option: 'service' }), 1);
         } else if (a === '-v' || a === '--version') {
           version = args[++i];
-          if (!version) return game.error('searchsploit: option requires an argument -- version', 1);
+          if (!version) return game.error(game.t('searchsploit-option-requires-arg', { option: 'version' }), 1);
         } else if (a === '-l' || a === '--list') {
           listAll = true;
         } else if (a === '-p' || a === '--nmap') {
           // Simplified: ignore nmap XML import
-          return game.error('searchsploit: Nmap XML import not supported in this simulation', 1);
+          return game.error(game.t('searchsploit-nmap-unsupported'), 1);
         } else if (a === '-x' || a === '--exact') {
           // Ignore exact match flag
           continue;
         } else if (a.startsWith('-')) {
-          return game.error(`searchsploit: unrecognized option '${a}'\nTry 'searchsploit --help' for more information.`, 1);
+          return game.error(game.t('searchsploit-unrecognized-option', { option: a }), 1);
         } else if (!service) {
           service = a;
         } else if (!version) {
           version = a;
         } else {
-          return game.error(`searchsploit: unexpected argument '${a}'\nTry 'searchsploit --help' for more information.`, 1);
+          return game.error(game.t('searchsploit-unexpected-argument', { arg: a }), 1);
         }
       }
 
@@ -65,13 +65,13 @@ export const SEARCHSPLOIT: Record<string, Command> = {
       // List all services
       if (listAll) {
         const services = listServices(game);
-        if (services.length === 0) return 'No services in the database.';
-        return 'Available services:\n' + services.map((s) => `  - ${s}`).join('\n');
+        if (services.length === 0) return game.t('searchsploit-no-services');
+        return game.t('searchsploit-services-list') + '\n' + services.map((s) => `  - ${s}`).join('\n');
       }
 
       // Search vulnerabilities
       const vulns = searchVulnerabilities(game, service, version);
-      return formatVulnerabilities(vulns);
+      return formatVulnerabilities(vulns, game.t);
     },
   },
 };

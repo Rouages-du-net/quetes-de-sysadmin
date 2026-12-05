@@ -4,7 +4,7 @@
 // Options: --check, --list, -h, --help, -V, --version
 // Simplified: no --update, --propupd, --checksk, etc.
 
-import { runScan, formatResults, VERSION_RKHUNTER, getSummary, type RkhunterFinding } from '../rkhunter';
+import { runScan, formatResults, VERSION_RKHUNTER } from '../rkhunter';
 import type { Command } from './index';
 import { help } from './manual';
 
@@ -35,9 +35,9 @@ export const RKHUNTER: Record<string, Command> = {
         } else if (a === '--update' || a === '-u') {
           update = true;
         } else if (a.startsWith('-')) {
-          return game.error(`rkhunter: unrecognized option '${a}'\nTry 'rkhunter --help' for more information.`, 1);
+          return game.error(game.t('rkhunter-unrecognized-option', { option: a }), 1);
         } else {
-          return game.error(`rkhunter: unexpected argument '${a}'\nTry 'rkhunter --help' for more information.`, 1);
+          return game.error(game.t('rkhunter-unexpected-argument', { arg: a }), 1);
         }
       }
 
@@ -48,29 +48,23 @@ export const RKHUNTER: Record<string, Command> = {
 
       // Handle update (simulated - just return success message)
       if (update) {
-        return 'Rootkit Hunter database updated (simulated).';
+        return game.t('rkhunter-db-updated');
       }
 
       // Handle list (list available tests)
       if (list) {
-        return 'Available tests:\n' + 
-          '  - Rootkit checks\n' +
-          '  - File properties checks\n' +
-          '  - System commands checks\n' +
-          '  - Network checks\n' +
-          '  - System configuration checks\n' +
-          '  - User account checks';
+        return game.t('rkhunter-tests-list');
       }
 
       // Handle check (run scan)
       if (check) {
         // Check if we need root
         if (game.who !== 'root') {
-          return game.error('rkhunter: must be run as root', 1);
+          return game.error(game.t('rkhunter-root-required'), 1);
         }
 
         const findings = runScan(game);
-        
+
         // Update state
         if (!game.state.rkhunter) {
           game.state.rkhunter = { findings: [] };
@@ -83,7 +77,7 @@ export const RKHUNTER: Record<string, Command> = {
           ok: findings.filter((f) => f.type === 'ok').length,
         };
 
-        return formatResults(findings);
+        return formatResults(findings, game.t);
       }
 
       return '';

@@ -6564,7 +6564,7 @@
   {
    "id": "blue-team",
    "after": [
-    "red-team-post-exploit"
+    "scope"
    ],
    "texts": [
     "chapter-blue-team-containment.ftl",
