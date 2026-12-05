@@ -5473,7 +5473,7 @@ Index, countdowns) arrive with their chapter's deepening.
 |---|---|---|
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
-| 3 | The Lateral Move (`lateral-move`) — scaffold deepened with the ops watch | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
+| 3 | The Lateral Move (`lateral-move`) — scaffold deepened with the ops watch and the incident mandate | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
 | 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
@@ -5551,6 +5551,15 @@ box closes the link from the other side; it then watches the account,
 and the next visit restarts the meter at 60%. Later chapters that reuse
 the stage host keep their own clocks (the mechanic is scoped to this
 chapter's visit).
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for are in the storyitself: crossing into someone else's machine needs a paper, so g_n's
+message carries the joint incident mandate — signed by the three
+victims, countersigned by counsel, filed with the cybercrime unit,
+scoped to the staging node (198.51.100.77) and nothing behind it, with
+every command logged to the case file — and the debrief ends with a
+defenders' side: the crew's watch worked, decryption keys never belong
+in a world-served folder, and without the mandate the visit is
+unauthorised access, a crime even against criminals.
 
 | Step | Command learnt |
 |---|---|

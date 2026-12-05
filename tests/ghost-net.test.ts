@@ -168,6 +168,9 @@ for (const language of languagesFor('ghost-net'))
 
     it('chapter 3 — solution: the consultant\'s notes, the staging node, the keys, the publication', () => {
       const { run, finished, everything } = play('shadow-exfil', 'backup-room');
+      // Crossing into someone else's box needs a paper: the mandate is in the brief.
+      expect(t('lateral-move-message-ghost-net')).toContain(fr ? "mandat d'incident conjoint" : 'joint incident mandate');
+
       // Back to the room: the consultant's folder sits under the synced copy.
       let all = run('ssh vault.internal');
       all = run(BACKUP_PASSWORD);
@@ -196,6 +199,9 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
       contains(everything(), 'Tu as terminé Le mouvement latéral.');
       expect(everything()).toContain('198.51.100.77');
+      // The debrief speaks to the defenders too, and names what keeps the visit legal.
+      expect(everything()).toContain(fr ? 'DU CÔTÉ DES DÉFENSEURS' : "THE DEFENDERS' SIDE");
+      expect(everything()).toContain(fr ? 'accès sans autorisation' : 'unauthorised access');
     });
 
     it('chapter 3 — false leads: the keys read but not published, and the publish folder without a read', () => {

@@ -25,6 +25,15 @@ lateral-move-message-ghost-net =
     staging node, the box where they stage their payloads and keep what
     their victims need most.
 
+    Before you cross, read the paper. Until tonight you only read what
+    your own side holds; the staging node is someone else's machine. So
+    there is a mandate now: the three victims — Veloce-IT, the clinic,
+    the transit cooperative — signed a joint incident mandate, counsel
+    countersigned it, and the cybercrime unit holds a stamped copy. Its
+    scope is one box: the crew's staging node, 198.51.100.77, and
+    nothing behind it. Every command you run there is logged to the
+    case file — that is the paper's price, and your shield.
+
     What you do behind that door is the reason I picked you. Read the
     keys. Then put them where the crews' own status pages serve from:
     the victims recover, without paying, and the subscription model
@@ -123,6 +132,22 @@ lateral-move-event-end =
     - The decryption keys existed the whole time: a subscription's
       "unrecoverable without us" is a business claim, not a
       cryptographic one.
+
+    THE DEFENDERS' SIDE
+    - The crew's watch worked: every command was logged, the sweep was
+      noticed, and the session was cut while it was still running.
+      With the same logs, a defender could have ended this visit in
+      one command. Log your own boxes the way the crew logs theirs.
+    - The whole leverage sat in a plain folder, one cp away from being
+      served to the world. Decryption keys belong offline — a key
+      manager, an HSM, a safe — and "publish" should never be one
+      careless command. If the crew can copy the keys that fast, so
+      can anyone who lands once.
+    - And the paper is the part that keeps you out of a cell: without
+      the signed mandate, this visit is unauthorised access — a
+      crime, even against criminals. The scope (one box), the logging
+      to the case file, and the copy filed with the cybercrime unit
+      are what turn a break-in into a documented incident response.
 
     DOCUMENTATION
     - ssh: https://man.openbsd.org/ssh

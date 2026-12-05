@@ -28,6 +28,17 @@ lateral-move-message-ghost-net =
     ils préparent leurs charges utiles et gardent ce dont leurs
     victimes ont le plus besoin.
 
+    Avant de franchir la porte, lis le papier. Jusqu'à ce soir tu ne
+    lisais que ce qui appartient à ton camp ; le nœud de staging est la
+    machine de quelqu'un d'autre. Alors il y a maintenant un mandat :
+    les trois victimes — Veloce-IT, la clinique, la coopérative de
+    transport — ont signé un mandat d'incident conjoint, un avocat l'a
+    contresigné, et l'unité cybercriminalité en détient une copie
+    cachetée. Son périmètre est une machine : le nœud de staging de
+    l'équipage, 198.51.100.77, et rien derrière. Chaque commande que tu
+    y exécutes est journalisée au dossier — c'est le prix du papier, et
+    ton bouclier.
+
     Ce que tu feras derrière cette porte, c'est la raison pour laquelle
     je t'ai choisi. Lis les clés. Puis mets-les là d'où les pages
     d'état de l'équipage servent : les victimes se rétablissent sans
@@ -138,6 +149,26 @@ lateral-move-event-end =
     - Les clés de déchiffrement existaient depuis le début : le « sans
       nous, c'est irrécupérable » d'un abonnement est un argument
       commercial, pas un argument cryptographique.
+
+    DU CÔTÉ DES DÉFENSEURS
+    - La surveillance de l'équipage a fonctionné : chaque commande a
+      été journalisée, le balayage a été remarqué, et la session a été
+      coupée pendant qu'elle courait encore. Avec les mêmes journaux,
+      un défenseur aurait pu terminer cette visite en une commande.
+      Journalise tes propres machines comme l'équipage journalise les
+      siennes.
+    - Tout le levier tenait dans un dossier ordinaire, à un cp d'être
+      servi au monde entier. Les clés de déchiffrement doivent rester
+      hors ligne — un gestionnaire de clés, un HSM, un coffre — et
+      « publier » ne devrait jamais être une commande distraite. Si
+      l'équipage peut copier les clés si vite, quiconque se pose une
+      fois le peut aussi.
+    - Et le papier est ce qui te garde hors d'une cellule : sans le
+      mandat signé, cette visite est un accès sans autorisation — un
+      délit, même contre des criminels. Le périmètre (une machine), la
+      journalisation au dossier, et la copie déposée auprès de l'unité
+      cybercriminalité sont ce qui transforme une intrusion en réponse
+      d'incident documentée.
 
     LA DOCUMENTATION
     - ssh : https://man.openbsd.org/ssh
