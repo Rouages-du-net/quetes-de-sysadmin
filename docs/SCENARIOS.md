@@ -5476,7 +5476,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
 | 5 | The Voice on the Channel (`impersonation`) — done as a scaffold | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
-| 6 | Meltdown (`meltdown`) — done as a scaffold | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
+| 6 | Meltdown (`meltdown`) — done as a scaffold, deepened with the fault count, safeguards added | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
 
 ### Chapter 1 — The Hidden Partition (scaffold)
@@ -5653,3 +5653,14 @@ the previous speed — the protection counts a fault); the valve closed
 while the pump is above 40 (reverted — cavitation); three faults in
 one run (the lockout); the loop brought to rest without the
 containment (the chapter stays open).
+
+The safeguards sit where the mandate meets the plant: the message
+scopes the handed-over maintenance access to one use — bringing the
+tripped loop to rest exactly as the operating note demands, because
+leaving it at speed with the valve open is the crew's mess left to
+fault someone's hardware — and nothing beyond it. The debrief's
+defenders' side carries the maintainer's point outright: the real fix
+for an intruder on the maintenance VLAN is not touching a live plant
+at all, the ethical outcome of a route into a SCADA gateway is
+reporting it, and the interlocks are the machine's own defenders —
+fund them, test them, never wire around them.

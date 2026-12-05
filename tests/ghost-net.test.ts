@@ -317,6 +317,9 @@ for (const language of languagesFor('ghost-net'))
 
     it('chapter 6 — solution: the implant trapped and contained, the loop at rest', () => {
       const { run, finished, everything } = play('shadow-exfil', 'backup-room', 'lateral-move', 'nuclear-option', 'impersonation');
+      // The handed-over maintenance access is covered by the mandate's addendum — and only for stabilization.
+      expect(t('meltdown-message-ghost-net')).toContain(fr ? "l'avenant du mandat" : "the mandate's addendum");
+
       let all = run('ps aux');
       expect(all).toContain('systemupd');
       all = run('sudo cat /var/lib/.sysupdate/.beacon');
@@ -355,6 +358,10 @@ for (const language of languagesFor('ghost-net'))
       all = run('cat /opt/scada/loop-telemetry');
       expect(finished()).toBe(true);
       contains(everything(), 'Tu as terminé Meltdown.');
+      // The debrief says where the real fix lies, and what the ethical outcome is.
+      expect(everything()).toContain(fr ? 'DU CÔTÉ DES DÉFENSEURS' : "THE DEFENDERS' SIDE");
+      expect(everything()).toContain(fr ? 'ne pas toucher une installation en service' : 'touching a live plant');
+      expect(everything()).toContain(fr ? 'de la signaler' : 'reporting it');
     });
 
     it('chapter 6 — false leads: the valve at full speed, the abrupt ramp, the loop without the implant', () => {

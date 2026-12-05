@@ -34,6 +34,16 @@ meltdown-message-ghost-net =
     A cooling loop brought down abruptly can fault its own hardware,
     and the crew would love the distraction.
 
+    On the paper: the maintenance access was handed over in chapter
+    5's conversation, and the mandate's addendum covers tonight's use
+    of it — and only that use. The loop tripped while the implant
+    probed the facility; leaving it standing at speed with the valve
+    open is the crew's mess left to fault someone's hardware. So the
+    addendum authorises bringing it to rest exactly as the operating
+    note demands, and nothing beyond: no improvements, no experiments,
+    nothing a morning crew would call a change. You are a careful
+    technician tonight, not an operator.
+
     The implant first. Then the loop. Then you can breathe.
 
     — g_n
@@ -182,6 +192,23 @@ meltdown-event-end =
     - Change one setpoint at a time and read the telemetry between
       moves: a loop tells you what it thinks of your last change
       before you make the next one.
+
+    THE DEFENDERS' SIDE
+    - The loop was brought to rest the way the operating note demands,
+      and that is the whole of what a visitor should ever do: the
+      real fix for an intruder on the maintenance VLAN is not
+      touching a live plant at all. Acknowledge, ramp, close —
+      nothing more. A setpoint you "improve" is a change the plant's
+      owner never agreed to.
+    - The ethical outcome of finding a route into a SCADA gateway is
+      reporting it: to the plant's operators, the maintenance relay's
+      owner, the cybercrime unit's file. An unreported door stays
+      open; a reported one gets closed for everyone.
+    - The interlocks and the mechanical protections did their job
+      against the probing, and again against the visitor: they are
+      the machine's own defenders. Fund them, test them, never wire
+      around them — the day they save the plant, they will look like
+      paperwork that slowed somebody down.
 
     DOCUMENTATION
     - systemctl: https://man7.org/linux/man-pages/man1/systemctl.1.html
