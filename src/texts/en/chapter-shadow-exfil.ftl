@@ -25,6 +25,14 @@ shadow-exfil-message-ghost-net =
     which means wiping whatever it does not like, including what you
     found.
 
+    One formality before you start, so the night stays clean: this is a
+    documented incident, not a private hunt. Veloce-IT's counsel has
+    signed the incident mandate — the origin of the paper you will see
+    again — and it is filed with the cybercrime unit. The scope tonight
+    is your own side only: your workstation, your employer's server,
+    its logs. Everything you copy goes to the case file as evidence;
+    nothing goes anywhere else.
+
     You have the night, but not all of it: their sweep is already
     running, and every command you type lands in its log — watch the
     counter it rides with. There is a USB key mounted at /media/usb.

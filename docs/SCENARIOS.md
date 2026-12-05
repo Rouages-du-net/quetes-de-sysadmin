@@ -5471,7 +5471,7 @@ Index, countdowns) arrive with their chapter's deepening.
 
 | # | Chapter (planned id) | What it teaches |
 |---|---|---|
-| 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold, deepened with the purge clock | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
+| 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold, deepened with the purge clock and the mandate's origin | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
 | 2 | The Backup Room (`backup-room`) | Recon of the backups that know too much (`find`, `grep`, `zgrep`), a first note that anchors the trail |
 | 3 | The Lateral Move (`lateral-move`) | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
 | 4 | The Nuclear Option (`nuclear-option`) | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
@@ -5496,6 +5496,13 @@ copied by the time the sweep lands, the night is lost (a fresh run
 restarts it); the log line survives the purge (logs are the SOC's own
 trail), and copies that are out but not yet checksummed can still be
 sealed before the night ends.
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for start here, where the
+paper is born: g_n's message states that the night runs under Veloce-IT's
+signed incident mandate, filed with the cybercrime unit, scoped to the
+player's own side only (workstation, employer's server, its logs), with
+every copy going to the case file as evidence. The later chapters extend
+that mandate; this one only ever documents.
 
 | Step | Command learnt |
 |---|---|

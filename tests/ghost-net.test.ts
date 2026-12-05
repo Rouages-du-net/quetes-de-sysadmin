@@ -63,6 +63,8 @@ for (const language of languagesFor('ghost-net'))
       let all = run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
       expect(all).toContain('prod-srv-04');
       contains(all, 'normaliser');
+      // The night runs under a signed mandate: the origin of the paper later chapters extend.
+      expect(all).toContain(fr ? "mandat d'incident" : 'incident mandate');
 
       all = run(`sudo grep -n ${ATTACKER} /var/log/auth.log`);
       expect(all).toContain('00:23:11');

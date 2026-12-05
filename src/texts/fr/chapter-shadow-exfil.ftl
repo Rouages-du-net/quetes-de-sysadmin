@@ -26,6 +26,15 @@ shadow-exfil-message-ghost-net =
     c'est-à-dire effacer tout ce qui ne lui plaît pas, y compris ce que
     tu viens de trouver.
 
+    Une formalité avant de commencer, pour que la nuit reste propre :
+    c'est un incident documenté, pas une chasse privée. L'avocat de
+    Veloce-IT a signé le mandat d'incident — l'origine du papier que tu
+    reverras — et il est déposé auprès de l'unité cybercriminalité. Le
+    périmètre ce soir, c'est ton camp seulement : ta station de
+    travail, le serveur de ton employeur, ses journaux. Tout ce que tu
+    copies part au dossier comme pièce à conviction ; rien ne part
+    ailleurs.
+
     Tu as la nuit, mais pas toute la nuit : leur balayage tourne déjà,
     et chaque commande tapée atterrit dans son journal — surveille le
     compteur qui voyage avec. Une clé USB est montée sur /media/usb.
