@@ -220,6 +220,8 @@ for (const language of languagesFor('ghost-net'))
       let all = run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
       expect(all).toMatch(/38 ?%/);
       contains(all, 'trace');
+      // The mandate grew an addendum: the removals are scoped and logged.
+      expect(all).toContain(fr ? "l'avenant du mandat" : "the mandate's addendum");
 
       // The measure comes first, on the staging node.
       all = run(`ssh ${STAGE}`);
@@ -246,6 +248,9 @@ for (const language of languagesFor('ghost-net'))
       expect(all).toContain('invoices');
       expect(finished()).toBe(true);
       contains(everything(), 'Tu as terminé L\'option nucléaire.');
+      // The debrief speaks to the defenders, and names what keeps a removal lawful.
+      expect(everything()).toContain(fr ? 'DU CÔTÉ DES DÉFENSEURS' : "THE DEFENDERS' SIDE");
+      expect(everything()).toContain(fr ? 'la décision du propriétaire' : "the owner's decision");
     });
 
     it('chapter 4 — false leads: the room alone, the masters without the copies', () => {

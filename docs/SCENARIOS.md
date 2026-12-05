@@ -5474,7 +5474,7 @@ Index, countdowns) arrive with their chapter's deepening.
 | 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
 | 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
 | 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
-| 4 | The Nuclear Option (`nuclear-option`) — scaffold deepened with the handler trace | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
+| 4 | The Nuclear Option (`nuclear-option`) — scaffold deepened with the handler trace and the mandate's addendum | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
 | 5 | The Voice on the Channel (`impersonation`) | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
@@ -5594,6 +5594,15 @@ still counts as standing. The trace adds its own trap: every wasted
 command (a wrong password, a second look, a hesitant order) brings the
 landing closer — at 100% even the finished demolition counts for
 nothing.
+
+The safeguards ride the same message: the mandate grew an addendum that
+scopes the removals to the two crew repositories and nothing else on
+either box, signed by the consortium, countersigned by counsel, logged
+stroke by stroke to the case file — and the debrief's defenders' side
+says why that scope is the whole difference: deletion is the owner's
+decision, defences that assume the adversary keeps a copy do not care
+what gets deleted afterwards, and without the logged scope this chapter
+is destruction of someone else's systems.
 
 Each remaining chapter's sheet (steps, goal checked on the state, several
 solutions, expected traps) is filled here as the chapter lands.

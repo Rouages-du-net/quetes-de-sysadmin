@@ -26,6 +26,16 @@ nuclear-option-message-ghost-net =
     ce qu'ils ont pris à prod-srv-04. Rien de tout cela ne peut être
     reconstruit si ce n'est pas là pour être reconstruit.
 
+    Le papier a grandi avec la nuit : l'avenant du mandat couvre ceci.
+    Son périmètre, ce sont les deux dépôts que l'équipage reconstruirait
+    — sur le nœud de staging et dans la salle — et rien d'autre sur
+    aucune des deux machines. Le consortium l'a signé, l'avocat a
+    contresigné la suppression de ce qui appartient, à coup sûr, à
+    l'équipage, et le dossier journalise chaque geste. Les factures
+    sont hors périmètre à dessein : ce que l'équipage a écrit sur ses
+    clientes et clients est une preuve, et une preuve n'est pas à nous
+    de brûler.
+
     Mesure d'abord, supprime ensuite — chaque dépôt en un seul geste,
     dans un ordre qui ne peut pas être pris à mi-chemin. Les clés sont
     déjà dehors : chaque victime qui a regardé les a, et le relais de
@@ -116,6 +126,25 @@ nuclear-option-event-end =
       les preuves et les passants avec elle.
     - Un compte à rebours est un budget : mesure, ordre, action. La
       panique dépense deux fois les mêmes secondes.
+
+    DU CÔTÉ DES DÉFENSEURS
+    - L'équipage reconstruisait son levier depuis deux endroits
+      ordinaires : un dossier synchronisé dans une salle louée, et une
+      machine de staging qui garde ses secrets dans un dossier
+      ordinaire. Les défenses qui supposent que l'adversaire garde une
+      copie — un séquestre de clés hors ligne, des restaurations
+      testées — se moquent de ce qu'on supprime ensuite.
+    - La suppression est la décision du propriétaire, pas du visiteur :
+      le mandat a borné les suppressions aux dépôts de l'équipage
+      même, et laissé en place les données de chaque victime et de
+      chaque prestataire. Sans ce périmètre, journalisé geste par
+      geste au dossier, ce chapitre serait la destruction du système
+      de quelqu'un d'autre.
+    - Une trace est une fenêtre à double sens : le responsable pouvait
+      suivre la démolition jusqu'à la salle, et la salle jusqu'à toi.
+      Les défenseurs tracent les intrusions de la même façon, session
+      par session — et c'est le dossier, pas la mémoire, qui rend une
+      piste utilisable plus tard.
 
     LA DOCUMENTATION
     - rm : https://man7.org/linux/man-pages/man1/rm.1.html
