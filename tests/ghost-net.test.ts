@@ -115,6 +115,9 @@ for (const language of languagesFor('ghost-net'))
 
     it('chapter 2 — solution: the job, the script, the room, the synced ledger, the invoices', () => {
       const { run, finished, everything } = play('shadow-exfil');
+      // The room is in scope: the mandate covers the estate the company pays for.
+      expect(t('backup-room-message-ghost-net')).toContain(fr ? 'le mandat couvre' : 'the mandate covers');
+
       let all = run('sudo crontab -l');
       expect(all).toContain('offsite-sync');
 

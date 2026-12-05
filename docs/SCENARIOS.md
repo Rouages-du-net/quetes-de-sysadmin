@@ -5519,7 +5519,10 @@ starts at 20%, each command of the vault session adds 5 (a sweep from
 `/` adds 15 more), the display `[THREAT LEVEL: n%]` rides with the
 session's output, an event warns at 75%, and at 100% the SOC closes the
 connection from the other side; it then watches the account, and the
-next visit restarts the meter at 60%. Later chapters that reuse the
+next visit restarts the meter at 60%. One line of the message keeps the
+visit inside the paper: the mandate covers the estate the company pays
+for — the room is booked as its own storage, so reading what it holds
+is in scope, and nothing beyond the reading is. Later chapters that reuse the
 vault host keep their own clocks (the mechanic is scoped to this
 chapter's visit).
 

@@ -25,7 +25,10 @@ backup-room-message-ghost-net =
 
     Read the job. Follow it to the room it copies to. Then look at what
     the room keeps for your company, and at what your company pays the
-    room. Read, note, and touch nothing: a room like that watches what
+    room. On the paper: the mandate covers the estate your company
+    pays for — the room is booked as its own storage, so reading what
+    it holds about you is in scope, and nothing beyond the reading is.
+    Read, note, and touch nothing: a room like that watches what
     leaves, and tonight you are only listening.
 
     — g_n

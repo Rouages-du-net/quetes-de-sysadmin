@@ -28,9 +28,12 @@ backup-room-message-ghost-net =
 
     Lis la tâche. Suis-la jusqu'à la salle où elle copie. Puis regarde
     ce que la salle conserve pour ton entreprise, et ce que ton
-    entreprise paie à la salle. Lis, prends des notes, ne touche à
-    rien : une salle comme celle-là surveille ce qui en sort, et ce
-    soir tu n'es là que pour écouter.
+    entreprise paie à la salle. Sur le papier : le mandat couvre le
+    domaine que ton entreprise paie — la salle est facturée comme son
+    propre stockage, donc lire ce qu'elle garde sur toi est dans le
+    périmètre, et rien au-delà de la lecture ne l'est. Lis, prends des
+    notes, ne touche à rien : une salle comme celle-là surveille ce
+    qui en sort, et ce soir tu n'es là que pour écouter.
 
     — g_n
 
