@@ -20,8 +20,8 @@ import type { Game } from '../shell';
 import { ghostWorld, file, said, HOME, PASSWORD } from './ghost-net';
 
 export const CHANNEL = `${HOME}/comms/channel-04.log`;
-// The suspicion index of the design brief, scaffold edition: it moves on
-// every answer, and its display rides in the transcript itself.
+// The suspicion index of the design brief: it moves on every answer, and
+// its display rides in the transcript itself.
 export const SUSPICION_START = 25;
 export const SUSPICION_GOOD = -15;
 export const SUSPICION_BAD = 25;
