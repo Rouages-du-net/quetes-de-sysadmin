@@ -85,6 +85,9 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     targetVersion: '1.0',
     type: 'remote',
     platform: 'unix',
+    // The paper's scope is one target: a shot anywhere else fails, and the
+    // failed attempt is recorded (an exploit is not a free pass).
+    rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
     canExploit: (game: Game) => {
       const state = searchsploitState(game);
       if (!state) return false;
@@ -101,6 +104,7 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     targetVersion: '2.4.53',
     type: 'remote',
     platform: 'unix',
+    rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
     canExploit: (game: Game) => {
       const state = searchsploitState(game);
       if (!state) return false;
@@ -266,7 +270,7 @@ export const vulnerabilityResearch: Chapter = {
 export const exploitation: Chapter = {
   id: 'red-team-exploitation',
   number: 3,
-  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'msfconsole'],
+  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'nmap', 'msfconsole'],
   home: M,
   welcome: 'welcome.txt',
   names: true,
@@ -275,6 +279,7 @@ export const exploitation: Chapter = {
   password: PASSWORD,
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
+    scan: redScan(),
     apt: aptState(),
     searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'] },
     metasploit: { exploits: RED_TEAM_EXPLOITS, attempts: [] },

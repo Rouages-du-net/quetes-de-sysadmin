@@ -112,7 +112,7 @@ story-hostel = L'Auberge
 story-ghost-net = Le Filet fantôme
     .summary = Veloce-IT paie ses rançongiciels en silence, et tu as trouvé le registre. Suis la piste, d'une partition cachée jusqu'aux propres infrastructures des attaquants : exfiltre les preuves, trace les paiements, avance par bonds latéraux, et tiens la ligne quand la contre-attaque vient. La seule histoire offensive du jeu — rejouer une attaque pour la comprendre, sur un réseau entièrement simulé.
 story-red-team = Équipe Rouge
-    .summary = Un test d'intrusion autorisé : réalisez une reconnaissance avec nmap, recherchez des vulnérabilités avec searchsploit, exploitez des cibles avec metasploit (simulé), et documentez vos découvertes. Toutes les CVE sont fictives, toutes les actions sont dans une portée autorisée.
+    .summary = Un test d'intrusion autorisé : réalisez une reconnaissance avec nmap, recherchez des vulnérabilités avec searchsploit, exploitez des cibles avec metasploit (simulé), et documentez vos découvertes. Toutes les CVE sont fictives, toutes les actions sont dans une portée autorisée. Ce que l'histoire enseigne, c'est la démarche - reconnaissance, recherche, exploitation, documentation - et le rapport, pas l'exploitation les mains sur le clavier : les exploits simulés réussissent bien plus facilement que les vrais.
 
 story-blue-team = Équipe Bleue
     .summary = Réponse aux incidents et détection : détectez les attaques dans les journaux, investigatez avec rkhunter, contenuez les menaces avec les règles du pare-feu, et renforcez les systèmes contre les attaques futures. Apprenez la sécurité défensive dans un environnement sécurisé et simulé.

@@ -113,7 +113,7 @@ story-ghost-net = Das Geisternetz
     .summary = Veloce-IT zahlt still an seine Ransomware-Bande, und du hast das Kassenbuch gefunden. Folge der Spur von einer versteckten Partition bis in die eigene Infrastruktur der Angreifer: exfiltriere die Beweise, verfolge die Zahlungen, gehe den seitlichen Weg und halte die Stellung, wenn die Gegenattacke kommt. Die eine offensive Geschichte des Spiels – ein Angriff, der wiederholt wird, um ihn zu verstehen, in einem völlig simulierten Netz.
 
 story-red-team = Rotes Team
-    .summary = Ein autorisierter Penetrationstest: Reconnaissance mit nmap, Schwachstellenrecherche mit searchsploit, Ziele mit metasploit (simuliert) ausnutzen und die Funde dokumentieren. Alle CVEs sind fiktiv, alle Aktionen bleiben in einem autorisierten Rahmen.
+    .summary = Ein autorisierter Penetrationstest: Reconnaissance mit nmap, Schwachstellenrecherche mit searchsploit, Ziele mit metasploit (simuliert) ausnutzen und die Funde dokumentieren. Alle CVEs sind fiktiv, alle Aktionen bleiben in einem autorisierten Rahmen. Was die Geschichte vermittelt, ist das Vorgehen - Reconnaissance, Recherche, Exploit, Dokumentation - und der Bericht, keine praktische Exploitation: die simulierten Exploits gelingen viel leichter als echte.
 
 story-blue-team = Blaues Team
     .summary = Reaktion auf Vorfälle und Erkennung: Angriffe in den Logdateien erkennen, mit rkhunter untersuchen, Bedrohungen mit Firewall-Regeln eindämmen und Systeme gegen künftige Angriffe härten. Lerne defensive Sicherheit in einer sicheren, simulierten Umgebung.

@@ -6763,6 +6763,7 @@
       "tail",
       "grep",
       "nano",
+      "nmap",
       "msfconsole"
      ],
      "events": 3,

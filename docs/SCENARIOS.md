@@ -5854,6 +5854,13 @@ CVE-2099-5002 (OpenSSH), CVE-2099-5003 (Custom Web App), CVE-2099-5004 (Samba).
 Goal checked on the state: Successful exploitation of CVE-2099-5003 using
 msfconsole with a session established on the target.
 
+The exploit does not open just any door: pointed at an address the paper
+never authorized (or, once a scan exists, at one no scan ever answered to),
+it fails — and the failed attempt is recorded in the attempts history with
+the others. The debrief names what transfers from it honestly: the workflow
+(scan, search, select, aim) and the report, not hands-on exploitation —
+the simulated exploit lands far more easily than a real one ever does.
+
 ### Chapter 4 … Post-Exploitation
 
 | Step | Command learnt |

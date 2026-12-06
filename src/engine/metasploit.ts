@@ -31,6 +31,9 @@ export interface Exploit {
   platform: 'unix' | 'windows' | 'linux';
   // Whether this exploit can succeed in the current game state
   canExploit: (game: Game) => boolean;
+  // Whether the exploit may be pointed at this RHOSTS at all (the authorized
+  // target). A shot elsewhere is a recorded failure, not a success.
+  rhostsOk?: (game: Game, rhosts: string) => boolean;
   // What happens when the exploit succeeds (state changes)
   onSuccess: (game: Game) => string;
 }
@@ -128,6 +131,26 @@ export function runExploit(
   // Check required options
   if (!options.RHOSTS) {
     const message = game.t('msfconsole-rhosts-required');
+    record(game, { exploitId: exploit.id, success: false, timestamp: timestampOf(game), message });
+    return { success: false, message };
+  }
+
+  // Point the exploit only where the recon saw something: once a scan is in
+  // the state, a RHOSTS no scan ever answered to is a blind shot, recorded
+  // as a failure like the other false leads.
+  const scans = (game.state.scans ?? []) as { addresses: string[]; openSet: Record<string, number[]> }[];
+  const seen = (rhosts: string) =>
+    scans.some((s) => s.addresses.includes(rhosts) || Object.keys(s.openSet).includes(rhosts));
+  if (scans.length > 0 && !seen(options.RHOSTS)) {
+    const message = game.t('msfconsole-rhosts-unseen', { rhosts: options.RHOSTS });
+    record(game, { exploitId: exploit.id, success: false, timestamp: timestampOf(game), message });
+    return { success: false, message };
+  }
+
+  // And only where the exploit's own target check allows: the authorized
+  // target, nothing else.
+  if (exploit.rhostsOk && !exploit.rhostsOk(game, options.RHOSTS)) {
+    const message = game.t('msfconsole-rhosts-mismatch', { exploit: exploit.name, rhosts: options.RHOSTS });
     record(game, { exploitId: exploit.id, success: false, timestamp: timestampOf(game), message });
     return { success: false, message };
   }

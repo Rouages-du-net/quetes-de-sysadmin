@@ -89,10 +89,21 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; exploit"']);
       contains(all, 'Option requise RHOSTS non renseignée');
       if (!fr) expect(all).toContain('Required option RHOSTS not specified.');
+      // False leads: the exploit does not open just any door. Pointed at an
+      // address the paper never authorized, it fails (and stays failed even
+      // after a scan); pointed blind once the scan exists, it fails too.
+      all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 198.51.100.7; exploit"']);
+      contains(all, 'sort du cadre autorisé');
+      if (!fr) expect(all).toContain('Nothing opened against 198.51.100.7');
+      all += '\n' + playRaw(['nmap -sV redfort.internal -oN scan.txt']);
+      if (!fr) expect(all).toContain('Nmap scan report for redfort.internal');
+      all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 10.9.9.9; exploit"']);
+      contains(all, 'les résultats du scan');
+      if (!fr) expect(all).toContain('No host matching 10.9.9.9');
       const attempts = (s.state.metasploit as { attempts?: { success: boolean; exploitId: string }[] } | undefined)?.attempts ?? [];
-      // The unknown exploit can't even be selected; the missing RHOSTS is
-      // recorded as a failed attempt.
-      expect(attempts.filter((a) => !a.success).length).toBe(1);
+      // The unknown exploit can't even be selected; the missing RHOSTS, the
+      // out-of-scope shot and the blind shot are recorded as failed attempts.
+      expect(attempts.filter((a) => !a.success).length).toBe(3);
       expect(attempts.filter((a) => !a.success)[0].exploitId).toBe('exploit/unix/webapp/cve_2099_5003');
 
       // The solution: the exploit, the target, the session.
