@@ -5445,7 +5445,7 @@ start), the database password changed in OpenBao only (it no longer matches
 the database; the log shows it wasn't read), Bunks restarted with the
 revoked token, a new token too wide, Bunks restarted before the rotation.
 
-## Story 56: The Ghost Net (seven chapters, scaffolds)
+## Story 56: The Ghost Net (seven chapters)
 
 An offensive story (see `docs/OFFENSIVE-STORY.md` for why it
 exists and what its author owns): you play an ethical sysadmin at
@@ -5463,22 +5463,23 @@ internal hosts its chapters declare. It opens after "Eradication"
 (containing an implant) and "The Spare Key" (accounts and their keys),
 and extends the security path.
 
-The chapters land as scaffolds first (world, objectives, texts, hints,
-simplified checks) and deepen in later passes. The titles below are the
-arc's; the mechanics named in the design brief (Threat Level, Suspicion
-Index, countdowns) arrive with their chapter's deepening.
+The chapters landed as scaffolds first (world, objectives, texts, hints,
+simplified checks) and were deepened chapter by chapter afterwards. The
+titles below are the arc's; the mechanics named in the design brief
+(Threat Level, Suspicion Index, countdowns) are all in, each arrived
+with its chapter's deepening.
 
 | # | Chapter (planned id) | What it teaches |
 |---|---|---|
-| 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold, deepened with the purge clock and the mandate's origin | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
-| 2 | The Backup Room (`backup-room`) — scaffold deepened with the Threat Level | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps, quietly enough |
-| 3 | The Lateral Move (`lateral-move`) — scaffold deepened with the ops watch and the incident mandate | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
-| 4 | The Nuclear Option (`nuclear-option`) — scaffold deepened with the handler trace and the mandate's addendum | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
-| 5 | The Voice on the Channel (`impersonation`) — scaffold deepened with the Suspicion Index | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
-| 6 | Meltdown (`meltdown`) — done as a scaffold, deepened with the fault count, safeguards added | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
-| 7 | The Endgame Leak (`endgame-leak`) — done as a scaffold, deepened with the counter-trace, safeguards added | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind — while the government tracer reads every command |
+| 1 | The Hidden Partition (`shadow-exfil`) — deepened with the purge clock and the mandate's origin | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
+| 2 | The Backup Room (`backup-room`) — deepened with the Threat Level | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps, quietly enough |
+| 3 | The Lateral Move (`lateral-move`) — deepened with the ops watch and the incident mandate | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
+| 4 | The Nuclear Option (`nuclear-option`) — deepened with the handler trace and the mandate's addendum | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
+| 5 | The Voice on the Channel (`impersonation`) — deepened with the Suspicion Index | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
+| 6 | Meltdown (`meltdown`) — deepened with the fault count, safeguards added | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
+| 7 | The Endgame Leak (`endgame-leak`) — deepened with the counter-trace, safeguards added | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind — while the government tracer reads every command |
 
-### Chapter 1 — The Hidden Partition (scaffold, deepened with the purge clock)
+### Chapter 1 — The Hidden Partition (deepened with the purge clock and the mandate's origin)
 
 Tuesday 4 November 2027, night shift on `shadow`. Ghost_Net writes: a root
 session from outside touched prod-srv-04 at 00:23:11 (auth.log, address
@@ -5522,7 +5523,7 @@ reading nothing (the events guide the read), the night spent wandering
 (the sweep lands, the folder goes, the ledger's set can never be
 completed), touching the originals.
 
-### Chapter 2 — The Backup Room (scaffold, deepened with the Threat Level)
+### Chapter 2 — The Backup Room (deepened with the Threat Level)
 
 Still the night of 4 November. Ghost_Net quotes the note's line back:
 "booked as offsite storage services" — so find the storage. Root's
@@ -5561,7 +5562,7 @@ password spends ssh's three tries; a noisy visit (a `find /`, too much
 wandering) climbs the meter, and at 100% the SOC drops the session — the
 remaining reads happen on a watched account, with a much shorter budget.
 
-### Chapter 3 — The Lateral Move (scaffold, deepened with the ops watch)
+### Chapter 3 — The Lateral Move (deepened with the ops watch and the incident mandate)
 
 Still the same night. The consultant's folder sits under the synced copy
 on `vault` (`/srv/vault/prod-srv-04/consultant/`): personal notes with
@@ -5610,7 +5611,7 @@ its own trap: wandering on the ops box (sweeps, a long session) gets
 the link dropped before the keys are out — the plan is to know what to
 read, read it, publish it, and go.
 
-### Chapter 4 — The Nuclear Option (scaffold, deepened with the handler trace)
+### Chapter 4 — The Nuclear Option (deepened with the handler trace and the mandate's addendum)
 
 Still before dawn. The publication rang the bell: the handler started a
 trace from his side. While it runs, the two repositories
@@ -5655,7 +5656,7 @@ decision, defences that assume the adversary keeps a copy do not care
 what gets deleted afterwards, and without the logged scope this chapter
 is destruction of someone else's systems.
 
-### Chapter 5 — The Voice on the Channel (scaffold)
+### Chapter 5 — The Voice on the Channel (deepened with the Suspicion Index)
 
 Dawn. No exploit: a conversation. Ghost_Net opens the facility's
 on-call dispatch channel as a local relay — a transcript log under
@@ -5664,10 +5665,10 @@ on-call dispatch channel as a local relay — a transcript log under
 after each command. The dossier (`~/osint.md`) holds the anchors: the
 contractor (Meridian Mechanical), the ticket in the public duty board
 (ML-0417), the window (02:00-04:00, second Tuesday), the scope (loop B
-pump sensor swap). The Suspicion Index of the design brief, scaffold
-grown: it starts at 25%, an anchored answer lowers it by 15, a generic
-one raises it by 25, and at 100% the channel locks, terminally (the
-deepening): the coordinator does not call back into a flagged line, and
+pump sensor swap). The Suspicion Index of the design brief: it starts at 25%, an anchored
+answer lowers it by 15, a generic one raises it by 25, and at 100% the
+channel locks, terminally: the coordinator does not call back into a
+flagged line, and
 the run ends unwon — re-opening the chapter makes a fresh call. The
 message puts the conversation inside the paper: the addendum covers a
 controlled engagement with the dispatch channel to obtain the access
@@ -5690,7 +5691,7 @@ names, pressure) climb the index three times to a lockout; answering
 before reading the dossier; the window without the scope (or the
 scope without the window) reads as generic.
 
-### Chapter 6 — Meltdown (scaffold, deepened with the fault count)
+### Chapter 6 — Meltdown (deepened with the fault count, safeguards added)
 
 Morning, 7:15. Two fronts. On `shadow`, the sponsor's implant woke up
 when the repositories went dark: `systemupd` (pid 1988, pidfile under
@@ -5741,7 +5742,7 @@ at all, the ethical outcome of a route into a SCADA gateway is
 reporting it, and the interlocks are the machine's own defenders —
 fund them, test them, never wire around them.
 
-### Chapter 7 — The Endgame Leak (scaffold, deepened with the counter-trace)
+### Chapter 7 — The Endgame Leak (deepened with the counter-trace, safeguards added)
 
 The same morning, 8:40. The counter-trace crossed 18% — and it is live:
 it starts at 18%, every command the chapter's machines see advances it

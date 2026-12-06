@@ -10,7 +10,8 @@
 // the hidden folder to the backup room, and the room bills its tenant.
 // Later chapters (the lateral move into Phobos_Group's staging node, the
 // countdown, the voice on the dispatch channel, the implant and the
-// industrial loop, the endgame leak) deepen from these scaffolds.
+// industrial loop, the endgame leak) build on this ground; each chapter
+// deepened its own scaffold in a later pass.
 
 import { d, f, accountsFiles, type Directory, type Node, type File } from '../world';
 import { publicKey, storyMachine } from '../machines';
