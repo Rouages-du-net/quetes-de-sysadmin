@@ -67,15 +67,29 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       void one;
     });
 
-    it('red team, chapter 2 — vulnerability research: searchsploit, then the notes; an unknown service is a false lead', () => {
-      const { s, play, edit } = part('red-team-vuln-research', RED_PASSWORD);
+    it('red team, chapter 2 — vulnerability research: searchsploit, then the notes; an unknown service and a made-up CVE are false leads', () => {
+      const { s, play, playRaw, edit } = part('red-team-vuln-research', RED_PASSWORD);
       // False lead: a service that is not in the (fictitious) database.
       let all = play(['searchsploit printer-daemon']);
       contains(all, 'Aucune vulnérabilité trouvée');
       if (!fr) expect(all).toContain('No vulnerabilities found.');
-      // The solution: two searches, then the CVE written down.
-      all += '\n' + play(['searchsploit apache', 'searchsploit custom-web-app']);
+      // False lead: writing "CVE-2099 whatever" without a search that really
+      // returned it. The chapter checks the state (the CVEs the searches
+      // returned), not the string.
+      all += '\n' + edit('nano notes.md', (t) => `${t}\nCVE-2099 whatever: the custom web app looks weak.`);
+      expect(s.finished).toBe(false);
+      // False lead: the invented flags of the old simulation don't exist
+      // any more than the real tool's.
+      all += '\n' + playRaw(['searchsploit -s apache -v 2.4.53']);
+      contains(all, 'option non reconnue');
+      if (!fr) expect(all).toContain("unrecognized option '-s'");
+      // The results come in the real tool's two-column table.
+      all += '\n' + play(['searchsploit apache 2.4.53', 'searchsploit custom-web-app']);
+      contains(all, 'Titre de l\'exploit');
+      if (!fr) expect(all).toContain('Exploit Title');
+      expect(all).toContain('exploits/linux/webapps/50003.py');
       contains(all, 'exécution de code à distance');
+      // The solution: the CVE the search returned, written down.
       all += '\n' + edit('nano notes.md', (t) => `${t}\nCVE-2099-5003: the custom web app takes SQL injection on the login parameter.`);
       expect(s.finished).toBe(true);
     });
@@ -125,14 +139,19 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       expect(b).toEqual(a);
     });
 
-    it('red team, chapter 4 — post-exploitation: a report without the CVE is a false lead; the evidence read and written ends the story', () => {
+    it('red team, chapter 4 — post-exploitation: a report without the findings is a false lead; the evidence read and written ends the story', () => {
       const { s, play, edit } = part('red-team-post-exploit', RED_PASSWORD);
       // False lead: the report stays without the exploited CVE.
       let all = play(['cat exploitation-results.txt']);
       all += '\n' + edit('nano report.md', (t) => `${t}\nThe target was checked.`);
       expect(s.finished).toBe(false);
-      // The solution: the report names the exploited CVE.
-      all += '\n' + edit('nano report.md', (t) => `${t}\nThe target was checked. CVE-2099-5003 was exploited; the session was closed after the evidence was collected.`);
+      // False lead: the wrong CVE (the state's successful attempt exploited
+      // CVE-2099-5003, not the Apache one).
+      all += '\n' + edit('nano report.md', (t) => `${t}\nCVE-2099-5001 was exploited on custom-web-app.`);
+      expect(s.finished).toBe(false);
+      // The solution: the report names the findings — the exploited CVE and
+      // the vulnerable service.
+      all += '\n' + edit('nano report.md', (t) => `${t}\nCVE-2099-5003 was exploited: SQL injection in custom-web-app; the session was closed after the evidence was collected.`);
       expect(s.finished).toBe(true);
     });
 

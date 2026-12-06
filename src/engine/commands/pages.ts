@@ -533,7 +533,7 @@ export const PAGES: Record<string, Page> = {
   audit2allow: { options: ['a', 'M', 'w'] },
   searchsploit: {
     section: 8,
-    options: ['s', 'v', 'l', 'h', 'V'],
+    options: ['t', 'cve', 'x', 'p', 'h', 'V'],
   },
   rkhunter: {
     section: 8,

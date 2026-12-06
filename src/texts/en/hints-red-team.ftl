@@ -20,10 +20,6 @@ hint-red-team-vuln-research-search =
     .lead = searchsploit searches a database of known CVEs. Give it a service name from your scan.
     .solution = searchsploit apache 2.4.53
 
-hint-red-team-vuln-research-analyze =
-    .lead = One search is not a study: search for the SSH server and the file sharing service as well.
-    .solution = searchsploit openssh 8.9, then searchsploit samba 4.15.0
-
 hint-red-team-vuln-research-document =
     .lead = For each service, note the CVE identifiers that searchsploit returned, in notes.md.
     .solution = nano notes.md

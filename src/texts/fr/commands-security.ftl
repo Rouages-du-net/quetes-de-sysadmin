@@ -6,6 +6,8 @@
 # --- searchsploit (src/engine/searchsploit.ts, commands/searchsploit.ts) ---
 
 searchsploit-none = Aucune vulnérabilité trouvée.
+searchsploit-table-title = Titre de l'exploit
+searchsploit-table-path = Chemin
 searchsploit-field-title = Titre
 searchsploit-field-cve = CVE
 searchsploit-field-service = Service
@@ -13,14 +15,16 @@ searchsploit-field-version = Version
 searchsploit-field-type = Type
 searchsploit-field-description = Description
 searchsploit-field-reference = Référence
+searchsploit-field-path = Chemin
 searchsploit-option-requires-arg = searchsploit : l'option requiert un argument -- « {$option} »
 searchsploit-nmap-unsupported = searchsploit : l'import XML Nmap n'est pas pris en charge dans cette simulation
 searchsploit-unrecognized-option = searchsploit : option non reconnue « {$option} »
   Essayez « searchsploit --help » pour plus d'informations.
 searchsploit-unexpected-argument = searchsploit : argument inattendu « {$arg} »
   Essayez « searchsploit --help » pour plus d'informations.
-searchsploit-no-services = Aucun service dans la base.
-searchsploit-services-list = Services disponibles :
+searchsploit-no-terms = searchsploit : aucun terme de recherche donné.
+  Essayez « searchsploit --help » pour plus d'informations.
+searchsploit-examine-none = searchsploit : aucun exploit ne correspond à « {$id} ».
 
 # --- rkhunter (src/engine/rkhunter.ts, commands/rkhunter.ts) ---
 

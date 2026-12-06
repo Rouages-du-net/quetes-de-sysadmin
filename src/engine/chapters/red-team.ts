@@ -13,7 +13,7 @@ import { f, player, path, d, type Chapter } from '../world';
 import type { Game, Shell } from '../shell';
 import { PACKAGES, BASE_INSTALLED } from '../commands/apt';
 import { machineName } from '../machines';
-import { searchsploitState, type Vulnerability } from '../searchsploit';
+import { searchsploitState, foundVulnerabilities, type Vulnerability } from '../searchsploit';
 import { metasploitState, type Exploit } from '../metasploit';
 import { newSystemd } from '../systemd';
 
@@ -35,6 +35,7 @@ const RED_TEAM_VULNS: Vulnerability[] = [
     service: 'apache',
     version: '2.4.53',
     type: 'remote',
+    path: 'exploits/unix/remote/50001.rb',
     description: 'A vulnerability in Apache HTTP Server allows remote attackers to execute arbitrary code via crafted HTTP requests',
     descriptionKey: 'red-team-cve-5001-description',
     reference: 'EDB-ID:50001',
@@ -46,6 +47,7 @@ const RED_TEAM_VULNS: Vulnerability[] = [
     service: 'openssh',
     version: '8.9',
     type: 'remote',
+    path: 'exploits/linux/remote/50002.c',
     description: 'OpenSSH allows remote attackers to enumerate valid usernames via timing attacks',
     descriptionKey: 'red-team-cve-5002-description',
     reference: 'EDB-ID:50002',
@@ -57,6 +59,7 @@ const RED_TEAM_VULNS: Vulnerability[] = [
     service: 'custom-web-app',
     version: '1.0',
     type: 'web',
+    path: 'exploits/linux/webapps/50003.py',
     description: 'The custom web application is vulnerable to SQL injection via the login parameter',
     descriptionKey: 'red-team-cve-5003-description',
     reference: 'EDB-ID:50003',
@@ -68,6 +71,7 @@ const RED_TEAM_VULNS: Vulnerability[] = [
     service: 'samba',
     version: '4.15.0',
     type: 'remote',
+    path: 'exploits/linux/remote/50004.rb',
     description: 'A vulnerability in Samba allows remote code execution via specially crafted packets',
     descriptionKey: 'red-team-cve-5004-description',
     reference: 'EDB-ID:50004',
@@ -88,11 +92,9 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     // The paper's scope is one target: a shot anywhere else fails, and the
     // failed attempt is recorded (an exploit is not a free pass).
     rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
-    canExploit: (game: Game) => {
-      const state = searchsploitState(game);
-      if (!state) return false;
-      return state.searches?.some((s) => s.includes('custom-web-app') || s.includes('CVE-2099-5003')) ?? false;
-    },
+    // The exploit only fires on a CVE a real search returned: the groundwork
+    // (the research) is what opens the door, not running the tool.
+    canExploit: (game: Game) => foundVulnerabilities(game).includes('CVE-2099-5003'),
     onSuccess: (game: Game) => game.t('red-team-exploit-success-5003'),
   },
   {
@@ -105,11 +107,7 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     type: 'remote',
     platform: 'unix',
     rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
-    canExploit: (game: Game) => {
-      const state = searchsploitState(game);
-      if (!state) return false;
-      return state.searches?.some((s) => s.includes('apache') || s.includes('CVE-2099-5001')) ?? false;
-    },
+    canExploit: (game: Game) => foundVulnerabilities(game).includes('CVE-2099-5001'),
     onSuccess: (game: Game) => game.t('red-team-exploit-success-5001'),
   },
 ];
@@ -136,7 +134,16 @@ const redScan = () => ({
 const scans = (j: Game): { addresses: string[] }[] => j.state.scans ?? [];
 const probed = (j: Game) => scans(j).some((s) => s.addresses.includes(TARGET_IP) || s.addresses.includes('redfort') || s.addresses.includes(TARGET_NAME));
 const searched = (j: Game) => searchsploitState(j)?.searches ?? [];
+const found = foundVulnerabilities;
 const session = (j: Game) => metasploitState(j)?.session;
+// The CVE the successful attempt exploited, from the state (the exploit table
+// the state carries, not a string the chapter hardcodes).
+const exploitedCve = (j: Game) => {
+  const state = metasploitState(j);
+  const success = state?.attempts?.find((a) => a.success);
+  if (!success) return undefined;
+  return state?.exploits.find((e) => e.id === success.exploitId)?.cve;
+};
 
 // The files of the home folder, with their text (the nmap record can have any name).
 const texts = (j: Game): string[] => {
@@ -235,7 +242,7 @@ export const vulnerabilityResearch: Chapter = {
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['search', 'analyze', 'document', 'end'],
+  steps: ['search', 'document', 'end'],
   password: PASSWORD,
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
@@ -256,11 +263,12 @@ export const vulnerabilityResearch: Chapter = {
   afterCommand: (j) => reviewed(j, 'notes.md'),
   events: [
     { id: 'search', condition: (j) => searched(j).length > 0, message: (j) => j.t('red-team-vuln-event-search') },
-    { id: 'analyze', condition: (j) => searched(j).length > 1, message: (j) => j.t('red-team-vuln-event-analyze') },
-    { id: 'document', condition: (j) => written(j, 'notes.md') && read(j, 'notes.md').includes('CVE-2099'), message: (j) => j.t('red-team-vuln-event-document') },
+    // The notes must name a CVE a search actually returned (checked on the
+    // state, not on the string 'CVE-2099'): a made-up identifier doesn't count.
+    { id: 'document', condition: (j) => written(j, 'notes.md') && found(j).some((id) => read(j, 'notes.md').includes(id)), message: (j) => j.t('red-team-vuln-event-document') },
     {
       id: 'end',
-      condition: (j) => searched(j).length > 0 && written(j, 'notes.md') && read(j, 'notes.md').includes('CVE-2099'),
+      condition: (j) => found(j).length > 0 && written(j, 'notes.md') && found(j).some((id) => read(j, 'notes.md').includes(id)),
       message: (j) => j.t('red-team-vuln-debrief'),
     },
   ],
@@ -281,7 +289,8 @@ export const exploitation: Chapter = {
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
     scan: redScan(),
     apt: aptState(),
-    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'] },
+    // The research phase is done: its searches returned these CVEs.
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
     metasploit: { exploits: RED_TEAM_EXPLOITS, attempts: [] },
   }),
   createWorld: (t) =>
@@ -299,6 +308,14 @@ export const exploitation: Chapter = {
   ],
 };
 
+// The report names the findings the state records: the exploited CVE (the
+// successful attempt in the history) and the vulnerable service it targeted.
+const named = (j: Game) => {
+  const cve = exploitedCve(j);
+  const text = read(j, 'report.md');
+  return cve !== undefined && text.includes(cve) && text.includes('custom-web-app');
+};
+
 // Chapter 4: Post-exploitation — reread the evidence, write the report.
 export const postExploitation: Chapter = {
   id: 'red-team-post-exploit',
@@ -313,7 +330,7 @@ export const postExploitation: Chapter = {
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
     apt: aptState(),
-    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'] },
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
     metasploit: {
       exploits: RED_TEAM_EXPLOITS,
       attempts: [
@@ -348,8 +365,10 @@ export const postExploitation: Chapter = {
       condition: (j) => j.last.commands.some((c) => c.some((a) => /results\.txt$/.test(a))),
       message: (j) => j.t('red-team-post-event-document'),
     },
-    { id: 'report', condition: (j) => written(j, 'report.md') && read(j, 'report.md').includes('CVE-2099-5003'), message: (j) => j.t('red-team-post-event-report') },
-    { id: 'end', condition: (j) => written(j, 'report.md') && read(j, 'report.md').includes('CVE-2099-5003'), message: (j) => j.t('red-team-post-debrief') },
+    // The report must name the findings the state records: the exploited CVE
+    // (the successful attempt in the history) and the vulnerable service.
+    { id: 'report', condition: (j) => written(j, 'report.md') && named(j), message: (j) => j.t('red-team-post-event-report') },
+    { id: 'end', condition: (j) => written(j, 'report.md') && named(j), message: (j) => j.t('red-team-post-debrief') },
   ],
 };
 

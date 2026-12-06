@@ -40,15 +40,13 @@ red-team-vuln-welcome =
 
 red-team-vuln-hint-1 = Use searchsploit to find vulnerabilities: searchsploit apache
 
-red-team-vuln-hint-2 = Search for specific versions: searchsploit -s apache -v 2.4.53
+red-team-vuln-hint-2 = Search for specific versions: searchsploit apache 2.4.53
 
-red-team-vuln-hint-3 = List all available services: searchsploit -l
+red-team-vuln-hint-3 = Examine one result: searchsploit -x 50001
 
 red-team-vuln-step-welcome = Welcome to vulnerability research
 
 red-team-vuln-step-search = Search for vulnerabilities using searchsploit
-
-red-team-vuln-step-analyze = Analyze the vulnerability results
 
 red-team-vuln-step-document = Document findings in notes.md
 
@@ -57,8 +55,6 @@ red-team-vuln-step-end = Vulnerability research complete
 red-team-vuln-step-welcome-ok = Vulnerability research phase started.
 
 red-team-vuln-step-search-ok = You have searched for vulnerabilities.
-
-red-team-vuln-step-analyze-ok = You have analyzed the results.
 
 red-team-vuln-step-document-ok = You have documented your findings.
 
@@ -114,9 +110,7 @@ red-team-vulnerabilities-txt =
 
 red-team-vuln-event-search = A first search in the vulnerability database.
 
-red-team-vuln-event-analyze = You searched for more than one service. Compare the results before choosing.
-
-red-team-vuln-event-document = Your notes name the CVEs to verify.
+red-team-vuln-event-document = Your notes name a CVE the search really returned.
 
 ## The fictitious CVE database (shown by searchsploit; the stored English
 ## strings are the search terms and the fallback).

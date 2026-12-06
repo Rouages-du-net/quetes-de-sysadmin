@@ -272,8 +272,10 @@ export const containment: Chapter = {
     { id: 'isolate', condition: (j) => !!firewall(j)?.enabled, message: (j) => j.t('blue-team-containment-event-isolate') },
     { id: 'remove-threats', condition: hackerGone, message: (j) => j.t('blue-team-containment-event-remove-threats') },
     {
+      // The notes name what was done — and something was actually done:
+      // the firewall is on, or the intruder's traces are gone.
       id: 'document',
-      condition: (j) => written(j, 'containment-steps.md') && /ufw|deny|userdel/.test(read(j, 'containment-steps.md')),
+      condition: (j) => written(j, 'containment-steps.md') && /ufw|deny|userdel/.test(read(j, 'containment-steps.md')) && (!!firewall(j)?.enabled || hackerGone(j)),
       message: (j) => j.t('blue-team-containment-event-document'),
     },
     {
@@ -327,8 +329,9 @@ export const hardening: Chapter = {
     },
     { id: 'verify', condition: scanned, message: (j) => j.t('blue-team-hardening-event-verify') },
     {
+      // The report names what was done — and sshd_config actually says it.
       id: 'document',
-      condition: (j) => written(j, 'hardening-report.md') && /PermitRootLogin|ufw|apt/.test(read(j, 'hardening-report.md')),
+      condition: (j) => written(j, 'hardening-report.md') && /PermitRootLogin|ufw|apt/.test(read(j, 'hardening-report.md')) && (j.read('/etc/ssh/sshd_config') ?? '').includes('PermitRootLogin no'),
       message: (j) => j.t('blue-team-hardening-event-document'),
     },
     {

@@ -1,14 +1,32 @@
 // searchsploit command: look up known vulnerabilities in the simulated database.
-// Based on the real searchsploit from Exploit-DB.
+// Based on the real searchsploit from Exploit-DB: search terms ANDed
+// (title, service and version by default), a two-column "Exploit Title | Path"
+// table, -t/--title, --cve, -x/--examine, -p/--path.
 //
-// Options: service name, version, -h, --help, -V, --version
-// Simplified: no -x (download), -m (mirror), -t (title search), -c (case sensitive)
+// Not simulated: -m/--mirror and -w/--www (nothing is copied or opened),
+// --nmap (XML import), -u (update).
 
-import { searchVulnerabilities, listServices, formatVulnerabilities, VERSION_SEARCHSPLOIT } from '../searchsploit';
+import {
+  searchVulnerabilities,
+  vulnerabilityByReference,
+  formatVulnerabilities,
+  formatVulnerabilityDetail,
+  exploitPath,
+  foundVulnerabilities,
+  VERSION_SEARCHSPLOIT,
+} from '../searchsploit';
 import type { Command } from './index';
+import type { Game } from '../shell';
 import { help } from './manual';
 
-// Record searches for the chapter state
+// Record the query, and the CVEs a search actually returned (the state the
+// chapters check: the notes must name a finding the search really made).
+const record = (game: Game, query: string, ids: string[]) => {
+  if (!game.state.searchsploit) game.state.searchsploit = { vulnerabilities: [] };
+  game.state.searchsploit.searches = [...(game.state.searchsploit.searches ?? []), query];
+  game.state.searchsploit.found = [...new Set([...foundVulnerabilities(game), ...ids])];
+};
+
 export const SEARCHSPLOIT: Record<string, Command> = {
   searchsploit: {
     ownOptions: true,
@@ -22,55 +40,59 @@ export const SEARCHSPLOIT: Record<string, Command> = {
         return `searchsploit ${VERSION_SEARCHSPLOIT} (simulated)`;
       }
 
-      // Parse arguments: searchsploit <service> <version> or searchsploit <service>
-      // Also: searchsploit -s <service> -v <version>
-      let service: string | undefined;
-      let version: string | undefined;
-      let listAll = false;
+      // Parse the options, then the search terms (the real tool ANDs them).
+      let titleOnly = false;
+      let cve: string | undefined;
+      let examine: string | undefined;
+      let showPath: string | undefined;
+      const terms: string[] = [];
 
       for (let i = 0; i < args.length; i++) {
         const a = args[i];
-        if (a === '-s' || a === '--service') {
-          service = args[++i];
-          if (!service) return game.error(game.t('searchsploit-option-requires-arg', { option: 'service' }), 1);
-        } else if (a === '-v' || a === '--version') {
-          version = args[++i];
-          if (!version) return game.error(game.t('searchsploit-option-requires-arg', { option: 'version' }), 1);
-        } else if (a === '-l' || a === '--list') {
-          listAll = true;
-        } else if (a === '-p' || a === '--nmap') {
-          // Simplified: ignore nmap XML import
+        if (a === '-t' || a === '--title') {
+          titleOnly = true;
+        } else if (a === '--cve') {
+          cve = args[++i];
+          if (!cve) return game.error(game.t('searchsploit-option-requires-arg', { option: 'cve' }), 1);
+        } else if (a === '-x' || a === '--examine') {
+          examine = args[++i];
+          if (!examine) return game.error(game.t('searchsploit-option-requires-arg', { option: 'examine' }), 1);
+        } else if (a === '-p' || a === '--path') {
+          showPath = args[++i];
+          if (!showPath) return game.error(game.t('searchsploit-option-requires-arg', { option: 'path' }), 1);
+        } else if (a === '--nmap') {
           return game.error(game.t('searchsploit-nmap-unsupported'), 1);
-        } else if (a === '-x' || a === '--exact') {
-          // Ignore exact match flag
-          continue;
         } else if (a.startsWith('-')) {
           return game.error(game.t('searchsploit-unrecognized-option', { option: a }), 1);
-        } else if (!service) {
-          service = a;
-        } else if (!version) {
-          version = a;
         } else {
-          return game.error(game.t('searchsploit-unexpected-argument', { arg: a }), 1);
+          terms.push(a);
         }
       }
 
-      // Record the search in state
-      const searchQuery = [service, version].filter(Boolean).join(' ') || 'all';
-      if (!game.state.searchsploit) {
-        game.state.searchsploit = { vulnerabilities: [] };
-      }
-      game.state.searchsploit.searches = [...(game.state.searchsploit.searches || []), searchQuery];
-
-      // List all services
-      if (listAll) {
-        const services = listServices(game);
-        if (services.length === 0) return game.t('searchsploit-no-services');
-        return game.t('searchsploit-services-list') + '\n' + services.map((s) => `  - ${s}`).join('\n');
+      // -x/--examine <id>: one exploit's details (the real one opens it; the
+      // simulation shows the entry, read-only).
+      if (examine) {
+        const vuln = vulnerabilityByReference(game, examine);
+        if (!vuln) return game.error(game.t('searchsploit-examine-none', { id: examine }), 1);
+        return formatVulnerabilityDetail(vuln, game.t);
       }
 
-      // Search vulnerabilities
-      const vulns = searchVulnerabilities(game, service, version);
+      // -p/--path <id>: the exploit's path, as the real tool copies it.
+      if (showPath) {
+        const vuln = vulnerabilityByReference(game, showPath);
+        if (!vuln) return game.error(game.t('searchsploit-examine-none', { id: showPath }), 1);
+        return `/usr/share/exploitdb/${exploitPath(vuln)}`;
+      }
+
+      // A search needs something to look for.
+      if (terms.length === 0 && !cve) {
+        return game.error(game.t('searchsploit-no-terms'), 1);
+      }
+
+      // Record the query, then search.
+      const query = [...terms, ...(cve ? [`--cve ${cve}`] : [])].join(' ');
+      const vulns = searchVulnerabilities(game, { terms, titleOnly, cve });
+      record(game, query, vulns.map((v) => v.id));
       return formatVulnerabilities(vulns, game.t);
     },
   },

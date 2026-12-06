@@ -5812,7 +5812,7 @@ simulated penetration test.
 
 | Tool | Simulated differences |
 |---|---|
-| `searchsploit` | Only searches a predefined database of fictitious CVEs; no real Exploit-DB access; no -x (download) or -m (mirror) options |
+| `searchsploit` | Only searches a per-chapter database of fictitious CVEs; no real Exploit-DB access; the real two-column "Exploit Title | Path" table with the real flags (-t, --cve, -x/--examine, -p/--path), but no -m/--mirror or -w/--www (nothing is copied or opened) and no --nmap |
 | `msfconsole` | Only works with fictitious CVEs; no real exploitation; only modifies simulated game state; limited exploit modules available |
 
 ### Chapter 1 … Reconnaissance
@@ -5833,12 +5833,18 @@ with scan results saved to a file. Expected findings: Ports 22 (OpenSSH 8.9), 80
 | Step | Command learnt |
 |---|---|
 | Search vulnerabilities | `searchsploit apache 2.4.53`, `searchsploit openssh 8.9` |
-| List services | `searchsploit -l` |
-| Document | Edit `vulnerabilities.txt` |
+| Refine by CVE | `searchsploit --cve CVE-2099-5003` |
+| Examine a result | `searchsploit -x 50001` |
+| Document | Edit `notes.md` |
 
-Goal checked on the state: Use of searchsploit to identify vulnerabilities for
-the services discovered in Chapter 1. Expected findings: CVE-2099-5001 (Apache),
-CVE-2099-5002 (OpenSSH), CVE-2099-5003 (Custom Web App), CVE-2099-5004 (Samba).
+Goal checked on the state: searchsploit used against the services discovered in
+Chapter 1 (expected findings: CVE-2099-5001 Apache, CVE-2099-5002 OpenSSH,
+CVE-2099-5003 Custom Web App, CVE-2099-5004 Samba), and notes.md naming a CVE a
+search actually returned — the chapter checks the CVEs the searches returned,
+not the string "CVE-2099": a made-up identifier written down without a real
+search does not count. The results come in the real tool's two-column
+"Exploit Title | Path" table; -x examines one entry; the invented -s/-v/-l
+flags of the first simulation are gone (an unknown flag is an error).
 
 ### Chapter 3 … Exploitation
 
@@ -5868,8 +5874,11 @@ the simulated exploit lands far more easily than a real one ever does.
 | Document attack chain | Edit `report.md` |
 | Clean up | Remove test files |
 
-Goal checked on the state: Comprehensive report created in report.md documenting
-the complete attack chain from reconnaissance to exploitation.
+Goal checked on the state: a report in report.md that names the findings the
+state records — the CVE of the successful attempt in the exploitation history
+(CVE-2099-5003) and the vulnerable service it targeted (custom-web-app). A
+report naming another CVE, or the exploit without the finding, does not end
+the chapter.
 
 ## Story 55: Blue Team (four chapters)
 
@@ -5921,7 +5930,10 @@ suspicious file (/tmp/.hacker), suspicious user (hacker), suspicious port (31337
 | Document | Edit `containment-steps.md` |
 
 Goal checked on the state: Firewall enabled, attacker IP blocked, fail2ban enabled,
-hacker user removed, malicious files removed.
+hacker user removed, malicious files removed. The notes only count once
+something was actually done: the firewall is on, or the intruder's traces are
+gone — the containment notes are checked against the machine's state, not
+only against their text.
 
 ### Chapter 4 … Hardening
 
@@ -5935,4 +5947,6 @@ hacker user removed, malicious files removed.
 
 Goal checked on the state: All packages updated, SSH configured securely (root
 login disabled), firewall configured to allow only necessary ports, final rkhunter
-scan shows 0 warnings.
+scan shows 0 warnings. The report only counts once sshd_config really says
+`PermitRootLogin no` — the hardening report is checked against the machine's
+state, not only against its text.

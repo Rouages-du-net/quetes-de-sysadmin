@@ -76,15 +76,13 @@ red-team-vuln-welcome =
 
 red-team-vuln-hint-1 = Utilisez searchsploit pour trouver des vulnérabilités : searchsploit apache
 
-red-team-vuln-hint-2 = Cherchez des versions précises : searchsploit -s apache -v 2.4.53
+red-team-vuln-hint-2 = Cherchez des versions précises : searchsploit apache 2.4.53
 
-red-team-vuln-hint-3 = Listez tous les services disponibles : searchsploit -l
+red-team-vuln-hint-3 = Examinez un résultat : searchsploit -x 50001
 
 red-team-vuln-step-welcome = Bienvenue dans la recherche de vulnérabilités
 
 red-team-vuln-step-search = Chercher des vulnérabilités avec searchsploit
-
-red-team-vuln-step-analyze = Analyser les résultats de vulnérabilités
 
 red-team-vuln-step-document = Documenter vos découvertes dans notes.md
 
@@ -94,17 +92,13 @@ red-team-vuln-step-welcome-ok = Phase de recherche de vulnérabilités commencé
 
 red-team-vuln-step-search-ok = Vous avez cherché des vulnérabilités.
 
-red-team-vuln-step-analyze-ok = Vous avez analysé les résultats.
-
 red-team-vuln-step-document-ok = Vous avez documenté vos découvertes.
 
 red-team-vuln-step-end-ok = Recherche de vulnérabilités terminée !
 
 red-team-vuln-event-search = Une première recherche dans la base de vulnérabilités.
 
-red-team-vuln-event-analyze = Vous avez cherché plus d'un service. Comparez les résultats avant de choisir.
-
-red-team-vuln-event-document = Vos notes nomment les CVE à vérifier.
+red-team-vuln-event-document = Vos notes nomment un CVE que la recherche a vraiment renvoyé.
 
 ## La base de CVE fictifs (affichée par searchsploit ; les textes anglais
 ## stockés servent aux termes de recherche et de repli).
