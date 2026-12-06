@@ -1,4 +1,4 @@
-// The Red Team and Blue Team stories (55 and 56): each chapter is replayed
+// The Red Team and Blue Team stories (54 and 55): each chapter is replayed
 // to the end, with at least one false lead, in each language; the expected
 // texts are checked in French. Also: the attempts history records the
 // failed runs, and two identical replays produce the same timestamps and

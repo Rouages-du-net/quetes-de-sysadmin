@@ -110,7 +110,7 @@ story-hostel = The Hostel
     .summary = A cooperative youth hostel keeps the passwords of its booking site in OpenBao, a vault for secrets. A night's power cut leaves it sealed; then the site turns out to read its secrets with the all-powerful root token; then its token ends up on a public forum. Unseal with key shares, write a policy, give tokens their limits, and trace a leak in the audit log.
 
 story-ghost-net = The Ghost Net
-    .summary = Veloce-IT pays its ransomware in silence, and you found the ledger. Follow the trail from a hidden partition to the attackers' own infrastructure: exfiltrate the evidence, trace the payments, walk the lateral path, and hold the line when the counter-attack comes. The one offensive story of the game — replaying an attack to understand it, on an entirely simulated network.
+    .summary = Veloce-IT pays its ransomware in silence, and you found the ledger. Follow the trail from a hidden partition to the attackers' own infrastructure: exfiltrate the evidence, trace the payments, walk the lateral path, and hold the line when the counter-attack comes. Replaying an attack to understand it, on an entirely simulated network.
 story-red-team = Red Team
     .summary = An authorized penetration test: perform reconnaissance with nmap, research vulnerabilities with searchsploit, exploit targets with metasploit (simulated), and document your findings. All CVEs are fictitious, all actions are within an authorized scope. What the story teaches is the workflow - recon, research, exploit, document - and the report, not hands-on exploitation: the simulated exploits land far more easily than real ones ever do.
 

@@ -6472,6 +6472,201 @@
    ]
   },
   {
+   "id": "red-team",
+   "after": [
+    "scope"
+   ],
+   "texts": [
+    "chapter-red-team-exploitation.ftl",
+    "chapter-red-team-post-exploit.ftl",
+    "chapter-red-team-recon.ftl",
+    "chapter-red-team-vuln-research.ftl",
+    "hints-red-team.ftl"
+   ],
+   "chapters": [
+    {
+     "id": "red-team-recon",
+     "number": 1,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ss",
+      "nmap"
+     ],
+     "events": 4,
+     "minutes": 20
+    },
+    {
+     "id": "red-team-vuln-research",
+     "number": 2,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "searchsploit"
+     ],
+     "events": 4,
+     "minutes": 20
+    },
+    {
+     "id": "red-team-exploitation",
+     "number": 3,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "nmap",
+      "msfconsole"
+     ],
+     "events": 3,
+     "minutes": 20
+    },
+    {
+     "id": "red-team-post-exploit",
+     "number": 4,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano"
+     ],
+     "events": 3,
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "blue-team",
+   "after": [
+    "scope"
+   ],
+   "texts": [
+    "chapter-blue-team-containment.ftl",
+    "chapter-blue-team-detection.ftl",
+    "chapter-blue-team-hardening.ftl",
+    "chapter-blue-team-investigation.ftl",
+    "hints-blue-team.ftl"
+   ],
+   "chapters": [
+    {
+     "id": "blue-team-detection",
+     "number": 1,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ss"
+     ],
+     "events": 4,
+     "minutes": 20
+    },
+    {
+     "id": "blue-team-investigation",
+     "number": 2,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "rkhunter"
+     ],
+     "events": 4,
+     "minutes": 20
+    },
+    {
+     "id": "blue-team-containment",
+     "number": 3,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ufw",
+      "userdel",
+      "rm",
+      "rkhunter"
+     ],
+     "events": 4,
+     "minutes": 20
+    },
+    {
+     "id": "blue-team-hardening",
+     "number": 4,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "apt",
+      "ufw",
+      "rkhunter"
+     ],
+     "events": 5,
+     "minutes": 25
+    }
+   ]
+  },
+  {
    "id": "ghost-net",
    "after": [
     "eradication",
@@ -6694,201 +6889,6 @@
      ],
      "events": 10,
      "minutes": 35
-    }
-   ]
-  },
-  {
-   "id": "red-team",
-   "after": [
-    "scope"
-   ],
-   "texts": [
-    "chapter-red-team-exploitation.ftl",
-    "chapter-red-team-post-exploit.ftl",
-    "chapter-red-team-recon.ftl",
-    "chapter-red-team-vuln-research.ftl",
-    "hints-red-team.ftl"
-   ],
-   "chapters": [
-    {
-     "id": "red-team-recon",
-     "number": 1,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "id",
-      "whoami",
-      "sudo",
-      "ss",
-      "nmap"
-     ],
-     "events": 4,
-     "minutes": 20
-    },
-    {
-     "id": "red-team-vuln-research",
-     "number": 2,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "searchsploit"
-     ],
-     "events": 4,
-     "minutes": 20
-    },
-    {
-     "id": "red-team-exploitation",
-     "number": 3,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "nmap",
-      "msfconsole"
-     ],
-     "events": 3,
-     "minutes": 20
-    },
-    {
-     "id": "red-team-post-exploit",
-     "number": 4,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano"
-     ],
-     "events": 3,
-     "minutes": 20
-    }
-   ]
-  },
-  {
-   "id": "blue-team",
-   "after": [
-    "scope"
-   ],
-   "texts": [
-    "chapter-blue-team-containment.ftl",
-    "chapter-blue-team-detection.ftl",
-    "chapter-blue-team-hardening.ftl",
-    "chapter-blue-team-investigation.ftl",
-    "hints-blue-team.ftl"
-   ],
-   "chapters": [
-    {
-     "id": "blue-team-detection",
-     "number": 1,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "id",
-      "whoami",
-      "sudo",
-      "ss"
-     ],
-     "events": 4,
-     "minutes": 20
-    },
-    {
-     "id": "blue-team-investigation",
-     "number": 2,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "id",
-      "whoami",
-      "sudo",
-      "rkhunter"
-     ],
-     "events": 4,
-     "minutes": 20
-    },
-    {
-     "id": "blue-team-containment",
-     "number": 3,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "id",
-      "whoami",
-      "sudo",
-      "ufw",
-      "userdel",
-      "rm",
-      "rkhunter"
-     ],
-     "events": 4,
-     "minutes": 20
-    },
-    {
-     "id": "blue-team-hardening",
-     "number": 4,
-     "commands": [
-      "ls",
-      "cd",
-      "pwd",
-      "cat",
-      "less",
-      "head",
-      "tail",
-      "grep",
-      "nano",
-      "id",
-      "whoami",
-      "sudo",
-      "apt",
-      "ufw",
-      "rkhunter"
-     ],
-     "events": 5,
-     "minutes": 25
     }
    ]
   }

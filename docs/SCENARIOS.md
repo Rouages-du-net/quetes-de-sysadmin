@@ -5445,9 +5445,9 @@ start), the database password changed in OpenBao only (it no longer matches
 the database; the log shows it wasn't read), Bunks restarted with the
 revoked token, a new token too wide, Bunks restarted before the rotation.
 
-## Story 54: The Ghost Net (seven chapters, scaffolds)
+## Story 56: The Ghost Net (seven chapters, scaffolds)
 
-The game's one offensive story (see `docs/OFFENSIVE-STORY.md` for why it
+An offensive story (see `docs/OFFENSIVE-STORY.md` for why it
 exists and what its author owns): you play an ethical sysadmin at
 Veloce-IT who finds the ledger of the company's ransom payments, and
 follows the trail into the attackers' own infrastructure with the help of
@@ -5796,9 +5796,7 @@ defenders' side keeps both: a beacon's config is a keyring, the
 defensible version of the chapter is one command shorter, and
 publishing a name is a one-way door — the case file, the checksums and
 the verified mirror are what let anyone else swear to the same files.
-## Story 20: Red Team (four chapters)
-
-## Story 55: Red Team (four chapters)
+## Story 54: Red Team (four chapters)
 
 Red Team is an authorized penetration testing simulation that teaches offensive
 security concepts in a safe, controlled environment. The story opens after
@@ -5872,7 +5870,7 @@ the simulated exploit lands far more easily than a real one ever does.
 Goal checked on the state: Comprehensive report created in report.md documenting
 the complete attack chain from reconnaissance to exploitation.
 
-## Story 56: Blue Team (four chapters)
+## Story 55: Blue Team (four chapters)
 
 Blue Team is an incident response and detection simulation that teaches defensive
 security concepts. The story opens after Red Team to allow players to see both

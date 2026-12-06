@@ -1,4 +1,4 @@
-// The Ghost Net: the offensive story's chapters, each replayed to the end
+// The Ghost Net: an offensive story's chapters, each replayed to the end
 // from the workstation (ssh shadow), with false leads, in each language.
 // Everything here is fictional: Veloce-IT, Phobos_Group, Ghost_Net, the
 // documentation addresses (RFC 5737), the simulated network.
