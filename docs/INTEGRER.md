@@ -123,6 +123,24 @@ tu peux l'utiliser, le modifier et le redistribuer, à condition de garder les
 mêmes licences et le crédit affiché sous le jeu (projet Quêtes de Sysadmin,
 inspiré de Terminus, créé au MIT par Shawn Conrad et Michele Pratusevich).
 
+## Conditions
+
+- **Gratuit** : ni frais, ni compte, ni inscription.
+- **Crédit attendu** : laisse le crédit affiché sous le jeu tel quel.
+- **Aucune garantie de disponibilité** : le fichier servi par
+  sysadmin.rouages.net est tenu par des bénévoles ; il peut changer,
+  déménager ou s'arrêter. Pour une classe ou un service qui ne doit pas
+  dépendre de nous, **héberge-le toi-même** : copie le dossier
+  `dist/integration/` (voir « En deux lignes »), rien d'autre n'est
+  nécessaire.
+- **Code source** : le fichier commence par un avis qui donne la licence et
+  l'adresse des sources ([github.com/Rouages-du-net/quetes-de-sysadmin](https://github.com/Rouages-du-net/quetes-de-sysadmin)) ;
+  garde cet avis si tu en fais une copie. Mentions des composants tiers :
+  [THIRD-PARTY.md](../THIRD-PARTY.md).
+- **Dis-le-nous (facultatif)** : si tu intègres le jeu, tu peux ajouter ton
+  site à la liste du README (« Qui l'utilise »). Rien ne t'y oblige, et
+  rien n'est suivi pour la constituer.
+
 ## Vie privée
 
 **Statistiques de visite.** Le fichier servi par sysadmin.rouages.net

@@ -152,4 +152,17 @@ this independent project.
   4.0)](LICENSE-CONTENUS.txt), like [Les rouages du net](https://rouages.net).
 
 Terminus, the MIT game that inspired this one, is not reused: neither its
-code nor its texts.
+code nor its texts. Third-party packages and their licences:
+[THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Who uses it
+
+Do you use the game in a class, a club or on your own site? You may tell us,
+so that we know where it helps: open an issue with the
+["Are you using it?"](https://github.com/Rouages-du-net/quetes-de-sysadmin/issues/new?template=using-it.md)
+form, or send a pull request adding one line to the list below. It is
+voluntary and nothing is tracked to build this list (the conditions of use
+are in [docs/EMBEDDING.md](docs/EMBEDDING.md#conditions)).
+
+<!-- one line per site: [Name](https://example.org) — how it is used -->
+_No one has listed themselves yet._
