@@ -121,6 +121,22 @@ licences and the credit shown under the game (the Sysadmin Quests project,
 inspired by Terminus, created at MIT by Shawn Conrad and Michele
 Pratusevich).
 
+## Conditions
+
+- **Free**: no fee, no account, no registration.
+- **Credit expected**: leave the credit under the game as it is.
+- **No guarantee of availability**: the file served by sysadmin.rouages.net
+  is run by volunteers; it may change, move or stop. For a class or a
+  service that must not depend on us, **host it yourself**: copy the folder
+  `dist/integration/` (see "In two lines"), nothing else is needed.
+- **Source code**: the file starts with a notice giving the licence and the
+  address of the source ([github.com/Rouages-du-net/quetes-de-sysadmin](https://github.com/Rouages-du-net/quetes-de-sysadmin));
+  keep that notice if you copy it. Third-party notices:
+  [THIRD-PARTY.md](../THIRD-PARTY.md).
+- **Tell us (optional)**: if you embed the game, you may add your site to the
+  list in the README (see "Who uses it"). Nothing obliges you to, and nothing
+  is tracked to build that list.
+
 ## Privacy
 
 **Visit statistics.** The file served by sysadmin.rouages.net counts, on

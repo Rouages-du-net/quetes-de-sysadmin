@@ -166,4 +166,17 @@ ce projet indépendant.
   [Les rouages du net](https://rouages.net).
 
 Terminus, le jeu du MIT qui a inspiré celui-ci, n'est pas repris : ni son
-code, ni ses textes.
+code, ni ses textes. Les composants tiers et leurs licences :
+[THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Qui l'utilise
+
+Tu utilises le jeu en classe, dans un club ou sur ton site ? Tu peux nous le
+dire, pour que nous sachions où il sert : ouvre une issue avec le formulaire
+[« Vous l'utilisez ? »](https://github.com/Rouages-du-net/quetes-de-sysadmin/issues/new?template=using-it.md),
+ou propose une pull request qui ajoute une ligne à la liste ci-dessous. C'est
+volontaire et rien n'est suivi pour la constituer (les conditions d'usage
+sont dans [docs/INTEGRER.md](docs/INTEGRER.md#conditions)).
+
+<!-- une ligne par site : [Nom](https://example.org) — usage -->
+_Personne ne s'est encore inscrit·e._

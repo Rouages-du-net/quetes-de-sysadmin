@@ -50,6 +50,16 @@ for (const [name, files] of [
   if (process.argv.includes('--files')) for (const f of files) rows.push(`         ${relative(dist, f)}`);
 }
 console.log(`First visit (JS + CSS before the terminal answers), ${dist}:\n${rows.join('\n')}`);
+// The embeddable file carries its licence notice (vite.integration.config.ts):
+// someone who copies only that file still learns the licence and the source.
+if (!report) {
+  const file = `${dist}/integration/quetes-de-sysadmin.js`;
+  const head = readFileSync(file, 'utf8').slice(0, 600);
+  if (!head.startsWith('/*! Sysadmin Quests') || !head.includes('GPL-3.0-or-later') || !head.includes('github.com/Rouages-du-net/quetes-de-sysadmin')) {
+    console.error(`\n${file} must start with the licence banner (BANNER in vite.integration.config.ts).`);
+    failed = true;
+  }
+}
 if (failed) {
   console.error('\nThe first visit is over budget: load the new code lazily (a story module, an engine family, a text group), or raise BUDGET in tests/budget.mjs on purpose.');
   process.exit(1);
