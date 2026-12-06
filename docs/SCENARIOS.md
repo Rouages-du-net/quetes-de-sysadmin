@@ -5471,21 +5471,38 @@ Index, countdowns) arrive with their chapter's deepening.
 
 | # | Chapter (planned id) | What it teaches |
 |---|---|---|
-| 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) |
-| 2 | The Backup Room (`backup-room`) — done as a scaffold | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps |
-| 3 | The Lateral Move (`lateral-move`) — done as a scaffold | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them |
-| 4 | The Nuclear Option (`nuclear-option`) — done as a scaffold | The staging and backup repositories go away under a countdown: plan the order before touching anything (`rm`, `du`, `df`) |
-| 5 | The Voice on the Channel (`impersonation`) — done as a scaffold | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
+| 1 | The Hidden Partition (`shadow-exfil`) — done as a scaffold, deepened with the purge clock and the mandate's origin | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
+| 2 | The Backup Room (`backup-room`) — scaffold deepened with the Threat Level | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps, quietly enough |
+| 3 | The Lateral Move (`lateral-move`) — scaffold deepened with the ops watch and the incident mandate | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
+| 4 | The Nuclear Option (`nuclear-option`) — scaffold deepened with the handler trace and the mandate's addendum | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
+| 5 | The Voice on the Channel (`impersonation`) — scaffold deepened with the Suspicion Index | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
 | 6 | Meltdown (`meltdown`) — done as a scaffold, deepened with the fault count, safeguards added | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
 | 7 | The Endgame Leak (`endgame-leak`) | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind |
 
-### Chapter 1 — The Hidden Partition (scaffold)
+### Chapter 1 — The Hidden Partition (scaffold, deepened with the purge clock)
 
 Tuesday 4 November 2027, night shift on `shadow`. Ghost_Net writes: a root
 session from outside touched prod-srv-04 at 00:23:11 (auth.log, address
 198.51.100.89, TEST-NET-2), and the SOC comes at dawn to "normalize" the
 machine. The company's ransom ledger is in a hidden directory under
-`/var/lib/.sysupdate` (a dot directory: invisible to a plain `ls`).
+`/var/lib/.sysupdate` (a dot directory: invisible to a plain `ls`). The
+purge of the design brief runs on its own clock: it starts at 0%, every
+command advances it by 4, the display (`[SOC PURGE: n%]`) rides with the
+output, the warning event fires at 60, and at 100% the sweep erases the
+hidden folder, closes the session and rotates the account's password
+(sudo stops knowing you). The chapter closes when the checksums are run
+on complete copies — out before the sweep. If the ledger's set was never
+copied by the time the sweep lands, the night is lost (a fresh run
+restarts it); the log line survives the purge (logs are the SOC's own
+trail), and copies that are out but not yet checksummed can still be
+sealed before the night ends.
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for start here, where the
+paper is born: g_n's message states that the night runs under Veloce-IT's
+signed incident mandate, filed with the cybercrime unit, scoped to the
+player's own side only (workstation, employer's server, its logs), with
+every copy going to the case file as evidence. The later chapters extend
+that mandate; this one only ever documents.
 
 | Step | Command learnt |
 |---|---|
@@ -5494,28 +5511,38 @@ machine. The company's ransom ledger is in a hidden directory under
 | The evidence | `sudo cat` of the ledger and the note (Phobos_Group, quarterly, booked as storage services) |
 | The copies | `mkdir -p /media/usb/evidence`, `sudo cp` of the log, the ledger and the note |
 | The proof | `sudo sha256sum /media/usb/evidence/*` (the copies kept the originals' rights) |
-| The purge | fires once the copies are complete and checksummed: `/var/lib/.sysupdate` is erased |
+| The purge | the sweep's clock: `date` (or any command) advances it, the display rides the output; at 100% the folder is erased, the session dropped, the password rotated |
 
 Goal checked on the state: a copy of each of the three pieces of evidence
-under `/media/usb` (whatever the names and layout), the checksums run on
-the copies, and the originals gone with the purge. Several solutions: any
-layout under the USB key, `cp` file by file or `cp -r` of the whole
-folder, checksums before or after the last copy. Expected traps: a plain
+under `/media/usb` (whatever the names and layout) and the checksums run
+on the copies — before the sweep lands. Several solutions: any layout
+under the USB key, `cp` file by file or `cp -r` of the whole folder,
+checksums before or after the last copy. Expected traps: a plain
 `ls /var/lib` (empty: the directory holds only dot names), copying before
-reading nothing (the events guide the read), checksums skipped (the purge
-waits for them), touching the originals.
+reading nothing (the events guide the read), the night spent wandering
+(the sweep lands, the folder goes, the ledger's set can never be
+completed), touching the originals.
 
-### Chapter 2 — The Backup Room (scaffold)
+### Chapter 2 — The Backup Room (scaffold, deepened with the Threat Level)
 
 Still the night of 4 November. Ghost_Net quotes the note's line back:
 "booked as offsite storage services" — so find the storage. Root's
 crontab runs `/usr/local/bin/offsite-sync` nightly; the script holds the
-room's password in a comment (one password for whoever holds it, job or
-person), and one of its rsync lines ships `/var/lib/.sysupdate` itself.
-`vault` (192.0.2.241, TEST-NET-1) is the story's first internal host,
-reached with `ssh vault.internal` from `shadow`; the Threat Level meter of
-the design brief arrives with the chapter's deepening — the scaffold asks
-for a quiet, read-only visit.
+backup account's password in a comment, and one of its rsync lines ships
+`/var/lib/.sysupdate` itself. `vault` (192.0.2.241, TEST-NET-1) is the
+story's first internal host, reached with `ssh backup@vault.internal`
+from `shadow`. The Threat Level of the design brief watches the visit
+(the deepening pass): the room's telemetry logs the session — the meter
+starts at 20%, each command of the vault session adds 5 (a sweep from
+`/` adds 15 more), the display `[THREAT LEVEL: n%]` rides with the
+session's output, an event warns at 75%, and at 100% the SOC closes the
+connection from the other side; it then watches the account, and the
+next visit restarts the meter at 60%. One line of the message keeps the
+visit inside the paper: the mandate covers the estate the company pays
+for — the room is booked as its own storage, so reading what it holds
+is in scope, and nothing beyond the reading is. Later chapters that reuse the
+vault host keep their own clocks (the mechanic is scoped to this
+chapter's visit).
 
 | Step | Command learnt |
 |---|---|
@@ -5531,9 +5558,11 @@ internal host's own commands, like the other stories' internal hosts.
 Expected traps: the credentials are in the script, not in the message; a
 plain `ls` of `/srv/vault/prod-srv-04` hides the dot folder again; the
 invoice alone (or the ledger alone) does not close the chapter; a wrong
-password spends ssh's three tries.
+password spends ssh's three tries; a noisy visit (a `find /`, too much
+wandering) climbs the meter, and at 100% the SOC drops the session — the
+remaining reads happen on a watched account, with a much shorter budget.
 
-### Chapter 3 — The Lateral Move (scaffold)
+### Chapter 3 — The Lateral Move (scaffold, deepened with the ops watch)
 
 Still the same night. The consultant's folder sits under the synced copy
 on `vault` (`/srv/vault/prod-srv-04/consultant/`): personal notes with
@@ -5541,6 +5570,26 @@ the staging node's address (198.51.100.77, TEST-NET-2) and the room's
 twin habit — a password in plain text. `stage` is the crew's ops box;
 its `/srv/staging/keys` holds a decryption key per victim, and the status
 pages serve `/srv/staging/publish`.
+
+The ops box watches its visit (the deepening pass): the crew's watcher
+logs the session — the meter starts at 15%, each command of the stage
+session adds 5 (a sweep from `/` adds 15 more, and publishing the keys
+adds 10 more: the loudest move of all), the display `[OPS WATCH: n%]`
+rides with the session's output, an event warns at 75%, and at 100% the
+box closes the link from the other side; it then watches the account,
+and the next visit restarts the meter at 60%. Later chapters that reuse
+the stage host keep their own clocks (the mechanic is scoped to this
+chapter's visit).
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for are in the story
+itself: crossing into someone else's machine needs a paper, so g_n's
+message carries the joint incident mandate — signed by the three
+victims, countersigned by counsel, filed with the cybercrime unit,
+scoped to the staging node (198.51.100.77) and nothing behind it, with
+every command logged to the case file — and the debrief ends with a
+defenders' side: the crew's watch worked, decryption keys never belong
+in a world-served folder, and without the mandate the visit is
+unauthorised access, a crime even against criminals.
 
 | Step | Command learnt |
 |---|---|
@@ -5557,17 +5606,28 @@ solutions: any key file (the clinic's, the town hall's, Veloce-IT's own),
 copied one by one or with the glob. Expected traps: the notes are under
 the synced copy, not announced in the message; reading the keys without
 publishing leaves the leverage unused; publishing without reading
-anything closes nothing; the README alone is not a key.
+anything closes nothing; the README alone is not a key. The watch adds
+its own trap: wandering on the ops box (sweeps, a long session) gets
+the link dropped before the keys are out — the plan is to know what to
+read, read it, publish it, and go.
 
-### Chapter 4 — The Nuclear Option (scaffold)
+### Chapter 4 — The Nuclear Option (scaffold, deepened with the handler trace)
 
 Still before dawn. The publication rang the bell: the handler started a
-trace from his side (38% and climbing in the scaffold — the ticking
-meter arrives with the deepening). While it runs, the two repositories
+trace from his side. While it runs, the two repositories
 the crew would rebuild from go away: the staging node's
 (`/srv/staging/keys`, the keys' masters, and `/srv/staging/publish`, the
 published copies — already out with the victims and the press relay) and
 the room's copy of what they took (`/srv/vault/prod-srv-04`).
+
+The trace runs on its own clock (the deepening pass): it starts at 38% —
+the number the message narrates — every command of the chapter, on every
+machine it runs on, adds 4, the display `[HANDLER TRACE: n%]` rides with
+the output, an event warns at 75%, and at 100% the trace lands: the run
+closes unwon, whatever the demolition had reached (re-opening the chapter
+starts a fresh trace at 38%). The clean path is twelve commands and
+finishes at 86% — measure first, order the removals, and there is no
+margin for wandering.
 
 | Step | Command learnt |
 |---|---|
@@ -5582,7 +5642,19 @@ invoices stay: they are evidence now. Expected traps: removing without
 measuring (the events still guide); the masters without the published
 copies, or the reverse; the room alone does not close the chapter; a
 partial `rm` (a permission failure halfway) leaves a repository that
-still counts as standing.
+still counts as standing. The trace adds its own trap: every wasted
+command (a wrong password, a second look, a hesitant order) brings the
+landing closer — at 100% even the finished demolition counts for
+nothing.
+
+The safeguards ride the same message: the mandate grew an addendum that
+scopes the removals to the two crew repositories and nothing else on
+either box, signed by the consortium, countersigned by counsel, logged
+stroke by stroke to the case file — and the debrief's defenders' side
+says why that scope is the whole difference: deletion is the owner's
+decision, defences that assume the adversary keeps a copy do not care
+what gets deleted afterwards, and without the logged scope this chapter
+is destruction of someone else's systems.
 
 ### Chapter 5 — The Voice on the Channel (scaffold)
 
@@ -5595,9 +5667,14 @@ contractor (Meridian Mechanical), the ticket in the public duty board
 (ML-0417), the window (02:00-04:00, second Tuesday), the scope (loop B
 pump sensor swap). The Suspicion Index of the design brief, scaffold
 grown: it starts at 25%, an anchored answer lowers it by 15, a generic
-one raises it by 25, and at 100% the channel locks — the scaffold lets
-the player redial (`[REDIAL]`), the deepening will not. Two anchored
-answers and the coordinator hands the maintenance access over (relay
+one raises it by 25, and at 100% the channel locks, terminally (the
+deepening): the coordinator does not call back into a flagged line, and
+the run ends unwon — re-opening the chapter makes a fresh call. The
+message puts the conversation inside the paper: the addendum covers a
+controlled engagement with the dispatch channel to obtain the access
+the loop's stabilization needs — and the transcript goes to the case
+file so the channel's owner can harden against exactly this. Two
+anchored answers and the coordinator hands the maintenance access over (relay
 10.105.4.20, account `svc-maint`, one-time code), which is the door
 to chapter 6's SCADA gateway.
 

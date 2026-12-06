@@ -92,7 +92,7 @@ hint-impersonation-handover =
     .lead = La porte est tenue ouverte — reste bref, et appuie-toi sur le dossier : la fenêtre et le périmètre, avec les mots de l'équipage. La remise arrive dans la transcription.
     .solution = echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log
 hint-impersonation-end =
-    .lead = Le chapitre se termine quand le coordinateur remet l'accès maintenance : le relais, le compte, le code à usage unique. Si l'indice monte, relis le dossier avant de répondre ; si le canal se verrouille, [REDIAL] en rouvre un.
+    .lead = Le chapitre se termine quand le coordinateur remet l'accès maintenance : le relais, le compte, le code à usage unique. Si l'indice monte, relis le dossier avant de répondre ; si le canal se verrouille, la fenêtre est perdue — quitte le chapitre et reviens passer un nouvel appel.
     .solution = cat ~/comms/channel-04.log — la remise est dans les dernières lignes
 
 ## Chapitre 6 — Meltdown
