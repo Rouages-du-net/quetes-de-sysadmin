@@ -60,11 +60,13 @@ for (const language of languagesFor('ghost-net'))
 
     // ——— Chapter 1: The Hidden Partition ———
 
-    it('chapter 1 — solution: the log line, the hidden folder, the copies, the checksums, the purge', () => {
+    it('chapter 1 — solution: the log line, the hidden folder, the copies, the checksums, out before the sweep', () => {
       const { run, finished, everything } = play();
       let all = run(`cat ~/${name(t, 'message_from_ghost_net.txt')}`);
       expect(all).toContain('prod-srv-04');
       contains(all, 'normaliser');
+      // The night runs under a signed mandate: the origin of the paper later chapters extend.
+      expect(all).toContain(fr ? "mandat d'incident" : 'incident mandate');
 
       all = run(`sudo grep -n ${ATTACKER} /var/log/auth.log`);
       expect(all).toContain('00:23:11');
@@ -86,12 +88,37 @@ for (const language of languagesFor('ghost-net'))
 
       all = run(`sudo sha256sum ${USB}/evidence/*`);
       expect(all).toMatch(/[0-9a-f]{64}/);
+      // Out before the SOC's sweep: the chapter closes on the checksums,
+      // while the originals are still on the machine for the purge to take.
+      expect(all).toContain('[SOC PURGE: ');
+      expect(finished()).toBe(true);
+      contains(everything(), 'normaliser');
+      contains(everything(), 'Tu as terminé La partition cachée.');
+    });
 
+    it('chapter 1 — the purge clock: it advances with the night, and the landing erases the folder and the account', () => {
+      const { run, everything, finished } = play();
+      // The sweep rides the output from the first command on.
+      let all = run(`sudo grep -n ${ATTACKER} /var/log/auth.log`);
+      expect(all).toContain('[SOC PURGE: 8%]');
+      expect(finished()).toBe(false);
+
+      // The clock lands while the copies are not out: 8% + 23 × 4 = 100.
+      let last = '';
+      for (let i = 0; i < 23; i++) last = run('date');
+      expect(last).toContain('[SOC PURGE: 100%]');
+      expect(last).toContain('[PURGE COMPLETE]');
+      expect(last).toContain('[SESSION DROPPED]');
+      contains(everything(), fr ? 'La nuit est perdue' : 'The night is lost');
+
+      // The originals are gone: back on the machine, the ledger cannot
+      // be copied any more, and the night cannot be won.
+      all = run('ssh shadow');
       all = run('ls /var/lib');
       expect(all).not.toContain('.sysupdate');
-      contains(everything(), 'normaliser');
-      expect(finished()).toBe(true);
-      contains(everything(), 'Tu as terminé La partition cachée.');
+      all = run(`sudo cp /var/lib/.sysupdate/payments.csv ${USB}/`);
+      contains(all, fr ? 'Aucun fichier' : 'No such file');
+      expect(finished()).toBe(false);
     });
 
     it('chapter 1 — false leads: a plain ls misses the folder, the copies incomplete, the checksums missing', () => {
@@ -100,11 +127,12 @@ for (const language of languagesFor('ghost-net'))
       const listed = run('sudo ls -la /var/lib');
       expect(listed).toContain('.sysupdate');
 
-      // One piece of evidence missing: the purge still waits for a complete set.
+      // One piece of evidence missing: the chapter stays open.
       run(`sudo cp /var/log/auth.log ${USB}/`);
       run(`sudo cp /var/lib/.sysupdate/payments.csv ${USB}/`);
       expect(finished()).toBe(false);
-      // All three copied, but no checksums yet: the originals are still there.
+      // All three copied, but no checksums yet: the originals are still there,
+      // and the sweep is still far from done.
       run(`sudo cp /var/lib/.sysupdate/phobos-note.txt ${USB}/`);
       const stillThere = run('sudo ls /var/lib/.sysupdate');
       expect(stillThere).toContain('payments.csv');
@@ -115,6 +143,9 @@ for (const language of languagesFor('ghost-net'))
 
     it('chapter 2 — solution: the job, the script, the room, the synced ledger, the invoices', () => {
       const { run, finished, everything } = play('shadow-exfil');
+      // The room is in scope: the mandate covers the estate the company pays for.
+      expect(t('backup-room-message-ghost-net')).toContain(fr ? 'le mandat couvre' : 'the mandate covers');
+
       let all = run('sudo crontab -l');
       expect(all).toContain('offsite-sync');
 
@@ -164,10 +195,44 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
     });
 
+    it('chapter 2 — threat level: the telemetry counts, a sweep is loud, the SOC cuts at 100', () => {
+      const { run, finished } = play('shadow-exfil');
+      run('sudo crontab -l');
+      run('sudo cat /usr/local/bin/offsite-sync');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+
+      // Every command of the session lands in the room's logs; a sweep from / is louder.
+      const quiet = run('cat /srv/vault/README.txt');
+      expect(quiet).toContain('[THREAT LEVEL: 25%]');
+      const loud = run('find / -name stor-2026-12.txt');
+      expect(loud).toContain('[THREAT LEVEL: 45%]');
+      expect(finished()).toBe(false);
+
+      // At 100, the SOC closes the session from the other side.
+      let cut = '';
+      for (let i = 0; i < 11; i++) cut = run('hostname');
+      expect(cut).toContain('SOC TELEMETRY');
+      expect(cut).toContain('Connection to vault.internal closed.');
+      expect(finished()).toBe(false);
+
+      // The account is watched now: the next visit starts already noticed.
+      run('ssh vault.internal');
+      const again = run(BACKUP_PASSWORD);
+      expect(again).toContain('Linux vault');
+      const watched = run('cat /srv/vault/prod-srv-04/.sysupdate/payments.csv');
+      expect(watched).toContain('[THREAT LEVEL: 65%]');
+      expect(watched).toContain('amount_btc');
+      expect(finished()).toBe(false);
+    });
+
     // ——— Chapter 3: The Lateral Move ———
 
     it('chapter 3 — solution: the consultant\'s notes, the staging node, the keys, the publication', () => {
       const { run, finished, everything } = play('shadow-exfil', 'backup-room');
+      // Crossing into someone else's box needs a paper: the mandate is in the brief.
+      expect(t('lateral-move-message-ghost-net')).toContain(fr ? "mandat d'incident conjoint" : 'joint incident mandate');
+
       // Back to the room: the consultant's folder sits under the synced copy.
       let all = run('ssh vault.internal');
       all = run(BACKUP_PASSWORD);
@@ -196,6 +261,9 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(true);
       contains(everything(), 'Tu as terminé Le mouvement latéral.');
       expect(everything()).toContain('198.51.100.77');
+      // The debrief speaks to the defenders too, and names what keeps the visit legal.
+      expect(everything()).toContain(fr ? 'DU CÔTÉ DES DÉFENSEURS' : "THE DEFENDERS' SIDE");
+      expect(everything()).toContain(fr ? 'accès sans autorisation' : 'unauthorised access');
     });
 
     it('chapter 3 — false leads: the keys read but not published, and the publish folder without a read', () => {
@@ -211,6 +279,46 @@ for (const language of languagesFor('ghost-net'))
       expect(finished()).toBe(false);
       run('cat /srv/staging/keys/saint-michel-clinic.key');
       expect(finished()).toBe(true);
+    });
+
+    it('chapter 3 — ops watch: the crew counts the session, publishing is loud, the box drops you at 100', () => {
+      const { run, everything, finished } = play('shadow-exfil', 'backup-room');
+      run('ssh vault.internal');
+      run(BACKUP_PASSWORD);
+      run('cat /srv/vault/prod-srv-04/consultant/staging-access.txt');
+      run(`ssh ${STAGE}`);
+      run(STAGE_PASSWORD);
+
+      // Every command of the session lands in the crew's logs; a sweep from / is loud.
+      const quiet = run('cat /srv/staging/README.txt');
+      expect(quiet).toContain('[OPS WATCH: 20%]');
+      const loud = run('find / -name veloce-it-2026.key');
+      expect(loud).toContain('[OPS WATCH: 40%]');
+      expect(finished()).toBe(false);
+
+      // At 100, the box closes the link from the other side.
+      let cut = '';
+      for (let i = 0; i < 12; i++) cut = run('hostname');
+      expect(cut).toContain('[OPS WATCH: 100%]');
+      expect(cut).toContain('[SESSION DROPPED]');
+      expect(cut).toContain('Connection to stage.phobos.example closed.');
+      expect(finished()).toBe(false);
+      expect(everything()).toContain(fr ? 'journalise chaque commande' : 'watcher logs every command');
+
+      // The crew watches the account now: the next visit starts already noticed.
+      run(`ssh ${STAGE}`);
+      const again = run(STAGE_PASSWORD);
+      expect(again).toContain('Linux stage');
+      const read = run('cat /srv/staging/keys/veloce-it-2026.key');
+      expect(read).toContain('[OPS WATCH: 65%]');
+      expect(read).toContain('PHOBOS-DECRYPT-KEY');
+      expect(finished()).toBe(false);
+
+      // Publishing is the loudest move of all — and it closes the chapter.
+      const published = run('cp /srv/staging/keys/*.key /srv/staging/publish/');
+      expect(published).toContain('[OPS WATCH: 80%]');
+      expect(finished()).toBe(true);
+      expect(everything()).toContain(fr ? 'surveille désormais le compte' : 'watches the account now');
     });
 
     // ——— Chapter 4: The Nuclear Option ———
