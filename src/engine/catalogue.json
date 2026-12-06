@@ -6670,7 +6670,8 @@
    "id": "ghost-net",
    "after": [
     "eradication",
-    "spare-key"
+    "spare-key",
+    "red-team-post-exploit"
    ],
    "texts": [
     "chapter-backup-room.ftl",

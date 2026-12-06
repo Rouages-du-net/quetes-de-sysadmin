@@ -26,7 +26,11 @@ export const PATH: Path[] = [
       'new-neighbour', 'wrong-label', 'port-and-boolean',
       'denied-upload', 'backup-profile',
       'out-of-the-open', 'keys-change-hands',
-      'sealed', 'need-to-know', 'leaked-token', 'shadow-exfil', 'backup-room',
+      'sealed', 'need-to-know', 'leaked-token',
+      // Red Team opens after 'scope' (above) and must be finished before
+      // the Ghost Net (below): the offensive line's capstone comes first.
+      'red-team-recon', 'red-team-vuln-research', 'red-team-exploitation', 'red-team-post-exploit',
+      'shadow-exfil', 'backup-room',
       'lateral-move', 'nuclear-option', 'impersonation', 'meltdown', 'endgame-leak',
     ],
   },

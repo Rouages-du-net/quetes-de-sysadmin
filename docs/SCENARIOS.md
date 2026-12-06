@@ -5460,8 +5460,10 @@ vulnerabilities, when they appear, keep the game's fictitious form
 simulated commands already answer; the story is played on `shadow`
 (prod-srv-04, 192.0.2.240), Veloce-IT's production server, and on the
 internal hosts its chapters declare. It opens after "Eradication"
-(containing an implant) and "The Spare Key" (accounts and their keys),
-and extends the security path.
+(containing an implant), "The Spare Key" (accounts and their keys) and
+Red Team's four chapters (the offensive line's capstone: recon,
+research, exploit, document), and extends the security path, where the
+Red Team chapters now sit between the hostel block and this story's.
 
 The chapters landed as scaffolds first (world, objectives, texts, hints,
 simplified checks) and were deepened chapter by chapter afterwards. The
@@ -5801,8 +5803,10 @@ the verified mirror are what let anyone else swear to the same files.
 
 Red Team is an authorized penetration testing simulation that teaches offensive
 security concepts in a safe, controlled environment. The story opens after
-"Le périmétre" (The Audit) to ensure players understand the importance of
-proper authorization and scope.
+"The Scope" (the audit story's chapter) to ensure players understand the
+importance of proper authorization and scope. Finishing Red Team is also
+what opens the Ghost Net (story 56), which extends this story's line in the
+security path.
 
 All CVEs used in this story are FICTITIOUS (CVE-2099-NNNN format) to ensure
 no real vulnerabilities are disclosed. All actions are within an authorized,
@@ -5883,8 +5887,10 @@ the chapter.
 ## Story 55: Blue Team (four chapters)
 
 Blue Team is an incident response and detection simulation that teaches defensive
-security concepts. The story opens after Red Team to allow players to see both
-sides of the security equation.
+security concepts. The story opens after "The Scope" (the audit story's
+chapter on writing an engagement's scope), like Red Team: the two security
+stories run in parallel, and the security path guides the order — Red Team
+first, then the Ghost Net.
 
 ### Tools introduced
 
