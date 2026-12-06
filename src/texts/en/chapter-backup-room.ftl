@@ -25,7 +25,10 @@ backup-room-message-ghost-net =
 
     Read the job. Follow it to the room it copies to. Then look at what
     the room keeps for your company, and at what your company pays the
-    room. Read, note, and touch nothing: a room like that watches what
+    room. On the paper: the mandate covers the estate your company
+    pays for — the room is booked as its own storage, so reading what
+    it holds about you is in scope, and nothing beyond the reading is.
+    Read, note, and touch nothing: a room like that watches what
     leaves, and tonight you are only listening.
 
     — g_n
@@ -92,6 +95,17 @@ backup-room-event-invoice =
     ledger — PHOBOS_GROUP. The storage service your books pay is the
     same crew your incident team negotiated with. You are reading the
     subscription's paperwork from the provider's side.
+
+backup-room-event-warning =
+    The room's telemetry is taking notice: every command of this session
+    lands in a log somebody reads, and a sweep from / is a shout. Finish
+    the reads you came for, and go — a quiet guest does not wander.
+
+backup-room-event-watched =
+    The SOC closed your session on vault: the connection was cut from the
+    other side. They are watching the backup account now, so the next
+    visit starts already noticed — keep it short, keep it quiet, and take
+    only what you still need.
 
 backup-room-event-end =
     Ghost_Net: "Good. Same wallet on both sides: the ledger's payments

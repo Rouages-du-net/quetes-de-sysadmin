@@ -25,9 +25,22 @@ shadow-exfil-message-ghost-net =
     which means wiping whatever it does not like, including what you
     found.
 
-    You have the night. There is a USB key mounted at /media/usb. Copy
-    everything before you touch anything else, and checksum the copies so
-    you can prove they are what the machine held.
+    One formality before you start, so the night stays clean: this is a
+    documented incident, not a private hunt. Veloce-IT's counsel has
+    signed the incident mandate — the origin of the paper you will see
+    again — and it is filed with the cybercrime unit. The scope tonight
+    is your own side only: your workstation, your employer's server,
+    its logs. Everything you copy goes to the case file as evidence;
+    nothing goes anywhere else.
+
+    You have the night, but not all of it: their sweep is already
+    running, and every command you type lands in its log — watch the
+    counter it rides with. There is a USB key mounted at /media/usb.
+    Copy everything before you touch anything else, and checksum the
+    copies so you can prove they are what the machine held. When the
+    sweep is done, the folder goes, the session goes, and the account
+    is "normalized": the password is rotated, and sudo stops knowing
+    you. What you haven't taken by then, you never will.
 
     — g_n
 
@@ -71,11 +84,27 @@ shadow-exfil-event-checksum =
     originals' digests, that is the proof the copy was not touched
     between the machine and the room where you will hand it over.
 
+shadow-exfil-event-warning =
+    The sweep is at 60% and the night is not over: every command moves
+    it, and the SOC's clock does not wait for your checksums. Finish
+    the copies, run sha256sum, and be done before the counter is — the
+    display rides with your output; watch it.
+
 shadow-exfil-event-purge =
     The SOC's job ran: /var/lib/.sysupdate is gone — the folder, the
-    ledger, the note, everything. This is what "normalize" means. The
-    machine is clean now, officially. What you copied is the only copy
-    left in the building.
+    ledger, the note, everything. This is what "normalize" means. And
+    the account went with it: the password is rotated, the session is
+    closed, and sudo no longer knows you. Officially, nothing ever
+    happened here.
+
+shadow-exfil-event-lost =
+    The purge landed before the evidence did: the ledger and the note
+    are gone with the folder, and no copy of them exists. The night is
+    lost — leave the machine and come back: a fresh night restarts the
+    sweep, and the reading you have already done goes faster the
+    second time. The log line survived (logs are the SOC's own trail),
+    but a log line without the ledger proves a visit, not a
+    subscription.
 
 shadow-exfil-event-end =
     Ghost_Net: "Good. The ledger, the note, the log line: three things
@@ -89,9 +118,10 @@ shadow-exfil-event-end =
     authentication completed, preceded by probing from the same address.
     A hidden directory under /var/lib held the payments ledger and the
     ransom terms: the "incident" of last spring was a subscription, paid
-    quarterly and booked as storage services. Before the SOC's purge
-    wiped the directory, you copied the log line, the ledger and the
-    note to the USB key, and checksummed the copies.
+    quarterly and booked as storage services. While the SOC's sweep was
+    still climbing, you copied the log line, the ledger and the note to
+    the USB key, and checksummed the copies: when the purge lands, what
+    it erases is the machine's copy, not the evidence.
 
     GOOD PRACTICE
     - Evidence first, analysis second: copy the original read-only, work
