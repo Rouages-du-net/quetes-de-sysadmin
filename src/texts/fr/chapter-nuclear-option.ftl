@@ -26,6 +26,16 @@ nuclear-option-message-ghost-net =
     ce qu'ils ont pris à prod-srv-04. Rien de tout cela ne peut être
     reconstruit si ce n'est pas là pour être reconstruit.
 
+    Le papier a grandi avec la nuit : l'avenant du mandat couvre ceci.
+    Son périmètre, ce sont les deux dépôts que l'équipage reconstruirait
+    — sur le nœud de staging et dans la salle — et rien d'autre sur
+    aucune des deux machines. Le consortium l'a signé, l'avocat a
+    contresigné la suppression de ce qui appartient, à coup sûr, à
+    l'équipage, et le dossier journalise chaque geste. Les factures
+    sont hors périmètre à dessein : ce que l'équipage a écrit sur ses
+    clientes et clients est une preuve, et une preuve n'est pas à nous
+    de brûler.
+
     Mesure d'abord, supprime ensuite — chaque dépôt en un seul geste,
     dans un ordre qui ne peut pas être pris à mi-chemin. Les clés sont
     déjà dehors : chaque victime qui a regardé les a, et le relais de
@@ -56,8 +66,9 @@ nuclear-option-event-sizes =
     suppression est la seule commande qui n'écrit pas après avoir lu.
     Un ordre prévu maintenant — les originaux, les copies, les données
     volées de la salle — est un ordre qui survit à la trace qui monte.
-    Le compte à rebours de l'approfondissement chiffrera chaque
-    hésitation ; l'échafaudage demande seulement la mesure d'abord.
+    La trace chiffre chaque hésitation : une commande tapée sur
+    n'importe quelle machine du chapitre la fait avancer. Mesure,
+    ordre, suppression.
 
 nuclear-option-event-staging =
     Le dépôt de staging est parti : les originaux des clés, les charges
@@ -72,6 +83,20 @@ nuclear-option-event-room =
     L'équipage ne garde rien de toi — et rien de personne. Les factures
     restent : ce sont les propres livres de la salle, et les livres sont
     lus par plus de gens que leurs auteurs ne le pensent.
+
+nuclear-option-event-warning =
+    La trace a dépassé 75 % : la fenêtre se referme plus vite que la
+    démolition n'avance. Ce qui tient encore sur les deux machines
+    quand le compteur arrive au bout est ce dont l'équipage se
+    ressert — finis les suppressions dans l'ordre prévu, et ne
+    commence rien de neuf.
+
+nuclear-option-event-traced =
+    La trace est arrivée au bout : le handler sait d'où la démolition
+    est partie, et la fenêtre est fermée. Ce que les machines gardaient
+    est ce dont l'équipage se ressert — cette manche est perdue. La
+    prochaine repart avec une trace fraîche à 38 % : mesure d'abord,
+    ordre ensuite, et ne perds rien.
 
 nuclear-option-event-end =
     Ghost_Net : « La trace se termine dans une salle vide : rien sur le
@@ -101,6 +126,25 @@ nuclear-option-event-end =
       les preuves et les passants avec elle.
     - Un compte à rebours est un budget : mesure, ordre, action. La
       panique dépense deux fois les mêmes secondes.
+
+    DU CÔTÉ DES DÉFENSEURS
+    - L'équipage reconstruisait son levier depuis deux endroits
+      ordinaires : un dossier synchronisé dans une salle louée, et une
+      machine de staging qui garde ses secrets dans un dossier
+      ordinaire. Les défenses qui supposent que l'adversaire garde une
+      copie — un séquestre de clés hors ligne, des restaurations
+      testées — se moquent de ce qu'on supprime ensuite.
+    - La suppression est la décision du propriétaire, pas du visiteur :
+      le mandat a borné les suppressions aux dépôts de l'équipage
+      même, et laissé en place les données de chaque victime et de
+      chaque prestataire. Sans ce périmètre, journalisé geste par
+      geste au dossier, ce chapitre serait la destruction du système
+      de quelqu'un d'autre.
+    - Une trace est une fenêtre à double sens : le responsable pouvait
+      suivre la démolition jusqu'à la salle, et la salle jusqu'à toi.
+      Les défenseurs tracent les intrusions de la même façon, session
+      par session — et c'est le dossier, pas la mémoire, qui rend une
+      piste utilisable plus tard.
 
     LA DOCUMENTATION
     - rm : https://man7.org/linux/man-pages/man1/rm.1.html

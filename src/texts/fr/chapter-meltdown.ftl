@@ -38,6 +38,18 @@ meltdown-message-ghost-net =
     refroidissement arrêtée brutalement peut casser son propre
     matériel, et l'équipage adorerait la diversion.
 
+    Sur le papier : l'accès maintenance a été remis pendant la
+    conversation du chapitre 5, et l'avenant du mandat couvre l'usage
+    que tu en fais cette nuit — et seulement cet usage. La boucle a
+    déclenché pendant que l'implant sondait l'installation ; la laisser
+    à pleine vitesse, vanne ouverte, c'est laisser le désordre de
+    l'équipage casser le matériel de quelqu'un. Alors l'avenant
+    autorise à la ramener au repos exactement comme le note
+    d'exploitation l'exige, et rien au-delà : pas d'améliorations, pas
+    d'expériences, rien que l'équipe du matin appellerait un
+    changement. Ce soir tu es un technicien soigneux, pas un
+    opérateur.
+
     L'implant d'abord. Puis la boucle. Après tu peux respirer.
 
     — g_n
@@ -89,6 +101,14 @@ meltdown-fault-cavitation =
     d'entrée à cette vitesse la rouvre en claquant. Ralentis d'abord
     la pompe sous 40 %.
 
+meltdown-fault-lockout =
+    verrouillage du variateur : la troisième faute mécanique fait
+    sauter le variateur pour de bon — la pompe s'arrête sur son élan,
+    la vanne d'entrée reste ouverte, et la boucle ignore son opérateur
+    jusqu'à ce que la clé du panneau le réarme. Le relais de maintenance
+    n'emporte pas la clé : la boucle est hors d'atteinte pour cette
+    partie. Quitte le chapitre et reviens pour un nouvel essai.
+
 ## Events
 
 meltdown-event-implant =
@@ -113,10 +133,17 @@ meltdown-event-contained =
 meltdown-event-fault =
     La protection mécanique a déclenché et annulé ce que tu as fait :
     la boucle protège son matériel contre son propre opérateur. Rien
-    n'est cassé — cette fois. L'ordre de la note d'exploitation n'est
-    pas de la décoration : accuse réception, rampe par paliers, ferme
-    la vanne lentement. L'approfondissement comptera les
-    déclenchements ; le matériel garde les cicatrices.
+    n'est cassé — cette fois. Les protections comptent, et à la
+    troisième faute mécanique le variateur se verrouille pour de bon.
+    L'ordre de la note d'exploitation n'est pas de la décoration :
+    accuse réception, rampe par paliers, ferme la vanne lentement.
+
+meltdown-event-tripped =
+    La troisième faute mécanique fait sauter le variateur pour de bon :
+    la pompe s'arrête sur son élan, la vanne d'entrée reste ouverte, et
+    le verrouillage ignore tout ce que le relais envoie. La boucle ne
+    peut plus atteindre son état de repos dans cette partie — quitte le
+    chapitre et reviens pour un nouvel essai.
 
 meltdown-event-gateway =
     Le VLAN de maintenance, par la porte que le chapitre 5 a ouverte :
@@ -187,6 +214,26 @@ meltdown-event-end =
     - Change une consigne à la fois et lis la télémetrie entre deux
       gestes : la boucle te dit ce qu'elle pense de ton dernier
       changement avant que tu fasses le suivant.
+
+    DU CÔTÉ DES DÉFENSEURS
+    - La boucle a été ramenée au repos comme le note d'exploitation
+      l'exige, et c'est tout ce qu'un visiteur devrait jamais faire :
+      la vraie réponse à un intrus sur le VLAN maintenance, c'est de
+      ne pas toucher une installation en service. Accuser, descendre,
+      fermer — rien de plus. Une consigne que tu « améliores » est un
+      changement que le propriétaire de l'installation n'a jamais
+      accepté.
+    - L'issue éthique d'une route trouvée vers une passerelle SCADA,
+      c'est de la signaler : aux opérateurs de l'installation, au
+      propriétaire du relais de maintenance, au dossier de l'unité
+      cybercriminalité. Une porte non signalée reste ouverte ; une
+      porte signalée se ferme pour tout le monde.
+    - Les verrouillages et les protections mécaniques ont fait leur
+      travail contre la sonde, et encore une fois contre le visiteur :
+      ce sont les défenseurs de la machine elle-même. Finance-les,
+      teste-les, ne câble jamais autour — le jour où ils sauvent
+      l'installation, ils ressembleront à de la paperasse qui a
+      ralenti quelqu'un.
 
     LA DOCUMENTATION
     - systemctl : https://man7.org/linux/man-pages/man1/systemctl.1.html

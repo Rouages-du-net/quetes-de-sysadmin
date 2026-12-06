@@ -33,6 +33,14 @@ impersonation-message-ghost-net =
     What you are after: the maintenance access. The coordinator hands
     it over when your answers sound like the crew's own.
 
+    One line on the paper, because you will ask: the addendum covers
+    this conversation — a controlled engagement with the dispatch
+    channel, to obtain the maintenance access that bringing the loop
+    to rest needs. It covers the conversation, not the habit: what
+    this chapter teaches a dispatcher to check is exactly what you
+    are exploiting, and the transcript goes to the case file so the
+    channel's owner can harden against it.
+
     — g_n
 
 impersonation-night-log =
@@ -57,8 +65,9 @@ impersonation-comms-readme =
     - Anchor every answer on the dossier (~/osint.md): the contractor,
       the ticket, the window, the scope. Generic answers climb the
       index; at 100% the channel locks.
-    - If it locks, appending [REDIAL] opens a fresh channel — a luxury
-      the deepening will take away.
+    - If it locks, the window is over: the coordinator does not call
+      back into a flagged line. Leave the chapter and come back for a
+      fresh call — the habit to build is not needing it.
 
 ## Events
 
@@ -88,10 +97,10 @@ impersonation-event-warning =
 impersonation-event-locked =
     The channel locked: at 100% the coordinator routes maintenance
     calls to the vendor's office in business hours, and a vendor's
-    office keeps records. The scaffold lets you redial: appending the
-    word REDIAL in brackets reopens a fresh channel with the index back
-    at the start. The deepening will make the lockout terminal; the
-    habit to build now is not needing it.
+    office keeps records. The lockout is terminal — nobody calls back
+    into a flagged line, and the window closes with it. Leave the
+    chapter and come back for a fresh call; the habit to build is not
+    needing it.
 
 impersonation-event-handover =
     Handover: the gate cleared "the Meridian crew" for the maintenance

@@ -5,9 +5,11 @@
 // OSINT anchors gathered on the way (the contractor, the ticket in the
 // shift log, the window, the scope): an answer anchored on them lowers
 // the suspicion index, a generic one raises it — at 100% the coordinator
-// locks the channel (the scaffold lets the player redial; the deepening
-// will not). Two anchored answers and the coordinator hands the
-// maintenance access over: the gateway relay that chapter 6 needs.
+// locks the channel, and the lock is terminal: the coordinator does not
+// call back, the window is gone, and the chapter ends unwon (re-opening
+// the chapter makes a fresh call). Two anchored answers and the
+// coordinator hands the maintenance access over: the gateway relay that
+// chapter 6 needs.
 // Objective checked on the state: the coordinator's handover received
 // (the relay, the account, the one-time code).
 // Sources: https://man7.org/linux/man-pages/man1/echo.1.html,
@@ -33,7 +35,7 @@ export const OSINT_DOSSIER = `# OSINT dossier - the facility
   window 02:00-04:00, second Tuesday of the month.
 - Dispatch channel #04 takes maintenance calls during the window only;
   the duty coordinator answers. Anchored answers lower the suspicion
-  index; generic ones raise it, and at 100% the channel locks.
+  index; generic ones raise it, and at 100% the channel locks for good.
 - Meridian's scope this quarter: loop B sensors, nothing else.`;
 
 /** The transcript as the relay seeds it, and what the coordinator says. */
@@ -65,17 +67,7 @@ function converse(j: Game): string | void {
     log.content += `\n${text}`;
     return text;
   };
-  if (j.state.locked) {
-    if (/REDIAL/i.test(line)) {
-      j.state.locked = false;
-      j.state.round = 1;
-      j.state.suspicion = SUSPICION_START;
-      log.content = OPENING;
-      return '[RELAY] Channel #04 reopened. The coordinator is listening again.';
-    }
-    return;
-  }
-  if (/REDIAL/i.test(line)) return;
+  if (j.state.locked) return;
   const reply = line;
   const good = j.state.round === 1 ? round1(reply) : round2(reply);
   if (good) {

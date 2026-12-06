@@ -28,9 +28,12 @@ backup-room-message-ghost-net =
 
     Lis la tâche. Suis-la jusqu'à la salle où elle copie. Puis regarde
     ce que la salle conserve pour ton entreprise, et ce que ton
-    entreprise paie à la salle. Lis, prends des notes, ne touche à
-    rien : une salle comme celle-là surveille ce qui en sort, et ce
-    soir tu n'es là que pour écouter.
+    entreprise paie à la salle. Sur le papier : le mandat couvre le
+    domaine que ton entreprise paie — la salle est facturée comme son
+    propre stockage, donc lire ce qu'elle garde sur toi est dans le
+    périmètre, et rien au-delà de la lecture ne l'est. Lis, prends des
+    notes, ne touche à rien : une salle comme celle-là surveille ce
+    qui en sort, et ce soir tu n'es là que pour écouter.
 
     — g_n
 
@@ -100,6 +103,18 @@ backup-room-event-invoice =
     de stockage que paient tes livres est l'équipage même avec lequel
     ton équipe incident a négocié. Tu lis la paperasse de l'abonnement
     côté prestataire.
+
+backup-room-event-warning =
+    La télémétrie de la salle commence à remarquer : chaque commande de
+    cette session finit dans un journal que quelqu'un lit, et un balayage
+    depuis / est un cri. Finis les lectures pour lesquelles tu es venu,
+    et pars — un invité discret ne flâne pas.
+
+backup-room-event-watched =
+    La SOC a coupé ta session sur vault : la connexion a été fermée de
+    l'autre côté. Elle surveille désormais le compte de sauvegarde, donc
+    la prochaine visite commence déjà remarquée — reste court, reste
+    discret, et ne prends que ce qu'il te manque encore.
 
 backup-room-event-end =
     Ghost_Net : « Bien. Le même portefeuille des deux côtés : les
