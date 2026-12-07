@@ -57,6 +57,8 @@ blue-team-containment-step-welcome = Welcome to containment phase
 
 blue-team-containment-step-isolate = Isolate the compromised system
 
+blue-team-containment-step-preserve = Preserve the evidence before removing anything
+
 blue-team-containment-step-remove-threats = Remove the attacker's access and the planted file
 
 blue-team-containment-step-verify = Verify the system is contained
@@ -68,6 +70,8 @@ blue-team-containment-step-end = Containment complete
 blue-team-containment-step-welcome-ok = Containment phase started.
 
 blue-team-containment-step-isolate-ok = You have isolated the system.
+
+blue-team-containment-step-preserve-ok = You have preserved the evidence.
 
 blue-team-containment-step-remove-threats-ok = You have removed the threat.
 
@@ -112,7 +116,9 @@ blue-team-containment-debrief-evidence-lost =
   Order matters in incident response: preserve, then contain, then remove.
   Restart the chapter and keep the evidence first.
 
-blue-team-containment-event-evidence = The evidence is safe: the copy is in your home and its checksum is in the notes.
+blue-team-containment-event-preserve = The evidence is safe: the copy is in your home and its checksum is in the notes.
+
+blue-team-containment-event-order = You removed the planted file while the machine was still wide open: the firewall is off. The containment still holds — but isolate first, then preserve, then remove: that order is what keeps you in control.
 
 blue-team-containment-event-evidence-lost = The planted file is gone, and nothing recorded what it was: no copy, no checksum. The proof of the incident just left with it.
 

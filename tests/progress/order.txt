@@ -199,3 +199,4 @@ blue-team-detection
 blue-team-investigation
 blue-team-containment
 blue-team-hardening
+blue-team-recovery

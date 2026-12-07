@@ -67,3 +67,39 @@ hint-blue-team-hardening-document =
 hint-blue-team-hardening-end =
     .lead = The goal checks sshd_config (no root login) and the report you wrote.
     .solution = sudo nano /etc/ssh/sshd_config, then nano hardening-report.md
+
+hint-blue-team-detection-survey =
+    .lead = Before you hunt, know the machine you defend: ss lists, as the machine sees it, what listens and on which port.
+    .solution = sudo ss -tlnp
+
+hint-blue-team-investigation-persistence =
+    .lead = Persistence hides in the machine's scheduled tasks. rkhunter does not read /etc/cron.d — look there yourself.
+    .solution = ls -la /etc/cron.d/
+
+hint-blue-team-containment-preserve =
+    .lead = The evidence clock: copy the planted file and record its checksum BEFORE removing it — once it is gone, nothing can say what it was.
+    .solution = cp /tmp/.portal-updates portal-updates-evidence, then sha256sum portal-updates-evidence, then nano containment-steps.md
+
+hint-blue-team-recovery-timeline =
+    .lead = The timeline comes from the sources: the application's log gives the when; the cron drop-in gives the what-stayed. Read the task to know what it would do.
+    .solution = cat /var/log/redfort-app/access.log, then ls -la /etc/cron.d/ and cat /etc/cron.d/portal-updates, then nano timeline.md
+
+hint-blue-team-recovery-eradicate =
+    .lead = Containment removed the planted file; the cron task would re-drop it. Eradication removes the mechanism, not the symptom.
+    .solution = sudo rm /etc/cron.d/portal-updates
+
+hint-blue-team-recovery-recover =
+    .lead = Recovery is verified, not assumed: the services answer ss in person, and systemd has them active.
+    .solution = sudo ss -tlnp
+
+hint-blue-team-recovery-verify =
+    .lead = The incident closes on the verification step: a final scan, clean, on the machine the persistence is gone from.
+    .solution = sudo rkhunter --check
+
+hint-blue-team-recovery-document =
+    .lead = The report needs a structure a handover can use: sections, the findings ranked (1., 2., ...), and the evidence named by its path.
+    .solution = nano recovery-report.md
+
+hint-blue-team-recovery-end =
+    .lead = The goal checks three things, on the state: the cron task gone, the final scan clean, and the report structured with the evidence named.
+    .solution = sudo rm /etc/cron.d/portal-updates, sudo rkhunter --check, then nano recovery-report.md

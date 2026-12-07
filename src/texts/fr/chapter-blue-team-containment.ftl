@@ -82,7 +82,9 @@ blue-team-containment-debrief-evidence-lost =
   L'ordre compte dans la réponse à incident : préserver, puis contenir,
   puis retirer. Redémarrez le chapitre et gardez les preuves d'abord.
 
-blue-team-containment-event-evidence = Les preuves sont à l'abri : la copie est dans votre home et sa somme est dans les notes.
+blue-team-containment-event-preserve = Les preuves sont à l'abri : la copie est dans votre home et sa somme est dans les notes.
+
+blue-team-containment-event-order = Vous avez retiré le fichier planté alors que la machine était encore grande ouverte : le pare-feu est inactif. Le confinement tient toujours — mais isolez d'abord, puis préservez, puis retirez : cet ordre est ce qui vous garde la main.
 
 blue-team-containment-event-evidence-lost = Le fichier planté a disparu, et rien n'a noté ce qu'il était : ni copie, ni somme de contrôle. La preuve de l'incident vient de partir avec lui.
 
@@ -107,6 +109,8 @@ blue-team-containment-step-welcome = Bienvenue dans la phase de confinement
 
 blue-team-containment-step-isolate = Isoler le système compromis
 
+blue-team-containment-step-preserve = Préserver les preuves avant de retirer quoi que ce soit
+
 blue-team-containment-step-remove-threats = Retirer l'accès de l'attaquant et le fichier planté
 
 blue-team-containment-step-verify = Vérifier que le système est confiné
@@ -118,6 +122,8 @@ blue-team-containment-step-end = Confinement terminé
 blue-team-containment-step-welcome-ok = Phase de confinement commencée.
 
 blue-team-containment-step-isolate-ok = Vous avez isolé le système.
+
+blue-team-containment-step-preserve-ok = Vous avez préservé les preuves.
 
 blue-team-containment-step-remove-threats-ok = Vous avez retiré la menace.
 

@@ -67,3 +67,39 @@ hint-blue-team-hardening-document =
 hint-blue-team-hardening-end =
     .lead = Le but vérifie sshd_config (pas de connexion root) et le rapport que vous avez écrit.
     .solution = sudo nano /etc/ssh/sshd_config, puis nano hardening-report.md
+
+hint-blue-team-detection-survey =
+    .lead = Avant de chercher, connaissez la machine que vous défendez : ss liste, telle que la machine la voit, ce qui est en écoute et sur quel port.
+    .solution = sudo ss -tlnp
+
+hint-blue-team-investigation-persistence =
+    .lead = La persistance se cache dans les tâches planifiées de la machine. rkhunter ne lit pas /etc/cron.d — regardez-y vous-même.
+    .solution = ls -la /etc/cron.d/
+
+hint-blue-team-containment-preserve =
+    .lead = L'horloge des preuves : copiez le fichier planté et consignez sa somme de contrôle AVANT de le retirer — une fois parti, plus rien ne peut dire ce qu'il était.
+    .solution = cp /tmp/.portal-updates portal-updates-evidence, puis sha256sum portal-updates-evidence, puis nano containment-steps.md
+
+hint-blue-team-recovery-timeline =
+    .lead = La chronologie vient des sources : le journal de l'application donne le quand ; la tâche cron donne ce qui est resté. Lisez la tâche pour savoir ce qu'elle ferait.
+    .solution = cat /var/log/redfort-app/access.log, puis ls -la /etc/cron.d/ et cat /etc/cron.d/portal-updates, puis nano timeline.md
+
+hint-blue-team-recovery-eradicate =
+    .lead = Le confinement a retiré le fichier planté ; la tâche cron le replanterait. L'éradication retire le mécanisme, pas le symptôme.
+    .solution = sudo rm /etc/cron.d/portal-updates
+
+hint-blue-team-recovery-recover =
+    .lead = La récupération se vérifie, elle ne se suppose pas : les services répondent à ss en personne, et systemd les a actifs.
+    .solution = sudo ss -tlnp
+
+hint-blue-team-recovery-verify =
+    .lead = L'incident se clôt sur l'étape de vérification : un dernier scan, propre, sur la machine débarrassée de la persistance.
+    .solution = sudo rkhunter --check
+
+hint-blue-team-recovery-document =
+    .lead = Le rapport a besoin d'une structure qu'une passation peut utiliser : des sections, les constats classés (1., 2., ...), et les preuves nommées par leur chemin.
+    .solution = nano recovery-report.md
+
+hint-blue-team-recovery-end =
+    .lead = Le but vérifie trois choses, sur l'état : la tâche cron partie, le dernier scan propre, et le rapport structuré avec les preuves nommées.
+    .solution = sudo rm /etc/cron.d/portal-updates, sudo rkhunter --check, puis nano recovery-report.md

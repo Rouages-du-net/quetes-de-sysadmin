@@ -49,6 +49,8 @@ blue-team-detection-step-welcome = Welcome to detection phase
 
 blue-team-detection-step-check-logs = Check system logs for suspicious activity
 
+blue-team-detection-step-survey = Survey the machine you defend
+
 blue-team-detection-step-identify-threats = Identify potential threats from logs
 
 blue-team-detection-step-document = Document findings in incident-log.md
@@ -58,6 +60,8 @@ blue-team-detection-step-end = Detection complete
 blue-team-detection-step-welcome-ok = Detection phase started.
 
 blue-team-detection-step-check-logs-ok = You have checked the system logs.
+
+blue-team-detection-step-survey-ok = You have surveyed what the machine exposes.
 
 blue-team-detection-step-identify-threats-ok = You have identified threats.
 
@@ -89,6 +93,10 @@ blue-team-detection-debrief =
   In the next phase, you will use rkhunter to perform a more thorough
   investigation of the machine itself.
 
+  Further reading: NIST SP 800-61, the Computer Security Incident
+  Handling Guide (detection is its first phase):
+  https://csrc.nist.gov/pubs/sp/800/61/r2/final
+
 ## Common Messages
 blue-team-incident-log-md =
   # Incident Log
@@ -111,6 +119,8 @@ blue-team-incident-log-md =
 
 ## Event messages
 blue-team-detection-event-check-logs = You read the logs. The application's access log tells the story; auth.log has nothing on it.
+
+blue-team-detection-event-survey = You know the machine you defend: ss lists, from the machine itself, what listens — sshd, smbd, the portal, and what Apache opened.
 
 blue-team-detection-event-identify-threats = The exercise desk's address is in your incident log.
 

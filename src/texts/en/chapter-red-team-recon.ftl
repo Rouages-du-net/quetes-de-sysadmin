@@ -132,6 +132,9 @@ red-team-recon-debrief =
   
   Remember: Always document your findings and stay within the authorized scope.
 
+  Further reading: the nmap reference guide (what -sV, -p and -oN really do):
+  https://nmap.org/book/man.html
+
 ## Common Messages
 red-team-notes-md = 
   # Penetration Test Notes

@@ -6574,6 +6574,7 @@
     "chapter-blue-team-detection.ftl",
     "chapter-blue-team-hardening.ftl",
     "chapter-blue-team-investigation.ftl",
+    "chapter-blue-team-recovery.ftl",
     "chapter-firewall.ftl",
     "hints-blue-team.ftl"
    ],
@@ -6596,8 +6597,8 @@
       "sudo",
       "ss"
      ],
-     "events": 4,
-     "minutes": 20
+     "events": 5,
+     "minutes": 25
     },
     {
      "id": "blue-team-investigation",
@@ -6617,8 +6618,8 @@
       "sudo",
       "rkhunter"
      ],
-     "events": 4,
-     "minutes": 20
+     "events": 5,
+     "minutes": 25
     },
     {
      "id": "blue-team-containment",
@@ -6643,8 +6644,8 @@
       "rm",
       "rkhunter"
      ],
-     "events": 6,
-     "minutes": 20
+     "events": 7,
+     "minutes": 25
     },
     {
      "id": "blue-team-hardening",
@@ -6668,6 +6669,29 @@
      ],
      "events": 5,
      "minutes": 25
+    },
+    {
+     "id": "blue-team-recovery",
+     "number": 5,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ss",
+      "rm",
+      "rkhunter"
+     ],
+     "events": 6,
+     "minutes": 30
     }
    ]
   },

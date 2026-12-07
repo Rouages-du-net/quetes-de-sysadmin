@@ -60,6 +60,10 @@ red-team-vuln-debrief =
   
   Suite : utilisez metasploit pour exploiter l'une de ces vulnérabilités.
 
+  Pour aller plus loin : Exploit-DB, l'archive que le vrai searchsploit
+  interroge (la base de cette histoire est fictive, le flux est le même) :
+  https://www.exploit-db.com/
+
 red-team-vuln-research = Recherche de vulnérabilités
     .summary = Utilisez searchsploit pour trouver des vulnérabilités connues pour les services découverts. Recherchez les CVE et identifiez les vecteurs d'attaque potentiels.
 

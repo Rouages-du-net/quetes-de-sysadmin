@@ -63,7 +63,8 @@ blue-team-investigation-debrief =
   /tmp, et la machine accepte les connexions root par SSH — le prochain
   point d'appui si le mot de passe fuite.
 
-  Suite : passez au confinement de la menace.
+  Suite : passez au confinement de la menace — dans le bon ordre : préservez
+  d'abord les preuves, puis retirez.
 
 ## Étapes et indices (traductions des textes du moteur)
 blue-team-investigation = Investigation
@@ -86,6 +87,8 @@ blue-team-investigation-step-run-scan = Lancer le scan rkhunter
 
 blue-team-investigation-step-analyze-results = Analyser les résultats du scan
 
+blue-team-investigation-step-persistence = Regarder où la persistance se cache
+
 blue-team-investigation-step-document = Documenter les découvertes de l'investigation
 
 blue-team-investigation-step-end = Investigation terminée
@@ -96,6 +99,8 @@ blue-team-investigation-step-run-scan-ok = Vous avez lancé le scan rkhunter.
 
 blue-team-investigation-step-analyze-results-ok = Vous avez analysé les résultats.
 
+blue-team-investigation-step-persistence-ok = Vous avez regardé où la persistance se cache.
+
 blue-team-investigation-step-document-ok = Vous avez documenté vos découvertes.
 
 blue-team-investigation-step-end-ok = Investigation terminée !
@@ -104,6 +109,8 @@ blue-team-investigation-step-end-ok = Investigation terminée !
 blue-team-investigation-event-run-scan = rkhunter a tourné : la configuration et les fichiers de la machine décident de ce qu'il rapporte.
 
 blue-team-investigation-event-analyze-results = Deux avertissements, deux endroits à vérifier : /tmp et /etc/ssh/sshd_config.
+
+blue-team-investigation-event-persistence = /etc/cron.d/ abrite une tâche planifiée par l'outil de l'exercice. rkhunter ne lit jamais ce répertoire — un scanner cherche des indicateurs connus, pas chaque fichier déposé. Retenez ce dossier pour la phase d'éradication.
 
 blue-team-investigation-event-document = Les découvertes du scan sont écrites.
 

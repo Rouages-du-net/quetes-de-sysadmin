@@ -322,6 +322,19 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       if (!fr) expect(all).toContain('preserve, then contain, then remove');
     });
 
+    it('blue team, chapter 3 — the order lesson: removing while the machine is still wide open fires the order event; the containment still completes', () => {
+      const { s, play } = part('blue-team-containment', BLUE_PASSWORD);
+      // The planted file removed while the firewall is off: the order
+      // lesson fires — isolate first, then preserve, then remove.
+      let all = play(['sudo rm /tmp/.portal-updates']);
+      contains(all, 'la machine était encore grande ouverte');
+      if (!fr) expect(all).toContain('still wide open');
+      expect(s.finished).toBe(false);
+      // Not a dead end: the containment completes once the firewall is on.
+      all += '\n' + play(['sudo ufw enable']);
+      expect(s.finished).toBe(true);
+    });
+
     it('blue team, chapter 3 — the evidence clock: a copy and its checksum taken before the removal keep the proof; the clean debrief ends it', () => {
       const { s, play, edit } = part('blue-team-containment', BLUE_PASSWORD);
       // Isolate first, then preserve BEFORE removing: the copy in the home,
@@ -360,5 +373,53 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       contains(all, 'Aucun fichier suspect trouvé');
       all += '\n' + edit('nano hardening-report.md', (t) => `${t}\nUpdates installed; PermitRootLogin no; the planted file removed; final rkhunter scan is clean.`);
       expect(s.finished).toBe(true);
+    });
+
+    it('blue team, chapter 5 — eradicate and recover: the persistence the scanner missed; an unstructured report is a false lead; the clean scan closes the incident', () => {
+      const { s, play, edit } = part('blue-team-recovery', BLUE_PASSWORD);
+      // The chapter opens as hardening left it: contained AND hardened —
+      // and the exercise's persistence is still there (the scanner's blind
+      // spot: rkhunter never reads /etc/cron.d).
+      expect((s.read('/etc/ssh/sshd_config') ?? '').includes('PermitRootLogin no')).toBe(true);
+      expect((s.state.ufw as { enabled: boolean }).enabled).toBe(true);
+      expect(s.exists('/etc/cron.d/portal-updates')).toBe(true);
+      // False lead: the clean scan alone closes nothing — the cron task is
+      // still on the machine.
+      let all = play(['sudo rkhunter --check']);
+      expect(all).toContain('[ OK ]');
+      expect(s.finished).toBe(false);
+      // The timeline: the log gives the when, the drop-in gives the
+      // what-stayed — a task that re-drops the payload.
+      all += '\n' + play(['cat /var/log/redfort-app/access.log', 'ls -la /etc/cron.d/', 'cat /etc/cron.d/portal-updates']);
+      contains(all, 'replante la charge utile toutes les 15 minutes');
+      if (!fr) expect(all).toContain('re-drops the payload every 15 minutes');
+      // Eradication: the mechanism, not the symptom.
+      all += '\n' + play(['sudo rm /etc/cron.d/portal-updates']);
+      contains(all, 'l\'éradication a retiré le mécanisme');
+      if (!fr) expect(all).toContain('eradication removed the mechanism');
+      expect(s.finished).toBe(false);
+      // Recovery, verified in person: ss shows the services listening.
+      all += '\n' + play(['sudo ss -tlnp']);
+      expect(all).toContain('LISTEN');
+      contains(all, 'La récupération se vérifie');
+      if (!fr) expect(all).toContain('Recovery is verified, not assumed');
+      // Verification: the final scan, clean, on the machine the persistence
+      // is gone from — and still the report is missing.
+      all += '\n' + play(['sudo rkhunter --check']);
+      expect(all).toContain('[ OK ]');
+      expect(s.finished).toBe(false);
+      // False lead: a report without the structure — no ranked findings, no
+      // evidence named.
+      all += '\n' + edit('nano recovery-report.md', (t) => `${t}\nRemoved the cron task; the scan is clean.`);
+      expect(s.finished).toBe(false);
+      // The solution: the structured report — sections, findings ranked,
+      // the evidence named by its path.
+      all += '\n' + edit('nano recovery-report.md', (t) => `${t}\n## Findings\n\n1. Persistence: /etc/cron.d/portal-updates, a task that would re-drop the payload every 15 minutes. Evidence: the file itself, read during the timeline; rkhunter never flagged it.\n2. The symptom: /tmp/.portal-updates, removed during containment (containment-steps.md).\n\n## Remediation\n\n1. The cron task deleted; rkhunter run again: clean.\n\n## Verification\n\n1. Final rkhunter scan clean; ss shows sshd, Apache, smbd and the portal listening.`);
+      expect(s.finished).toBe(true);
+      // The debrief closes on the verification, with the reference that
+      // frames the phase.
+      contains(all, 'Éradication et récupération terminées');
+      if (!fr) expect(all).toContain('Eradication and Recovery Complete');
+      expect(all).toContain('csrc.nist.gov');
     });
   });

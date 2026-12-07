@@ -81,6 +81,10 @@ red-team-vuln-debrief =
   Remember: In a real penetration test, you would verify each vulnerability
   manually before attempting exploitation.
 
+  Further reading: Exploit-DB, the archive the real searchsploit queries
+  (this story's database is fictitious, the workflow is the same):
+  https://www.exploit-db.com/
+
 red-team-vulnerabilities-txt = 
   # Vulnerability Research Results
   

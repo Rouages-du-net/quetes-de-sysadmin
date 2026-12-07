@@ -49,6 +49,8 @@ blue-team-investigation-step-run-scan = Run rkhunter scan
 
 blue-team-investigation-step-analyze-results = Analyze the scan results
 
+blue-team-investigation-step-persistence = Look where persistence hides
+
 blue-team-investigation-step-document = Document investigation findings
 
 blue-team-investigation-step-end = Investigation complete
@@ -58,6 +60,8 @@ blue-team-investigation-step-welcome-ok = Investigation phase started.
 blue-team-investigation-step-run-scan-ok = You have run the rkhunter scan.
 
 blue-team-investigation-step-analyze-results-ok = You have analyzed the results.
+
+blue-team-investigation-step-persistence-ok = You have looked where persistence hides.
 
 blue-team-investigation-step-document-ok = You have documented your findings.
 
@@ -84,7 +88,8 @@ blue-team-investigation-debrief =
   the password leaks.
 
   In the next phase, you will take steps to contain the threat and
-  prevent further damage.
+  prevent further damage — in the right order: preserve the evidence
+  first, then remove.
 
 blue-team-scan-results-md =
   # RKHunter Scan Results
@@ -106,5 +111,7 @@ blue-team-scan-results-md =
 blue-team-investigation-event-run-scan = rkhunter ran: the machine's configuration and files decide what it reports.
 
 blue-team-investigation-event-analyze-results = Two warnings, two places to check: /tmp and /etc/ssh/sshd_config.
+
+blue-team-investigation-event-persistence = /etc/cron.d/ holds a task the drill's tool scheduled. rkhunter never reads that directory — a scanner checks known indicators, not every drop-in. Remember this folder for the eradication phase.
 
 blue-team-investigation-event-document = The findings are written down.

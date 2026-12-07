@@ -11,7 +11,11 @@
 //     allowed, the planted file in /tmp) and goes into scan-results.md;
 //   - Containment: ufw on, the exercise desk's address blocked, the
 //     planted file removed;
-//   - Hardening: updates, sshd_config (no root login), final scan, report.
+//   - Hardening: updates, sshd_config (no root login), final scan, report;
+//   - Eradicate and recover: the persistence the scanner missed (the
+//     exercise's cron drop-in, found by the timeline), the services verified
+//     with ss, the final clean scan — the incident closes on the VERIFICATION
+//     step (NIST SP 800-61's last phase), on a structured report.
 // The tools read the machine's state, like on the Red Team's chapters.
 
 import { f, player, path, d, type Chapter, type Directory } from '../world';
@@ -30,6 +34,9 @@ const ATTACKER = DESK_IP;
 // The proof of execution the exercise planted, root's scan finds and
 // containment removes.
 const PLANTED = '/tmp/.portal-updates';
+// The persistence the scanner misses: the exercise's cron drop-in, found by
+// the timeline (rkhunter never reads /etc/cron.d), removed by eradication.
+const CRON = '/etc/cron.d/portal-updates';
 
 const root = { owner: 'root' };
 const file = (content: string, owner = 'root', mode?: string) => f(content, { lines: true, owner, ...(mode ? { mode } : {}) });
@@ -42,6 +49,13 @@ const plantedGone = (j: Game) => !j.exists(PLANTED);
 const read = (j: Game, key: string) => j.read(path(j.t, `${M}/${key}`)) ?? '';
 // A notes file counts as written once it differs from the template it starts with.
 const written = (j: Game, key: string) => j.state[`initial-${key}`] !== undefined && read(j, key) !== j.state[`initial-${key}`];
+// A report counts when its STRUCTURE is there: sections (headings), the
+// findings ranked (a numbered list), and the evidence named. The check is on
+// the shape, not on the words — the analyst writes it in any language.
+const structured = (j: Game, key: string, evidence: string) => {
+  const text = read(j, key);
+  return /^#+ /m.test(text) && /^1[.)] /m.test(text) && /^2[.)] /m.test(text) && text.includes(evidence);
+};
 
 // The machine the analyst works on: redfort.internal as the exercise left
 // it, plus /etc/sudoers (the console access) and the SOC's documents in
@@ -131,7 +145,7 @@ export const detection: Chapter = {
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['check-logs', 'identify-threats', 'document', 'end'],
+  steps: ['check-logs', 'survey', 'identify-threats', 'document', 'end'],
   password: PASSWORD,
   accounts: accounts(),
   state: () => ({ ...redfortState(), rkhunter: { findings: [], scanned: false }, apt: aptState() }),
@@ -150,6 +164,12 @@ export const detection: Chapter = {
       id: 'check-logs',
       condition: (j) => j.last.commands.some((c) => c.some((a) => a.includes('/var/log') || a.includes('access.log'))),
       message: (j) => j.t('blue-team-detection-event-check-logs'),
+    },
+    {
+      // Know the machine you defend: what listens, as the machine says it.
+      id: 'survey',
+      condition: (j) => ran(j, 'ss'),
+      message: (j) => j.t('blue-team-detection-event-survey'),
     },
     {
       id: 'identify-threats',
@@ -180,7 +200,7 @@ export const investigation: Chapter = {
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['run-scan', 'analyze-results', 'document', 'end'],
+  steps: ['run-scan', 'analyze-results', 'persistence', 'document', 'end'],
   password: PASSWORD,
   accounts: accounts(),
   state: () => ({ ...redfortState(), rkhunter: { findings: [], scanned: false }, apt: aptState() }),
@@ -201,6 +221,14 @@ export const investigation: Chapter = {
       id: 'analyze-results',
       condition: (j) => scanned(j) && (ran(j, 'ls') || ran(j, 'grep')),
       message: (j) => j.t('blue-team-investigation-event-analyze-results'),
+    },
+    {
+      // Where persistence hides: the drop-in cron directory. The scanner
+      // never reads it — the analyst's own eyes have to (the eradication
+      // chapter's finding is here in plain sight).
+      id: 'persistence',
+      condition: (j) => j.last.commands.some((c) => c.some((a) => a.includes('cron'))),
+      message: (j) => j.t('blue-team-investigation-event-persistence'),
     },
     {
       id: 'document',
@@ -227,7 +255,7 @@ export const containment: Chapter = {
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['isolate', 'remove-threats', 'document', 'end'],
+  steps: ['isolate', 'preserve', 'remove-threats', 'document', 'end'],
   password: PASSWORD,
   accounts: accounts(),
   state: () => ({ ...redfortState(), rkhunter: { findings: [], scanned: false }, apt: aptState() }),
@@ -249,13 +277,21 @@ export const containment: Chapter = {
   afterCommand: reRead('containment-steps.md'),
   events: [
     { id: 'isolate', condition: (j) => !!firewall(j)?.enabled, message: (j) => j.t('blue-team-containment-event-isolate') },
+    {
+      // The ordered containment, second step: the proof is kept before
+      // anything is removed (the same check the evidence clock reads).
+      id: 'preserve',
+      condition: evidencePreserved,
+      message: (j) => j.t('blue-team-containment-event-preserve'),
+    },
     { id: 'remove-threats', condition: plantedGone, message: (j) => j.t('blue-team-containment-event-remove-threats') },
     {
-      // The evidence clock, kept: the copy is in the SOC's home and its
-      // checksum is in the notes — taken before the removal.
-      id: 'evidence',
-      condition: evidencePreserved,
-      message: (j) => j.t('blue-team-containment-event-evidence'),
+      // The order lesson, when it is broken: the file is gone while the
+      // machine is still wide open. Not a dead end — the containment still
+      // holds — but the debrief and the report will say it.
+      id: 'order',
+      condition: (j) => plantedGone(j) && !firewall(j)?.enabled,
+      message: (j) => j.t('blue-team-containment-event-order'),
     },
     {
       // The evidence clock, lost: the file is gone and nothing can say
@@ -316,6 +352,8 @@ export const hardening: Chapter = {
     { id: 'verify', condition: scanned, message: (j) => j.t('blue-team-hardening-event-verify') },
     {
       // The report names what was done — and sshd_config actually says it.
+      // (Its template already carries the structure; the structural check
+      // is the recovery chapter's report, whose template does not.)
       id: 'document',
       condition: (j) =>
         written(j, 'hardening-report.md') &&
@@ -331,4 +369,93 @@ export const hardening: Chapter = {
   ],
 };
 
-export const blueTeam = [detection, investigation, containment, hardening];
+// Chapter 5: Eradicate and recover — the phase the drill ends on: the
+// persistence containment never saw, the services verified, the final
+// clean scan. The VERIFICATION step closes the incident (NIST SP 800-61's
+// last phase), not the report alone.
+export const recovery: Chapter = {
+  id: 'blue-team-recovery',
+  number: 5,
+  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'id', 'whoami', 'sudo', 'ss', 'rm', 'rkhunter'],
+  home: M,
+  welcome: 'welcome.txt',
+  names: true,
+  final: 'end',
+  steps: ['timeline', 'eradicate', 'recover', 'verify', 'document', 'end'],
+  password: PASSWORD,
+  accounts: accounts(),
+  state: () => ({ ...redfortState(), rkhunter: { findings: [], scanned: false }, apt: aptState() }),
+  initialise: (j) => {
+    // The machine as hardening left it: contained (firewall on, the desk
+    // denied, the planted file gone) AND hardened (root login off, updates
+    // done). The exercise's persistence is still there — the scanner
+    // missed it; the timeline finds it.
+    boot(j, true);
+    const sshd = j.find('/etc/ssh/sshd_config');
+    if (sshd?.type === 'file' && typeof sshd.content === 'string') sshd.content = sshd.content.replace('PermitRootLogin yes', 'PermitRootLogin no');
+    notes(j, 'timeline.md');
+    notes(j, 'recovery-report.md');
+  },
+  createWorld: (t) =>
+    socWorld(t, {
+      'welcome.txt': f('blue-team-recovery-welcome-txt', { lines: true }),
+      'incident-log.md': f('blue-team-incident-log-md', { lines: true, owner: player(t) }),
+      'containment-steps.md': f('blue-team-containment-steps-md', { lines: true, owner: player(t) }),
+      'timeline.md': f('blue-team-recovery-timeline-md', { lines: true, owner: player(t) }),
+      'recovery-report.md': f('blue-team-recovery-report-md', { lines: true, owner: player(t) }),
+    }),
+  afterCommand: (j) => {
+    reRead('recovery-report.md')(j);
+    // The timeline's flag: the analyst has actually looked into the cron
+    // drop-in (the file exists from the boot — reading it is the step).
+    if (j.last.commands.some((c) => c.some((a) => a.includes('cron'))) && (j.read(CRON) ?? '') !== '') j.state['cron-read'] = true;
+  },
+  events: [
+    {
+      // The timeline, reconstructed by hand: the log gives the when, the
+      // cron drop-in gives the what-stayed. Reading the task is the step.
+      id: 'timeline',
+      condition: (j) => j.state['cron-read'] === true,
+      message: (j) => j.t('blue-team-recovery-event-timeline'),
+    },
+    {
+      // Eradication: the persistence is removed, not just the symptom
+      // containment already took away.
+      id: 'eradicate',
+      condition: (j) => !j.exists(CRON),
+      message: (j) => j.t('blue-team-recovery-event-eradicate'),
+    },
+    {
+      // Recovery: the services the incident touched are up, verified in
+      // person with ss (the machine's own answer, not a hope).
+      id: 'recover',
+      condition: (j) => {
+        const sd = j.state.systemd as { services: Record<string, { state: string }> } | undefined;
+        const up = sd ? ['ssh', 'apache2', 'smbd', 'redfort-app'].every((n) => sd.services[n]?.state === 'active') : false;
+        return up && ran(j, 'ss');
+      },
+      message: (j) => j.t('blue-team-recovery-event-recover'),
+    },
+    {
+      // Verification closes the incident: the final scan, on the machine
+      // the persistence is gone from.
+      id: 'verify',
+      condition: (j) => scanned(j) && !j.exists(CRON),
+      message: (j) => j.t('blue-team-recovery-event-verify'),
+    },
+    {
+      // The report's structure counts: sections, ranked findings, the
+      // evidence named — the shape a handover needs, in any language.
+      id: 'document',
+      condition: (j) => written(j, 'recovery-report.md') && structured(j, 'recovery-report.md', CRON),
+      message: (j) => j.t('blue-team-recovery-event-document'),
+    },
+    {
+      id: 'end',
+      condition: (j) => !j.exists(CRON) && scanned(j) && written(j, 'recovery-report.md') && structured(j, 'recovery-report.md', CRON),
+      message: (j) => j.t('blue-team-recovery-debrief'),
+    },
+  ],
+};
+
+export const blueTeam = [detection, investigation, containment, hardening, recovery];

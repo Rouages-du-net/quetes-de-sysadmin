@@ -69,6 +69,10 @@ blue-team-detection-debrief =
 
   Suite : utilisez rkhunter pour analyser la machine elle-même.
 
+  Pour aller plus loin : NIST SP 800-61, le guide de gestion des incidents
+  de sécurité informatique (la détection en est la première phase) :
+  https://csrc.nist.gov/pubs/sp/800/61/r2/final
+
 ## Étapes et indices (traductions des textes du moteur)
 blue-team-detection = Détection
     .summary = Relire le journal d'accès de l'application pour détecter les traces de l'exercice. Identifier la source et l'outil à partir des entrées de journal.
@@ -95,6 +99,8 @@ blue-team-detection-step-welcome = Bienvenue dans la phase de détection
 
 blue-team-detection-step-check-logs = Consulter les journaux système pour une activité suspecte
 
+blue-team-detection-step-survey = Faire le tour de la machine que vous défendez
+
 blue-team-detection-step-identify-threats = Identifier les menaces potentielles dans les journaux
 
 blue-team-detection-step-document = Documenter vos découvertes dans incident-log.md
@@ -105,6 +111,8 @@ blue-team-detection-step-welcome-ok = Phase de détection commencée.
 
 blue-team-detection-step-check-logs-ok = Vous avez consulté les journaux système.
 
+blue-team-detection-step-survey-ok = Vous avez fait le tour de ce que la machine expose.
+
 blue-team-detection-step-identify-threats-ok = Vous avez identifié des menaces.
 
 blue-team-detection-step-document-ok = Vous avez documenté vos découvertes.
@@ -113,6 +121,8 @@ blue-team-detection-step-end-ok = Détection terminée !
 
 ## Messages d'événements
 blue-team-detection-event-check-logs = Vous avez lu les journaux. Le journal d'accès de l'application raconte l'histoire ; auth.log n'en dit rien.
+
+blue-team-detection-event-survey = Vous connaissez la machine que vous défendez : ss liste, depuis la machine elle-même, ce qui est en écoute — sshd, smbd, le portail, et ce qu'Apache a ouvert.
 
 blue-team-detection-event-identify-threats = L'adresse du pupitre de l'exercice est dans votre journal d'incident.
 

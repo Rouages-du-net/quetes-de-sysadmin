@@ -5935,17 +5935,18 @@ the chapter. The chapter opens with the session already established: the
 proof of execution and the log line the exploit left are on the machine from
 the start.
 
-## Story 55: Blue Team (four chapters)
+## Story 55: Blue Team (five chapters)
 
 Blue Team is an incident response drill that teaches defensive security
 concepts. It is the other half of the Red Team's incident: the SOC analyst
 of blueshield gets the console of redfort.internal (192.0.2.29) as the
 authorized exercise left it — the exercise's traces in the portal
-application's access log, its proof of execution in /tmp. The world IS the
-machine (the same `redfortWorld`/`redfortState` the Red Team chapters
-probe): Apache, the flawed application, Samba, the logs the exercise's
-commands really wrote. "You broke in, now you find yourself." The story
-opens after "The Scope" (the audit story's chapter on writing an
+application's access log, its proof of execution in /tmp, and the
+persistence its tool scheduled in /etc/cron.d (which rkhunter never reads).
+The world IS the machine (the same `redfortWorld`/`redfortState` the Red
+Team chapters probe): Apache, the flawed application, Samba, the logs the
+exercise's commands really wrote. "You broke in, now you find yourself."
+The story opens after "The Scope" (the audit story's chapter on writing an
 engagement's scope), like Red Team: the two security stories run in
 parallel, and the security path guides the order — Red Team first, then
 the Ghost Net.
@@ -5961,6 +5962,7 @@ the Ghost Net.
 | Step | Command learnt |
 |---|---|
 | Check the app's log | `cat /var/log/redfort-app/access.log` |
+| Survey the machine | `sudo ss -tlnp` |
 | Follow one address | `grep 192.0.2.36 /var/log/redfort-app/access.log` |
 | Name the tool | `grep -i metasploit /var/log/redfort-app/access.log` |
 | Document | Edit `incident-log.md` |
@@ -5979,7 +5981,13 @@ of the POST that got in).
 | Run rkhunter | `sudo rkhunter --check` |
 | Confirm the file | `ls -la /tmp/` |
 | Confirm the config | `grep PermitRootLogin /etc/ssh/sshd_config` |
+| Look where persistence hides | `ls -la /etc/cron.d/` |
 | Document | Edit `scan-results.md` |
+
+The persistence step is the drill's foreshadowing: /etc/cron.d/ holds a
+task the exercise's tool scheduled, and rkhunter never reads that
+directory — a scanner checks known indicators, not every drop-in. The
+event says so; the eradication chapter (5) cashes it in.
 
 Goal checked on the state: rkhunter ran on the machine (root login
 allowed, /tmp/.portal-updates planted) and `scan-results.md` names the
@@ -5992,8 +6000,13 @@ of them don't finish the chapter.
 |---|---|
 | Enable firewall | `sudo ufw enable` |
 | Block the source | `sudo ufw deny from 192.0.2.36` |
+| Preserve the evidence | `cp /tmp/.portal-updates portal-updates-evidence`, `sha256sum portal-updates-evidence` |
 | Remove the planted file | `sudo rm /tmp/.portal-updates` |
 | Document | Edit `containment-steps.md` |
+
+Containment has an order: isolate, preserve, remove. An event notes when
+the firewall is on and the planted file gone — the containment holds —
+and the debrief points at the copy-and-checksum step the analyst skipped.
 
 False lead: the firewall on, but the planted file left in place.
 
@@ -6030,3 +6043,42 @@ securely (root login disabled), final rkhunter scan shows 0 warnings (the
 scan reads the machine, so the clean report is earned). The report only
 counts once sshd_config really says `PermitRootLogin no` — the hardening
 report is checked against the machine's state, not only against its text.
+
+### Chapter 5 … Eradicate and recover
+
+| Step | Command learnt |
+|---|---|
+| Rebuild the timeline | `cat /var/log/redfort-app/access.log`, `ls -la /etc/cron.d/`, `cat /etc/cron.d/portal-updates` |
+| Eradicate the persistence | `sudo rm /etc/cron.d/portal-updates` |
+| Recover the services | `sudo ss -tlnp` |
+| Verify | `sudo rkhunter --check` |
+| Document | Edit `recovery-report.md` |
+
+The chapter opens on the machine as hardening left it: contained and
+hardened, but the cron drop-in still in /etc/cron.d — the persistence
+containment never saw and rkhunter never reads. The timeline is
+reconstructed by hand from two sources: the application's log gives the
+when, the cron task gives the what-stayed (reading it is the step).
+
+Eradication removes the mechanism, not just the symptom containment
+already took away: the cron task would re-drop the planted file. Recovery
+is verified in person — `ss` answers for the services the incident
+touched — and verification closes the incident (NIST SP 800-61's last
+phase): a final scan, clean, on the machine the persistence is gone from.
+
+False leads: running rkhunter alone (the scanner misses /etc/cron.d —
+the drill's lesson, cashed in from chapter 2), and an unstructured
+report (the goal wants sections, the findings ranked, and the evidence
+path named — a template that fills itself would defeat the check).
+
+Goal checked on the state: the cron task gone AND the final scan clean
+AND `recovery-report.md` structured — headings, findings ranked (1., 2.,
+…) and the evidence path (`/etc/cron.d/portal-updates`) named. The
+report's template carries the headings but not the ranking or the
+reference: the structure comes from the analyst's own writing, in any
+language.
+
+The debrief links the official reference — NIST SP 800-61 (Incident
+Handling Guide), whose last phase is exactly this verify step — and ends
+on the lesson: a scanner checks known indicators, so eradication is a
+human's job; rkhunter alone never saw the drop-in.

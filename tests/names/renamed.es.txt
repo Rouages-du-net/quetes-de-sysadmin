@@ -2115,6 +2115,14 @@ blue-team-hardening
   /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
+blue-team-recovery
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
+  /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
 desk
   /home/you → /home/tu
   /home/you/welcome.txt → /home/tu/bienvenida.txt

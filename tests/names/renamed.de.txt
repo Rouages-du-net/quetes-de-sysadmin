@@ -2095,6 +2095,14 @@ blue-team-hardening
   /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
   /home/du/welcome.txt → /home/du/willkommen.txt
 
+blue-team-recovery
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
 desk
   /home/you → /home/du
   /home/you/welcome.txt → /home/du/willkommen.txt

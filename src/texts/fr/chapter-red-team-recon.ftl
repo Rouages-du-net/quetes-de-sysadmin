@@ -115,6 +115,10 @@ red-team-recon-debrief =
   
   Suite : utilisez searchsploit pour chercher des vulnérabilités de ces services.
 
+  Pour aller plus loin : le guide de référence de nmap (ce que -sV, -p et
+  -oN font vraiment) :
+  https://nmap.org/book/man.html
+
 ## Étapes et indices (traductions des textes du moteur)
 red-team-recon = Reconnaissance
     .summary = Scanner le système cible pour identifier les ports ouverts et les services en cours d'exécution. Utilisez nmap pour réaliser un scan complet.
