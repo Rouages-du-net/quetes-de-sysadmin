@@ -24,7 +24,7 @@ import { d, f, type Directory, type InternalHost } from './world';
 import type { Game, Shell } from './shell';
 import type { Translate } from '../texts';
 import { newSystemd, systemd } from './systemd';
-import { newFirewall } from './firewall';
+import { newFirewall, verdict } from './firewall';
 import { etcApache2, modulesApache2 } from './apache-debian';
 import { loadApache, answer as apacheAnswer } from './apache';
 import { portState } from './ports';
@@ -484,6 +484,54 @@ const passTime = (j: Game) => {
   if (sd) sd.clock += 90;
 };
 
+// ———— The noise the desk makes, and the defenders' answer ————
+
+// Loud actions add noise on the machine (the chapters call this from their
+// afterCommand, with what the last commands did): a full-port scan, an
+// aggressive timing template, blind exploit shots…
+export const addNoise = (j: Game, n: number): void => {
+  const r = redfortOf(j);
+  if (!r) return;
+  r.state.noise = ((r.state.noise as number | undefined) ?? 0) + n;
+};
+
+// The noise accumulated so far, as the machine has recorded it.
+export const noiseOf = (j: Game): number => (redfortOf(j)?.state.noise as number | undefined) ?? 0;
+
+// Whether the machine's defenders now drop the desk's address: the firewall
+// came up, and this address no longer gets through (verdict on the
+// application's port, like any incoming connection).
+export const deskBanned = (j: Game): boolean => {
+  const r = redfortOf(j);
+  const pf = r?.state.ufw as Parameters<typeof verdict>[0] | undefined;
+  return !!pf?.enabled && verdict(pf, APP_PORT, DESK_IP) !== 'accepted';
+};
+
+// The defenders' answer to the noise: the firewall comes up, the desk's
+// address is denied. nmap then sees every port filtered (portState reads
+// the ufw state), curl times out (redfortCurl checks the same verdict).
+export const banDesk = (j: Game): void => {
+  const r = redfortOf(j);
+  if (!r) return;
+  const pf = r.state.ufw as { enabled: boolean; rules: { action: string; to: string; ports: number[]; forEachOf: string | null }[] };
+  if (pf.enabled && pf.rules.some((x) => x.forEachOf === DESK_IP)) return;
+  pf.enabled = true;
+  pf.rules.push({ action: 'deny', to: r.t('ufw-everywhere'), ports: [], forEachOf: DESK_IP });
+};
+
+// The noise the last commands made, as the chapters' afterCommand computes it:
+// a full-port scan is loud, an aggressive timing template too; each blind
+// exploit shot (a failed attempt) is one more probe the logs record.
+export const noiseFromCommands = (j: Game): number => {
+  let n = 0;
+  for (const c of j.last.commands) {
+    if (c[0] !== 'nmap') continue;
+    if (c.some((a) => a === '-p-' || /^-p0?-?65535$/.test(a) || /^-p1?-?65535$/.test(a))) n += 3;
+    if (c.some((a) => ['-T4', '-T5', '--aggressive'].includes(a))) n += 1;
+  }
+  return n;
+};
+
 // ————— What the desk sees —————
 
 /** The machine, from any shell of the chapter. */
@@ -540,8 +588,14 @@ export function redfortCurl(from: Shell, args: string[]): string | null {
   const path = m[4] || '/';
   const refused = () =>
     from.error(`curl: (7) Failed to connect to ${m[2]} port ${port} after 0 ms: Couldn't connect to server`, 7);
+  const dropped = () =>
+    from.error(`curl: (28) Failed to connect to ${m[2]} port ${port} after 10000 ms: Timeout was reached`, 28);
   const r = redfortOf(from);
   if (!r) return refused();
+  // The defenders drop this address: the packets go nowhere (timeout, like
+  // a filtered port), whatever the services would have answered.
+  const pf = r.state.ufw as Parameters<typeof verdict>[0] | undefined;
+  if (pf?.enabled && verdict(pf, port, DESK_IP) !== 'accepted') return dropped();
   const after = (code: number, body: string) =>
     writeOut === null
       ? ''

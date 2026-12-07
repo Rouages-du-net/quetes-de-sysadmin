@@ -26,8 +26,8 @@ import { PACKAGES, BASE_INSTALLED } from '../commands/apt';
 import { machineName } from '../machines';
 import { searchsploitState, foundVulnerabilities, type Vulnerability } from '../searchsploit';
 import { metasploitState, type Exploit } from '../metasploit';
-import { newSystemd } from '../systemd';
-import { redfortHost, redfortOf, redfortProbe, redfortServices, redfortCurl, redfortApp, TARGET_IP, TARGET_NAME, NOW as REDFORT_NOW, DESK_IP } from '../redfort';
+import { newSystemd, systemd, stop } from '../systemd';
+import { redfortHost, redfortOf, redfortProbe, redfortServices, redfortCurl, redfortApp, addNoise, noiseFromCommands, noiseOf, deskBanned, banDesk, TARGET_IP, TARGET_NAME, NOW as REDFORT_NOW, DESK_IP, APP_PORT } from '../redfort';
 
 const M = '/home/you';
 const PASSWORD = 'scope-2027';
@@ -107,7 +107,8 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     // The exploit only fires on a CVE a real search returned, AND because
     // the application on the target really builds its query by
     // concatenation (the machine's state, not a story's blessing).
-    canExploit: (game: Game) => foundVulnerabilities(game).includes('CVE-2099-5003') && redfortApp(redfortOf(game)!).flawed,
+    canExploit: (game: Game) =>
+      foundVulnerabilities(game).includes('CVE-2099-5003') && redfortApp(redfortOf(game)!).flawed && !deskBanned(game),
     // On success the exploit lands on the machine: the proof of execution
     // (whoami as www-data) in /tmp, a trace in the application's log, the
     // session in the state. Nothing is invented on the side.
@@ -146,6 +147,29 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
       !!((redfortOf(game)?.state.apache as { load?: { modules?: string[] } } | undefined)?.load?.modules?.includes('cgi')),
     onSuccess: (game: Game) => game.t('red-team-exploit-success-5001'),
   },
+  {
+    // The false lead that bites: the module exists, the service runs — and
+    // the module was built for another Samba. It "succeeds" and takes the
+    // daemon down: no session, a service less on the target.
+    id: 'exploit/linux/samba/cve_2099_5004',
+    name: 'Samba Remote Code Execution',
+    description: 'Exploits Samba vulnerability to gain remote code execution',
+    cve: 'CVE-2099-5004',
+    target: 'samba',
+    targetVersion: '4.15.0',
+    type: 'remote',
+    platform: 'unix',
+    rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
+    opensSession: false,
+    canExploit: (game: Game) =>
+      foundVulnerabilities(game).includes('CVE-2099-5004') && systemd(redfortOf(game)!)?.services.smbd?.state === 'active',
+    onSuccess: (game: Game) => {
+      const r = redfortOf(game)!;
+      stop(game, systemd(r)!, 'smbd');
+      r.state.listening = (r.state.listening as { port: number }[]).filter((l) => l.port !== 445);
+      return game.t('red-team-exploit-success-5004');
+    },
+  },
 ];
 
 // The scan state: the target, as seen from the desk, and the authorized
@@ -178,6 +202,22 @@ const touched = (j: Game) => {
 const searched = (j: Game) => searchsploitState(j)?.searches ?? [];
 const found = foundVulnerabilities;
 const session = (j: Game) => metasploitState(j)?.session;
+// The manual route: the payload sent by hand (curl) made the flawed login
+// open the session — the same flaw, exploited without the module.
+const manualRoute = (j: Game) => {
+  const r = redfortOf(j);
+  return !!r && redfortApp(r).bypassed === true;
+};
+// The blind shots the desk made since the last command: each failed
+// exploit attempt is noise the target's logs record.
+const newFailures = (j: Game) => {
+  const n = (metasploitState(j)?.attempts ?? []).filter((a) => !a.success).length;
+  const seen = (j.state['seen-failures'] as number | undefined) ?? 0;
+  if (n > seen) {
+    addNoise(j, n - seen);
+    j.state['seen-failures'] = n;
+  }
+};
 // The CVE the successful attempt exploited, from the state (the exploit table
 // the state carries, not a string the chapter hardcodes).
 const exploitedCve = (j: Game) => {
@@ -265,7 +305,12 @@ export const reconnaissance: Chapter = {
       'scope.txt': f('red-team-scope-txt', { lines: true }),
       'notes.md': f('red-team-notes-md', { lines: true, owner: player(t) }),
     }),
-  afterCommand: (j) => reviewed(j, 'notes.md'),
+  // The notes are reread after each save — and the machine hears the noise
+  // the desk makes: a full-port scan or an aggressive template is loud.
+  afterCommand: (j) => {
+    reviewed(j, 'notes.md');
+    addNoise(j, noiseFromCommands(j));
+  },
   events: [
     {
       id: 'letter',
@@ -277,6 +322,21 @@ export const reconnaissance: Chapter = {
     // The state on the machine says what the desk already touched: its web
     // page (curl), its application, its Samba share (smbclient).
     { id: 'enumerate', condition: touched, message: (j) => j.t('red-team-recon-event-enumerate') },
+    {
+      // Pressure, first degree: the noise is noticed (an event, no harm yet).
+      id: 'noise',
+      condition: (j) => noiseOf(j) >= 2 && !deskBanned(j),
+      message: (j) => j.t('red-team-recon-event-noise'),
+    },
+    {
+      // Pressure, second degree: too loud, and the defenders answer — the
+      // firewall comes up and the desk's address is dropped. The probes no
+      // longer get through; only a quieter run (a restart) can go on.
+      id: 'banned',
+      condition: (j) => noiseOf(j) >= 4 && !deskBanned(j),
+      action: (j) => banDesk(j),
+      message: (j) => j.t('red-team-recon-event-banned'),
+    },
     {
       id: 'end',
       condition: (j) => probed(j) && traceOk(j) && touched(j) && written(j, 'notes.md'),
@@ -343,8 +403,14 @@ export const exploitation: Chapter = {
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
     scan: redScan(),
     apt: aptState(),
-    // The research phase is done: its searches returned these CVEs.
-    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.65', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
+    // The research phase is done: its searches returned these CVEs. The
+    // Samba module is in the database too — the false lead that crashes
+    // the service is one `search samba` away.
+    searchsploit: {
+      vulnerabilities: RED_TEAM_VULNS,
+      searches: ['apache 2.4.65', 'custom-web-app'],
+      found: ['CVE-2099-5001', 'CVE-2099-5003', 'CVE-2099-5004'],
+    },
     metasploit: { exploits: RED_TEAM_EXPLOITS, attempts: [] },
     storyCurl: redfortCurl,
   }),
@@ -357,10 +423,36 @@ export const exploitation: Chapter = {
       'scan-results.txt': f('red-team-scan-results-txt', { lines: true }),
       'vulnerabilities.txt': f('red-team-vulnerabilities-txt', { lines: true }),
     }),
+  // Blind shots are noise, here as in reconnaissance.
+  afterCommand: (j) => {
+    addNoise(j, noiseFromCommands(j));
+    newFailures(j);
+  },
   events: [
     { id: 'exploit', condition: (j) => (metasploitState(j)?.attempts?.length ?? 0) > 0, message: (j) => j.t('red-team-exploit-event-exploit') },
-    { id: 'verify', condition: (j) => !!session(j), message: (j) => j.t('red-team-exploit-event-verify') },
-    { id: 'end', condition: (j) => !!session(j), message: (j) => j.t('red-team-exploit-debrief') },
+    {
+      id: 'noise',
+      condition: (j) => noiseOf(j) >= 2 && !deskBanned(j),
+      message: (j) => j.t('red-team-exploit-event-noise'),
+    },
+    {
+      id: 'banned',
+      condition: (j) => noiseOf(j) >= 4 && !deskBanned(j),
+      action: (j) => banDesk(j),
+      message: (j) => j.t('red-team-exploit-event-banned'),
+    },
+    {
+      // Two routes lead here: the module's session, or the payload sent by
+      // hand (curl) that made the flawed login open the session.
+      id: 'verify',
+      condition: (j) => !!session(j) || manualRoute(j),
+      message: (j) => j.t(session(j) ? 'red-team-exploit-event-verify' : 'red-team-exploit-event-verify-manual'),
+    },
+    {
+      id: 'end',
+      condition: (j) => !!session(j) || manualRoute(j),
+      message: (j) => j.t(session(j) ? 'red-team-exploit-debrief' : 'red-team-exploit-debrief-manual'),
+    },
   ],
 };
 

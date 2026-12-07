@@ -47,6 +47,9 @@ red-team-scope-txt =
   - Do NOT scan or attack any other systems
   - Do NOT perform denial of service attacks
   - All CVEs used are FICTITIOUS (CVE-2099-NNNN)
+  - Stay QUIET: this machine is watched. Loud scans (full port range,
+    aggressive timing) fill its logs, and its defenders answer: the
+    firewall comes up and your address is dropped.
   
   LEGAL FRAMEWORK:
   This test is conducted under written authorization from the system owner.
@@ -164,3 +167,7 @@ red-team-recon-event-scan = A scan probed the target. Keep a record of it with -
 red-team-recon-event-trace = Your record of the scan is in place.
 
 red-team-recon-event-enumerate = The services answered you in person: the web page and the shares are on your side of the story now.
+
+red-team-recon-event-noise = The target's logs are growing: a full-port scan and aggressive timing are loud. A real defender reads them too — stay narrow (-sV, default ports).
+
+red-team-recon-event-banned = Your address just got dropped: the target's firewall came up and the packets go nowhere now. The exercise is over for this run — restart the chapter and scan more quietly.

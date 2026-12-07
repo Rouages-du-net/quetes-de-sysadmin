@@ -5854,6 +5854,15 @@ Samba session. Expected findings: ports 22 (OpenSSH 8.9), 80 (Apache 2.4.65),
 the `backup/` folder in the web root and the guest-accessible `[maintenance]`
 share.
 
+The noise meter: loud commands accumulate noise on the target's state. A
+full-port scan (`nmap -p-`) is loud (+3), an aggressive timing template
+(`-T4`, `-T5`, `--aggressive`) too (+1). At 2, an event warns that the
+target's logs are growing and a real defender reads them. At 4 the target's
+firewall comes up and the desk's address is denied: every port then reads
+filtered, curl times out (curl error 28), and the exercise is over for the
+run — restart the chapter and scan more quietly (`-sV`, default ports).
+Quiet reconnaissance never reaches the ban.
+
 ### Chapter 2 … Vulnerability Research
 
 | Step | Command learnt |
@@ -5887,11 +5896,25 @@ msfconsole with a session established on the target — and, on the machine,
 the proof of execution (`/tmp/.portal-updates`, whoami as www-data), a trace
 in `/var/log/redfort-app/access.log`, and the application flagged as owned.
 
-The exploit does not open just any door: pointed at an address the paper
-never authorized (or, once a scan exists, at one no scan ever answered to),
-it fails — and the failed attempt is recorded in the attempts history with
-the others. The Shellshock module against the target fails honestly: the
-machine's Apache has no mod_cgi loaded, whatever the CVE database says. The
+Two routes end the chapter. Route A is the module: `use
+exploit/unix/webapp/cve_2099_5003`, `set RHOSTS 192.0.2.29`, `exploit`. Route
+B is the manual payload: the login really builds its SQL query by
+concatenation, so `curl "http://redfort.internal:8080/login?user=admin'--&pass=x"`
+opens the session without the module — the debrief then says the flaw is
+confirmed without it. Both routes leave the same kind of trace in the
+application's access log.
+
+False leads: the Shellshock module against the target fails honestly (the
+machine's Apache has no mod_cgi loaded, whatever the CVE database says); the
+Samba module (`exploit/linux/samba/cve_2099_5004`, in the database one
+`search samba` away) is built for another version — it runs and takes smbd
+down instead of giving a shell (no session, 445 no longer answers, the
+chapter stays open, and the quiet exploit still works after); a shot at an
+address the paper never authorized (or, once a scan exists, at one no scan
+ever answered to) fails and is recorded in the attempts history with the
+others. Each failed attempt is also noise (+1): two failures bring the
+defenders' warning, four get the desk's address dropped by the target's
+firewall — like Chapter 1's meter. Successful exploits add no noise. The
 debrief names what transfers from it honestly: the workflow (scan, search,
 select, aim) and the report, not hands-on exploitation — the simulated
 exploit lands far more easily than a real one ever does.
@@ -5973,6 +5996,15 @@ of them don't finish the chapter.
 | Document | Edit `containment-steps.md` |
 
 False lead: the firewall on, but the planted file left in place.
+
+The evidence clock: the planted file is the incident's proof. A copy in the
+SOC's home (`cp /tmp/.portal-updates portal-updates-evidence`) and its
+checksum recorded in the notes (`sha256sum`, then the digest into
+containment-steps.md) — taken BEFORE the removal — keep it: an event
+confirms the evidence is safe, and the debrief lists the preserved proof.
+Removing first leaves nothing to examine: the chapter still closes (the
+containment holds), but an event says the proof just left with the file,
+and the debrief ends on the lesson — preserve, then contain, then remove.
 
 Goal checked on the state: firewall enabled AND the planted file gone.
 The notes only count once something was actually done: the firewall is

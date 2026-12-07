@@ -36,6 +36,10 @@ export interface Exploit {
   rhostsOk?: (game: Game, rhosts: string) => boolean;
   // What happens when the exploit succeeds (state changes)
   onSuccess: (game: Game) => string;
+  // Whether success opens a session. Absent: yes. An exploit whose module
+  // wrecks the service instead of getting a shell (a too-old exploit
+  // crashing the target) sets it to false.
+  opensSession?: boolean;
 }
 
 export interface MetasploitState {
@@ -166,8 +170,12 @@ export function runExploit(
     message: successMessage,
   });
 
-  // Establish a session (ids come from a counter kept in the state)
+  // Establish a session (ids come from a counter kept in the state) —
+  // unless the exploit's success is not a shell (a service it crashed).
   const state = game.state.metasploit!;
+  if (exploit.opensSession === false) {
+    return { success: true, message: successMessage };
+  }
   const sessionSeq = (state.sessionSeq ?? 0) + 1;
   state.sessionSeq = sessionSeq;
   const session = {

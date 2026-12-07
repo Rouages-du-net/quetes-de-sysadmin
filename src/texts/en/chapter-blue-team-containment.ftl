@@ -18,10 +18,13 @@ blue-team-containment-welcome-txt =
   Containment steps:
   1. Turn the firewall on (it is installed, but inactive)
   2. Cut the source address off
-  3. Remove the planted file
-  4. Verify the machine no longer carries the threat
+  3. Preserve the evidence: copy the planted file and record its checksum
+     BEFORE touching it
+  4. Remove the planted file
+  5. Verify the machine no longer carries the threat
 
-  Use ufw to contain the threat.
+  Use ufw to contain the threat. The evidence clock runs: once the file is
+  gone, nothing can say what it was.
 
   =================================================================================
 
@@ -35,8 +38,12 @@ blue-team-containment-welcome =
   Steps:
   1. Enable the firewall: sudo ufw enable
   2. Block the source address: sudo ufw deny from 192.0.2.36
-  3. Remove the planted file from /tmp/
-  4. Document your containment actions
+  3. Preserve the evidence before removing anything:
+     cp /tmp/.portal-updates portal-updates-evidence, then sha256sum
+     portal-updates-evidence, and record the checksum in
+     containment-steps.md
+  4. Remove the planted file: sudo rm /tmp/.portal-updates
+  5. Document your containment actions
 
 blue-team-containment-hint-1 = Enable firewall: sudo ufw enable
 
@@ -78,8 +85,10 @@ blue-team-containment-debrief =
 
   1. Enabled the firewall (ufw was installed, but inactive)
   2. Blocked the source address (192.0.2.36)
-  3. Removed the planted file (/tmp/.portal-updates)
-  4. Documented your containment actions
+  3. Preserved the evidence: the copy in your home and its checksum in
+     containment-steps.md let anyone re-examine what the exercise planted
+  4. Removed the planted file (/tmp/.portal-updates)
+  5. Documented your containment actions
 
   These steps have contained the immediate threat. The machine is not
   harder to attack than before, though: the flaw in the application's
@@ -87,6 +96,25 @@ blue-team-containment-debrief =
 
   In the next phase, you will harden the system to prevent future
   compromises.
+
+blue-team-containment-debrief-evidence-lost =
+  Containment Phase Complete — the evidence is gone
+  ==================================================
+
+  The threat is contained: the firewall is on, the source address is
+  blocked, and the planted file is removed.
+
+  But the evidence clock ran out before you did: the file was removed
+  before a copy and its checksum were kept. Nobody can now prove what it
+  contained, when it was planted, or what else the exercise's tool did —
+  the investigation ends on an assumption, not on a proof.
+
+  Order matters in incident response: preserve, then contain, then remove.
+  Restart the chapter and keep the evidence first.
+
+blue-team-containment-event-evidence = The evidence is safe: the copy is in your home and its checksum is in the notes.
+
+blue-team-containment-event-evidence-lost = The planted file is gone, and nothing recorded what it was: no copy, no checksum. The proof of the incident just left with it.
 
 blue-team-containment-steps-md =
   # Containment Steps
@@ -99,6 +127,7 @@ blue-team-containment-steps-md =
   ## Actions Taken
 
   ### Network Isolation      [[Document network isolation steps (ufw, deny rule)]]
+  ### Evidence Preserved      [[The copy taken, and the checksum recorded (sha256sum) BEFORE the removal]]
   ### Threat Removal      [[Document steps to remove the planted file]]
   ## Verification    [[Document verification that the machine is contained]]
 

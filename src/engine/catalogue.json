@@ -6505,7 +6505,7 @@
       "curl",
       "smbclient"
      ],
-     "events": 5,
+     "events": 7,
      "minutes": 25
     },
     {
@@ -6542,7 +6542,7 @@
       "nmap",
       "msfconsole"
      ],
-     "events": 3,
+     "events": 5,
      "minutes": 20
     },
     {
@@ -6636,12 +6636,14 @@
       "id",
       "whoami",
       "sudo",
+      "cp",
+      "sha256sum",
       "ufw",
       "userdel",
       "rm",
       "rkhunter"
      ],
-     "events": 4,
+     "events": 6,
      "minutes": 20
     },
     {

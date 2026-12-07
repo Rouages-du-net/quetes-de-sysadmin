@@ -131,15 +131,17 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       all += '\n' + playRaw(['msfconsole -q -x "use exploit/multi/http/apache_mod_cgi_bash_env_exec; set RHOSTS 192.0.2.29; exploit"']);
       contains(all, "ne peut pas être exécuté");
       if (!fr) expect(all).toContain('cannot be executed against the current target state');
-      all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 10.9.9.9; exploit"']);
-      contains(all, 'les résultats du scan');
-      if (!fr) expect(all).toContain('No host matching 10.9.9.9');
       const attempts = (s.state.metasploit as { attempts?: { success: boolean; exploitId: string }[] } | undefined)?.attempts ?? [];
       // The unknown exploit can't even be selected; the missing RHOSTS, the
-      // out-of-scope shot, the blind shot and the mod_cgi shot are recorded
-      // as failed attempts.
-      expect(attempts.filter((a) => !a.success).length).toBe(4);
+      // out-of-scope shot and the mod_cgi shot are recorded as failed attempts.
+      expect(attempts.filter((a) => !a.success).length).toBe(3);
       expect(attempts.filter((a) => !a.success)[0].exploitId).toBe('exploit/unix/webapp/cve_2099_5003');
+      // Every failed shot is noise the target's logs record: two failures
+      // in, the defenders' warning is already in the feed. Three still only
+      // warn — the solution stays under the ban threshold, so the module
+      // can fire (a fourth failure would get the desk's address dropped).
+      contains(all, 'Les journaux de la cible grossissent');
+      if (!fr) expect(all).toContain("The target's logs are growing");
 
       // The solution: the exploit, the target, the session.
       all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"']);
@@ -166,6 +168,74 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       const a = run();
       const b = run();
       expect(b).toEqual(a);
+    });
+
+    it('red team, chapter 1 — the noise meter: a full-port scan is noticed, a louder one gets the desk dropped', () => {
+      const { s, play } = part('red-team-recon', RED_PASSWORD);
+      // A full-port scan is loud: the defenders read it and warn (an event,
+      // no harm yet).
+      let all = play(['nmap -p- redfort.internal']);
+      contains(all, 'Les journaux de la cible grossissent');
+      if (!fr) expect(all).toContain("The target's logs are growing");
+      expect(s.finished).toBe(false);
+      // Louder still — aggressive timing on top — and the target's firewall
+      // comes up: the desk's address is dropped, the run is over.
+      all += '\n' + play(['nmap -p- -T4 redfort.internal']);
+      contains(all, "Votre adresse vient d'être coupée");
+      if (!fr) expect(all).toContain('Your address just got dropped');
+      // From then on nothing gets through: every port reads filtered and
+      // curl times out, like a real blocked address.
+      const probe = play(['nmap -sV redfort.internal']);
+      expect(probe).toContain('filtered');
+      const curl = play(['curl http://redfort.internal/']);
+      expect(curl).toContain('curl: (28)');
+      if (!fr) expect(curl).toContain('Timeout was reached');
+      expect(s.finished).toBe(false);
+    });
+
+    it('red team, chapter 3 — the manual route: the payload sent by hand opens the session, without the module', () => {
+      const { s, play } = part('red-team-exploitation', RED_PASSWORD);
+      // Route B: the flawed login really builds its query by concatenation,
+      // so the payload typed in curl opens the session too — several
+      // correct solutions must pass.
+      const all = play(["curl \"http://redfort.internal:8080/login?user=admin'--&pass=x\""]);
+      expect(all).toContain('Session S-2027-0115-a41f');
+      contains(all, 'la faille est confirmée, sans le module');
+      if (!fr) expect(all).toContain('the flaw is confirmed, without the module');
+      expect(s.finished).toBe(true);
+      // The manual request left the same kind of trace on the machine:
+      // the application's access log recorded it.
+      const r = s.principal.internal('redfort')!;
+      const log = r.find('/var/log/redfort-app/access.log');
+      expect(log?.type === 'file' && typeof log.content === 'string' && log.content.includes("/login?user=admin'--")).toBe(true);
+      const app = r.state.redfortApp as { bypassed?: boolean };
+      expect(app.bypassed).toBe(true);
+    });
+
+    it('red team, chapter 3 — the crashing module is a false lead: the service dies, no session; the real exploit still ends the chapter', () => {
+      const { s, playRaw } = part('red-team-exploitation', RED_PASSWORD);
+      // False lead: the Samba module was built for another version — it
+      // runs, and takes the daemon down instead of giving a shell.
+      let all = playRaw(['msfconsole -q -x "use exploit/linux/samba/cve_2099_5004; set RHOSTS 192.0.2.29; exploit"']);
+      contains(all, 'mis le démon Samba à terre');
+      if (!fr) expect(all).toContain('took the Samba daemon down');
+      expect(all).not.toContain('[+] Session 1 opened');
+      expect(s.finished).toBe(false);
+      // The crash is real, on the machine: smbd is down, 445 no longer
+      // answers, and no session exists in the state.
+      const r = s.principal.internal('redfort')!;
+      expect((r.state.systemd as { services: { smbd: { state: string } } }).services.smbd.state).toBe('inactive');
+      expect(s.state.metasploit.session).toBeUndefined();
+      const probe = playRaw(['nmap -sV redfort.internal -oN scan.txt']);
+      // 445 no longer answers: nmap folds it into its closed-ports group.
+      expect(probe).toContain('Not shown: 997 closed tcp ports (reset)');
+      expect(probe).not.toContain('445/tcp');
+      expect(probe).not.toContain('Samba');
+      // The quiet, correct solution still works after the false lead.
+      all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"']);
+      if (!fr) expect(all).toContain('[+] Session 1 opened (shell) with 192.0.2.29');
+      contains(all, 'Session 1 ouverte (shell) avec 192.0.2.29');
+      expect(s.finished).toBe(true);
     });
 
     it('red team, chapter 4 — post-exploitation: a report without the findings is a false lead; the evidence read and written ends the story', () => {
@@ -231,16 +301,48 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       expect(s.finished).toBe(true);
     });
 
-    it('blue team, chapter 3 — containment: the firewall alone is a false lead; with the planted file removed the chapter ends', () => {
+    it('blue team, chapter 3 — containment: the firewall alone is a false lead; removing without preserving loses the evidence (the lost debrief ends it)', () => {
       const { s, play, edit } = part('blue-team-containment', BLUE_PASSWORD);
       // False lead: the firewall on, but the planted file left in place.
       let all = play(['sudo ufw enable']);
       expect(s.finished).toBe(false);
       contains(all, 'Le pare-feu est actif');
-      // The solution: the firewall, the exercise desk's address blocked, the planted file removed.
+      // The removal without a copy or a checksum first: the containment
+      // holds, but the evidence clock ran out — its event says so.
       all += '\n' + play(['sudo ufw deny from 192.0.2.36', 'sudo rm /tmp/.portal-updates']);
+      contains(all, "rien n'a noté ce qu'il était");
+      if (!fr) expect(all).toContain('nothing recorded what it was');
       all += '\n' + edit('nano containment-steps.md', (t) => `${t}\nufw on and 192.0.2.36 denied; the planted file /tmp/.portal-updates removed.`);
       expect(s.finished).toBe(true);
+      // The debrief is the lost-evidence one: the chapter closes on the
+      // lesson (preserve, then contain, then remove), not on a dead end.
+      contains(all, 'les preuves sont perdues');
+      if (!fr) expect(all).toContain('the evidence is gone');
+      contains(all, 'préserver, puis contenir, puis retirer');
+      if (!fr) expect(all).toContain('preserve, then contain, then remove');
+    });
+
+    it('blue team, chapter 3 — the evidence clock: a copy and its checksum taken before the removal keep the proof; the clean debrief ends it', () => {
+      const { s, play, edit } = part('blue-team-containment', BLUE_PASSWORD);
+      // Isolate first, then preserve BEFORE removing: the copy in the home,
+      // its checksum in the output.
+      let all = play(['sudo ufw enable', 'sudo ufw deny from 192.0.2.36', 'cp /tmp/.portal-updates portal-updates-evidence', 'sha256sum portal-updates-evidence']);
+      const digest = s.state['evidence-digest'] as string;
+      expect(digest).toBeTruthy();
+      expect(all).toContain(digest);
+      // The checksum goes into the notes: the evidence event confirms the
+      // proof is kept.
+      all += '\n' + edit('nano containment-steps.md', (t) => `${t}\nufw on and 192.0.2.36 denied; evidence copied to portal-updates-evidence, sha256 ${digest}; the planted file /tmp/.portal-updates removed after preservation.`);
+      contains(all, "Les preuves sont à l'abri");
+      if (!fr) expect(all).toContain('The evidence is safe');
+      expect(s.finished).toBe(false);
+      // Then the removal: the chapter ends on the clean debrief, the one
+      // that lists the preserved evidence.
+      all += '\n' + play(['sudo rm /tmp/.portal-updates']);
+      expect(s.finished).toBe(true);
+      contains(all, 'Préserver les preuves');
+      if (!fr) expect(all).toContain('Preserved the evidence');
+      expect(all).not.toContain('the evidence is gone');
     });
 
     it('blue team, chapter 4 — hardening: the update without sshd_config is a false lead; the whole pass ends the story', () => {

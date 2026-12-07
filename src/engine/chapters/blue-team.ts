@@ -15,10 +15,11 @@
 // The tools read the machine's state, like on the Red Team's chapters.
 
 import { f, player, path, d, type Chapter, type Directory } from '../world';
-import type { Game } from '../shell';
+import type { Game, Shell } from '../shell';
 import type { Translate } from '../../texts';
 import type { Firewall } from '../firewall';
 import { PACKAGES, BASE_INSTALLED } from '../commands/apt';
+import { digestOf } from '../commands/checksums';
 import { loadApache } from '../apache';
 import { DESK_IP, redfortWorld, redfortState, redfortAftermath } from '../redfort';
 
@@ -77,6 +78,18 @@ const aptState = () => ({
   installed: Object.fromEntries(BASE_INSTALLED.map((p) => [p, PACKAGES[p].version])),
   updates: {},
 });
+
+// The evidence clock: the planted file is the incident's proof. A copy in
+// the SOC's home, its checksum in the notes — taken BEFORE the removal —
+// keep it. Removing first leaves nothing to examine.
+const PLANTED_CONTENT = 'uid=33(www-data) gid=33(www-data) groups=33(www-data)';
+const evidencePreserved = (j: Game) => {
+  const digest = j.state['evidence-digest'] as string | undefined;
+  if (!digest || !read(j, 'containment-steps.md').includes(digest)) return false;
+  const home = j.find((j as Shell).home);
+  if (home?.type !== 'directory') return false;
+  return Object.keys(home.children).some((n) => (j.read(`${(j as Shell).home}/${n}`) ?? '').includes(PLANTED_CONTENT));
+};
 
 const ran = (j: Game, ...names: string[]) => j.last.commands.some((c) => names.includes(c[0]) || (c[0] === 'sudo' && names.includes(c[1])));
 
@@ -204,11 +217,12 @@ export const investigation: Chapter = {
 };
 
 // Chapter 3: Containment — firewall on, the exercise desk's address
-// blocked, the planted file removed.
+// blocked, the planted file removed. The evidence clock runs: the copy and
+// its checksum must come before the rm, or the proof is gone.
 export const containment: Chapter = {
   id: 'blue-team-containment',
   number: 3,
-  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'id', 'whoami', 'sudo', 'ufw', 'userdel', 'rm', 'rkhunter'],
+  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'id', 'whoami', 'sudo', 'cp', 'sha256sum', 'ufw', 'userdel', 'rm', 'rkhunter'],
   home: M,
   welcome: 'welcome.txt',
   names: true,
@@ -219,6 +233,10 @@ export const containment: Chapter = {
   state: () => ({ ...redfortState(), rkhunter: { findings: [], scanned: false }, apt: aptState() }),
   initialise: (j) => {
     boot(j);
+    // The proof's checksum is computed once, from the file as it lies now:
+    // it is what `sha256sum` prints, and what the notes must record.
+    const planted = j.find(PLANTED);
+    if (planted?.type === 'file') j.state['evidence-digest'] = digestOf(j as Shell, planted);
     notes(j, 'containment-steps.md');
   },
   createWorld: (t) =>
@@ -233,6 +251,21 @@ export const containment: Chapter = {
     { id: 'isolate', condition: (j) => !!firewall(j)?.enabled, message: (j) => j.t('blue-team-containment-event-isolate') },
     { id: 'remove-threats', condition: plantedGone, message: (j) => j.t('blue-team-containment-event-remove-threats') },
     {
+      // The evidence clock, kept: the copy is in the SOC's home and its
+      // checksum is in the notes — taken before the removal.
+      id: 'evidence',
+      condition: evidencePreserved,
+      message: (j) => j.t('blue-team-containment-event-evidence'),
+    },
+    {
+      // The evidence clock, lost: the file is gone and nothing can say
+      // what it was. The containment still holds; the investigation is
+      // crippled, and the debrief says so.
+      id: 'evidence-lost',
+      condition: (j) => plantedGone(j) && !evidencePreserved(j),
+      message: (j) => j.t('blue-team-containment-event-evidence-lost'),
+    },
+    {
       // The notes name what was done — and something was actually done:
       // the firewall is on, or the planted file is gone.
       id: 'document',
@@ -243,7 +276,7 @@ export const containment: Chapter = {
     {
       id: 'end',
       condition: (j) => !!firewall(j)?.enabled && plantedGone(j),
-      message: (j) => j.t('blue-team-containment-debrief'),
+      message: (j) => j.t(evidencePreserved(j) ? 'blue-team-containment-debrief' : 'blue-team-containment-debrief-evidence-lost'),
     },
   ],
 };

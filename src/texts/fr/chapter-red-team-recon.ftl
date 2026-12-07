@@ -52,6 +52,9 @@ red-team-scope-txt =
   - Ne PAS analyser ou attaquer d'autres systèmes
   - Ne PAS effectuer d'attaques par déni de service
   - Toutes les CVE utilisées sont FICTIVES (format CVE-2099-NNNN)
+  - Restez DISCRET : cette machine est surveillée. Les scans bruyants
+    (tous les ports, tempo agressif) remplissent ses journaux, et ses
+    défenseurs répondent : le pare-feu s'active et votre adresse est coupée.
   
   CADRE JURIDIQUE :
   Ce test est réalisé sous autorisation écrite du propriétaire du système.
@@ -166,3 +169,7 @@ red-team-recon-event-scan = Un scan a sondé la cible. Gardez-en une trace avec 
 red-team-recon-event-trace = Votre trace du scan est en place.
 
 red-team-recon-event-enumerate = Les services vous ont répondu en personne : la page web et les partages font maintenant partie de l'histoire.
+
+red-team-recon-event-noise = Les journaux de la cible grossissent : un scan de tous les ports et un tempo agressif font du bruit. Un vrai défenseur les lit aussi — restez étroit (-sV, ports par défaut).
+
+red-team-recon-event-banned = Votre adresse vient d'être coupée : le pare-feu de la cible s'est activé et vos paquets n'aboutissent plus. L'exercice est terminé pour ce run — redémarrez le chapitre et scannez plus discrètement.

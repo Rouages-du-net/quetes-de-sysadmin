@@ -19,10 +19,13 @@ blue-team-containment-welcome-txt =
   Étapes de confinement :
   1. Activer le pare-feu (il est installé, mais inactif)
   2. Couper l'adresse source
-  3. Retirer le fichier planté
-  4. Vérifier que la machine ne porte plus la menace
+  3. Préserver les preuves : copier le fichier planté et noter sa somme de
+     contrôle AVANT d'y toucher
+  4. Retirer le fichier planté
+  5. Vérifier que la machine ne porte plus la menace
 
-  Utilisez ufw pour contenir la menace.
+  Utilisez ufw pour contenir la menace. L'horloge des preuves tourne : une
+  fois le fichier parti, plus rien ne peut dire ce qu'il était.
 
   =================================================================================
 
@@ -37,6 +40,7 @@ blue-team-containment-steps-md =
   ## Actions menées
 
   ### Isolement réseau      [[Documentez les étapes d'isolement réseau (ufw, règle deny)]]
+  ### Preuves préservées      [[La copie faite, et la somme notée (sha256sum) AVANT le retrait]]
   ### Retrait de la menace      [[Documentez les étapes de retrait du fichier planté]]
   ## Vérification    [[Documentez la vérification que la machine est contenue]]
 
@@ -49,8 +53,11 @@ blue-team-containment-debrief =
 
   1. Activer le pare-feu (ufw était installé, mais inactif)
   2. Bloquer l'adresse source (192.0.2.36)
-  3. Retirer le fichier planté (/tmp/.portal-updates)
-  4. Documenter vos actions de confinement
+  3. Préserver les preuves : la copie dans votre home et sa somme dans
+     containment-steps.md permettent de réexaminer ce que l'exercice a
+     planté
+  4. Retirer le fichier planté (/tmp/.portal-updates)
+  5. Documenter vos actions de confinement
 
   Ces étapes ont contenu la menace immédiate. La machine n'est pas plus
   difficile à attaquer qu'avant, cependant : la faille dans la connexion
@@ -58,6 +65,26 @@ blue-team-containment-debrief =
   par SSH.
 
   Suite : durcissez le système pour prévenir de futures compromissions.
+
+blue-team-containment-debrief-evidence-lost =
+  Phase de confinement terminée — les preuves sont perdues
+  ========================================================
+
+  La menace est contenue : le pare-feu est actif, l'adresse source est
+  bloquée, et le fichier planté est retiré.
+
+  Mais l'horloge des preuves a expiré avant vous : le fichier a été
+  retiré avant qu'une copie et sa somme de contrôle soient conservées.
+  Personne ne peut plus prouver ce qu'il contenait, quand il a été planté,
+  ni ce que l'outil de l'exercice a fait d'autre — l'investigation se
+  termine sur une supposition, pas sur une preuve.
+
+  L'ordre compte dans la réponse à incident : préserver, puis contenir,
+  puis retirer. Redémarrez le chapitre et gardez les preuves d'abord.
+
+blue-team-containment-event-evidence = Les preuves sont à l'abri : la copie est dans votre home et sa somme est dans les notes.
+
+blue-team-containment-event-evidence-lost = Le fichier planté a disparu, et rien n'a noté ce qu'il était : ni copie, ni somme de contrôle. La preuve de l'incident vient de partir avec lui.
 
 ## Étapes et indices (traductions des textes du moteur)
 blue-team-containment = Confinement
@@ -70,8 +97,11 @@ blue-team-containment-welcome =
   Étapes :
   1. Activer le pare-feu : sudo ufw enable
   2. Bloquer l'adresse source : sudo ufw deny from 192.0.2.36
-  3. Retirer le fichier planté de /tmp/
-  4. Documenter vos actions de confinement
+  3. Préserver les preuves avant de retirer quoi que ce soit :
+     cp /tmp/.portal-updates portal-updates-evidence, puis sha256sum
+     portal-updates-evidence, et notez la somme dans containment-steps.md
+  4. Retirer le fichier planté : sudo rm /tmp/.portal-updates
+  5. Documenter vos actions de confinement
 
 blue-team-containment-step-welcome = Bienvenue dans la phase de confinement
 
