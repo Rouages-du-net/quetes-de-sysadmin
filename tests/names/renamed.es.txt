@@ -2046,14 +2046,42 @@ leaked-token
 red-team-recon
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
+red-team-recon:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
+
 red-team-vuln-research
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+red-team-vuln-research:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
 
 red-team-exploitation
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
+red-team-exploitation:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
+
 red-team-post-exploit
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
+
+red-team-post-exploit:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
 
 blue-team-detection
   /home/tu/welcome.txt → /home/tu/bienvenida.txt

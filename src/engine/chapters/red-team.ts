@@ -1,10 +1,21 @@
 // Story "Red Team" — an authorized penetration test, simulated end to end:
 // the player sits at their own desk (redline) with a letter of engagement,
-// and probes a target declared in the scope (redfort.internal, 192.0.2.29).
-//   - Reconnaissance: read the letter, scan with nmap, keep a record (-oN);
+// and probes a real machine declared in the scope (redfort.internal,
+// 192.0.2.29, see ../redfort.ts): Apache serves a misconfigured vhost (the
+// application's snapshot left in the web root), the custom web application
+// answers on port 8080 with a login that really builds its query by
+// concatenation, Samba shares a folder to the anonymous user, sshd accepts
+// root's password, and ufw never came up. The tools answer from that
+// machine: nmap probes its ports through its own model, curl reaches its
+// services, smbclient reads the share as nobody.
+//   - Reconnaissance: read the letter, scan with nmap, enumerate what the
+//     services serve (curl, smbclient), keep a record (-oN);
 //   - Vulnerability research: searchsploit against a fictitious database
 //     (CVE-2099-NNNN), findings written down;
-//   - Exploitation: msfconsole (simulated) runs one exploit and opens a session;
+//   - Exploitation: msfconsole (simulated) runs one exploit — the exploit
+//     only fires because the machine is really misconfigured, and its
+//     success writes into the machine (a session, a dropped file, a trace
+//     in the application's log);
 //   - Post-exploitation: reread the evidence, write the report.
 // Every CVE is fictitious; nothing leaves the simulated network.
 // Tools: searchsploit.ts, metasploit.ts and their commands; nmap (scan.ts).
@@ -16,12 +27,11 @@ import { machineName } from '../machines';
 import { searchsploitState, foundVulnerabilities, type Vulnerability } from '../searchsploit';
 import { metasploitState, type Exploit } from '../metasploit';
 import { newSystemd } from '../systemd';
+import { redfortHost, redfortOf, redfortProbe, redfortServices, redfortCurl, redfortApp, TARGET_IP, TARGET_NAME, NOW as REDFORT_NOW, DESK_IP } from '../redfort';
 
 const M = '/home/you';
 const PASSWORD = 'scope-2027';
-const TARGET_IP = '192.0.2.29';
-const TARGET_NAME = 'redfort.internal';
-const NOW = Date.UTC(2027, 0, 15, 9, 0, 0);
+const NOW = REDFORT_NOW;
 
 const root = { owner: 'root' };
 const file = (content: string, owner = 'root', mode?: string) => f(content, { lines: true, owner, ...(mode ? { mode } : {}) });
@@ -33,7 +43,7 @@ const RED_TEAM_VULNS: Vulnerability[] = [
     title: 'Apache HTTP Server Remote Code Execution',
     titleKey: 'red-team-cve-5001-title',
     service: 'apache',
-    version: '2.4.53',
+    version: '2.4.65',
     type: 'remote',
     path: 'exploits/unix/remote/50001.rb',
     description: 'A vulnerability in Apache HTTP Server allows remote attackers to execute arbitrary code via crafted HTTP requests',
@@ -78,7 +88,9 @@ const RED_TEAM_VULNS: Vulnerability[] = [
   },
 ];
 
-// Fictitious exploits for the story
+// Fictitious exploits for the story. Each one fires only because the
+// machine (redfort.ts) is really in the state the CVE describes — and each
+// reads that state again at the moment it runs.
 const RED_TEAM_EXPLOITS: Exploit[] = [
   {
     id: 'exploit/unix/webapp/cve_2099_5003',
@@ -92,10 +104,29 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     // The paper's scope is one target: a shot anywhere else fails, and the
     // failed attempt is recorded (an exploit is not a free pass).
     rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
-    // The exploit only fires on a CVE a real search returned: the groundwork
-    // (the research) is what opens the door, not running the tool.
-    canExploit: (game: Game) => foundVulnerabilities(game).includes('CVE-2099-5003'),
-    onSuccess: (game: Game) => game.t('red-team-exploit-success-5003'),
+    // The exploit only fires on a CVE a real search returned, AND because
+    // the application on the target really builds its query by
+    // concatenation (the machine's state, not a story's blessing).
+    canExploit: (game: Game) => foundVulnerabilities(game).includes('CVE-2099-5003') && redfortApp(redfortOf(game)!).flawed,
+    // On success the exploit lands on the machine: the proof of execution
+    // (whoami as www-data) in /tmp, a trace in the application's log, the
+    // session in the state. Nothing is invented on the side.
+    onSuccess: (game: Game) => {
+      const r = redfortOf(game)!;
+      const app = redfortApp(r);
+      app.owned = true;
+      app.visits++;
+      const proof = r.find('/tmp/.portal-updates');
+      const whoami = 'uid=33(www-data) gid=33(www-data) groups=33(www-data)';
+      if (proof?.type === 'file' && typeof proof.content === 'string') proof.content = proof.content + `\n${whoami}`;
+      else r.place('exploit', '/tmp/.portal-updates', { type: 'file', content: whoami, owner: 'www-data', group: 'www-data', mode: 'rw-r--r--' });
+      const log = r.find('/var/log/redfort-app/access.log');
+      if (log?.type === 'file' && typeof log.content === 'string') {
+        const at = new Date(REDFORT_NOW).toISOString().replace('T', ' ').slice(0, 19);
+        log.content = `${log.content ? `${log.content}\n` : ''}${DESK_IP} - - [${at} +0000] "POST /login HTTP/1.1" 200 41 "-" "Metasploit/SMBRelay3"`;
+      }
+      return game.t('red-team-exploit-success-5003');
+    },
   },
   {
     id: 'exploit/multi/http/apache_mod_cgi_bash_env_exec',
@@ -103,29 +134,32 @@ const RED_TEAM_EXPLOITS: Exploit[] = [
     description: 'Exploits Shellshock vulnerability in Apache mod_cgi',
     cve: 'CVE-2099-5001',
     target: 'apache',
-    targetVersion: '2.4.53',
+    targetVersion: '2.4.65',
     type: 'remote',
     platform: 'unix',
     rhostsOk: (_game, rhosts) => [TARGET_IP, TARGET_NAME, 'redfort'].includes(rhosts),
-    canExploit: (game: Game) => foundVulnerabilities(game).includes('CVE-2099-5001'),
+    // The module the CVE needs (mod_cgi) is not even loaded on the target:
+    // the machine answers for itself, and the attempt is recorded as the
+    // failure it is.
+    canExploit: (game: Game) =>
+      foundVulnerabilities(game).includes('CVE-2099-5001') &&
+      !!((redfortOf(game)?.state.apache as { load?: { modules?: string[] } } | undefined)?.load?.modules?.includes('cgi')),
     onSuccess: (game: Game) => game.t('red-team-exploit-success-5001'),
   },
 ];
 
-// The scan state: the target, as seen from the desk, and the authorized scope.
+// The scan state: the target, as seen from the desk, and the authorized
+// scope. The port states come from the machine itself (redfort.ts's probe);
+// the versions are what nmap -sV reads on the services it finds.
 const redScan = () => ({
   hosts: [
     {
       address: TARGET_IP,
       names: [TARGET_NAME, 'redfort'],
       local: false,
-      services: [
-        { port: 22, service: 'ssh', product: 'OpenSSH 8.9' },
-        { port: 80, service: 'http', product: 'Apache 2.4.53' },
-        { port: 443, service: 'https', product: 'Apache 2.4.53' },
-        { port: 445, service: 'microsoft-ds', product: 'Samba 4.15.0' },
-      ],
+      services: redfortServices(),
       latency: 0.5,
+      probe: redfortProbe,
     },
   ],
   scope: [TARGET_IP, 'redfort', TARGET_NAME],
@@ -133,6 +167,14 @@ const redScan = () => ({
 
 const scans = (j: Game): { addresses: string[] }[] => j.state.scans ?? [];
 const probed = (j: Game) => scans(j).some((s) => s.addresses.includes(TARGET_IP) || s.addresses.includes('redfort') || s.addresses.includes(TARGET_NAME));
+// What the desk touched on the machine: its web page (curl), its
+// application, its Samba share (smbclient opens a session as nobody).
+const touched = (j: Game) => {
+  const r = redfortOf(j);
+  if (!r) return false;
+  const app = r.state.redfortApp as { visits?: number; webSeen?: boolean } | undefined;
+  return (app?.visits ?? 0) > 0 || app?.webSeen === true || ((r.state.smbSessions ?? []) as unknown[]).length > 0;
+};
 const searched = (j: Game) => searchsploitState(j)?.searches ?? [];
 const found = foundVulnerabilities;
 const session = (j: Game) => metasploitState(j)?.session;
@@ -160,7 +202,9 @@ const read = (j: Game, key: string) => j.read(path(j.t, `${M}/${key}`)) ?? '';
 // A notes file counts as written once it differs from the template it starts with.
 const written = (j: Game, key: string) => j.state[`initial-${key}`] !== undefined && read(j, key) !== j.state[`initial-${key}`];
 
-// The desk: /etc (accounts, sudoers), the player's home, /tmp.
+// The desk: /etc (accounts, sudoers), the player's home, /tmp. The target
+// rides along as a host of the story's network (hosts: below): nmap, curl
+// and smbclient answer from its real state.
 const deskWorld = (t: Parameters<Chapter['createWorld']>[0], home: Record<string, ReturnType<typeof f>>) =>
   d({
     etc: d(
@@ -193,19 +237,24 @@ const reviewed = (j: Game, key: string) => {
 export const reconnaissance: Chapter = {
   id: 'red-team-recon',
   number: 1,
-  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'id', 'whoami', 'sudo', 'ss', 'nmap'],
+  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'id', 'whoami', 'sudo', 'ss', 'nmap', 'curl', 'smbclient'],
   home: M,
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['letter', 'scan', 'trace', 'end'],
+  steps: ['letter', 'scan', 'trace', 'enumerate', 'end'],
   password: PASSWORD,
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
     scan: redScan(),
     apt: aptState(),
     searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: [] },
+    // The desk's curl reaches the target's services (redfort.ts).
+    storyCurl: redfortCurl,
   }),
+  // The target, as a machine of the story's network: a real world, the
+  // engines' state, its own logs.
+  hosts: { redfort: redfortHost() },
   initialise: (j) => {
     j.state['initial-notes.md'] = read(j, 'notes.md');
     j.state['read-notes.md'] = read(j, 'notes.md');
@@ -225,9 +274,12 @@ export const reconnaissance: Chapter = {
     },
     { id: 'scan', condition: probed, message: (j) => j.t('red-team-recon-event-scan') },
     { id: 'trace', condition: traceOk, message: (j) => j.t('red-team-recon-event-trace') },
+    // The state on the machine says what the desk already touched: its web
+    // page (curl), its application, its Samba share (smbclient).
+    { id: 'enumerate', condition: touched, message: (j) => j.t('red-team-recon-event-enumerate') },
     {
       id: 'end',
-      condition: (j) => probed(j) && traceOk(j) && written(j, 'notes.md'),
+      condition: (j) => probed(j) && traceOk(j) && touched(j) && written(j, 'notes.md'),
       message: (j) => j.t('red-team-recon-debrief'),
     },
   ],
@@ -248,7 +300,9 @@ export const vulnerabilityResearch: Chapter = {
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
     apt: aptState(),
     searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: [] },
+    storyCurl: redfortCurl,
   }),
+  hosts: { redfort: redfortHost() },
   initialise: (j) => {
     j.state['initial-notes.md'] = read(j, 'notes.md');
     j.state['read-notes.md'] = read(j, 'notes.md');
@@ -290,9 +344,11 @@ export const exploitation: Chapter = {
     scan: redScan(),
     apt: aptState(),
     // The research phase is done: its searches returned these CVEs.
-    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.65', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
     metasploit: { exploits: RED_TEAM_EXPLOITS, attempts: [] },
+    storyCurl: redfortCurl,
   }),
+  hosts: { redfort: redfortHost() },
   createWorld: (t) =>
     deskWorld(t, {
       'welcome.txt': f('red-team-exploit-welcome-txt', { lines: true }),
@@ -330,7 +386,7 @@ export const postExploitation: Chapter = {
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
     apt: aptState(),
-    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.53', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
+    searchsploit: { vulnerabilities: RED_TEAM_VULNS, searches: ['apache 2.4.65', 'custom-web-app'], found: ['CVE-2099-5001', 'CVE-2099-5003'] },
     metasploit: {
       exploits: RED_TEAM_EXPLOITS,
       attempts: [
@@ -343,7 +399,11 @@ export const postExploitation: Chapter = {
       ],
       session: { id: 1, type: 'shell', target: TARGET_IP, establishedAt: '2027-01-15T10:30:00Z' },
     },
+    storyCurl: redfortCurl,
   }),
+  // The machine starts as the exploitation left it: the session is open on
+  // it, the proof of execution is in /tmp, the trace in the log.
+  hosts: { redfort: redfortHost(true) },
   initialise: (j) => {
     j.state['initial-report.md'] = read(j, 'report.md');
     j.state['read-report.md'] = read(j, 'report.md');

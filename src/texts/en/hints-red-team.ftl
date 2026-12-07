@@ -12,13 +12,17 @@ hint-red-team-recon-trace =
     .lead = A record of the scan is evidence for the report: nmap's -oN writes the output into a file.
     .solution = nmap -sV -oN scan-results.txt redfort.internal
 
+hint-red-team-recon-enumerate =
+    .lead = The services answer for real: the web page to curl, the Samba shares to smbclient. A port list alone hides what is exposed.
+    .solution = curl http://redfort.internal/ or smbclient -L redfort.internal -N
+
 hint-red-team-recon-end =
     .lead = The report starts in notes.md: the open ports and their services, in your own words.
     .solution = nano notes.md
 
 hint-red-team-vuln-research-search =
     .lead = searchsploit searches a database of known CVEs. Give it a service name from your scan.
-    .solution = searchsploit apache 2.4.53
+    .solution = searchsploit apache 2.4.65
 
 hint-red-team-vuln-research-document =
     .lead = For each service, note the CVE identifiers that searchsploit returned, in notes.md.

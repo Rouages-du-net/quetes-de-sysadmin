@@ -19,9 +19,10 @@ red-team-welcome-txt =
   without proper authorization are ILLEGAL and UNETHICAL.
   
   Your objective: Perform reconnaissance on the target system to identify
-  open ports, running services, and their versions.
+  open ports, running services, and their versions. The target is a real
+  machine on this network: every service answers for itself.
   
-  Available tools: nmap, ss, curl
+  Available tools: nmap, ss, curl, smbclient
   
   Start by reading the scope document: cat scope.txt
   
@@ -61,12 +62,16 @@ red-team-recon = Reconnaissance
 
 red-team-recon-welcome = 
   You are the penetration tester. Your first task is to perform reconnaissance
-  on the target system.
+  on the target system. redfort.internal is a real machine on this network:
+  its web pages answer to curl, and its file shares to smbclient.
   
   Use nmap to scan redfort.internal and identify:
   - Open ports
   - Running services
   - Service versions
+  
+  Then enumerate what you found: fetch the web pages with curl, list the
+  Samba shares with smbclient, and note what is exposed.
   
   Save your scan results to a file for later analysis.
 
@@ -82,6 +87,8 @@ red-team-recon-step-scan = Perform nmap scan on the target
 
 red-team-recon-step-trace = Save scan results to a file
 
+red-team-recon-step-enumerate = Enumerate the services you found
+
 red-team-recon-step-end = Document findings in notes.md
 
 red-team-recon-step-letter-ok = You have read the scope document.
@@ -89,6 +96,8 @@ red-team-recon-step-letter-ok = You have read the scope document.
 red-team-recon-step-scan-ok = You have performed a scan on the target.
 
 red-team-recon-step-trace-ok = You have saved scan results.
+
+red-team-recon-step-enumerate-ok = You have touched the services yourself: the web page and the shares answered.
 
 red-team-recon-step-end-ok = Reconnaissance complete!
 
@@ -102,12 +111,18 @@ red-team-recon-debrief =
   2. Performed an nmap scan on redfort.internal
   3. Identified open ports and services
   4. Saved your scan results
+  5. Enumerated the services yourself (curl, smbclient)
   
   Key findings from a proper scan should include:
   - Port 22: OpenSSH 8.9
-  - Port 80: Apache 2.4.53
-  - Port 443: Apache 2.4.53 (HTTPS)
-  - Port 445: Samba 4.15.0
+  - Port 80: Apache 2.4.65
+  - Port 445: Samba smbd 4.15.0
+  - Port 8080: Custom Web App 1.0
+  
+  And from the enumeration:
+  - The Apache site lists a backup/ folder in its web root
+  - The Samba server offers a guest-accessible [maintenance] share
+  - The web app on 8080 exposes its database errors
   
   These services will be your targets for vulnerability research in the
   next phase.
@@ -133,11 +148,11 @@ red-team-scan-results-txt =
   Nmap scan report for redfort.internal
   Host is up (0.50s latency).
   
-  PORT    STATE SERVICE     VERSION
-  22/tcp  open  ssh         OpenSSH 8.9
-  80/tcp  open  http        Apache 2.4.53
-  443/tcp open  ssl/http    Apache 2.4.53
-  445/tcp open  netbios-ssn Samba 4.15.0
+  PORT     STATE SERVICE     VERSION
+  22/tcp   open  ssh         OpenSSH 8.9
+  80/tcp   open  http        Apache httpd 2.4.65
+  445/tcp  open  netbios-ssn Samba smbd 4.15.0
+  8080/tcp open  http-proxy  Custom Web App 1.0
   
   Service detection performed. Please report any incorrect results.
 
@@ -147,3 +162,5 @@ red-team-recon-event-letter = You have read the letter of engagement. Stay insid
 red-team-recon-event-scan = A scan probed the target. Keep a record of it with -oN.
 
 red-team-recon-event-trace = Your record of the scan is in place.
+
+red-team-recon-event-enumerate = The services answered you in person: the web page and the shares are on your side of the story now.

@@ -840,7 +840,7 @@ export const EXAMPLES: Record<string, Extra> = {
   ausearch: { examples: ['sudo ausearch -m avc', 'sudo ausearch -m avc -ts recent', 'sudo ausearch -m avc -c httpd -ts today'], see: ['audit2why', 'audit2allow'] },
   audit2why: { examples: ['sudo ausearch -m avc -ts recent | audit2why', 'sudo audit2why -a'], see: ['ausearch', 'audit2allow', 'setsebool', 'semanage'] },
   audit2allow: { examples: ['sudo ausearch -m avc -ts recent | audit2allow', 'sudo ausearch -m avc -ts recent | audit2allow -M mymodule', 'sudo audit2allow -w -a'], see: ['audit2why', 'semodule', 'ausearch'] },
-  searchsploit: { examples: ['searchsploit apache 2.4.53', 'searchsploit openssh 8.9', 'searchsploit -x 50001'], see: ['nmap', 'curl', 'grep'] },
+  searchsploit: { examples: ['searchsploit apache 2.4.65', 'searchsploit openssh 8.9', 'searchsploit -x 50001'], see: ['nmap', 'curl', 'grep'] },
   rkhunter: { examples: ['sudo rkhunter --check', 'sudo rkhunter --list'], see: ['lynis', 'fail2ban', 'ufw'] },
   msfconsole: { examples: ['msfconsole', 'msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"', 'msfconsole -V'], see: ['searchsploit', 'nmap', 'curl'] },
 };

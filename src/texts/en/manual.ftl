@@ -5322,7 +5322,7 @@ man-searchsploit = look up known vulnerabilities in the Exploit-DB database: sea
     .option-p = print one entry's path (its Exploit-DB id, or its CVE).
     .option-h = this help.
     .option-V = the version of searchsploit (simulated).
-    .example-1 = search for Apache 2.4.53 vulnerabilities
+    .example-1 = search for Apache 2.4.65 vulnerabilities
     .example-2 = search for OpenSSH vulnerabilities
     .example-3 = show the details of the exploit with the Exploit-DB id 50001
 

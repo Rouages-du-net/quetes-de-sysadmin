@@ -18,7 +18,7 @@ red-team-vuln-welcome-txt =
   to research known vulnerabilities.
   
   Use searchsploit to look up vulnerabilities for:
-  - Apache 2.4.53
+  - Apache 2.4.65
   - OpenSSH 8.9
   - Samba 4.15.0
   
@@ -32,7 +32,7 @@ red-team-vuln-welcome =
   known vulnerabilities for the services you discovered during reconnaissance.
   
   Try searching for:
-  - searchsploit apache 2.4.53
+  - searchsploit apache 2.4.65
   - searchsploit openssh 8.9
   - searchsploit samba 4.15.0
   
@@ -40,7 +40,7 @@ red-team-vuln-welcome =
 
 red-team-vuln-hint-1 = Use searchsploit to find vulnerabilities: searchsploit apache
 
-red-team-vuln-hint-2 = Search for specific versions: searchsploit apache 2.4.53
+red-team-vuln-hint-2 = Search for specific versions: searchsploit apache 2.4.65
 
 red-team-vuln-hint-3 = Examine one result: searchsploit -x 50001
 
@@ -84,7 +84,7 @@ red-team-vuln-debrief =
 red-team-vulnerabilities-txt = 
   # Vulnerability Research Results
   
-  ## Apache 2.4.53
+  ## Apache 2.4.65
   - CVE-2099-5001: Apache HTTP Server Remote Code Execution
     Type: Remote
     Description: Allows remote attackers to execute arbitrary code via crafted HTTP requests

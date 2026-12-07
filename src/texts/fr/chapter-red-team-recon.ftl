@@ -22,7 +22,12 @@ red-team-welcome-txt =
   Votre objectif : Effectuer une reconnaissance sur le système cible pour
   identifier les ports ouverts, les services en cours d'exécution et leurs versions.
   
-  Outils disponibles : nmap, ss, curl
+  Votre objectif : Effectuer une reconnaissance sur le système cible pour
+  identifier les ports ouverts, les services en cours d'exécution et leurs
+  versions. La cible est une vraie machine de ce réseau : chaque service
+  répond de lui-même.
+  
+  Outils disponibles : nmap, ss, curl, smbclient
   
   Commencez par lire le document de portée : cat scope.txt
   
@@ -75,11 +80,11 @@ red-team-scan-results-txt =
   Nmap scan report for redfort.internal
   Host is up (0.50s latency).
   Not shown: 996 closed ports
-  PORT    STATE SERVICE     VERSION
-  22/tcp  open  ssh         OpenSSH 8.9
-  80/tcp  open  http        Apache 2.4.53
-  443/tcp open  https       Apache 2.4.53
-  445/tcp open  microsoft-ds Samba 4.15.0
+  PORT     STATE SERVICE     VERSION
+  22/tcp   open  ssh         OpenSSH 8.9
+  80/tcp   open  http        Apache httpd 2.4.65
+  445/tcp  open  netbios-ssn Samba smbd 4.15.0
+  8080/tcp open  http-proxy  Custom Web App 1.0
   
   Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
   Nmap done: 1 IP address (1 host up) scanned in 0.50 seconds
@@ -91,7 +96,19 @@ red-team-recon-debrief =
   Points clés :
   - Vous avez identifié tous les ports ouverts du système cible
   - Vous avez découvert les services en cours d'exécution et leurs versions
+  - Vous avez sondé les services vous-même (curl, smbclient)
   - Vous êtes resté dans la portée autorisée
+  
+  Un bon scan doit avoir trouvé :
+  - Port 22 : OpenSSH 8.9
+  - Port 80 : Apache 2.4.65
+  - Port 445 : Samba smbd 4.15.0
+  - Port 8080 : Custom Web App 1.0
+  
+  Et côté énumération :
+  - Le site Apache liste un dossier sauvegarde/ à la racine web
+  - Le serveur Samba propose un partage [maintenance] accessible en invité
+  - L'application web sur 8080 expose ses erreurs de base de données
   
   Suite : utilisez searchsploit pour chercher des vulnérabilités de ces services.
 
@@ -101,12 +118,17 @@ red-team-recon = Reconnaissance
 
 red-team-recon-welcome =
   Vous êtes le pentesteur. Votre première mission est de réaliser une
-  reconnaissance du système cible.
+  reconnaissance du système cible. redfort.internal est une vraie machine
+  de ce réseau : ses pages web répondent à curl, ses partages de fichiers
+  à smbclient.
 
   Utilisez nmap pour scanner redfort.internal et identifier :
   - les ports ouverts
   - les services en cours d'exécution
   - les versions des services
+
+  Puis énumérez ce que vous avez trouvé : récupérez les pages web avec
+  curl, listez les partages Samba avec smbclient, et notez ce qui est exposé.
 
   Enregistrez les résultats de votre scan dans un fichier pour les analyser plus tard.
 
@@ -122,6 +144,8 @@ red-team-recon-step-scan = Réaliser un scan nmap sur la cible
 
 red-team-recon-step-trace = Enregistrer les résultats du scan dans un fichier
 
+red-team-recon-step-enumerate = Énumérer les services trouvés
+
 red-team-recon-step-end = Documenter vos découvertes dans notes.md
 
 red-team-recon-step-letter-ok = Vous avez lu le document de portée.
@@ -129,6 +153,8 @@ red-team-recon-step-letter-ok = Vous avez lu le document de portée.
 red-team-recon-step-scan-ok = Vous avez réalisé un scan sur la cible.
 
 red-team-recon-step-trace-ok = Vous avez enregistré les résultats du scan.
+
+red-team-recon-step-enumerate-ok = Vous avez touché les services vous-même : la page web et les partages ont répondu.
 
 red-team-recon-step-end-ok = Reconnaissance terminée !
 
@@ -138,3 +164,5 @@ red-team-recon-event-letter = Vous avez lu la lettre d'engagement. Restez dans l
 red-team-recon-event-scan = Un scan a sondé la cible. Gardez-en une trace avec -oN.
 
 red-team-recon-event-trace = Votre trace du scan est en place.
+
+red-team-recon-event-enumerate = Les services vous ont répondu en personne : la page web et les partages font maintenant partie de l'histoire.

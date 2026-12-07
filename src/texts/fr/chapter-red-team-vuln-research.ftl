@@ -17,11 +17,12 @@ red-team-vuln-welcome-txt =
   
   Services découverts :
   - OpenSSH 8.9 (port 22)
-  - Apache 2.4.53 (ports 80, 443)
+  - Apache 2.4.65 (port 80)
+  - Custom Web App 1.0 (port 8080)
   - Samba 4.15.0 (port 445)
   
   Utilisez searchsploit pour rechercher des vulnérabilités :
-  searchsploit apache 2.4.53
+  searchsploit apache 2.4.65
   searchsploit openssh 8.9
   searchsploit samba 4.15.0
   
@@ -33,10 +34,10 @@ red-team-vulnerabilities-txt =
   Vulnerability Research Results
   =============================
   
-  Search results for 'apache 2.4.53':
+  Search results for 'apache 2.4.65':
   - CVE-2099-5001: Apache HTTP Server Remote Code Execution
     Service: apache
-    Version: 2.4.53
+    Version: 2.4.65
     Type: remote
     Description: A vulnerability in Apache HTTP Server allows remote attackers to execute arbitrary code via crafted HTTP requests
     Reference: EDB-ID:50001
@@ -68,7 +69,7 @@ red-team-vuln-welcome =
   la reconnaissance.
 
   Essayez de chercher :
-  - searchsploit apache 2.4.53
+  - searchsploit apache 2.4.65
   - searchsploit openssh 8.9
   - searchsploit samba 4.15.0
 
@@ -76,7 +77,7 @@ red-team-vuln-welcome =
 
 red-team-vuln-hint-1 = Utilisez searchsploit pour trouver des vulnérabilités : searchsploit apache
 
-red-team-vuln-hint-2 = Cherchez des versions précises : searchsploit apache 2.4.53
+red-team-vuln-hint-2 = Cherchez des versions précises : searchsploit apache 2.4.65
 
 red-team-vuln-hint-3 = Examinez un résultat : searchsploit -x 50001
 

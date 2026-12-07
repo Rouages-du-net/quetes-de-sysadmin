@@ -54,7 +54,7 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
     // --- Red Team ---
 
     it('red team, chapter 1 — reconnaissance: the scan and the record; a scan out of scope is a false lead', () => {
-      const { s, one, play, edit } = part('red-team-recon', RED_PASSWORD);
+      const { s, one, play, playRaw, edit } = part('red-team-recon', RED_PASSWORD);
       // False lead: another machine than the one in scope.
       let all = play(['cat scope.txt', 'nmap -sV 198.51.100.7 -oN wrong.txt']);
       expect(s.finished).toBe(false);
@@ -62,9 +62,23 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       all += '\n' + play(['nmap -sV redfort.internal -oN scan.txt']);
       expect(all).toContain('Nmap scan report for redfort.internal');
       contains(all, '22/tcp');
-      all += '\n' + edit('nano notes.md', (t) => `${t}\nScanned redfort.internal: ssh 22, http 80, https 443, samba 445.`);
+      if (!fr) expect(all).toContain('Apache httpd 2.4.65');
+      if (!fr) expect(all).toContain('Custom Web App 1.0');
+      // False lead: a name that is not on the network resolves to nothing.
+      all += '\n' + play(['curl http://nowhere.example/']);
+      if (!fr) expect(all).toContain('Could not resolve host');
+      // The chapter only ends once the services answered in person: the
+      // misconfigured web root (the backup folder lists its files) and the
+      // guest Samba share.
+      all += '\n' + play(['curl http://redfort.internal/backup/']);
+      if (!fr) expect(all).toContain('Index of /backup/');
+      expect(all).toContain('db.env');
+      all += '\n' + play(['smbclient -L redfort.internal -N']);
+      expect(all).toContain('maintenance');
+      all += '\n' + edit('nano notes.md', (t) => `${t}\nScanned redfort.internal: ssh 22, http 80, samba 445, custom web app 8080. The web root exposes a backup/ folder; the [backups] share is guest-accessible.`);
       expect(s.finished).toBe(true);
       void one;
+      void playRaw;
     });
 
     it('red team, chapter 2 — vulnerability research: searchsploit, then the notes; an unknown service and a made-up CVE are false leads', () => {
@@ -84,7 +98,7 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       contains(all, 'option non reconnue');
       if (!fr) expect(all).toContain("unrecognized option '-s'");
       // The results come in the real tool's two-column table.
-      all += '\n' + play(['searchsploit apache 2.4.53', 'searchsploit custom-web-app']);
+      all += '\n' + play(['searchsploit apache 2.4.65', 'searchsploit custom-web-app']);
       contains(all, 'Titre de l\'exploit');
       if (!fr) expect(all).toContain('Exploit Title');
       expect(all).toContain('exploits/linux/webapps/50003.py');
@@ -111,13 +125,20 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       if (!fr) expect(all).toContain('Nothing opened against 198.51.100.7');
       all += '\n' + playRaw(['nmap -sV redfort.internal -oN scan.txt']);
       if (!fr) expect(all).toContain('Nmap scan report for redfort.internal');
+      // False lead: the Shellshock exploit against the real machine — the
+      // target's Apache really has no mod_cgi loaded, so it fails honestly
+      // (the machine's state, not a scripted refusal).
+      all += '\n' + playRaw(['msfconsole -q -x "use exploit/multi/http/apache_mod_cgi_bash_env_exec; set RHOSTS 192.0.2.29; exploit"']);
+      contains(all, "ne peut pas être exécuté");
+      if (!fr) expect(all).toContain('cannot be executed against the current target state');
       all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 10.9.9.9; exploit"']);
       contains(all, 'les résultats du scan');
       if (!fr) expect(all).toContain('No host matching 10.9.9.9');
       const attempts = (s.state.metasploit as { attempts?: { success: boolean; exploitId: string }[] } | undefined)?.attempts ?? [];
       // The unknown exploit can't even be selected; the missing RHOSTS, the
-      // out-of-scope shot and the blind shot are recorded as failed attempts.
-      expect(attempts.filter((a) => !a.success).length).toBe(3);
+      // out-of-scope shot, the blind shot and the mod_cgi shot are recorded
+      // as failed attempts.
+      expect(attempts.filter((a) => !a.success).length).toBe(4);
       expect(attempts.filter((a) => !a.success)[0].exploitId).toBe('exploit/unix/webapp/cve_2099_5003');
 
       // The solution: the exploit, the target, the session.
@@ -125,6 +146,14 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       if (!fr) expect(all).toContain('[+] Session 1 opened (shell) with 192.0.2.29');
       contains(all, 'Session 1 ouverte (shell) avec 192.0.2.29');
       expect(s.finished).toBe(true);
+      // The exploit landed on the machine: the proof of execution in /tmp,
+      // the trace in the application's log, the owned flag in the state.
+      const r = s.principal.internal('redfort')!;
+      expect((r.state.redfortApp as { owned?: boolean }).owned).toBe(true);
+      const proof = r.find('/tmp/.portal-updates');
+      expect(proof?.type === 'file' && typeof proof.content === 'string' && proof.content.includes('uid=33(www-data)')).toBe(true);
+      const log = r.find('/var/log/redfort-app/access.log');
+      expect(log?.type === 'file' && typeof log.content === 'string' && log.content.includes('Metasploit/SMBRelay3')).toBe(true);
     });
 
     it('red team, chapter 3 — two replays give the same timestamps and session ids', () => {
@@ -141,6 +170,11 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
 
     it('red team, chapter 4 — post-exploitation: a report without the findings is a false lead; the evidence read and written ends the story', () => {
       const { s, play, edit } = part('red-team-post-exploit', RED_PASSWORD);
+      // The chapter opens with the session already established: the proof
+      // and the log line the exploit left are on the machine from the start.
+      const r = s.principal.internal('redfort')!;
+      expect((r.state.redfortApp as { owned?: boolean }).owned).toBe(true);
+      expect(r.find('/tmp/.portal-updates')?.type).toBe('file');
       // False lead: the report stays without the exploited CVE.
       let all = play(['cat exploitation-results.txt']);
       all += '\n' + edit('nano report.md', (t) => `${t}\nThe target was checked.`);

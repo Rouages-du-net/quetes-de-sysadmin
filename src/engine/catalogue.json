@@ -6501,10 +6501,12 @@
       "whoami",
       "sudo",
       "ss",
-      "nmap"
+      "nmap",
+      "curl",
+      "smbclient"
      ],
-     "events": 4,
-     "minutes": 20
+     "events": 5,
+     "minutes": 25
     },
     {
      "id": "red-team-vuln-research",

@@ -5812,12 +5812,29 @@ All CVEs used in this story are FICTITIOUS (CVE-2099-NNNN format) to ensure
 no real vulnerabilities are disclosed. All actions are within an authorized,
 simulated penetration test.
 
+The target is a real machine of the story's network (redfort.internal,
+192.0.2.29, declared as an internal host of every chapter): its services are
+the game's engines, driven by their own configuration files, and everything
+the desk sees comes from the machine's state — nmap probes its ports, curl
+fetches its pages, smbclient speaks to smbd by itself. Every request leaves
+its trace in the machine's logs. The findings are misconfigurations, not
+magic: a `backup/` folder left in the Apache web root (mod_autoindex lists
+the application's source and its `db.env`), the custom web app on port 8080
+whose login really builds its SQL query by concatenation (a quote fails with
+the query in the error; `' OR '1'='1` opens the session), a Samba `[maintenance]`
+share with `guest ok = yes` (smbclient reads it as nobody), sshd with
+`PermitRootLogin yes`, and ufw installed but inactive. msfconsole is only a
+front end that reads and writes that state: an exploit fires because the
+machine really is in the state the CVE describes — the Shellshock module
+fails honestly because the target's Apache has no mod_cgi loaded.
+
 ### Tools introduced
 
 | Tool | Simulated differences |
 |---|---|
 | `searchsploit` | Only searches a per-chapter database of fictitious CVEs; no real Exploit-DB access; the real two-column "Exploit Title | Path" table with the real flags (-t, --cve, -x/--examine, -p/--path), but no -m/--mirror or -w/--www (nothing is copied or opened) and no --nmap |
 | `msfconsole` | Only works with fictitious CVEs; no real exploitation; only modifies simulated game state; limited exploit modules available |
+| `curl`, `smbclient` | The real commands, answering against the target machine (curl is hooked to the story's network; smbclient reaches the internal host through /etc/hosts) |
 
 ### Chapter 1 … Reconnaissance
 
@@ -5826,17 +5843,22 @@ simulated penetration test.
 | Read scope | `cat scope.txt` |
 | Scan target | `nmap redfort.internal`, `nmap -sV redfort.internal` |
 | Save results | `nmap -sV -oN scan-results.txt redfort.internal` |
+| Enumerate | `curl http://redfort.internal/backup/`, `smbclient -L redfort.internal -N` |
 | Document | Edit `notes.md` |
 
-Goal checked on the state: A successful nmap scan of redfort.internal (192.0.2.29)
-with scan results saved to a file. Expected findings: Ports 22 (OpenSSH 8.9), 80
-(Apache 2.4.53), 443 (Apache 2.4.53), 445 (Samba 4.15.0).
+Goal checked on the state: a successful nmap scan of redfort.internal
+(192.0.2.29) with the results saved to a file, AND the machine touched in
+person — the app's or the web page's requests in the target's logs, or a
+Samba session. Expected findings: ports 22 (OpenSSH 8.9), 80 (Apache 2.4.65),
+445 (Samba smbd 4.15), 8080 (Custom Web App 1.0); the enumeration then shows
+the `backup/` folder in the web root and the guest-accessible `[maintenance]`
+share.
 
 ### Chapter 2 … Vulnerability Research
 
 | Step | Command learnt |
 |---|---|
-| Search vulnerabilities | `searchsploit apache 2.4.53`, `searchsploit openssh 8.9` |
+| Search vulnerabilities | `searchsploit apache 2.4.65`, `searchsploit openssh 8.9` |
 | Refine by CVE | `searchsploit --cve CVE-2099-5003` |
 | Examine a result | `searchsploit -x 50001` |
 | Document | Edit `notes.md` |
@@ -5860,15 +5882,19 @@ flags of the first simulation are gone (an unknown flag is an error).
 | Set options | `set RHOSTS 192.0.2.29` |
 | Run exploit | `exploit` |
 
-Goal checked on the state: Successful exploitation of CVE-2099-5003 using
-msfconsole with a session established on the target.
+Goal checked on the state: successful exploitation of CVE-2099-5003 using
+msfconsole with a session established on the target — and, on the machine,
+the proof of execution (`/tmp/.portal-updates`, whoami as www-data), a trace
+in `/var/log/redfort-app/access.log`, and the application flagged as owned.
 
 The exploit does not open just any door: pointed at an address the paper
 never authorized (or, once a scan exists, at one no scan ever answered to),
 it fails — and the failed attempt is recorded in the attempts history with
-the others. The debrief names what transfers from it honestly: the workflow
-(scan, search, select, aim) and the report, not hands-on exploitation —
-the simulated exploit lands far more easily than a real one ever does.
+the others. The Shellshock module against the target fails honestly: the
+machine's Apache has no mod_cgi loaded, whatever the CVE database says. The
+debrief names what transfers from it honestly: the workflow (scan, search,
+select, aim) and the report, not hands-on exploitation — the simulated
+exploit lands far more easily than a real one ever does.
 
 ### Chapter 4 … Post-Exploitation
 
@@ -5882,7 +5908,9 @@ Goal checked on the state: a report in report.md that names the findings the
 state records — the CVE of the successful attempt in the exploitation history
 (CVE-2099-5003) and the vulnerable service it targeted (custom-web-app). A
 report naming another CVE, or the exploit without the finding, does not end
-the chapter.
+the chapter. The chapter opens with the session already established: the
+proof of execution and the log line the exploit left are on the machine from
+the start.
 
 ## Story 55: Blue Team (four chapters)
 

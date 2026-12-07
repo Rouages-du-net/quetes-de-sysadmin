@@ -5343,7 +5343,7 @@ man-searchsploit = cherche des vulnérabilités connues dans la base de données
     .option-p = afficher le chemin d'une entrée (son identifiant Exploit-DB, ou son CVE).
     .option-h = cette aide.
     .option-V = la version de searchsploit (simulée).
-    .example-1 = rechercher les vulnérabilités d'Apache 2.4.53
+    .example-1 = rechercher les vulnérabilités d'Apache 2.4.65
     .example-2 = rechercher les vulnérabilités d'OpenSSH
     .example-3 = afficher le détail de l'exploit d'identifiant Exploit-DB 50001
 
