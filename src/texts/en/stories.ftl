@@ -115,4 +115,4 @@ story-red-team = Red Team
     .summary = An authorized penetration test: perform reconnaissance with nmap, research vulnerabilities with searchsploit, exploit targets with metasploit (simulated), and document your findings. All CVEs are fictitious, all actions are within an authorized scope. What the story teaches is the workflow - recon, research, exploit, document - and the report, not hands-on exploitation: the simulated exploits land far more easily than real ones ever do.
 
 story-blue-team = Blue Team
-    .summary = Incident response and detection: detect attacks in logs, investigate with rkhunter, contain threats with firewall rules, and harden systems against future attacks. Learn defensive security in a safe, simulated environment.
+    .summary = One incident, two stories: the SOC analyst takes the console of redfort.internal as the authorized Red Team exercise left it - the traces in the application's log, the planted file in /tmp. Detect in the logs, investigate with rkhunter, contain with ufw, and harden against a repeat. Learn defensive security in a safe, simulated environment.

@@ -2084,15 +2084,35 @@ red-team-post-exploit:redfort
   /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
 
 blue-team-detection
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
 blue-team-investigation
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
 blue-team-containment
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
 blue-team-hardening
+  /srv/samba/backups/README.txt → /srv/samba/backups/LEEME.txt
+  /var/www/html/backup → /var/www/html/copia
+  /var/www/html/backup/app.py → /var/www/html/copia/app.py
+  /var/www/html/backup/db.env → /var/www/html/copia/db.env
+  /var/www/html/backup/README.txt → /var/www/html/copia/LEEME.txt
   /home/tu/welcome.txt → /home/tu/bienvenida.txt
 
 desk

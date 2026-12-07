@@ -191,41 +191,55 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
 
     // --- Blue Team ---
 
-    it('blue team, chapter 1 — detection: the logs, the indicators in the log; doing nothing is a false lead', () => {
+    it('blue team, chapter 1 — detection: the exercise\'s traces in the application\'s log; the old auth.log is a false lead', () => {
       const { s, play, edit } = part('blue-team-detection', BLUE_PASSWORD);
-      // False lead: the log read but the log file left as it came.
+      // False lead: the classic auth.log — it says nothing about this incident.
       let all = play(['cat /var/log/auth.log']);
-      expect(all).toContain('Accepted password for hacker from 198.51.100.5');
+      if (!fr) expect(all).toContain('No such file or directory');
+      contains(all, 'Aucun fichier ou dossier de ce nom');
       expect(s.finished).toBe(false);
-      // The solution: the indicators written down.
-      all += '\n' + edit('nano incident-log.md', (t) => `${t}\n198.51.100.5 got in with the hacker account at 10:05; /tmp and port 31337 to check.`);
+      // The solution: the application's log holds the exercise's traces.
+      all += '\n' + play(['cat /var/log/redfort-app/access.log']);
+      expect(all).toContain('192.0.2.36');
+      expect(all).toContain('Metasploit/SMBRelay3');
+      expect(all).toContain('"GET /login?user=admin\'&pass= HTTP/1.1" 500');
+      expect(all).toContain('"POST /login HTTP/1.1" 200');
+      // The indicators written down: the source address and the tool.
+      all += '\n' + edit('nano incident-log.md', (t) => `${t}\n192.0.2.36 probed the portal (500 on the flawed login) and got in with Metasploit/SMBRelay3; /tmp/.portal-updates to check.`);
       expect(s.finished).toBe(true);
     });
 
-    it('blue team, chapter 2 — investigation: the scan without root fails, with root it confirms the compromise', () => {
+    it('blue team, chapter 2 — investigation: the scan without root fails, with root it reads the machine; notes without the findings are a false lead', () => {
       const { s, play, edit } = part('blue-team-investigation', BLUE_PASSWORD);
       // False lead: rkhunter without root.
       let all = play(['rkhunter --check']);
       contains(all, 'doit être exécuté en tant que root');
       if (!fr) expect(all).toContain('must be run as root');
       expect(s.finished).toBe(false);
-      // The solution: the scan as root, a look at /tmp, the results written down.
-      all += '\n' + play(['sudo rkhunter --check', 'ls /tmp']);
+      // The solution: the scan as root, then each warning confirmed on the files.
+      all += '\n' + play(['sudo rkhunter --check', 'ls -la /tmp/', 'grep PermitRootLogin /etc/ssh/sshd_config']);
       expect(all).toContain('[ WARNING ]');
-      contains(all, 'Port suspect ouvert en écoute');
-      contains(all, '31337');
-      all += '\n' + edit('nano scan-results.md', (t) => `${t}\nrkhunter confirms: the hacker account, /tmp/.hacker and the port 31337 backdoor.`);
+      expect(all).toContain('/tmp/.portal-updates');
+      contains(all, 'Connexion root par SSH');
+      contains(all, 'Fichier suspect trouvé');
+      expect(all).toContain('PermitRootLogin yes');
+      // False lead: notes that name none of the findings.
+      all += '\n' + edit('nano scan-results.md', (t) => `${t}\nTwo warnings, all handled.`);
+      expect(s.finished).toBe(false);
+      // The findings, named.
+      all += '\n' + edit('nano scan-results.md', (t) => `${t}\nrkhunter confirms: /tmp/.portal-updates planted (www-data); PermitRootLogin yes in sshd_config.`);
       expect(s.finished).toBe(true);
     });
 
-    it('blue team, chapter 3 — containment: the firewall alone is a false lead; with the removal the chapter ends', () => {
+    it('blue team, chapter 3 — containment: the firewall alone is a false lead; with the planted file removed the chapter ends', () => {
       const { s, play, edit } = part('blue-team-containment', BLUE_PASSWORD);
-      // False lead: the firewall on, but the threats left in place.
+      // False lead: the firewall on, but the planted file left in place.
       let all = play(['sudo ufw enable']);
       expect(s.finished).toBe(false);
-      // The solution: the firewall, the address blocked, the account and files removed.
-      all += '\n' + play(['sudo ufw deny from 198.51.100.5', 'sudo userdel hacker', 'sudo rm /tmp/.hacker /tmp/.malicious_script.sh']);
-      all += '\n' + edit('nano containment-steps.md', (t) => `${t}\nufw on and 198.51.100.5 denied; the hacker account and its files removed.`);
+      contains(all, 'Le pare-feu est actif');
+      // The solution: the firewall, the exercise desk's address blocked, the planted file removed.
+      all += '\n' + play(['sudo ufw deny from 192.0.2.36', 'sudo rm /tmp/.portal-updates']);
+      all += '\n' + edit('nano containment-steps.md', (t) => `${t}\nufw on and 192.0.2.36 denied; the planted file /tmp/.portal-updates removed.`);
       expect(s.finished).toBe(true);
     });
 
@@ -240,8 +254,9 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       all += '\n' + edit('sudo nano /etc/ssh/sshd_config', (t) => t.replace('PermitRootLogin yes', 'PermitRootLogin no'));
       all += '\n' + play(['sudo rkhunter --check']);
       expect(all).toContain('[ OK ]');
+      expect(all).not.toContain('[ WARNING ]');
       contains(all, 'Aucun fichier suspect trouvé');
-      all += '\n' + edit('nano hardening-report.md', (t) => `${t}\nUpdates installed; PermitRootLogin no; final rkhunter scan is clean.`);
+      all += '\n' + edit('nano hardening-report.md', (t) => `${t}\nUpdates installed; PermitRootLogin no; the planted file removed; final rkhunter scan is clean.`);
       expect(s.finished).toBe(true);
     });
   });

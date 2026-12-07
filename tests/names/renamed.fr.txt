@@ -2057,15 +2057,35 @@ red-team-post-exploit:redfort
   /var/www/html/backup/README.txt → /var/www/html/sauvegarde/LISEZMOI.txt
 
 blue-team-detection
+  /srv/samba/backups/README.txt → /srv/samba/backups/LISEZMOI.txt
+  /var/www/html/backup → /var/www/html/sauvegarde
+  /var/www/html/backup/app.py → /var/www/html/sauvegarde/app.py
+  /var/www/html/backup/db.env → /var/www/html/sauvegarde/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sauvegarde/LISEZMOI.txt
   /home/vous/welcome.txt → /home/vous/bienvenue.txt
 
 blue-team-investigation
+  /srv/samba/backups/README.txt → /srv/samba/backups/LISEZMOI.txt
+  /var/www/html/backup → /var/www/html/sauvegarde
+  /var/www/html/backup/app.py → /var/www/html/sauvegarde/app.py
+  /var/www/html/backup/db.env → /var/www/html/sauvegarde/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sauvegarde/LISEZMOI.txt
   /home/vous/welcome.txt → /home/vous/bienvenue.txt
 
 blue-team-containment
+  /srv/samba/backups/README.txt → /srv/samba/backups/LISEZMOI.txt
+  /var/www/html/backup → /var/www/html/sauvegarde
+  /var/www/html/backup/app.py → /var/www/html/sauvegarde/app.py
+  /var/www/html/backup/db.env → /var/www/html/sauvegarde/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sauvegarde/LISEZMOI.txt
   /home/vous/welcome.txt → /home/vous/bienvenue.txt
 
 blue-team-hardening
+  /srv/samba/backups/README.txt → /srv/samba/backups/LISEZMOI.txt
+  /var/www/html/backup → /var/www/html/sauvegarde
+  /var/www/html/backup/app.py → /var/www/html/sauvegarde/app.py
+  /var/www/html/backup/db.env → /var/www/html/sauvegarde/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sauvegarde/LISEZMOI.txt
   /home/vous/welcome.txt → /home/vous/bienvenue.txt
 
 desk

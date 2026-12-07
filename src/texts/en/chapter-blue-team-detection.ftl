@@ -1,50 +1,49 @@
-### Story "Blue Team", chapter Detection: incident response on a machine that
-### was attacked. The attacker is fictitious; the logs, tools and paths are
-### those of a real Debian server.
+### Story "Blue Team", chapter Detection: incident response on the machine the
+### Red Team exercise left. One incident, two stories: the traces are the ones
+### the exercise's commands really wrote; the tools and paths are those of a
+### real Debian server.
 
 chapter-blue-team-detection = Detection
-    .summary = Read the logs of a suspicious night: find the attacker's address, the account that got in, and open the incident log.
+    .summary = Read the log of the portal application on redfort.internal: find the source address, the tool that got in, and open the incident log.
 
 ## Chapter 1: Detection
-blue-team-detection-welcome-txt = 
+blue-team-detection-welcome-txt =
   =================================================================================
   BLUE TEAM OPERATION - INCIDENT DETECTION
   =================================================================================
-  
-  Mission: Monitor the system for suspicious activity and detect potential
-  security incidents.
-  
-  You are the security analyst responsible for monitoring blueshield.internal
-  (192.0.2.32). Recent logs show suspicious activity that may indicate an
-  ongoing attack.
-  
-  Your objective: Review system logs to identify and document suspicious events.
-  
-  Available tools: journalctl, cat, grep, less
-  
+
+  Mission: an authorized Red Team exercise ran against redfort.internal
+  (192.0.2.29) this morning. You are the SOC analyst of blueshield; the
+  console of the machine was handed to you as it the exercise left it.
+
+  Your objective: review the portal application's access log to identify
+  and document what the exercise did.
+
+  Available tools: cat, grep, less, ls
+
   Start by reading the incident log template: cat incident-log.md
   =================================================================================
 
 blue-team-detection = Detection
-    .summary = Review system logs to detect suspicious activity. Identify potential security incidents from log entries.
+    .summary = Review the application's access log to detect the exercise's traces. Identify the source and the tool from the log entries.
 
-blue-team-detection-welcome = 
-  You are the security analyst. Your first task is to monitor the system
-  for suspicious activity.
-  
+blue-team-detection-welcome =
+  You are the SOC analyst. The machine in front of you is redfort.internal,
+  as the Red Team exercise left it.
+
   Review the logs in /var/log/ to identify:
-  - Failed login attempts
-  - Successful unauthorized access
-  - Suspicious processes
-  - Unusual network activity
-  
+  - which service was probed, and from which address
+  - the request that made the application fail (and leak)
+  - the request that got in
+  - the tool the last request came from
+
   Document all suspicious findings in incident-log.md
 
-blue-team-detection-hint-1 = Check authentication logs: cat /var/log/auth.log
+blue-team-detection-hint-1 = Check the application's log: cat /var/log/redfort-app/access.log
 
-blue-team-detection-hint-2 = Check system logs: cat /var/log/syslog
+blue-team-detection-hint-2 = Follow one address: grep 192.0.2.36 /var/log/redfort-app/access.log
 
-blue-team-detection-hint-3 = Search for specific patterns: grep "Failed password" /var/log/auth.log
+blue-team-detection-hint-3 = Search for the tool: grep -i metasploit /var/log/redfort-app/access.log
 
 blue-team-detection-step-welcome = Welcome to detection phase
 
@@ -66,72 +65,53 @@ blue-team-detection-step-document-ok = You have documented your findings.
 
 blue-team-detection-step-end-ok = Detection complete!
 
-blue-team-detection-debrief = 
+blue-team-detection-debrief =
   Detection Phase Complete
   ========================
-  
+
   You have successfully completed the detection phase. You should have:
-  
-  1. Reviewed /var/log/auth.log and /var/log/syslog
-  2. Identified suspicious activity including:
-     - Multiple failed SSH login attempts from 198.51.100.5
-     - Successful SSH login for user 'hacker' from 198.51.100.5
-     - Suspicious cron job execution
-     - Suspicious service started
+
+  1. Reviewed /var/log/redfort-app/access.log (and seen that the classic
+     auth.log and syslog hold nothing about this incident)
+  2. Identified the exercise's traces:
+     - reconnaissance through the web root (/ and /backup/)
+     - the probe that made the login fail (HTTP 500, the query in the error)
+     - the request that got in (HTTP 200 on /login)
   3. Documented your findings in incident-log.md
-  
+
   Key Indicators of Compromise (IOCs) you may have found:
-  - Source IP: 198.51.100.5
-  - Suspicious username: hacker
-  - Suspicious process: /tmp/.malicious_script.sh
-  - Unusual cron job: /tmp/.malicious_script.sh
-  
+  - Source IP: 192.0.2.36 (the exercise desk)
+  - Tool: Metasploit/SMBRelay3 (the last request's user agent)
+  - The planted file to look for: /tmp/.portal-updates
+  - The application logs in its own file, not in auth.log: know where
+    each service writes before you hunt
+
   In the next phase, you will use rkhunter to perform a more thorough
-  investigation of the system.
+  investigation of the machine itself.
 
 ## Common Messages
-blue-team-incident-log-md = 
+blue-team-incident-log-md =
   # Incident Log
-  
+
   ## Initial Detection
   - Date: {{date}}
   - Analyst: {{user}}
-  - System: blueshield.internal (192.0.2.32)
-  
+  - System: redfort.internal (192.0.2.29)
+
   ## Suspicious Activity Detected
-  
-  ### Authentication Logs (/var/log/auth.log)      [[Document suspicious SSH login attempts here]]
-  ### System Logs (/var/log/syslog)      [[Document suspicious system events here]]
-  ## Indicators of Compromise (IOCs)
+
+  ### Application Log (/var/log/redfort-app/access.log)      [[Document the suspicious requests here]]
+  ### Indicators of Compromise (IOCs)
   - Source IPs:
-  - Usernames:
-  - Files:
-  - Processes:
-  - Network connections:
-  
+  - User agents:
+  - Files to check:
+  - Services concerned:
+
   ## Actions Taken    [[Document actions taken in response]]
 
-## Log Files
-blue-team-auth-log = 
-  Jan 15 10:00:00 blueshield sshd[1234]: Failed password for root from 198.51.100.5 port 12345 ssh2
-  Jan 15 10:01:00 blueshield sshd[1234]: Failed password for admin from 198.51.100.5 port 12346 ssh2
-  Jan 15 10:02:00 blueshield sshd[1234]: Failed password for user from 198.51.100.5 port 12347 ssh2
-  Jan 15 10:03:00 blueshield sshd[1234]: Failed password for test from 198.51.100.5 port 12348 ssh2
-  Jan 15 10:04:00 blueshield sshd[1234]: Failed password for guest from 198.51.100.5 port 12349 ssh2
-  Jan 15 10:05:00 blueshield sshd[1235]: Accepted password for hacker from 198.51.100.5 port 12350 ssh2
-  Jan 15 10:05:01 blueshield su[1236]: Session opened for user hacker by (uid=0)
-  Jan 15 10:05:02 blueshield su[1236]: Session closed for user hacker
-
-blue-team-syslog = 
-  Jan 15 10:00:00 blueshield systemd[1]: Started SSH service
-  Jan 15 10:05:00 blueshield sshd[1235]: Accepted password for hacker from 198.51.100.5 port 12350 ssh2
-  Jan 15 10:06:00 blueshield systemd[1]: Started suspicious service
-  Jan 15 10:06:01 blueshield cron[1237]: (hacker) CMD (/tmp/.malicious_script.sh)
-  Jan 15 10:06:02 blueshield kernel: [12345.678] Backdoor listener started on port 31337
-
 ## Event messages
-blue-team-detection-event-check-logs = You read the system's logs. The failed passwords tell a story.
+blue-team-detection-event-check-logs = You read the logs. The application's access log tells the story; auth.log has nothing on it.
 
-blue-team-detection-event-identify-threats = The attacker's address is in your incident log.
+blue-team-detection-event-identify-threats = The exercise desk's address is in your incident log.
 
-blue-team-detection-event-document = The intruder's account is noted too.
+blue-team-detection-event-document = The tool that got in is noted too.

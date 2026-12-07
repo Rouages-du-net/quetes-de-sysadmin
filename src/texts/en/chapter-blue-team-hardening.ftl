@@ -1,48 +1,45 @@
-### Story "Blue Team", chapter Hardening: incident response on a machine that
-### was attacked. The attacker is fictitious; the logs, tools and paths are
-### those of a real Debian server.
+### Story "Blue Team", chapter Hardening: incident response on the machine the
+### Red Team exercise left. The checks read the machine's real configuration:
+### sshd_config really says what rkhunter will report.
 
 chapter-blue-team-hardening = Hardening
     .summary = Install the pending updates, close root's SSH access, run the scan again, and write the hardening report.
 
 ## Chapter 4: Hardening
-blue-team-hardening-welcome-txt = 
+blue-team-hardening-welcome-txt =
   =================================================================================
   BLUE TEAM OPERATION - SYSTEM HARDENING
   =================================================================================
-  
-  Now that the immediate threat has been contained, you need to harden the
-  system to prevent future attacks.
-  
+
+  Now that the immediate threat has been contained, you need to harden
+  redfort.internal against future attacks.
+
   Hardening steps:
-  1. Update all installed packages
-  2. Configure SSH securely
-  3. Configure firewall rules
-  4. Enable automatic security updates
-  5. Run a final scan to verify the system is secure
-  
+  1. Install the pending security updates
+  2. Configure SSH securely (no root logins)
+  3. Keep the firewall up
+  4. Run a final scan to verify the machine is clean
+
   =================================================================================
 
 blue-team-hardening = Hardening
-    .summary = Harden the system by updating packages, configuring secure settings, and verifying the system is protected against future attacks.
+    .summary = Harden the machine by updating packages, configuring secure settings, and verifying the machine is protected against future attacks.
 
-blue-team-hardening-welcome = 
-  You are in the hardening phase. Your objective is to secure the system
-  against future attacks.
-  
+blue-team-hardening-welcome =
+  You are in the hardening phase. Your objective is to secure redfort.internal
+  against a repeat of the exercise.
+
   Steps:
-  1. Update all packages: sudo apt update && sudo apt upgrade
-  2. Configure SSH to disable root login
-  3. Configure firewall to allow only necessary ports
-  4. Enable fail2ban for SSH protection
-  5. Run rkhunter again to verify the system is clean
-  6. Document your hardening steps
+  1. Install the updates: sudo apt update && sudo apt upgrade
+  2. Configure SSH to disable root login: /etc/ssh/sshd_config
+  3. Run rkhunter again to verify the machine is clean
+  4. Document your hardening steps in hardening-report.md
 
 blue-team-hardening-hint-1 = Update packages: sudo apt update && sudo apt upgrade
 
 blue-team-hardening-hint-2 = Configure SSH: sudo nano /etc/ssh/sshd_config
 
-blue-team-hardening-hint-3 = Configure firewall: sudo ufw allow 22,80,443
+blue-team-hardening-hint-3 = Check the firewall is still on: sudo ufw status
 
 blue-team-hardening-hint-4 = Run final scan: sudo rkhunter --check
 
@@ -70,83 +67,79 @@ blue-team-hardening-step-document-ok = You have documented your steps.
 
 blue-team-hardening-step-end-ok = Hardening complete!
 
-blue-team-hardening-debrief = 
+blue-team-hardening-debrief =
   Hardening Phase Complete
   ========================
-  
-  Congratulations! You have completed the Blue Team incident response simulation.
-  
+
+  Congratulations! You have completed the Blue Team incident response drill.
+
   You should have:
-  1. Updated all installed packages to their latest versions
-  2. Configured SSH to disable root login
-  3. Configured the firewall to allow only necessary ports (22, 80, 443)
-  4. Enabled fail2ban for SSH protection
-  5. Run a final rkhunter scan to verify the system is clean
-  6. Documented all your hardening steps
-  
+  1. Installed the pending security updates (openssl)
+  2. Configured SSH to disable root login (PermitRootLogin no)
+  3. Left the firewall up (ufw, 192.0.2.36 denied)
+  4. Run a final rkhunter scan to verify the machine is clean
+  5. Documented all your hardening steps
+
   Key Lessons Learned:
-  - Detection: Monitoring logs is essential for identifying attacks
-  - Investigation: Tools like rkhunter help identify indicators of compromise
-  - Containment: Quick action can prevent further damage
-  - Hardening: Proactive security measures prevent future attacks
-  
-  The system should now be secure against the types of attacks that were
-  used in the Red Team simulation.
-  
+  - Detection: know where each service writes its logs
+  - Investigation: tools like rkhunter confirm what the logs suggest;
+    confirm each warning with your own eyes
+  - Containment: firewall first, then remove what the intruder planted
+  - Hardening: the flaw that let the exercise in is still in the
+    application's login — parameterized queries are the real fix, and a
+    follow-up with the Red Team is how you verify it
+
+  The machine should now be secure against the paths the exercise used.
+
   REMEMBER: Security is an ongoing process. Regular monitoring, updating,
   and testing are essential to maintain a secure environment.
 
-blue-team-hardening-report-md = 
+blue-team-hardening-report-md =
   # System Hardening Report
-  
+
   ## Executive Summary
-  
-  System: blueshield.internal (192.0.2.32)
+
+  System: redfort.internal (192.0.2.29)
   Date: {{date}}
   Analyst: {{user}}
-  
-  Following a security incident, the system has been hardened to prevent
-  future compromises. This report documents the hardening measures implemented.
-  
+
+  Following the incident response drill, the machine has been hardened to
+  prevent future compromises. This report documents the hardening measures
+  implemented.
+
   ## Hardening Measures
-  
+
   ### Package Updates
-  All installed packages have been updated to their latest secure versions:
-  - nginx: Updated to 1.18.0-6
-  - openssh-server: Updated to 8.9p1-3
-  
+  All pending updates have been installed:
+  - openssl: Updated to 3.0.0-1
+
   ### SSH Configuration
-  - Root login disabled
-  - Password authentication: [[configured/disabled]]
-  - SSH protocol version: 2
-  
+  - Root login disabled (PermitRootLogin no)
+
   ### Firewall Configuration
   - UFW enabled
-  - Allowed ports: 22 (SSH), 80 (HTTP), 443 (HTTPS)
-  - Blocked IPs: 198.51.100.5
-  
-  ### Intrusion Prevention
-  - fail2ban enabled for SSH protection
-  - Automatic banning of brute force attempts
-  
+  - Blocked IPs: 192.0.2.36 (the exercise desk)
+
   ### Verification
   - RKHunter scan: All checks passed (0 warnings)
-  - System logs: No suspicious activity detected
-  
+  - The planted file is removed from /tmp
+
   ## Recommendations
-  
-  1. **Monitoring**: Implement continuous monitoring for suspicious activity
-  2. **Backups**: Ensure regular backups are being performed
-  3. **Testing**: Conduct regular penetration tests to identify vulnerabilities
-  4. **Training**: Provide security awareness training for all users
-  5. **Incident Response**: Document and test incident response procedures
-  
+
+  1. **Application**: fix the login's SQL concatenation with parameterized
+     queries (the flaw the exercise exploited)
+  2. **Backups**: the snapshot in the web root must move out of it — it
+     gave the exercise its source and its credentials
+  3. **Testing**: schedule regular authorized exercises like this one, and
+     have the Blue Team read their traces
+  4. **Incident Response**: document and test incident response procedures
+
   ## Conclusion
-  
-  The system has been successfully hardened against the types of attacks
-  that were identified during the security incident. However, security is
-  an ongoing process that requires continuous monitoring and updating.
-  
+
+  The machine has been hardened against the paths the exercise used.
+  However, security is an ongoing process that requires continuous
+  monitoring and updating.
+
   Regular security audits and penetration tests are recommended to maintain
   the security posture of the system.
 

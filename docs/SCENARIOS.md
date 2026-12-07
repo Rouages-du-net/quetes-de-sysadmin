@@ -5914,60 +5914,70 @@ the start.
 
 ## Story 55: Blue Team (four chapters)
 
-Blue Team is an incident response and detection simulation that teaches defensive
-security concepts. The story opens after "The Scope" (the audit story's
-chapter on writing an engagement's scope), like Red Team: the two security
-stories run in parallel, and the security path guides the order — Red Team
-first, then the Ghost Net.
+Blue Team is an incident response drill that teaches defensive security
+concepts. It is the other half of the Red Team's incident: the SOC analyst
+of blueshield gets the console of redfort.internal (192.0.2.29) as the
+authorized exercise left it — the exercise's traces in the portal
+application's access log, its proof of execution in /tmp. The world IS the
+machine (the same `redfortWorld`/`redfortState` the Red Team chapters
+probe): Apache, the flawed application, Samba, the logs the exercise's
+commands really wrote. "You broke in, now you find yourself." The story
+opens after "The Scope" (the audit story's chapter on writing an
+engagement's scope), like Red Team: the two security stories run in
+parallel, and the security path guides the order — Red Team first, then
+the Ghost Net.
 
 ### Tools introduced
 
 | Tool | Simulated differences |
 |---|---|
-| `rkhunter` | Only checks a predefined set of indicators; no real file system scans; limited checks available |
+| `rkhunter` | Reads the machine's real state (sshd_config, /tmp, listening ports); no real file system scans; limited checks available |
 
 ### Chapter 1 … Detection
 
 | Step | Command learnt |
 |---|---|
-| Check auth logs | `cat /var/log/auth.log`, `grep "Failed password" /var/log/auth.log` |
-| Check system logs | `cat /var/log/syslog` |
-| Identify IPs | `grep "198.51.100.5" /var/log/auth.log` |
+| Check the app's log | `cat /var/log/redfort-app/access.log` |
+| Follow one address | `grep 192.0.2.36 /var/log/redfort-app/access.log` |
+| Name the tool | `grep -i metasploit /var/log/redfort-app/access.log` |
 | Document | Edit `incident-log.md` |
 
-Goal checked on the state: Identification of suspicious activity from logs including
-failed SSH login attempts, successful login for user 'hacker', and suspicious
-process execution. Expected IPs: 198.51.100.5.
+False lead: the classic `cat /var/log/auth.log` — the file does not even
+exist; the application logs in its own file.
+
+Goal checked on the state: `incident-log.md` names the source address
+(192.0.2.36, the exercise desk) and the tool (Metasploit, the user agent
+of the POST that got in).
 
 ### Chapter 2 … Investigation
 
 | Step | Command learnt |
 |---|---|
 | Run rkhunter | `sudo rkhunter --check` |
-| Check /tmp | `ls -la /tmp/` |
-| Check users | `grep hacker /etc/passwd` |
+| Confirm the file | `ls -la /tmp/` |
+| Confirm the config | `grep PermitRootLogin /etc/ssh/sshd_config` |
 | Document | Edit `scan-results.md` |
 
-Goal checked on the state: rkhunter scan completed with findings documented.
-Expected findings: Root login allowed, suspicious process (/tmp/.malicious_script.sh),
-suspicious file (/tmp/.hacker), suspicious user (hacker), suspicious port (31337).
+Goal checked on the state: rkhunter ran on the machine (root login
+allowed, /tmp/.portal-updates planted) and `scan-results.md` names the
+findings (`portal-updates` or `PermitRootLogin`) — notes that name none
+of them don't finish the chapter.
 
 ### Chapter 3 … Containment
 
 | Step | Command learnt |
 |---|---|
 | Enable firewall | `sudo ufw enable` |
-| Block IP | `sudo ufw deny from 198.51.100.5` |
-| Enable fail2ban | `sudo systemctl enable --now fail2ban` |
-| Remove user | `sudo userdel hacker` |
-| Remove files | `sudo rm /tmp/.hacker /tmp/.malicious_script.sh` |
+| Block the source | `sudo ufw deny from 192.0.2.36` |
+| Remove the planted file | `sudo rm /tmp/.portal-updates` |
 | Document | Edit `containment-steps.md` |
 
-Goal checked on the state: Firewall enabled, attacker IP blocked, fail2ban enabled,
-hacker user removed, malicious files removed. The notes only count once
-something was actually done: the firewall is on, or the intruder's traces are
-gone — the containment notes are checked against the machine's state, not
-only against their text.
+False lead: the firewall on, but the planted file left in place.
+
+Goal checked on the state: firewall enabled AND the planted file gone.
+The notes only count once something was actually done: the firewall is
+on, or the planted file is gone — the containment notes are checked
+against the machine's state, not only against their text.
 
 ### Chapter 4 … Hardening
 
@@ -5975,12 +5985,16 @@ only against their text.
 |---|---|
 | Update packages | `sudo apt update && sudo apt upgrade` |
 | Configure SSH | Edit `/etc/ssh/sshd_config` |
-| Configure firewall | `sudo ufw allow 22,80,443` |
+| Check the firewall | `sudo ufw status` |
 | Verify | `sudo rkhunter --check` |
 | Document | Edit `hardening-report.md` |
 
-Goal checked on the state: All packages updated, SSH configured securely (root
-login disabled), firewall configured to allow only necessary ports, final rkhunter
-scan shows 0 warnings. The report only counts once sshd_config really says
-`PermitRootLogin no` — the hardening report is checked against the machine's
-state, not only against its text.
+The chapter opens on the machine as containment left it: the planted file
+gone, ufw on with 192.0.2.36 denied, and PermitRootLogin still yes — the
+hardening's job.
+
+Goal checked on the state: All packages updated (openssl), SSH configured
+securely (root login disabled), final rkhunter scan shows 0 warnings (the
+scan reads the machine, so the clean report is earned). The report only
+counts once sshd_config really says `PermitRootLogin no` — the hardening
+report is checked against the machine's state, not only against its text.

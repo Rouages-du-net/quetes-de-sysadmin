@@ -6574,6 +6574,7 @@
     "chapter-blue-team-detection.ftl",
     "chapter-blue-team-hardening.ftl",
     "chapter-blue-team-investigation.ftl",
+    "chapter-firewall.ftl",
     "hints-blue-team.ftl"
    ],
    "chapters": [

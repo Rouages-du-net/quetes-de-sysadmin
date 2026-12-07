@@ -76,7 +76,7 @@ export function runScan(game: Game): RkhunterFinding[] {
   }
 
   // Check for suspicious files
-  const suspiciousFiles = ['/tmp/.hacker', '/var/tmp/backdoor', '/etc/cron.d/malicious'];
+  const suspiciousFiles = ['/tmp/.hacker', '/tmp/.portal-updates', '/var/tmp/backdoor', '/etc/cron.d/malicious'];
   for (const file of suspiciousFiles) {
     if (game.exists(file)) {
       findings.push(finding(`FILE-${file.replace(/\//g, '-')}`, 'warning', 'rkhunter-finding-file', { file }));

@@ -1,82 +1,83 @@
-### Histoire « Équipe Bleue », chapitre Endiguement : la réponse à incident sur
-### une machine attaquée. L'attaquant est fictif ; les journaux, les outils
-### et les chemins sont ceux d'un vrai serveur Debian.
+### Histoire « Équipe Bleue », chapitre Confinement : la réponse à incident sur
+### la machine que l'exercice d'équipe rouge a laissée. Le pare-feu est ufw,
+### tel qu'installé sur la machine ; le fichier planté est celui que
+### l'exercice a laissé.
 
-chapter-blue-team-containment = Endiguement
-    .summary = Fermer la porte avec le pare-feu, supprimer le compte et les fichiers de l'intrus, et écrire les étapes d'endiguement.
+chapter-blue-team-containment = Confinement
+    .summary = Fermer la porte avec le pare-feu, bloquer l'adresse du pupitre de l'exercice, retirer le fichier planté, et écrire les étapes de confinement.
 
-## Chapitre 3 : Containment
-blue-team-containment-welcome-txt = 
+## Chapitre 3 : Confinement
+blue-team-containment-welcome-txt =
   =================================================================================
-  ÉQUIPE BLEUE - CONTAINMENT
-  =================================================================================
-  
-  Vous avez identifié une compromission. Maintenant, vous devez contenir la
-  menace.
-  
-  Votre objectif :
-  - Isoler le système compromis
-  - Supprimer les menaces identifiées
-  - Vérifier la sécurité du système
-  
-  Outils disponibles : ufw, fail2ban, userdel, rm
-  
+  OPÉRATION ÉQUIPE BLEUE - CONFINEMENT DE LA MENACE
   =================================================================================
 
-blue-team-containment-steps-md = 
-  # Étapes de containment
-  
-  ## Actions effectuées
-  - Bloqué l'adresse IP 198.51.100.5 avec ufw
-  - Supprimé le compte utilisateur 'hacker'
-  - Supprimé les fichiers malveillants
-  - Fermé le port 31337
-  
-  ## Vérifications
-  - Vérifier que l'adresse IP est bloquée
-  - Vérifier que le compte 'hacker' n'existe plus
-  - Vérifier que les fichiers malveillants sont supprimés
-  - Vérifier que le port 31337 est fermé
+  L'investigation l'a confirmé : l'exercice a laissé un fichier planté
+  dans /tmp et une configuration SSH qui accepte les connexions root.
+  Votre priorité maintenant est de contenir la menace sur redfort.internal.
 
-blue-team-containment-debrief = 
-  Bien joué ! Vous avez endigué la menace.
-  
-  Actions clés :
-  - Adresse IP malveillante bloquée
-  - Compte utilisateur malveillant supprimé
-  - Fichiers malveillants supprimés
-  - Port porte dérobée fermé
-  
-  Suite : durcissez le système contre de futures attaques.
+  Étapes de confinement :
+  1. Activer le pare-feu (il est installé, mais inactif)
+  2. Couper l'adresse source
+  3. Retirer le fichier planté
+  4. Vérifier que la machine ne porte plus la menace
 
+  Utilisez ufw pour contenir la menace.
+
+  =================================================================================
+
+blue-team-containment-steps-md =
+  # Étapes de confinement
+
+  ## Actions immédiates
+  - Date : {{date}}
+  - Analyste : {{user}}
+  - Système : redfort.internal (192.0.2.29)
+
+  ## Actions menées
+
+  ### Isolement réseau      [[Documentez les étapes d'isolement réseau (ufw, règle deny)]]
+  ### Retrait de la menace      [[Documentez les étapes de retrait du fichier planté]]
+  ## Vérification    [[Documentez la vérification que la machine est contenue]]
+
+## Débriefings
+blue-team-containment-debrief =
+  Phase de confinement terminée
+  =============================
+
+  Vous avez mené la phase de confinement à son terme. Vous auriez dû :
+
+  1. Activer le pare-feu (ufw était installé, mais inactif)
+  2. Bloquer l'adresse source (192.0.2.36)
+  3. Retirer le fichier planté (/tmp/.portal-updates)
+  4. Documenter vos actions de confinement
+
+  Ces étapes ont contenu la menace immédiate. La machine n'est pas plus
+  difficile à attaquer qu'avant, cependant : la faille dans la connexion
+  de l'application y est toujours, et root peut toujours se connecter
+  par SSH.
+
+  Suite : durcissez le système pour prévenir de futures compromissions.
+
+## Étapes et indices (traductions des textes du moteur)
 blue-team-containment = Confinement
-    .summary = Confiner la menace en isolant le système compromis, en supprimant l'accès de l'attaquant et en arrêtant les processus malveillants.
+    .summary = Contenir la menace en activant le pare-feu, en bloquant l'adresse source, et en retirant le fichier planté.
 
 blue-team-containment-welcome =
   Vous êtes dans la phase de confinement. Votre objectif est d'arrêter
-  l'attaque et d'éviter d'autres dommages au système.
+  l'incident et de prévenir d'autres dégâts sur redfort.internal.
 
   Étapes :
-  1. Activez le pare-feu : sudo ufw enable
-  2. Bloquez l'IP de l'attaquant : sudo ufw deny from 198.51.100.5
-  3. Activez fail2ban : sudo systemctl enable --now fail2ban
-  4. Supprimez le compte hacker : sudo userdel hacker
-  5. Supprimez les fichiers suspects de /tmp/
-  6. Documentez vos actions de confinement
-
-blue-team-containment-hint-1 = Activez le pare-feu : sudo ufw enable
-
-blue-team-containment-hint-2 = Bloquez l'IP de l'attaquant : sudo ufw deny from 198.51.100.5
-
-blue-team-containment-hint-3 = Activez fail2ban : sudo systemctl enable --now fail2ban
-
-blue-team-containment-hint-4 = Supprimez le compte hacker : sudo userdel hacker
+  1. Activer le pare-feu : sudo ufw enable
+  2. Bloquer l'adresse source : sudo ufw deny from 192.0.2.36
+  3. Retirer le fichier planté de /tmp/
+  4. Documenter vos actions de confinement
 
 blue-team-containment-step-welcome = Bienvenue dans la phase de confinement
 
 blue-team-containment-step-isolate = Isoler le système compromis
 
-blue-team-containment-step-remove-threats = Supprimer l'accès de l'attaquant et les fichiers malveillants
+blue-team-containment-step-remove-threats = Retirer l'accès de l'attaquant et le fichier planté
 
 blue-team-containment-step-verify = Vérifier que le système est confiné
 
@@ -88,7 +89,7 @@ blue-team-containment-step-welcome-ok = Phase de confinement commencée.
 
 blue-team-containment-step-isolate-ok = Vous avez isolé le système.
 
-blue-team-containment-step-remove-threats-ok = Vous avez supprimé les menaces.
+blue-team-containment-step-remove-threats-ok = Vous avez retiré la menace.
 
 blue-team-containment-step-verify-ok = Vous avez vérifié le confinement.
 
@@ -96,8 +97,17 @@ blue-team-containment-step-document-ok = Vous avez documenté vos actions.
 
 blue-team-containment-step-end-ok = Confinement terminé !
 
-blue-team-containment-event-isolate = Le pare-feu est actif. L'adresse de l'attaquant est coupée.
+## Messages d'événements
+blue-team-containment-event-isolate = Le pare-feu est actif. L'adresse du pupitre de l'exercice est coupée.
 
-blue-team-containment-event-remove-threats = Le compte et les fichiers de l'intrus ont disparu.
+blue-team-containment-event-remove-threats = Le fichier planté a disparu.
 
 blue-team-containment-event-document = Vos étapes de confinement sont écrites.
+
+blue-team-containment-hint-1 = Activez le pare-feu : sudo ufw enable
+
+blue-team-containment-hint-2 = Bloquez la source : sudo ufw deny from 192.0.2.36
+
+blue-team-containment-hint-3 = Retirez le fichier planté : sudo rm /tmp/.portal-updates
+
+blue-team-containment-hint-4 = Vérifiez ce qui reste : ls -la /tmp/

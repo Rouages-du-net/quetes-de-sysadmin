@@ -22,6 +22,7 @@
 
 import { d, f, type Directory, type InternalHost } from './world';
 import type { Game, Shell } from './shell';
+import type { Translate } from '../texts';
 import { newSystemd, systemd } from './systemd';
 import { newFirewall } from './firewall';
 import { etcApache2, modulesApache2 } from './apache-debian';
@@ -40,6 +41,8 @@ export const NOW = Date.UTC(2027, 0, 15, 9, 0, 0);
 
 const root = { owner: 'root' };
 const file = (content: string, owner = 'root', mode?: string) => f(content, { lines: true, owner, ...(mode ? { mode } : {}) });
+// A log file, as Debian's are: 640 root:adm (the adm group reads them).
+const logFile = () => f('', { lines: true, owner: 'root', group: 'adm', mode: 'rw-r-----' });
 
 // ————— The application —————
 
@@ -130,18 +133,18 @@ export function appAnswer(r: Game, path: string, address = DESK_IP): { code: num
   const user = p.user ?? '';
   const pass = p.pass ?? '';
   if (!hasQuote(user) && !hasQuote(pass)) return log(401, 'Invalid credentials\n');
-  // The query, as the code builds it (app.py): the flaw, made visible.
-  const query = `SELECT * FROM users WHERE user = '${user}' AND pass = '${pass}'`;
   if (state.flawed && bypasses(user)) {
     state.bypassed = true;
     return log(200, `Welcome, admin. Session ${TOKEN}\n`);
   }
   state.leaked = true;
-  return log(
-    500,
-    `<!DOCTYPE html>\n<html>\n<head><title>500 Internal Server Error</title></head>\n<body>\n<h1>Internal Server Error</h1>\n<pre>sqlite3.OperationalError: near "${user}": syntax error\nquery: ${query}</pre>\n</body>\n</html>`,
-  );
+  return log(500, errorBody(user, pass));
 }
+
+// The error page the flawed login answers with: the query, as the code
+// builds it (app.py), is in the page (the flaw CVE-2099-5003 names).
+const errorBody = (user: string, pass: string) =>
+  `<!DOCTYPE html>\n<html>\n<head><title>500 Internal Server Error</title></head>\n<body>\n<h1>Internal Server Error</h1>\n<pre>sqlite3.OperationalError: near "${user}": syntax error\nquery: SELECT * FROM users WHERE user = '${user}' AND pass = '${pass}'</pre>\n</body>\n</html>`;
 
 // The application, as the engine's app table knows it (appRequest without
 // the query: the desk's curl goes through redfortCurl, which keeps it).
@@ -232,11 +235,82 @@ const APACHE_PROCESS = [
   { pid: 814, user: 'www-data', cpu: 0.0, mem: 0.4, command: '/usr/sbin/apache2 -k start' },
 ];
 
+// The exercise's traces, as the post-exploitation chapter (and the Blue Team
+// story after it) opens with: the desk's reconnaissance through the web root,
+// the probe that made the flawed login fail (the query in the error), and the
+// exploit's POST. The sizes are the bodies the services really answer.
+const EXERCISE_LOG = [
+  `${DESK_IP} - - [${stamp(0)} +0000] "GET / HTTP/1.1" 200 387 "-" "curl/8.14.1"`,
+  `${DESK_IP} - - [${stamp(1)} +0000] "GET /backup/ HTTP/1.1" 200 295 "-" "curl/8.14.1"`,
+  `${DESK_IP} - - [${stamp(2)} +0000] "GET /backup/db.env HTTP/1.1" 200 82 "-" "curl/8.14.1"`,
+  `${DESK_IP} - - [${stamp(3)} +0000] "GET /login?user=admin'&pass= HTTP/1.1" 500 ${errorBody("admin'", '').length} "-" "curl/8.14.1"`,
+  `${DESK_IP} - - [${stamp(4)} +0000] "POST /login HTTP/1.1" 200 41 "-" "Metasploit/SMBRelay3"`,
+].join('\n');
+
+// A timestamp of the machine's clock, at whole seconds after it starts.
+function stamp(seconds: number): string {
+  return new Date(NOW + seconds * 1000).toISOString().replace('T', ' ').slice(0, 19);
+}
+
 /**
- * redfort.internal, the machine the chapters declare in their `hosts`:
- * its world, its accounts, its services (the engines read its files).
- * With `owned`, the machine starts as the exploitation chapter left it:
- * the proof of execution in /tmp, the trace in the application's log.
+ * The machine's state: its services, its sockets, its application. The
+ * chapters that declare the host get it through `state`; the Blue Team
+ * story, whose chapters play on the machine itself, spreads it into theirs.
+ */
+export const redfortState = () => ({
+  systemd: newSystemd(
+    'redfort',
+    NOW - 86_400_000 * 12,
+    NOW,
+    {
+      ssh: {
+        description: 'OpenBSD Secure Shell server',
+        active: true,
+        executable: 'sshd',
+        process: [{ pid: 611, user: 'root', cpu: 0.0, mem: 0.2, command: 'sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups' }],
+      },
+      apache2: {
+        description: 'The Apache HTTP Server',
+        active: true,
+        executable: 'apache2',
+        process: APACHE_PROCESS,
+        load: loadApache,
+        checkToReload: true,
+      },
+      smbd: {
+        description: 'Samba SMB Daemon',
+        active: true,
+        executable: 'smbd',
+        process: [{ pid: 702, user: 'root', cpu: 0.0, mem: 0.6, command: '/usr/sbin/smbd --daemon --no-process-group' }],
+      },
+      'redfort-app': {
+        description: 'RedFort Portal web application',
+        active: true,
+        executable: 'python3',
+        process: [{ pid: 901, user: 'www-data', cpu: 0.2, mem: 1.2, command: 'python3 /srv/portal/app.py' }],
+      },
+      ufw: { description: 'Uncomplicated firewall', state: 'inactive', active: true, executable: 'ufw' },
+    },
+  ),
+  // The sockets: sshd, smbd and the application; Apache adds its own on load.
+  listening: [
+    { proto: 'tcp', address: '0.0.0.0', port: 22, process: 'sshd', pid: 611 },
+    { proto: 'tcp', address: '0.0.0.0', port: 445, process: 'smbd', pid: 702 },
+    { proto: 'tcp', address: '0.0.0.0', port: APP_PORT, process: 'python3', pid: 901 },
+  ],
+  apps: { [`127.0.0.1:${APP_PORT}`]: asApp() },
+  apache: { load: null },
+  // Installed, never enabled: nothing filters the services (the finding).
+  ufw: newFirewall(),
+  redfortApp: { flawed: true, visits: 0 } as RedfortAppState,
+});
+
+/**
+ * redfort.internal, the machine the Red Team chapters declare in their
+ * `hosts`: its world, its accounts, its services (the engines read its
+ * files). With `owned`, the machine starts as the exploitation chapter
+ * left it: the proof of execution in /tmp, the exercise's traces in the
+ * application's log.
  */
 export function redfortHost(owned = false): InternalHost {
   return {
@@ -251,80 +325,49 @@ export function redfortHost(owned = false): InternalHost {
       },
       groups: { root: { gid: 0, members: [] }, 'www-data': { gid: 33, members: [] }, nogroup: { gid: 65534, members: [] } },
     }),
-    state: () => ({
-      systemd: newSystemd(
-        'redfort',
-        NOW - 86_400_000 * 12,
-        NOW,
-        {
-          ssh: {
-            description: 'OpenBSD Secure Shell server',
-            active: true,
-            executable: 'sshd',
-            process: [{ pid: 611, user: 'root', cpu: 0.0, mem: 0.2, command: 'sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups' }],
-          },
-          apache2: {
-            description: 'The Apache HTTP Server',
-            active: true,
-            executable: 'apache2',
-            process: APACHE_PROCESS,
-            load: loadApache,
-            checkToReload: true,
-          },
-          smbd: {
-            description: 'Samba SMB Daemon',
-            active: true,
-            executable: 'smbd',
-            process: [{ pid: 702, user: 'root', cpu: 0.0, mem: 0.6, command: '/usr/sbin/smbd --daemon --no-process-group' }],
-          },
-          'redfort-app': {
-            description: 'RedFort Portal web application',
-            active: true,
-            executable: 'python3',
-            process: [{ pid: 901, user: 'www-data', cpu: 0.2, mem: 1.2, command: 'python3 /srv/portal/app.py' }],
-          },
-          ufw: { description: 'Uncomplicated firewall', state: 'inactive', active: true, executable: 'ufw' },
-        },
-      ),
-      // The sockets: sshd, smbd and the application; Apache adds its own on load.
-      listening: [
-        { proto: 'tcp', address: '0.0.0.0', port: 22, process: 'sshd', pid: 611 },
-        { proto: 'tcp', address: '0.0.0.0', port: 445, process: 'smbd', pid: 702 },
-        { proto: 'tcp', address: '0.0.0.0', port: APP_PORT, process: 'python3', pid: 901 },
-      ],
-      apps: { [`127.0.0.1:${APP_PORT}`]: asApp() },
-      apache: { load: null },
-      // Installed, never enabled: nothing filters the services (the finding).
-      ufw: newFirewall(),
-      redfortApp: { flawed: true, visits: 0 } as RedfortAppState,
-    }),
+    state: redfortState,
     initialise: (j) => {
       // Apache reads its configuration and opens its sockets, like on start.
       loadApache(j);
-      // The aftermath of the exploitation (the post-exploitation chapter
-      // opens with the session already established).
-      if (owned) {
-        const s = j as Shell;
-        const app = redfortApp(j);
-        app.owned = true;
-        app.visits++;
-        s.place('exploit', '/tmp/.portal-updates', {
-          type: 'file',
-          content: 'uid=33(www-data) gid=33(www-data) groups=33(www-data)',
-          owner: 'www-data',
-          group: 'www-data',
-          mode: 'rw-r--r--',
-        });
-        const log = j.find('/var/log/redfort-app/access.log');
-        if (log?.type === 'file' && typeof log.content === 'string') {
-          const at = new Date(NOW).toISOString().replace('T', ' ').slice(0, 19);
-          log.content = `${log.content ? `${log.content}\n` : ''}${DESK_IP} - - [${at} +0000] "POST /login HTTP/1.1" 200 41 "-" "Metasploit/SMBRelay3"`;
-        }
-      }
+      if (owned) redfortAftermath(j);
     },
     afterCommand: (j) => passTime(j),
-    createWorld: (t): Directory =>
-      d(
+    createWorld: redfortWorld,
+  };
+}
+
+/**
+ * The exercise's aftermath, once the exploitation chapter's session is
+ * closed: the proof of execution in /tmp, the exercise's traces in the
+ * application's log, the application flagged as owned. The post-exploitation
+ * chapter starts its host with it; the Blue Team story's chapters open on
+ * the machine as it is after the exercise.
+ */
+export function redfortAftermath(j: Game): void {
+  const s = j as Shell;
+  const app = redfortApp(j);
+  app.owned = true;
+  app.visits += 5;
+  app.leaked = true;
+  app.bypassed = true;
+  s.place('exploit', '/tmp/.portal-updates', {
+    type: 'file',
+    content: 'uid=33(www-data) gid=33(www-data) groups=33(www-data)',
+    owner: 'www-data',
+    group: 'www-data',
+    mode: 'rw-r--r--',
+  });
+  const log = j.find('/var/log/redfort-app/access.log');
+  if (log?.type === 'file' && typeof log.content === 'string')
+    log.content = log.content ? `${log.content}\n${EXERCISE_LOG}` : EXERCISE_LOG;
+}
+
+/**
+ * The machine's world (its files): the Blue Team story's chapters play on
+ * it directly, with the analyst's home added on top.
+ */
+export const redfortWorld = (t: Translate): Directory =>
+  d(
         {
           etc: d(
             {
@@ -395,12 +438,12 @@ export function redfortHost(owned = false): InternalHost {
               log: d(
                 {
                   apache2: d(
-                    { 'access.log': file('', 'root', 'rw-r-----'), 'error.log': file('', 'root', 'rw-r-----') },
+                    { 'access.log': logFile(), 'error.log': logFile() },
                     undefined,
                     { owner: 'root', group: 'adm', mode: 'rwxr-xr-x' },
                   ),
                   'redfort-app': d(
-                    { 'access.log': file('', 'root', 'rw-r-----') },
+                    { 'access.log': logFile() },
                     undefined,
                     { owner: 'root', group: 'adm', mode: 'rwxr-xr-x' },
                   ),
@@ -433,9 +476,7 @@ export function redfortHost(owned = false): InternalHost {
         },
         undefined,
         root,
-      ),
-  };
-}
+  );
 
 // A little time on the machine's clock, as on the desk (the log lines date).
 const passTime = (j: Game) => {

@@ -2064,15 +2064,35 @@ red-team-post-exploit:redfort
   /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
 
 blue-team-detection
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
   /home/du/welcome.txt → /home/du/willkommen.txt
 
 blue-team-investigation
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
   /home/du/welcome.txt → /home/du/willkommen.txt
 
 blue-team-containment
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
   /home/du/welcome.txt → /home/du/willkommen.txt
 
 blue-team-hardening
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
   /home/du/welcome.txt → /home/du/willkommen.txt
 
 desk
