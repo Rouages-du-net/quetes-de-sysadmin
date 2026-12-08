@@ -286,8 +286,9 @@ export const path = (t: Translate, english: string) =>
 // Real system directories whose name is also a translated name of the world
 // (/usr/share, /usr/local/share, /var/backups, /proc/sys/net, /etc/letsencrypt/live), and the
 // Lab's /srv/scans, a mount point fstab names, and Prometheus's rules/: they keep their name; so do
-// AppArmor's tunables/share and The Zine Library's /srv/backup, which its backup's configuration names.
-const SYSTEM_DIRECTORIES = ['/usr/share', '/usr/local/share', '/var/backups', '/proc/sys/net', '/etc/letsencrypt/live', '/srv/scans', '/etc/prometheus/rules', '/etc/apparmor.d/tunables/share', '/srv/backup'];
+// AppArmor's tunables/share and The Zine Library's /srv/backup, which its backup's configuration names,
+// and Red Team's target machine: the folder its smb.conf names (the configuration content is not translated).
+const SYSTEM_DIRECTORIES = ['/usr/share', '/usr/local/share', '/var/backups', '/proc/sys/net', '/etc/letsencrypt/live', '/srv/scans', '/etc/prometheus/rules', '/etc/apparmor.d/tunables/share', '/srv/backup', '/srv/samba/backups'];
 export const systemDirectory = (p: string) => SYSTEM_DIRECTORIES.includes(p) || p.endsWith('/.local/share');
 
 // The accounts that are translated: the player's

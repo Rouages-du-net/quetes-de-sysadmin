@@ -63,7 +63,9 @@ import { SMALL_TOOLS } from './small-tools';
 import { NET_CLIENTS } from './net-clients';
 import { BASE64 } from './base64';
 import { FAMILY_COMMANDS, familyCommand } from '../families';
-
+import { SEARCHSPLOIT } from './searchsploit';
+import { RKHUNTER } from './rkhunter';
+import { METASPLOIT } from './metasploit';
 export interface Context {
   args: string[];
   // What comes in through a pipe (null: nothing, the command is first).
@@ -179,12 +181,14 @@ function build(): Record<string, Command> {
     apropos: { launch: () => '' },
     whatis: { launch: () => '' },
     aide: { launch: () => '' },
+    ...SEARCHSPLOIT,
+    ...RKHUNTER,
+    ...METASPLOIT,
   };
   // The manual's options, examples and cross-references (pages.ts).
   for (const [name, complement] of Object.entries(PAGES)) if (all[name]) Object.assign(all[name], complement);
   return all;
 }
-
 let table: Record<string, Command> | null = null;
 const commands = () => (table ??= build());
 export const COMMANDS: Record<string, Command> = new Proxy({} as Record<string, Command>, {

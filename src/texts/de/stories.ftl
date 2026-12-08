@@ -108,3 +108,12 @@ story-tenants-union = Die Mieterinitiative
     .summary = Die Reparatur-App einer Mieterinitiative hat das Passwort ihrer Datenbank im Klartext in git, und das Repository war drei Tage lang öffentlich. Verschlüssele die Geheimnisse mit sops und age, damit sie in git bleiben können, entschlüssele sie beim Deployment, tausche aus, was geleakt ist; dann nimm eine Freiwillige auf und verabschiede einen anderen, samt Schlüsseln.
 story-hostel = Die Herberge
     .summary = Eine genossenschaftliche Jugendherberge bewahrt die Passwörter ihrer Buchungs-Site in OpenBao auf, einem Tresor für Geheimnisse. Ein nächtlicher Stromausfall lässt ihn versiegelt zurück; dann stellt sich heraus, dass die Site ihre Geheimnisse mit dem allmächtigen Root-Token liest; dann landet ihr Token in einem öffentlichen Forum. Mit Schlüsselanteilen entsiegeln, eine Policy schreiben, Tokens Grenzen geben und ein Leck im Audit-Log zurückverfolgen.
+
+story-ghost-net = Das Geisternetz
+    .summary = Veloce-IT zahlt still an seine Ransomware-Bande, und du hast das Kassenbuch gefunden. Folge der Spur von einer versteckten Partition bis in die eigene Infrastruktur der Angreifer: exfiltriere die Beweise, verfolge die Zahlungen, gehe den seitlichen Weg und halte die Stellung, wenn die Gegenattacke kommt. Ein Angriff, der wiederholt wird, um ihn zu verstehen, in einem völlig simulierten Netz.
+
+story-red-team = Rotes Team
+    .summary = Ein autorisierter Penetrationstest: Reconnaissance mit nmap, Schwachstellenrecherche mit searchsploit, Ziele mit metasploit (simuliert) ausnutzen und die Funde dokumentieren. Alle CVEs sind fiktiv, alle Aktionen bleiben in einem autorisierten Rahmen. Was die Geschichte vermittelt, ist das Vorgehen - Reconnaissance, Recherche, Exploit, Dokumentation - und der Bericht, keine praktische Exploitation: die simulierten Exploits gelingen viel leichter als echte.
+
+story-blue-team = Blaues Team
+    .summary = Ein Vorfall, zwei Geschichten: Die SOC-Analystin übernimmt die Konsole von redfort.internal, so wie die autorisierte Red-Team-Übung sie hinterlassen hat - die Spuren im Anwendungslog, die gepflanzte Datei in /tmp. In den Logdateien erkennen, mit rkhunter untersuchen, in der richtigen Reihenfolge eindämmen (erst die Beweise sichern), gegen eine Wiederholung härten, dann die Persistenz entfernen, die der Scanner übersehen hat, und mit dem Verifikationsschritt abschließen. Lerne defensive Sicherheit in einer sicheren, simulierten Umgebung.

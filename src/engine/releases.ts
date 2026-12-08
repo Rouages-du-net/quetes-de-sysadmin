@@ -61,6 +61,9 @@ export const RELEASES: Readonly<Record<string, string>> = {
   'zine-library': '2026-11-25',
   'tenants-union': '2026-11-26',
   hostel: '2026-11-27',
+  'ghost-net': '2026-11-28',
+  'red-team': '2026-11-28',
+  'blue-team': '2026-11-29',
 };
 
 /** The stories, newest first (the same day: the later in the game's order first). */

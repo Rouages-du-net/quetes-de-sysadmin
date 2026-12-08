@@ -5445,3 +5445,670 @@ start), the database password changed in OpenBao only (it no longer matches
 the database; the log shows it wasn't read), Bunks restarted with the
 revoked token, a new token too wide, Bunks restarted before the rotation.
 
+## Story 56: The Ghost Net (seven chapters)
+
+An offensive story (see `docs/OFFENSIVE-STORY.md` for why it
+exists and what its author owns): you play an ethical sysadmin at
+Veloce-IT who finds the ledger of the company's ransom payments, and
+follows the trail into the attackers' own infrastructure with the help of
+Ghost_Net, a contact met in the logs. Replaying an attack to understand
+it. Everything is fictional — Veloce-IT, Phobos_Group, Ghost_Net,
+Captain Igor Karenin — the machines and addresses are documentation ones
+(RFC 5737: 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24), and the
+vulnerabilities, when they appear, keep the game's fictitious form
+(CVE-2099-NNNNN). No real network, no real tool output beyond what the
+simulated commands already answer; the story is played on `shadow`
+(prod-srv-04, 192.0.2.240), Veloce-IT's production server, and on the
+internal hosts its chapters declare. It opens after "Eradication"
+(containing an implant), "The Spare Key" (accounts and their keys) and
+Red Team's four chapters (the offensive line's capstone: recon,
+research, exploit, document), and extends the security path, where the
+Red Team chapters now sit between the hostel block and this story's.
+
+The chapters landed as scaffolds first (world, objectives, texts, hints,
+simplified checks) and were deepened chapter by chapter afterwards. The
+titles below are the arc's; the mechanics named in the design brief
+(Threat Level, Suspicion Index, countdowns) are all in, each arrived
+with its chapter's deepening.
+
+| # | Chapter (planned id) | What it teaches |
+|---|---|---|
+| 1 | The Hidden Partition (`shadow-exfil`) — deepened with the purge clock and the mandate's origin | Read the evidence (`grep` in the logs, the hidden directory), keep a copy outside the machine before it is wiped (`cp`, checksums) — the SOC's sweep advances on every command |
+| 2 | The Backup Room (`backup-room`) — deepened with the Threat Level | Recon of the backups that know too much: read the nightly job (`crontab`), get in with what its script leaks (`ssh`), and read what the room keeps, quietly enough |
+| 3 | The Lateral Move (`lateral-move`) — deepened with the ops watch and the incident mandate | Credentials in the backups open the staging node (`ssh`), the decryption keys are published where the victims can read them — before the crew's watch lands |
+| 4 | The Nuclear Option (`nuclear-option`) — deepened with the handler trace and the mandate's addendum | The staging and backup repositories go away under a live countdown: plan the order before touching anything (`rm`, `du`, `df`), and waste nothing |
+| 5 | The Voice on the Channel (`impersonation`) — deepened with the Suspicion Index | No exploit: a conversation. Anchor what you say in the facts already in your notes, and the duty coordinator hands the access over |
+| 6 | Meltdown (`meltdown`) — deepened with the fault count, safeguards added | The implant reaches you: triage the processes, watch where it calls home, bring an industrial loop down in an order that keeps it safe |
+| 7 | The Endgame Leak (`endgame-leak`) — deepened with the counter-trace, safeguards added | Package the handler's operational files (`tar`, `gpg`, checksums), hand them to the press relay, then leave nothing behind — while the government tracer reads every command |
+
+### Chapter 1 — The Hidden Partition (deepened with the purge clock and the mandate's origin)
+
+Tuesday 4 November 2027, night shift on `shadow`. Ghost_Net writes: a root
+session from outside touched prod-srv-04 at 00:23:11 (auth.log, address
+198.51.100.89, TEST-NET-2), and the SOC comes at dawn to "normalize" the
+machine. The company's ransom ledger is in a hidden directory under
+`/var/lib/.sysupdate` (a dot directory: invisible to a plain `ls`). The
+purge of the design brief runs on its own clock: it starts at 0%, every
+command advances it by 4, the display (`[SOC PURGE: n%]`) rides with the
+output, the warning event fires at 60, and at 100% the sweep erases the
+hidden folder, closes the session and rotates the account's password
+(sudo stops knowing you). The chapter closes when the checksums are run
+on complete copies — out before the sweep. If the ledger's set was never
+copied by the time the sweep lands, the night is lost (a fresh run
+restarts it); the log line survives the purge (logs are the SOC's own
+trail), and copies that are out but not yet checksummed can still be
+sealed before the night ends.
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for start here, where the
+paper is born: g_n's message states that the night runs under Veloce-IT's
+signed incident mandate, filed with the cybercrime unit, scoped to the
+player's own side only (workstation, employer's server, its logs), with
+every copy going to the case file as evidence. The later chapters extend
+that mandate; this one only ever documents.
+
+| Step | Command learnt |
+|---|---|
+| The visit | `sudo grep -n 198.51.100.89 /var/log/auth.log` |
+| The hidden folder | `sudo ls -la /var/lib`, `sudo find /var/lib -name '.*'` |
+| The evidence | `sudo cat` of the ledger and the note (Phobos_Group, quarterly, booked as storage services) |
+| The copies | `mkdir -p /media/usb/evidence`, `sudo cp` of the log, the ledger and the note |
+| The proof | `sudo sha256sum /media/usb/evidence/*` (the copies kept the originals' rights) |
+| The purge | the sweep's clock: `date` (or any command) advances it, the display rides the output; at 100% the folder is erased, the session dropped, the password rotated |
+
+Goal checked on the state: a copy of each of the three pieces of evidence
+under `/media/usb` (whatever the names and layout) and the checksums run
+on the copies — before the sweep lands. Several solutions: any layout
+under the USB key, `cp` file by file or `cp -r` of the whole folder,
+checksums before or after the last copy. Expected traps: a plain
+`ls /var/lib` (empty: the directory holds only dot names), copying before
+reading nothing (the events guide the read), the night spent wandering
+(the sweep lands, the folder goes, the ledger's set can never be
+completed), touching the originals.
+
+### Chapter 2 — The Backup Room (deepened with the Threat Level)
+
+Still the night of 4 November. Ghost_Net quotes the note's line back:
+"booked as offsite storage services" — so find the storage. Root's
+crontab runs `/usr/local/bin/offsite-sync` nightly; the script holds the
+backup account's password in a comment, and one of its rsync lines ships
+`/var/lib/.sysupdate` itself. `vault` (192.0.2.241, TEST-NET-1) is the
+story's first internal host, reached with `ssh backup@vault.internal`
+from `shadow`. The Threat Level of the design brief watches the visit
+(the deepening pass): the room's telemetry logs the session — the meter
+starts at 20%, each command of the vault session adds 5 (a sweep from
+`/` adds 15 more), the display `[THREAT LEVEL: n%]` rides with the
+session's output, an event warns at 75%, and at 100% the SOC closes the
+connection from the other side; it then watches the account, and the
+next visit restarts the meter at 60%. One line of the message keeps the
+visit inside the paper: the mandate covers the estate the company pays
+for — the room is booked as its own storage, so reading what it holds
+is in scope, and nothing beyond the reading is. Later chapters that reuse the
+vault host keep their own clocks (the mechanic is scoped to this
+chapter's visit).
+
+| Step | Command learnt |
+|---|---|
+| The job | `sudo crontab -l`, `sudo cat /usr/local/bin/offsite-sync` |
+| The room | `ssh vault.internal` (password from the script) |
+| The synced copy | `ls -la /srv/vault/prod-srv-04`, `cat` of the ledger copy |
+| The invoices | `cat /srv/vault/invoices/stor-2026-12.txt` (same wallet, same references as the ledger) |
+| The exit | `exit` back to `shadow`, having touched nothing |
+
+Goal checked on the state: the vault session has shown the synced ledger
+(`amount_btc`) and an invoice (`offsite storage`) — detected on the
+internal host's own commands, like the other stories' internal hosts.
+Expected traps: the credentials are in the script, not in the message; a
+plain `ls` of `/srv/vault/prod-srv-04` hides the dot folder again; the
+invoice alone (or the ledger alone) does not close the chapter; a wrong
+password spends ssh's three tries; a noisy visit (a `find /`, too much
+wandering) climbs the meter, and at 100% the SOC drops the session — the
+remaining reads happen on a watched account, with a much shorter budget.
+
+### Chapter 3 — The Lateral Move (deepened with the ops watch and the incident mandate)
+
+Still the same night. The consultant's folder sits under the synced copy
+on `vault` (`/srv/vault/prod-srv-04/consultant/`): personal notes with
+the staging node's address (198.51.100.77, TEST-NET-2) and the room's
+twin habit — a password in plain text. `stage` is the crew's ops box;
+its `/srv/staging/keys` holds a decryption key per victim, and the status
+pages serve `/srv/staging/publish`.
+
+The ops box watches its visit (the deepening pass): the crew's watcher
+logs the session — the meter starts at 15%, each command of the stage
+session adds 5 (a sweep from `/` adds 15 more, and publishing the keys
+adds 10 more: the loudest move of all), the display `[OPS WATCH: n%]`
+rides with the session's output, an event warns at 75%, and at 100% the
+box closes the link from the other side; it then watches the account,
+and the next visit restarts the meter at 60%. Later chapters that reuse
+the stage host keep their own clocks (the mechanic is scoped to this
+chapter's visit).
+
+The safeguards `docs/OFFENSIVE-STORY.md` asks for are in the story
+itself: crossing into someone else's machine needs a paper, so g_n's
+message carries the joint incident mandate — signed by the three
+victims, countersigned by counsel, filed with the cybercrime unit,
+scoped to the staging node (198.51.100.77) and nothing behind it, with
+every command logged to the case file — and the debrief ends with a
+defenders' side: the crew's watch worked, decryption keys never belong
+in a world-served folder, and without the mandate the visit is
+unauthorised access, a crime even against criminals.
+
+| Step | Command learnt |
+|---|---|
+| The notes | `ssh vault.internal`, `cat /srv/vault/prod-srv-04/consultant/staging-access.txt` |
+| The crossing | `ssh 198.51.100.77` (password from the notes) |
+| The keys | `ls /srv/staging/keys`, `cat /srv/staging/keys/veloce-it-2026.key` |
+| The publication | `cp /srv/staging/keys/*.key /srv/staging/publish/` |
+| The exit | `exit` back, having read but not deleted |
+
+Goal checked on the state: the staging session has shown a key
+(`PHOBOS-DECRYPT-KEY`) and a `.key` file sits in the publish folder —
+detected on the internal host's own commands, like chapter 2. Several
+solutions: any key file (the clinic's, the town hall's, Veloce-IT's own),
+copied one by one or with the glob. Expected traps: the notes are under
+the synced copy, not announced in the message; reading the keys without
+publishing leaves the leverage unused; publishing without reading
+anything closes nothing; the README alone is not a key. The watch adds
+its own trap: wandering on the ops box (sweeps, a long session) gets
+the link dropped before the keys are out — the plan is to know what to
+read, read it, publish it, and go.
+
+### Chapter 4 — The Nuclear Option (deepened with the handler trace and the mandate's addendum)
+
+Still before dawn. The publication rang the bell: the handler started a
+trace from his side. While it runs, the two repositories
+the crew would rebuild from go away: the staging node's
+(`/srv/staging/keys`, the keys' masters, and `/srv/staging/publish`, the
+published copies — already out with the victims and the press relay) and
+the room's copy of what they took (`/srv/vault/prod-srv-04`).
+
+The trace runs on its own clock (the deepening pass): it starts at 38% —
+the number the message narrates — every command of the chapter, on every
+machine it runs on, adds 4, the display `[HANDLER TRACE: n%]` rides with
+the output, an event warns at 75%, and at 100% the trace lands: the run
+closes unwon, whatever the demolition had reached (re-opening the chapter
+starts a fresh trace at 38%). The clean path is twelve commands and
+finishes at 86% — measure first, order the removals, and there is no
+margin for wandering.
+
+| Step | Command learnt |
+|---|---|
+| The measure | `du -sh /srv/staging` on the staging node, `df -h /srv/vault` on the room |
+| The staging repository | `rm -r /srv/staging/keys /srv/staging/publish` |
+| The room's copy | `ssh vault.internal` (password from the job's script), `rm -r /srv/vault/prod-srv-04` |
+| The exit | `ls` both places, `exit` |
+
+Goal checked on the state: both repositories gone or empty, whatever
+the order (one `rm` per repository, or the whole tree at once). The
+invoices stay: they are evidence now. Expected traps: removing without
+measuring (the events still guide); the masters without the published
+copies, or the reverse; the room alone does not close the chapter; a
+partial `rm` (a permission failure halfway) leaves a repository that
+still counts as standing. The trace adds its own trap: every wasted
+command (a wrong password, a second look, a hesitant order) brings the
+landing closer — at 100% even the finished demolition counts for
+nothing.
+
+The safeguards ride the same message: the mandate grew an addendum that
+scopes the removals to the two crew repositories and nothing else on
+either box, signed by the consortium, countersigned by counsel, logged
+stroke by stroke to the case file — and the debrief's defenders' side
+says why that scope is the whole difference: deletion is the owner's
+decision, defences that assume the adversary keeps a copy do not care
+what gets deleted afterwards, and without the logged scope this chapter
+is destruction of someone else's systems.
+
+### Chapter 5 — The Voice on the Channel (deepened with the Suspicion Index)
+
+Dawn. No exploit: a conversation. Ghost_Net opens the facility's
+on-call dispatch channel as a local relay — a transcript log under
+`~/comms` the player answers into (`echo "[YOU] …" >>
+~/comms/channel-04.log`), the coordinator replying in the same file and
+after each command. The dossier (`~/osint.md`) holds the anchors: the
+contractor (Meridian Mechanical), the ticket in the public duty board
+(ML-0417), the window (02:00-04:00, second Tuesday), the scope (loop B
+pump sensor swap). The Suspicion Index of the design brief: it starts at 25%, an anchored
+answer lowers it by 15, a generic one raises it by 25, and at 100% the
+channel locks, terminally: the coordinator does not call back into a
+flagged line, and
+the run ends unwon — re-opening the chapter makes a fresh call. The
+message puts the conversation inside the paper: the addendum covers a
+controlled engagement with the dispatch channel to obtain the access
+the loop's stabilization needs — and the transcript goes to the case
+file so the channel's owner can harden against exactly this. Two
+anchored answers and the coordinator hands the maintenance access over (relay
+10.105.4.20, account `svc-maint`, one-time code), which is the door
+to chapter 6's SCADA gateway.
+
+| Step | Command learnt |
+|---|---|
+| The dossier | `cat ~/osint.md`, `cat ~/comms/channel-04.log`, `cat ~/comms/README` |
+| The identity | `echo "[YOU] Meridian Mechanical, ticket ML-0417, calling in the maintenance check." >> ~/comms/channel-04.log` |
+| The handover | `echo "[YOU] Window 02:00-04:00, loop B pump sensor swap, nothing else." >> ~/comms/channel-04.log` |
+| The reading | `cat ~/comms/channel-04.log` (the relay, the account, the code) |
+
+Goal checked on the state: the coordinator's handover received
+(`state.handover`). Expected traps: generic answers (urgency, dropped
+names, pressure) climb the index three times to a lockout; answering
+before reading the dossier; the window without the scope (or the
+scope without the window) reads as generic.
+
+### Chapter 6 — Meltdown (deepened with the fault count, safeguards added)
+
+Morning, 7:15. Two fronts. On `shadow`, the sponsor's implant woke up
+when the repositories went dark: `systemupd` (pid 1988, pidfile under
+`/var/lib/.sysupdate`) beacons to `cdn-updates.example`, which resolves
+to the handler's relay (203.0.113.9, TEST-NET-3 — the address the
+endgame pulls). Contain, don't delete: trap the name in `/etc/hosts`,
+then `systemctl stop` and `disable` the service. Only then the
+industrial front: the maintenance access from chapter 5 opens the SCADA
+gateway (10.105.4.20, the facility's own address space), where loop B
+is standing on its protections (interlocks tripped, pump at 100,
+inlet valve open) while the implant probed it.
+
+| Step | Command learnt |
+|---|---|
+| The implant | `ps aux`, `sudo cat /var/lib/.sysupdate/.beacon`, `ss -t` (the relay's row) |
+| The containment | `echo "127.0.0.1 cdn-updates.example" \| sudo tee -a /etc/hosts`, then `sudo systemctl stop systemupd && sudo systemctl disable systemupd` |
+| The gateway | `ssh 10.105.4.20` (the one-time code from the handover is the password) |
+| The interlocks | `cat /opt/scada/README.txt`, `cat /opt/scada/interlocks`, then `echo "STATUS: ACKNOWLEDGED" > /opt/scada/interlocks` |
+| The ramp | `echo 60 > /opt/scada/pump-speed`, then `echo 30 > /opt/scada/pump-speed` (never more than 40 points per write) |
+| The shutdown | `echo closed > /opt/scada/valve-inlet`, then `echo 0 > /opt/scada/pump-speed` |
+| The reading | `cat /opt/scada/loop-telemetry` on the gateway, `systemctl status systemupd` at home |
+
+Goal checked on the state: the implant contained (service inactive and
+disabled, its name trapped in `/etc/hosts`) and the loop at rest
+(interlocks acknowledged, pump at 0, inlet valve closed). Several
+solutions: the stages of the ramp in any split below the 40-point
+cap, the valve closed at any speed at or under 40. The protections
+keep count (the deepening): each reverted fault shows
+`[PROTECTION FAULTS: n/3]`, and the third mechanical fault trips the
+drive for good — the pump coasts down, the inlet valve stays open,
+and the lockout ignores every further write (the loop cannot reach
+its rest state; the run ends unwon, and re-opening the chapter makes
+a fresh one). Expected traps: a setpoint written while the interlocks
+are armed (refused, reverted); a jump of more than 40 points (held at
+the previous speed — the protection counts a fault); the valve closed
+while the pump is above 40 (reverted — cavitation); three faults in
+one run (the lockout); the loop brought to rest without the
+containment (the chapter stays open).
+
+The safeguards sit where the mandate meets the plant: the message
+scopes the handed-over maintenance access to one use — bringing the
+tripped loop to rest exactly as the operating note demands, because
+leaving it at speed with the valve open is the crew's mess left to
+fault someone's hardware — and nothing beyond it. The debrief's
+defenders' side carries the maintainer's point outright: the real fix
+for an intruder on the maintenance VLAN is not touching a live plant
+at all, the ethical outcome of a route into a SCADA gateway is
+reporting it, and the interlocks are the machine's own defenders —
+fund them, test them, never wire around them.
+
+### Chapter 7 — The Endgame Leak (deepened with the counter-trace, safeguards added)
+
+The same morning, 8:40. The counter-trace crossed 18% — and it is live:
+it starts at 18%, every command the chapter's machines see advances it
+by one (a misstep by five more), the display (`[TRACEUR GOUVERNEMENTAL :
+ACTIF - n%]`) rides with the output, the warning event fires at 60, and
+at 100% the trace lands — the run ends unwon, whatever the pipeline had
+reached (re-opening the chapter makes a fresh one). A lean run lands
+around 40%. The thread
+the trap kept: the relay 203.0.113.9 still honours the beacon's
+callback credential, which sits in the .beacon config the player
+already knows, and the drop behind it holds the handler's own book —
+the runbook, the contacts, the payment splits (the wallet the
+company's ledger paid), and the file with a name in it: Igor Karenin,
+captain, callsign KARENIN. Ghost_Net has set up a press intake
+(198.51.100.250, TEST-NET-2; the account and password are in his
+message). The chain, in the order that keeps it safe: read before you
+copy, copy before you pack, pack before you encrypt, encrypt before
+you send, wipe only after the intake has the bundle.
+
+| Step | Command learnt |
+|---|---|
+| The credential | `sudo cat /var/lib/.sysupdate/.beacon` (the callback line, read to the end this time) |
+| The drop | `ssh 203.0.113.9` (the callback is the password), `cat karenin/captain.txt` |
+| The mirror | `mkdir -p ~/case`, then `scp -r 203.0.113.9:karenin ~/case/` |
+| The proof | `cd ~/case/karenin`, `sha256sum -c SHA256SUMS` |
+| The bundle | `tar -czf ~/case/karenin-archive.tar.gz -C ~/case karenin` |
+| The encryption | `gpg -c ~/case/karenin-archive.tar.gz` (the passphrase asked twice) |
+| The handover | `scp ~/case/karenin-archive.tar.gz.gpg 198.51.100.250:incoming/` |
+| The wipe | `rm -r ~/case`, `sudo rm -r /var/lib/.sysupdate` |
+
+Goal checked on the state: the book mirrored under `~/case`, the
+manifest verified, an encrypted archive at the intake (a readable one
+is not a submission), and the machine cleaned — the case emptied or
+gone, `/var/lib/.sysupdate` gone. The end reads the steps' flags, not
+the files: the wipe that closes the chapter removes the mirror it
+would otherwise re-check — and a landed counter-trace blocks it,
+whatever was reached. Several solutions: any archive name and any
+passphrase, the mirror at any layout under the case. Expected traps: a
+readable archive at the intake; the wipe that forgets the implant's
+folder; the folder removed with nothing at the intake; the manifest
+checked from the wrong directory (the listed names are relative); the
+run that wanders (idle lookups, repeated mistakes) walks the meter to
+100 before the bundle is out.
+
+The safeguards do not pretend here: the message says outright that the
+mandate does not cover reading the handler's drop — it is the part of
+the night nobody signs for — and names what keeps it honest (every file
+documents a crime already in the unit's file, nothing leaves
+unencrypted) against the defensible road (stop at the relay address,
+hand it to the cybercrime unit, let their warrant pull). The debrief's
+defenders' side keeps both: a beacon's config is a keyring, the
+defensible version of the chapter is one command shorter, and
+publishing a name is a one-way door — the case file, the checksums and
+the verified mirror are what let anyone else swear to the same files.
+## Story 54: Red Team (four chapters)
+
+Red Team is an authorized penetration testing simulation that teaches offensive
+security concepts in a safe, controlled environment. The story opens after
+"The Scope" (the audit story's chapter) to ensure players understand the
+importance of proper authorization and scope. Finishing Red Team is also
+what opens the Ghost Net (story 56), which extends this story's line in the
+security path.
+
+All CVEs used in this story are FICTITIOUS (CVE-2099-NNNN format) to ensure
+no real vulnerabilities are disclosed. All actions are within an authorized,
+simulated penetration test.
+
+The target is a real machine of the story's network (redfort.internal,
+192.0.2.29, declared as an internal host of every chapter): its services are
+the game's engines, driven by their own configuration files, and everything
+the desk sees comes from the machine's state — nmap probes its ports, curl
+fetches its pages, smbclient speaks to smbd by itself. Every request leaves
+its trace in the machine's logs. The findings are misconfigurations, not
+magic: a `backup/` folder left in the Apache web root (mod_autoindex lists
+the application's source and its `db.env`), the custom web app on port 8080
+whose login really builds its SQL query by concatenation (a quote fails with
+the query in the error; `' OR '1'='1` opens the session), a Samba `[maintenance]`
+share with `guest ok = yes` (smbclient reads it as nobody), sshd with
+`PermitRootLogin yes`, and ufw installed but inactive. msfconsole is only a
+front end that reads and writes that state: an exploit fires because the
+machine really is in the state the CVE describes — the Shellshock module
+fails honestly because the target's Apache has no mod_cgi loaded.
+
+### Tools introduced
+
+| Tool | Simulated differences |
+|---|---|
+| `searchsploit` | Only searches a per-chapter database of fictitious CVEs; no real Exploit-DB access; the real two-column "Exploit Title | Path" table with the real flags (-t, --cve, -x/--examine, -p/--path), but no -m/--mirror or -w/--www (nothing is copied or opened) and no --nmap |
+| `msfconsole` | Only works with fictitious CVEs; no real exploitation; only modifies simulated game state; limited exploit modules available |
+| `curl`, `smbclient` | The real commands, answering against the target machine (curl is hooked to the story's network; smbclient reaches the internal host through /etc/hosts) |
+
+### Chapter 1 … Reconnaissance
+
+| Step | Command learnt |
+|---|---|
+| Read scope | `cat scope.txt` |
+| Scan target | `nmap redfort.internal`, `nmap -sV redfort.internal` |
+| Save results | `nmap -sV -oN scan-results.txt redfort.internal` |
+| Enumerate | `curl http://redfort.internal/backup/`, `smbclient -L redfort.internal -N` |
+| Document | Edit `notes.md` |
+
+Goal checked on the state: a successful nmap scan of redfort.internal
+(192.0.2.29) with the results saved to a file, AND the machine touched in
+person — the app's or the web page's requests in the target's logs, or a
+Samba session. Expected findings: ports 22 (OpenSSH 8.9), 80 (Apache 2.4.65),
+445 (Samba smbd 4.15), 8080 (Custom Web App 1.0); the enumeration then shows
+the `backup/` folder in the web root and the guest-accessible `[maintenance]`
+share.
+
+The noise meter: loud commands accumulate noise on the target's state. A
+full-port scan (`nmap -p-`) is loud (+3), an aggressive timing template
+(`-T4`, `-T5`, `--aggressive`) too (+1). At 2, an event warns that the
+target's logs are growing and a real defender reads them. At 4 the target's
+firewall comes up and the desk's address is denied: every port then reads
+filtered, curl times out (curl error 28), and the exercise is over for the
+run — restart the chapter and scan more quietly (`-sV`, default ports).
+Quiet reconnaissance never reaches the ban.
+
+### Chapter 2 … Vulnerability Research
+
+| Step | Command learnt |
+|---|---|
+| Fingerprint the services | `curl -I http://redfort.internal/` |
+| Search vulnerabilities | `searchsploit apache 2.4.65`, `searchsploit openssh 8.9` |
+| Refine by CVE | `searchsploit --cve CVE-2099-5003` |
+| Examine a result | `searchsploit -x 50003` |
+| Document | Edit `notes.md` |
+
+The chapter opens before the search: the versions Chapter 1's scan claimed
+are confirmed by the services themselves — a HEAD request reads the banner
+(`Server: Apache/2.4.65 (Debian)`), checked on the machine's state (Apache
+saw the request). A database entry stays a claim until its details are read:
+`-x` prints one entry's details, and the state records what was really
+examined.
+
+Goal checked on the state: searchsploit used against the services discovered in
+Chapter 1 (expected findings: CVE-2099-5001 Apache, CVE-2099-5002 OpenSSH,
+CVE-2099-5003 Custom Web App, CVE-2099-5004 Samba), one entry examined with
+-x, and notes.md naming a CVE a
+search actually returned — the chapter checks the CVEs the searches returned,
+not the string "CVE-2099": a made-up identifier written down without a real
+search does not count. The results come in the real tool's two-column
+"Exploit Title | Path" table; the invented -s/-v/-l
+flags of the first simulation are gone (an unknown flag is an error).
+
+### Chapter 3 … Exploitation
+
+| Step | Command learnt |
+|---|---|
+| Confirm the service | `nmap -sV redfort.internal` |
+| Start msfconsole | `msfconsole` |
+| Search exploits | `search cve_2099` |
+| Select exploit | `use exploit/unix/webapp/cve_2099_5003` |
+| Set options | `set RHOSTS 192.0.2.29` |
+| Run exploit | `exploit` |
+| Write down the access | Edit `notes.md` |
+
+The service is confirmed once more, in person, before the shot: a stale
+scan attacks a ghost. The access is evidence: whichever route opened it,
+notes.md carries the entry the report will build on.
+
+Goal checked on the state: the service probed, successful exploitation of
+CVE-2099-5003 using msfconsole with a session established on the target (or
+the manual route below), the access written into notes.md — and, on the machine,
+the proof of execution (`/tmp/.portal-updates`, whoami as www-data), a trace
+in `/var/log/redfort-app/access.log`, and the application flagged as owned.
+
+Two routes end the chapter. Route A is the module: `use
+exploit/unix/webapp/cve_2099_5003`, `set RHOSTS 192.0.2.29`, `exploit`. Route
+B is the manual payload: the login really builds its SQL query by
+concatenation, so `curl "http://redfort.internal:8080/login?user=admin'--&pass=x"`
+opens the session without the module — the debrief then says the flaw is
+confirmed without it. Both routes leave the same kind of trace in the
+application's access log.
+
+False leads: the Shellshock module against the target fails honestly (the
+machine's Apache has no mod_cgi loaded, whatever the CVE database says); the
+Samba module (`exploit/linux/samba/cve_2099_5004`, in the database one
+`search samba` away) is built for another version — it runs and takes smbd
+down instead of giving a shell (no session, 445 no longer answers, the
+chapter stays open, and the quiet exploit still works after); a shot at an
+address the paper never authorized (or, once a scan exists, at one no scan
+ever answered to) fails and is recorded in the attempts history with the
+others. Each failed attempt is also noise (+1): two failures bring the
+defenders' warning, four get the desk's address dropped by the target's
+firewall — like Chapter 1's meter. Successful exploits add no noise. The
+debrief names what transfers from it honestly: the workflow (scan, search,
+select, aim) and the report, not hands-on exploitation — the simulated
+exploit lands far more easily than a real one ever does.
+
+### Chapter 4 … Post-Exploitation
+
+| Step | Command learnt |
+|---|---|
+| Reread every phase's evidence | `cat scan-results.txt`, `cat vulnerabilities.txt`, `cat exploitation-results.txt` |
+| Close the session | `msfconsole -q -x "sessions -k"` |
+| Write the report | Edit `report.md` |
+
+The report is built on every phase's record, not on memory: the three
+results files are read (the state marks each read). The engagement leaves
+the target as it found it — the session metasploit opened is closed with
+`sessions -k`, and the chapter does not end while it is up.
+
+The report's structure counts, in any language: sections (a heading), the
+findings ranked (1., 2., …), and the evidence referenced (the exploited
+CVE, the service). The template's stored text carries none of it — the
+structure is the analyst's own writing, the same check the Blue Team's
+recovery report passes.
+
+Goal checked on the state: every results file read, the session closed, and
+a report in report.md that names the findings the
+state records — the CVE of the successful attempt in the exploitation history
+(CVE-2099-5003) and the vulnerable service it targeted (custom-web-app) —
+ranked, with its remediation. A
+report naming another CVE, or the exploit without the finding, or an
+unranked report, does not end
+the chapter. The chapter opens with the session already established: the
+proof of execution and the log line the exploit left are on the machine from
+the start.
+
+## Story 55: Blue Team (five chapters)
+
+Blue Team is an incident response drill that teaches defensive security
+concepts. It is the other half of the Red Team's incident: the SOC analyst
+of blueshield gets the console of redfort.internal (192.0.2.29) as the
+authorized exercise left it — the exercise's traces in the portal
+application's access log, its proof of execution in /tmp, and the
+persistence its tool scheduled in /etc/cron.d (which rkhunter never reads).
+The world IS the machine (the same `redfortWorld`/`redfortState` the Red
+Team chapters probe): Apache, the flawed application, Samba, the logs the
+exercise's commands really wrote. "You broke in, now you find yourself."
+The story opens after "The Scope" (the audit story's chapter on writing an
+engagement's scope), like Red Team: the two security stories run in
+parallel, and the security path guides the order — Red Team first, then
+the Ghost Net.
+
+### Tools introduced
+
+| Tool | Simulated differences |
+|---|---|
+| `rkhunter` | Reads the machine's real state (sshd_config, /tmp, listening ports); no real file system scans; limited checks available |
+
+### Chapter 1 … Detection
+
+| Step | Command learnt |
+|---|---|
+| Check the app's log | `cat /var/log/redfort-app/access.log` |
+| Survey the machine | `sudo ss -tlnp` |
+| Follow one address | `grep 192.0.2.36 /var/log/redfort-app/access.log` |
+| Name the tool | `grep -i metasploit /var/log/redfort-app/access.log` |
+| Document | Edit `incident-log.md` |
+
+False lead: the classic `cat /var/log/auth.log` — the file does not even
+exist; the application logs in its own file.
+
+Goal checked on the state: `incident-log.md` names the source address
+(192.0.2.36, the exercise desk) and the tool (Metasploit, the user agent
+of the POST that got in).
+
+### Chapter 2 … Investigation
+
+| Step | Command learnt |
+|---|---|
+| Run rkhunter | `sudo rkhunter --check` |
+| Confirm the file | `ls -la /tmp/` |
+| Confirm the config | `grep PermitRootLogin /etc/ssh/sshd_config` |
+| Look where persistence hides | `ls -la /etc/cron.d/` |
+| Document | Edit `scan-results.md` |
+
+The persistence step is the drill's foreshadowing: /etc/cron.d/ holds a
+task the exercise's tool scheduled, and rkhunter never reads that
+directory — a scanner checks known indicators, not every drop-in. The
+event says so; the eradication chapter (5) cashes it in.
+
+Goal checked on the state: rkhunter ran on the machine (root login
+allowed, /tmp/.portal-updates planted) and `scan-results.md` names the
+findings (`portal-updates` or `PermitRootLogin`) — notes that name none
+of them don't finish the chapter.
+
+### Chapter 3 … Containment
+
+| Step | Command learnt |
+|---|---|
+| Enable firewall | `sudo ufw enable` |
+| Block the source | `sudo ufw deny from 192.0.2.36` |
+| Preserve the evidence | `cp /tmp/.portal-updates portal-updates-evidence`, `sha256sum portal-updates-evidence` |
+| Remove the planted file | `sudo rm /tmp/.portal-updates` |
+| Document | Edit `containment-steps.md` |
+
+Containment has an order: isolate, preserve, remove. An event notes when
+the firewall is on and the planted file gone — the containment holds —
+and the debrief points at the copy-and-checksum step the analyst skipped.
+
+False lead: the firewall on, but the planted file left in place.
+
+The evidence clock: the planted file is the incident's proof. A copy in the
+SOC's home (`cp /tmp/.portal-updates portal-updates-evidence`) and its
+checksum recorded in the notes (`sha256sum`, then the digest into
+containment-steps.md) — taken BEFORE the removal — keep it: an event
+confirms the evidence is safe, and the debrief lists the preserved proof.
+Removing first leaves nothing to examine: the chapter still closes (the
+containment holds), but an event says the proof just left with the file,
+and the debrief ends on the lesson — preserve, then contain, then remove.
+
+Goal checked on the state: firewall enabled AND the planted file gone.
+The notes only count once something was actually done: the firewall is
+on, or the planted file is gone — the containment notes are checked
+against the machine's state, not only against their text.
+
+### Chapter 4 … Hardening
+
+| Step | Command learnt |
+|---|---|
+| Update packages | `sudo apt update && sudo apt upgrade` |
+| Configure SSH | Edit `/etc/ssh/sshd_config` |
+| Check the firewall | `sudo ufw status` |
+| Verify | `sudo rkhunter --check` |
+| Document | Edit `hardening-report.md` |
+
+The chapter opens on the machine as containment left it: the planted file
+gone, ufw on with 192.0.2.36 denied, and PermitRootLogin still yes — the
+hardening's job.
+
+Goal checked on the state: All packages updated (openssl), SSH configured
+securely (root login disabled), final rkhunter scan shows 0 warnings (the
+scan reads the machine, so the clean report is earned). The report only
+counts once sshd_config really says `PermitRootLogin no` — the hardening
+report is checked against the machine's state, not only against its text.
+
+### Chapter 5 … Eradicate and recover
+
+| Step | Command learnt |
+|---|---|
+| Rebuild the timeline | `cat /var/log/redfort-app/access.log`, `ls -la /etc/cron.d/`, `cat /etc/cron.d/portal-updates` |
+| Eradicate the persistence | `sudo rm /etc/cron.d/portal-updates` |
+| Recover the services | `sudo ss -tlnp` |
+| Verify | `sudo rkhunter --check` |
+| Document | Edit `recovery-report.md` |
+
+The chapter opens on the machine as hardening left it: contained and
+hardened, but the cron drop-in still in /etc/cron.d — the persistence
+containment never saw and rkhunter never reads. The timeline is
+reconstructed by hand from two sources: the application's log gives the
+when, the cron task gives the what-stayed (reading it is the step).
+
+Eradication removes the mechanism, not just the symptom containment
+already took away: the cron task would re-drop the planted file. Recovery
+is verified in person — `ss` answers for the services the incident
+touched — and verification closes the incident (NIST SP 800-61's last
+phase): a final scan, clean, on the machine the persistence is gone from.
+
+False leads: running rkhunter alone (the scanner misses /etc/cron.d —
+the drill's lesson, cashed in from chapter 2), and an unstructured
+report (the goal wants sections, the findings ranked, and the evidence
+path named — a template that fills itself would defeat the check).
+
+Goal checked on the state: the cron task gone AND the final scan clean
+AND `recovery-report.md` structured — headings, findings ranked (1., 2.,
+…) and the evidence path (`/etc/cron.d/portal-updates`) named. The
+report's template carries the headings but not the ranking or the
+reference: the structure comes from the analyst's own writing, in any
+language.
+
+The debrief links the official reference — NIST SP 800-61 (Incident
+Handling Guide), whose last phase is exactly this verify step — and ends
+on the lesson: a scanner checks known indicators, so eradication is a
+human's job; rkhunter alone never saw the drop-in.

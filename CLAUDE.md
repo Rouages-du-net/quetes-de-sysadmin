@@ -423,6 +423,14 @@ presents them for people.
   by the story (`state.scan`: machines, services, scope; `state.scans` keeps
   each scan); `src/engine/lynis.ts` and `commands/lynis.ts`: Lynis
   (findings read from the machine's state, `/var/log/lynis-report.dat`).
+- `src/engine/searchsploit.ts` and `commands/searchsploit.ts`: searchsploit
+  (vulnerability database with fictitious CVEs, `state.searchsploit`:
+  vulnerabilities, searches).
+- `src/engine/rkhunter.ts` and `commands/rkhunter.ts`: rkhunter
+  (rootkit detection simulation, `state.rkhunter`: findings, scan results).
+- `src/engine/metasploit.ts` and `commands/metasploit.ts`: metasploit-lite
+  (simplified exploitation framework, `state.metasploit`: exploits, attempts,
+  sessions).
 - `chapters/watch.ts`: what the chapters of "The Watch" share (the
   `kneader` server (`petrin` in French), six months after "The Audit": accounts, `watchWorld`, the
   fictitious `CVE-2099-NNNNN` of the bulletin); `bulletin.ts`,
@@ -1050,6 +1058,38 @@ presents them for people.
   for the health page, Desta's new admin token if you revoke yours);
   `sealed.ts`, `need-to-know.ts`, `leaked-token.ts`. Tests:
   `tests/hostel.test.ts`.
+- `chapters/ghost-net.ts`: what the chapters of "The Ghost Net" share
+  (Story 54, the one offensive story, per `docs/OFFENSIVE-STORY.md`:
+  fictional Veloce-IT, Phobos_Group and Ghost_Net, documentation
+  addresses, fictitious CVEs; `shadow`, the prod server, built by
+  `ghostWorld()`, the evidence markers and `usbHas()` for the copies on
+  the USB key, `said()` for what a command showed); `shadow-exfil.ts`
+  (chapter 1, the hidden directory and the purge); `backup-room.ts`
+  (chapter 2, the nightly job's leaked credentials and `vault`, the
+  story's first internal host, reached with ssh from shadow);
+  `lateral-move.ts` (chapter 3, the consultant's notes under the synced
+  copy on `vault` and `stage`, the crew's staging node, reached with ssh
+  from vault or shadow); `nuclear-option.ts` (chapter 4, the two
+  repositories the crew would rebuild from — the staging node's and the
+  room's copy of the stolen data — measured with `du`/`df` then removed
+  with `rm`, the countdown narrated until its deepening);
+  `impersonation.ts` (chapter 5, the on-call dispatch channel as a
+  transcript log the player answers into with `echo >>`, the suspicion
+  index in the chapter's state, the handover of the maintenance
+  access); `meltdown.ts` (chapter 6, the implant on shadow — `systemd`
+  service, beacon config and `ss` row — contained with a hosts trap and
+  `systemctl stop`/`disable`, then the SCADA gateway as an internal host
+  whose setpoint files are guarded (interlock refusals, ramp cap,
+  cavitation reverts), the loop at rest closing the chapter);
+  `endgame-leak.ts` (chapter 7, the handler's drop behind the trapped
+  relay reached with the beacon's callback credential, the book
+  mirrored with `scp -r`, proven with `sha256sum -c` against the
+  drop's own manifest, packed with `tar`, encrypted with `gpg -c`,
+  sent to the press intake (a second internal host), then wiped — the
+  end reads the steps' flags, not the files, since the wipe removes
+  the mirror it would re-check). Internal-host ssh sessions always run as the player's account
+  (`you`), so the leaked credentials are passwords for it, not usernames.
+  Tests: `tests/ghost-net.test.ts`.
 - `src/interface/`: the interface. `game.ts`: `mount()`, the entry, builds
   each part with a shared context (`context.ts`: the options, texts,
   console, progress, display settings, and what one part asks of another;

@@ -52,6 +52,10 @@ export const MACHINES: Machine[] = [
   // The Bakery, six months later (story 16): a new server (migration as the
   // business grew), same characters.
   machine('kneader', '192.0.2.24', 'watch'),
+  // The pentester's desk (Red Team): the target, redfort.internal, is only
+  // in the scan's scope (state.scan), not a machine of the game.
+  machine('redline', '192.0.2.36', 'red-team'),
+  machine('blueshield', '192.0.2.32', 'blue-team'),
   // The Shared Gardens: their server, with their public name gardens.example (same address).
   machine('garden', '203.0.113.30', 'junk-mail'),
   // The community centres' control station: Ansible, and behind it three servers.
@@ -126,6 +130,11 @@ export const MACHINES: Machine[] = [
   machine('latch', '192.0.2.196', 'tenants-union'),
   // The Hostel: a cooperative hostel's secrets server (OpenBao), behind its booking site Bunks.
   machine('padlock', '192.0.2.226', 'hostel'),
+  // The Ghost Net: Veloce-IT's production server (prod-srv-04), where an
+  // ethical sysadmin finds what the company hides. The offensive story's
+  // other machines (its backup environment, Phobos_Group's nodes) are
+  // internal hosts of its chapters. See docs/OFFENSIVE-STORY.md.
+  machine('shadow', '192.0.2.240', 'ghost-net'),
 ];
 
 /**

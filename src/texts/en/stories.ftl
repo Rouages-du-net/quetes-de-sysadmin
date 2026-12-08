@@ -108,3 +108,11 @@ story-tenants-union = The Tenants' Union
     .summary = A tenants' union's repair app keeps its database password in git, in clear, and the repository was public for three days. Encrypt the secrets with sops and age so that they can stay in git, decrypt them at deploy time, rotate what leaked; then welcome a volunteer and see one off, keys and all.
 story-hostel = The Hostel
     .summary = A cooperative youth hostel keeps the passwords of its booking site in OpenBao, a vault for secrets. A night's power cut leaves it sealed; then the site turns out to read its secrets with the all-powerful root token; then its token ends up on a public forum. Unseal with key shares, write a policy, give tokens their limits, and trace a leak in the audit log.
+
+story-ghost-net = The Ghost Net
+    .summary = Veloce-IT pays its ransomware in silence, and you found the ledger. Follow the trail from a hidden partition to the attackers' own infrastructure: exfiltrate the evidence, trace the payments, walk the lateral path, and hold the line when the counter-attack comes. Replaying an attack to understand it, on an entirely simulated network.
+story-red-team = Red Team
+    .summary = An authorized penetration test: perform reconnaissance with nmap, research vulnerabilities with searchsploit, exploit targets with metasploit (simulated), and document your findings. All CVEs are fictitious, all actions are within an authorized scope. What the story teaches is the workflow - recon, research, exploit, document - and the report, not hands-on exploitation: the simulated exploits land far more easily than real ones ever do.
+
+story-blue-team = Blue Team
+    .summary = One incident, two stories: the SOC analyst takes the console of redfort.internal as the authorized Red Team exercise left it - the traces in the application's log, the planted file in /tmp. Detect in the logs, investigate with rkhunter, contain in the right order (preserve the evidence first), harden against a repeat, then eradicate the persistence the scanner missed and close on the verification step. Learn defensive security in a safe, simulated environment.

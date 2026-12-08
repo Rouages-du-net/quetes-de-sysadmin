@@ -2023,6 +2023,86 @@ leaked-token
   /home/you/forum_post.txt → /home/du/forumsbeitrag.txt
   /home/you/.vault-token → /home/du/.vault-token
 
+red-team-recon
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-recon:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+
+red-team-vuln-research
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-vuln-research:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+
+red-team-exploitation
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-exploitation:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+
+red-team-post-exploit
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+red-team-post-exploit:redfort
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+
+blue-team-detection
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-investigation
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-containment
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-hardening
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
+blue-team-recovery
+  /srv/samba/backups/README.txt → /srv/samba/backups/LIESMICH.txt
+  /var/www/html/backup → /var/www/html/sicherung
+  /var/www/html/backup/app.py → /var/www/html/sicherung/app.py
+  /var/www/html/backup/db.env → /var/www/html/sicherung/db.env
+  /var/www/html/backup/README.txt → /var/www/html/sicherung/LIESMICH.txt
+  /home/du/welcome.txt → /home/du/willkommen.txt
+
 desk
   /home/you → /home/du
   /home/you/welcome.txt → /home/du/willkommen.txt

@@ -368,6 +368,12 @@ path-production = Diagnostiquer en production
     .description = Un service qui ne redémarre pas, un disque plein, la mémoire, les inodes, l'heure, la supervision et le post-mortem.
 path-identities = Comptes et identités
     .description = Groupes, départ d'un collègue, droits partagés, clés SSH, annuaire LDAP et Wi-Fi d'entreprise.
+path-offensive = Attaquer (en laboratoire)
+    .description = Un test d'intrusion autorisé en bac à sable : reconnaissance, CVE, exploit simulé, puis le rapport.
+path-defensive = Défendre un serveur
+    .description = L'autre côté de l'attaque : lire les journaux d'une intrusion, enquêter avec rkhunter, l'endiguer, puis durcir le système.
+path-security-full = La sécurité, le grand tour
+    .description = L'audit de clôture, puis un exercice red team et la réponse blue team : attaquer et défendre sur les mêmes machines.
 # { $finished } / { $total } : des nombres
 path-progress = { $finished } sur { $total } chapitres faits
 path-finished = ✓ Parcours terminé

@@ -5335,3 +5335,29 @@ man-apparmor_d = la syntaxe des profils AppArmor : /etc/apparmor.d. Un fichier c
     .example-6 = lire au-delà des droits des fichiers, comme le fait root
     .example-7 = refuser, même en mode complain
     .example-8 = les règles propres au site, à part de celles du paquet
+man-searchsploit = cherche des vulnérabilités connues dans la base de données Exploit-DB : searchsploit terme1 [terme2 …] — tous les termes sont requis et portent sur le titre, le service et la version. La recherche s'effectue contre une base de données simulée de CVE fictifs (format CVE-2099-NNNN) qui correspondent aux services du chapitre actuel, présentés comme la table à deux colonnes « Exploit Title | Path » du vrai outil. Aucune connexion réseau réelle n'est établie. À utiliser pour la recherche de vulnérabilités lors de tests d'intrusion autorisés.
+    .synopsis = searchsploit [options] terme1 [terme2 …]
+    .option-t = ne chercher que dans les titres des exploits (par défaut : titre, service et version).
+    .option-cve = seulement les entrées dont le CVE correspond (--cve CVE-2099-5001).
+    .option-x = afficher le détail d'une entrée (son identifiant Exploit-DB, visible dans le chemin de la table, ou son CVE).
+    .option-p = afficher le chemin d'une entrée (son identifiant Exploit-DB, ou son CVE).
+    .option-h = cette aide.
+    .option-V = la version de searchsploit (simulée).
+    .example-1 = rechercher les vulnérabilités d'Apache 2.4.65
+    .example-2 = rechercher les vulnérabilités d'OpenSSH
+    .example-3 = afficher le détail de l'exploit d'identifiant Exploit-DB 50001
+
+man-rkhunter = vérifie la présence de rootkits et de fichiers suspects : rkhunter --check effectue une analyse complète (en lecture seule, sans rien modifier) et signale les avertissements, les éléments suspects et les éléments OK. L'analyse vérifie : les problèmes de configuration SSH, les processus suspects, les fichiers suspects, les comptes utilisateurs suspects et les ports d'écoute suspects. Tous les résultats sont simulés en fonction de l'état du chapitre. À utiliser pour l'investigation d'incidents et le durcissement du système.
+    .synopsis = rkhunter --check
+    .example-1 = lancer une analyse complète du système
+    .example-2 = vérifier le résumé des résultats de l'analyse
+
+man-msfconsole = le framework d'exploitation (SIMULÉ) : msfconsole démarre une session interactive où vous pouvez utiliser des exploits contre des CVE fictifs (CVE-2099-NNNN). Il s'agit d'un environnement SÛR et SIMULÉ - aucune exploitation réelle n'a lieu. Commandes : use <exploit>, search <cve>, set <option> <value>, exploit, sessions. À utiliser uniquement dans le cadre de tests d'intrusion autorisés.
+    .synopsis = msfconsole
+    .example-1 = démarrer metasploit et rechercher des exploits
+    .example-2 = utiliser un exploit et configurer la cible
+    .example-3 = exécuter l'exploit
+
+man-metasploit = un autre nom de msfconsole : le même framework d'exploitation (SIMULÉ), contre des CVE fictifs (CVE-2099-NNNN) seulement. Voir la page de msfconsole : les deux noms lancent les mêmes commandes simulées (use, search, set, exploit, sessions).
+    .synopsis = metasploit
+

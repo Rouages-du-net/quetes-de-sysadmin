@@ -54,6 +54,9 @@ start-here-why-backups = Sauvegarder et restaurer, ce sont les bases que demande
 start-here-why-deployment = Tu déploieras comme une équipe au travail : git, Docker, Compose, retours arrière et Kubernetes.
 start-here-why-production = De vrais incidents : disques pleins, services bloqués, vieux Unix et mainframes, serveurs Windows.
 start-here-why-identities = Les comptes et les droits, des groupes Linux aux partages Windows et à Active Directory.
+start-here-why-offensive = Tu joueras l'attaquant, dans une portée autorisée : reconnaissance, CVE connues, exploit simulé, et un rapport écrit.
+start-here-why-defensive = Tu répondras à l'intrusion : les journaux, rkhunter, le pare-feu, et le durcissement qui suit.
+start-here-why-security-full = L'audit, puis l'attaque et sa défense : le grand tour de la sécurité, de la fermeture des portes à la réponse à une intrusion.
 
 ## Le temps d'une séance
 start-here-note-short = Un chapitre prend dix à vingt minutes environ, et le jeu garde ta place si tu t'arrêtes au milieu.

@@ -6470,6 +6470,459 @@
      "minutes": 30
     }
    ]
+  },
+  {
+   "id": "red-team",
+   "after": [
+    "scope"
+   ],
+   "texts": [
+    "chapter-red-team-exploitation.ftl",
+    "chapter-red-team-post-exploit.ftl",
+    "chapter-red-team-recon.ftl",
+    "chapter-red-team-vuln-research.ftl",
+    "hints-red-team.ftl"
+   ],
+   "chapters": [
+    {
+     "id": "red-team-recon",
+     "number": 1,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ss",
+      "nmap",
+      "curl",
+      "smbclient"
+     ],
+     "events": 7,
+     "minutes": 25
+    },
+    {
+     "id": "red-team-vuln-research",
+     "number": 2,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "curl",
+      "searchsploit"
+     ],
+     "events": 5,
+     "minutes": 25
+    },
+    {
+     "id": "red-team-exploitation",
+     "number": 3,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "nmap",
+      "msfconsole"
+     ],
+     "events": 7,
+     "minutes": 25
+    },
+    {
+     "id": "red-team-post-exploit",
+     "number": 4,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "msfconsole"
+     ],
+     "events": 5,
+     "minutes": 25
+    }
+   ]
+  },
+  {
+   "id": "blue-team",
+   "after": [
+    "scope"
+   ],
+   "texts": [
+    "chapter-blue-team-containment.ftl",
+    "chapter-blue-team-detection.ftl",
+    "chapter-blue-team-hardening.ftl",
+    "chapter-blue-team-investigation.ftl",
+    "chapter-blue-team-recovery.ftl",
+    "chapter-firewall.ftl",
+    "hints-blue-team.ftl"
+   ],
+   "chapters": [
+    {
+     "id": "blue-team-detection",
+     "number": 1,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ss"
+     ],
+     "events": 5,
+     "minutes": 25
+    },
+    {
+     "id": "blue-team-investigation",
+     "number": 2,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "rkhunter"
+     ],
+     "events": 5,
+     "minutes": 25
+    },
+    {
+     "id": "blue-team-containment",
+     "number": 3,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "cp",
+      "sha256sum",
+      "ufw",
+      "userdel",
+      "rm",
+      "rkhunter"
+     ],
+     "events": 7,
+     "minutes": 25
+    },
+    {
+     "id": "blue-team-hardening",
+     "number": 4,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "apt",
+      "ufw",
+      "rkhunter"
+     ],
+     "events": 5,
+     "minutes": 25
+    },
+    {
+     "id": "blue-team-recovery",
+     "number": 5,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "nano",
+      "id",
+      "whoami",
+      "sudo",
+      "ss",
+      "rm",
+      "rkhunter"
+     ],
+     "events": 6,
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "ghost-net",
+   "after": [
+    "eradication",
+    "spare-key",
+    "red-team-post-exploit"
+   ],
+   "texts": [
+    "chapter-backup-room.ftl",
+    "chapter-departure.ftl",
+    "chapter-endgame-leak.ftl",
+    "chapter-impersonation.ftl",
+    "chapter-lateral-move.ftl",
+    "chapter-meltdown.ftl",
+    "chapter-nuclear-option.ftl",
+    "chapter-shadow-exfil.ftl",
+    "hints-ghost-net.ftl"
+   ],
+   "chapters": [
+    {
+     "id": "shadow-exfil",
+     "number": 1,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "cp",
+      "mkdir",
+      "mv",
+      "sha256sum",
+      "sudo",
+      "nano",
+      "df",
+      "du",
+      "ps",
+      "ss",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 9,
+     "minutes": 30
+    },
+    {
+     "id": "backup-room",
+     "number": 2,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 8,
+     "minutes": 30
+    },
+    {
+     "id": "lateral-move",
+     "number": 3,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 7,
+     "minutes": 25
+    },
+    {
+     "id": "nuclear-option",
+     "number": 4,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 6,
+     "minutes": 20
+    },
+    {
+     "id": "impersonation",
+     "number": 5,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "echo",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 6,
+     "minutes": 20
+    },
+    {
+     "id": "meltdown",
+     "number": 6,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "crontab",
+      "ssh",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "echo",
+      "ps",
+      "ss",
+      "systemctl",
+      "tee",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 9,
+     "minutes": 30
+    },
+    {
+     "id": "endgame-leak",
+     "number": 7,
+     "commands": [
+      "ls",
+      "cd",
+      "pwd",
+      "cat",
+      "less",
+      "head",
+      "tail",
+      "grep",
+      "find",
+      "sudo",
+      "ssh",
+      "scp",
+      "cp",
+      "mkdir",
+      "mv",
+      "rm",
+      "du",
+      "df",
+      "echo",
+      "sha256sum",
+      "tar",
+      "gpg",
+      "tee",
+      "hostname",
+      "date",
+      "exit"
+     ],
+     "events": 10,
+     "minutes": 35
+    }
+   ]
   }
  ]
 }
