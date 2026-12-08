@@ -10,13 +10,18 @@
 // services, smbclient reads the share as nobody.
 //   - Reconnaissance: read the letter, scan with nmap, enumerate what the
 //     services serve (curl, smbclient), keep a record (-oN);
-//   - Vulnerability research: searchsploit against a fictitious database
-//     (CVE-2099-NNNN), findings written down;
-//   - Exploitation: msfconsole (simulated) runs one exploit — the exploit
-//     only fires because the machine is really misconfigured, and its
-//     success writes into the machine (a session, a dropped file, a trace
-//     in the application's log);
-//   - Post-exploitation: reread the evidence, write the report.
+//   - Vulnerability research: the services fingerprinted in person (curl),
+//     searchsploit against a fictitious database (CVE-2099-NNNN), one
+//     entry's details examined (-x), findings written down;
+//   - Exploitation: the service confirmed once more, msfconsole (simulated)
+//     runs one exploit — the exploit only fires because the machine is
+//     really misconfigured, and its success writes into the machine (a
+//     session, a dropped file, a trace in the application's log) — the
+//     access written down, whichever route opened it;
+//   - Post-exploitation: the evidence of every phase reread, the session
+//     closed, and the final report — findings ranked, remediation per
+//     finding, the evidence named (the structure is checked, in any
+//     language).
 // Every CVE is fictitious; nothing leaves the simulated network.
 // Tools: searchsploit.ts, metasploit.ts and their commands; nmap (scan.ts).
 
@@ -24,7 +29,7 @@ import { f, player, path, d, type Chapter } from '../world';
 import type { Game, Shell } from '../shell';
 import { PACKAGES, BASE_INSTALLED } from '../commands/apt';
 import { machineName } from '../machines';
-import { searchsploitState, foundVulnerabilities, type Vulnerability } from '../searchsploit';
+import { searchsploitState, foundVulnerabilities, examinedVulnerabilities, type Vulnerability } from '../searchsploit';
 import { metasploitState, type Exploit } from '../metasploit';
 import { newSystemd, systemd, stop } from '../systemd';
 import { redfortHost, redfortOf, redfortProbe, redfortServices, redfortCurl, redfortApp, addNoise, noiseFromCommands, noiseOf, deskBanned, banDesk, TARGET_IP, TARGET_NAME, NOW as REDFORT_NOW, DESK_IP, APP_PORT } from '../redfort';
@@ -201,6 +206,22 @@ const touched = (j: Game) => {
 };
 const searched = (j: Game) => searchsploitState(j)?.searches ?? [];
 const found = foundVulnerabilities;
+const examined = examinedVulnerabilities;
+// A service fingerprinted in person: its answer reached the desk (the
+// machine's state again — Apache saw the request, or the app counted it).
+const fingerprinted = (j: Game) => {
+  const r = redfortOf(j);
+  if (!r) return false;
+  const app = r.state.redfortApp as { visits?: number; webSeen?: boolean } | undefined;
+  return app?.webSeen === true || (app?.visits ?? 0) > 0;
+};
+// The report's structure counts, in any language: sections (a heading),
+// the findings ranked (1., 2., …), and the evidence named — the shape a
+// handover needs. (The same check the Blue Team's recovery report passes.)
+const structured = (j: Game, key: string, evidence: string) => {
+  const text = read(j, key);
+  return /^#+ /m.test(text) && /^1[.)] /m.test(text) && /^2[.)] /m.test(text) && text.includes(evidence);
+};
 const session = (j: Game) => metasploitState(j)?.session;
 // The manual route: the payload sent by hand (curl) made the flawed login
 // open the session — the same flaw, exploited without the module.
@@ -345,16 +366,17 @@ export const reconnaissance: Chapter = {
   ],
 };
 
-// Chapter 2: Vulnerability research — searchsploit, then write the findings down.
+// Chapter 2: Vulnerability research — fingerprint the services in person,
+// searchsploit, examine one entry's details, then write the findings down.
 export const vulnerabilityResearch: Chapter = {
   id: 'red-team-vuln-research',
   number: 2,
-  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'searchsploit'],
+  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'curl', 'searchsploit'],
   home: M,
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['search', 'document', 'end'],
+  steps: ['fingerprint', 'search', 'examine', 'document', 'end'],
   password: PASSWORD,
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
@@ -376,19 +398,35 @@ export const vulnerabilityResearch: Chapter = {
     }),
   afterCommand: (j) => reviewed(j, 'notes.md'),
   events: [
+    {
+      // The version the scan claimed, confirmed by the service's own
+      // answer: a banner read in person, before anything is searched.
+      id: 'fingerprint',
+      condition: fingerprinted,
+      message: (j) => j.t('red-team-vuln-event-fingerprint'),
+    },
     { id: 'search', condition: (j) => searched(j).length > 0, message: (j) => j.t('red-team-vuln-event-search') },
+    {
+      // One entry's details read before trusting it: the state records
+      // what -x really opened.
+      id: 'examine',
+      condition: (j) => examined(j).length > 0,
+      message: (j) => j.t('red-team-vuln-event-examine'),
+    },
     // The notes must name a CVE a search actually returned (checked on the
     // state, not on the string 'CVE-2099'): a made-up identifier doesn't count.
     { id: 'document', condition: (j) => written(j, 'notes.md') && found(j).some((id) => read(j, 'notes.md').includes(id)), message: (j) => j.t('red-team-vuln-event-document') },
     {
       id: 'end',
-      condition: (j) => found(j).length > 0 && written(j, 'notes.md') && found(j).some((id) => read(j, 'notes.md').includes(id)),
+      condition: (j) =>
+        fingerprinted(j) && examined(j).length > 0 && found(j).length > 0 && written(j, 'notes.md') && found(j).some((id) => read(j, 'notes.md').includes(id)),
       message: (j) => j.t('red-team-vuln-debrief'),
     },
   ],
 };
 
-// Chapter 3: Exploitation — msfconsole (simulated) runs one exploit, a session opens.
+// Chapter 3: Exploitation — the service confirmed once more, the exploit
+// (simulated) or the hand-made payload, the route written down.
 export const exploitation: Chapter = {
   id: 'red-team-exploitation',
   number: 3,
@@ -397,7 +435,7 @@ export const exploitation: Chapter = {
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['exploit', 'verify', 'end'],
+  steps: ['prep', 'exploit', 'verify', 'document', 'end'],
   password: PASSWORD,
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
@@ -415,6 +453,12 @@ export const exploitation: Chapter = {
     storyCurl: redfortCurl,
   }),
   hosts: { redfort: redfortHost() },
+  initialise: (j) => {
+    // The notes the access will be written into (written() needs the
+    // snapshot the template starts from).
+    j.state['initial-notes.md'] = read(j, 'notes.md');
+    j.state['read-notes.md'] = read(j, 'notes.md');
+  },
   createWorld: (t) =>
     deskWorld(t, {
       'welcome.txt': f('red-team-exploit-welcome-txt', { lines: true }),
@@ -429,6 +473,13 @@ export const exploitation: Chapter = {
     newFailures(j);
   },
   events: [
+    {
+      // The service confirmed once more, in person, before the shot: the
+      // scanner answers from the machine, like the first chapter's did.
+      id: 'prep',
+      condition: probed,
+      message: (j) => j.t('red-team-exploit-event-prep'),
+    },
     { id: 'exploit', condition: (j) => (metasploitState(j)?.attempts?.length ?? 0) > 0, message: (j) => j.t('red-team-exploit-event-exploit') },
     {
       id: 'noise',
@@ -449,8 +500,15 @@ export const exploitation: Chapter = {
       message: (j) => j.t(session(j) ? 'red-team-exploit-event-verify' : 'red-team-exploit-event-verify-manual'),
     },
     {
+      // The access written down, whichever route opened it: an entry in
+      // the notes the report will build on.
+      id: 'document',
+      condition: (j) => (!!session(j) || manualRoute(j)) && written(j, 'notes.md'),
+      message: (j) => j.t('red-team-exploit-event-document'),
+    },
+    {
       id: 'end',
-      condition: (j) => !!session(j) || manualRoute(j),
+      condition: (j) => probed(j) && (!!session(j) || manualRoute(j)) && written(j, 'notes.md'),
       message: (j) => j.t(session(j) ? 'red-team-exploit-debrief' : 'red-team-exploit-debrief-manual'),
     },
   ],
@@ -463,17 +521,22 @@ const named = (j: Game) => {
   const text = read(j, 'report.md');
   return cve !== undefined && text.includes(cve) && text.includes('custom-web-app');
 };
+// Every phase's evidence file was read from the desk (the afterCommand marks).
+const allRead = (j: Game) =>
+  ['scan-results.txt', 'vulnerabilities.txt', 'exploitation-results.txt'].every((name) => j.state[`read-${name}`] === true);
 
-// Chapter 4: Post-exploitation — reread the evidence, write the report.
+// Chapter 4: Post-exploitation — the evidence reread, the notes updated,
+// the session closed, and the final report: findings ranked, remediation
+// per finding, the evidence named. The structure a handover needs.
 export const postExploitation: Chapter = {
   id: 'red-team-post-exploit',
   number: 4,
-  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano'],
+  commands: ['ls', 'cd', 'pwd', 'cat', 'less', 'head', 'tail', 'grep', 'nano', 'msfconsole'],
   home: M,
   welcome: 'welcome.txt',
   names: true,
   final: 'end',
-  steps: ['document', 'report', 'end'],
+  steps: ['collect', 'document', 'cleanup', 'report', 'end'],
   password: PASSWORD,
   state: () => ({
     systemd: newSystemd('redline', NOW - 86_400_000, NOW, {}),
@@ -510,17 +573,39 @@ export const postExploitation: Chapter = {
       'exploitation-results.txt': f('red-team-exploitation-results-txt', { lines: true }),
       'report.md': f('red-team-report-md', { lines: true, owner: player(t) }),
     }),
-  afterCommand: (j) => reviewed(j, 'report.md'),
+  afterCommand: (j) => {
+    reviewed(j, 'report.md');
+    // The evidence of every phase, reread from the desk: each results file
+    // the chapter's home carries leaves its mark in the state.
+    for (const name of ['scan-results.txt', 'vulnerabilities.txt', 'exploitation-results.txt'])
+      if (j.last.commands.some((c) => c.some((a) => a.endsWith(name)))) j.state[`read-${name}`] = true;
+  },
   events: [
+    {
+      // Every phase's evidence, reread: the scan, the research, the
+      // exploitation — the report is built on all three, not on memory.
+      id: 'collect',
+      condition: allRead,
+      message: (j) => j.t('red-team-post-event-collect'),
+    },
     {
       id: 'document',
       condition: (j) => j.last.commands.some((c) => c.some((a) => /results\.txt$/.test(a))),
       message: (j) => j.t('red-team-post-event-document'),
     },
+    {
+      // The session closed: the engagement leaves the target as it found
+      // it (the welcome text's "leave no trace", now an actual step).
+      id: 'cleanup',
+      condition: (j) => !session(j),
+      message: (j) => j.t('red-team-post-event-cleanup'),
+    },
     // The report must name the findings the state records: the exploited CVE
-    // (the successful attempt in the history) and the vulnerable service.
-    { id: 'report', condition: (j) => written(j, 'report.md') && named(j), message: (j) => j.t('red-team-post-event-report') },
-    { id: 'end', condition: (j) => written(j, 'report.md') && named(j), message: (j) => j.t('red-team-post-debrief') },
+    // (the successful attempt in the history) and the vulnerable service —
+    // and carry the structure a handover needs (ranked findings, the
+    // evidence referenced). The template carries none of it.
+    { id: 'report', condition: (j) => written(j, 'report.md') && named(j) && structured(j, 'report.md', exploitedCve(j) ?? ''), message: (j) => j.t('red-team-post-event-report') },
+    { id: 'end', condition: (j) => !session(j) && allRead(j) && written(j, 'report.md') && named(j) && structured(j, 'report.md', exploitedCve(j) ?? ''), message: (j) => j.t('red-team-post-debrief') },
   ],
 };
 

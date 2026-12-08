@@ -41,7 +41,7 @@ hint-red-team-exploitation-verify =
     .solution = msfconsole -q -x "sessions"
 
 hint-red-team-exploitation-end =
-    .lead = The chapter is done once a session is open on the target. Re-run the exploit if it failed: the research must have named the CVE first.
+    .lead = The chapter is done once the access is written down: a session open (or the hand-made payload), and the route noted in notes.md.
     .solution = msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"
 
 hint-red-team-post-exploit-document =
@@ -53,5 +53,29 @@ hint-red-team-post-exploit-report =
     .solution = nano report.md
 
 hint-red-team-post-exploit-end =
-    .lead = The goal checks report.md: it must name the exploited CVE (CVE-2099-5003) and what to fix.
+    .lead = The goal checks the state: the session closed, every results file read, and a report.md that ranks the findings (1., 2., ...), names the exploited CVE (CVE-2099-5003) and the service.
     .solution = nano report.md
+
+hint-red-team-vuln-research-fingerprint =
+    .lead = The scan claimed versions; the services confirm them in person. A HEAD request reads the banner without downloading the page.
+    .solution = curl -I http://redfort.internal/
+
+hint-red-team-vuln-research-examine =
+    .lead = A database entry is a claim until its details are read: the type, the description, the reference. searchsploit prints one entry's details.
+    .solution = searchsploit -x 50003
+
+hint-red-team-exploitation-prep =
+    .lead = Confirm the service before firing: the scan from the first chapter answers from the machine, and a stale scan attacks a ghost.
+    .solution = nmap -sV redfort.internal
+
+hint-red-team-exploitation-document =
+    .lead = The access is evidence for the report: which route opened it, what session it gave. notes.md is the running record.
+    .solution = nano notes.md
+
+hint-red-team-post-exploit-collect =
+    .lead = The report builds on every phase's record, not on memory: the scan, the research, the exploitation — all three files.
+    .solution = cat scan-results.txt, then cat vulnerabilities.txt and cat exploitation-results.txt
+
+hint-red-team-post-exploit-cleanup =
+    .lead = The engagement leaves the target as it found it: close the session metasploit opened. sessions -k kills it.
+    .solution = msfconsole -q -x "sessions -k"

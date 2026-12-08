@@ -103,13 +103,24 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       if (!fr) expect(all).toContain('Exploit Title');
       expect(all).toContain('exploits/linux/webapps/50003.py');
       contains(all, 'exécution de code à distance');
+      // The service is fingerprinted in person: the banner confirms the
+      // version the scan claimed.
+      all += '\n' + play(['curl -I http://redfort.internal/']);
+      if (!fr) expect(all).toContain('Server: Apache/2.4.65');
+      // False lead: an entry that is not in the database.
+      all += '\n' + play(['searchsploit -x 99999']);
+      contains(all, 'aucun exploit ne correspond');
+      if (!fr) expect(all).toContain("no exploit matches '99999'");
+      // One entry's details are read before trusting it.
+      all += '\n' + play(['searchsploit -x 50003']);
+      expect(all).toContain('exploits/linux/webapps/50003.py');
       // The solution: the CVE the search returned, written down.
       all += '\n' + edit('nano notes.md', (t) => `${t}\nCVE-2099-5003: the custom web app takes SQL injection on the login parameter.`);
       expect(s.finished).toBe(true);
     });
 
     it('red team, chapter 3 — exploitation: the attempts history records the failures, the session is deterministic', () => {
-      const { s, playRaw } = part('red-team-exploitation', RED_PASSWORD);
+      const { s, playRaw, edit } = part('red-team-exploitation', RED_PASSWORD);
       // False leads: an exploit that does not exist, then no RHOSTS.
       let all = playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_9999; exploit"']);
       contains(all, 'introuvable');
@@ -143,10 +154,13 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       contains(all, 'Les journaux de la cible grossissent');
       if (!fr) expect(all).toContain("The target's logs are growing");
 
-      // The solution: the exploit, the target, the session.
+      // The solution: the exploit, the target, the session, the access
+      // written down.
       all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"']);
       if (!fr) expect(all).toContain('[+] Session 1 opened (shell) with 192.0.2.29');
       contains(all, 'Session 1 ouverte (shell) avec 192.0.2.29');
+      expect(s.finished).toBe(false);
+      all += '\n' + edit('nano notes.md', (t) => `${t}\nAccess: the flawed login's SQL injection (CVE-2099-5003) opened a shell session on redfort.internal, via the module.`);
       expect(s.finished).toBe(true);
       // The exploit landed on the machine: the proof of execution in /tmp,
       // the trace in the application's log, the owned flag in the state.
@@ -194,14 +208,17 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
     });
 
     it('red team, chapter 3 — the manual route: the payload sent by hand opens the session, without the module', () => {
-      const { s, play } = part('red-team-exploitation', RED_PASSWORD);
+      const { s, play, edit } = part('red-team-exploitation', RED_PASSWORD);
       // Route B: the flawed login really builds its query by concatenation,
       // so the payload typed in curl opens the session too — several
-      // correct solutions must pass.
-      const all = play(["curl \"http://redfort.internal:8080/login?user=admin'--&pass=x\""]);
+      // correct solutions must pass. The service is confirmed first, the
+      // access written down after: the chapter's other steps still count.
+      let all = play(['nmap -sV redfort.internal', "curl \"http://redfort.internal:8080/login?user=admin'--&pass=x\""]);
       expect(all).toContain('Session S-2027-0115-a41f');
       contains(all, 'la faille est confirmée, sans le module');
       if (!fr) expect(all).toContain('the flaw is confirmed, without the module');
+      expect(s.finished).toBe(false);
+      all += '\n' + edit('nano notes.md', (t) => `${t}\nAccess: the flawed login's SQL injection (CVE-2099-5003) opened a session, payload sent by hand.`);
       expect(s.finished).toBe(true);
       // The manual request left the same kind of trace on the machine:
       // the application's access log recorded it.
@@ -213,7 +230,7 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
     });
 
     it('red team, chapter 3 — the crashing module is a false lead: the service dies, no session; the real exploit still ends the chapter', () => {
-      const { s, playRaw } = part('red-team-exploitation', RED_PASSWORD);
+      const { s, playRaw, edit } = part('red-team-exploitation', RED_PASSWORD);
       // False lead: the Samba module was built for another version — it
       // runs, and takes the daemon down instead of giving a shell.
       let all = playRaw(['msfconsole -q -x "use exploit/linux/samba/cve_2099_5004; set RHOSTS 192.0.2.29; exploit"']);
@@ -235,27 +252,40 @@ for (const language of [...languagesFor('red-team'), ...languagesFor('blue-team'
       all += '\n' + playRaw(['msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"']);
       if (!fr) expect(all).toContain('[+] Session 1 opened (shell) with 192.0.2.29');
       contains(all, 'Session 1 ouverte (shell) avec 192.0.2.29');
+      all += '\n' + edit('nano notes.md', (t) => `${t}\nAccess: the flawed login's SQL injection (CVE-2099-5003) opened a shell session on redfort.internal, via the module.`);
       expect(s.finished).toBe(true);
     });
 
     it('red team, chapter 4 — post-exploitation: a report without the findings is a false lead; the evidence read and written ends the story', () => {
-      const { s, play, edit } = part('red-team-post-exploit', RED_PASSWORD);
+      const { s, play, playRaw, edit } = part('red-team-post-exploit', RED_PASSWORD);
       // The chapter opens with the session already established: the proof
       // and the log line the exploit left are on the machine from the start.
       const r = s.principal.internal('redfort')!;
       expect((r.state.redfortApp as { owned?: boolean }).owned).toBe(true);
       expect(r.find('/tmp/.portal-updates')?.type).toBe('file');
+      // Every phase's evidence is reread — the report builds on all three files.
+      let all = play(['cat scan-results.txt', 'cat vulnerabilities.txt', 'cat exploitation-results.txt']);
       // False lead: the report stays without the exploited CVE.
-      let all = play(['cat exploitation-results.txt']);
       all += '\n' + edit('nano report.md', (t) => `${t}\nThe target was checked.`);
       expect(s.finished).toBe(false);
       // False lead: the wrong CVE (the state's successful attempt exploited
       // CVE-2099-5003, not the Apache one).
       all += '\n' + edit('nano report.md', (t) => `${t}\nCVE-2099-5001 was exploited on custom-web-app.`);
       expect(s.finished).toBe(false);
-      // The solution: the report names the findings — the exploited CVE and
-      // the vulnerable service.
-      all += '\n' + edit('nano report.md', (t) => `${t}\nCVE-2099-5003 was exploited: SQL injection in custom-web-app; the session was closed after the evidence was collected.`);
+      // False lead: the right CVE, but no ranked findings — the template
+      // carries the headings, not the ranking; the structure is the
+      // analyst's own.
+      all += '\n' + edit('nano report.md', (t) => `${t}\nCVE-2099-5003 was exploited: SQL injection in custom-web-app.`);
+      expect(s.finished).toBe(false);
+      // The session metasploit opened is still up: the engagement closes it.
+      all += '\n' + playRaw(['msfconsole -q -x "sessions -k"']);
+      contains(all, 'session est fermée');
+      if (!fr) expect(all).toContain('The session is closed');
+      expect(s.finished).toBe(false);
+      // The solution: the report written in full — sections, the findings
+      // ranked, the exploited CVE and the vulnerable service named, the
+      // evidence referenced (the template's stored text carries none of it).
+      all += '\n' + edit('nano report.md', (t) => `${t}\n## Findings\n1. CVE-2099-5003, exploited on custom-web-app: SQL injection on the login parameter; patch the application and validate its input.\n2. The services left exposed: least privilege and network segmentation.`);
       expect(s.finished).toBe(true);
     });
 

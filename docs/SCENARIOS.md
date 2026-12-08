@@ -5867,32 +5867,48 @@ Quiet reconnaissance never reaches the ban.
 
 | Step | Command learnt |
 |---|---|
+| Fingerprint the services | `curl -I http://redfort.internal/` |
 | Search vulnerabilities | `searchsploit apache 2.4.65`, `searchsploit openssh 8.9` |
 | Refine by CVE | `searchsploit --cve CVE-2099-5003` |
-| Examine a result | `searchsploit -x 50001` |
+| Examine a result | `searchsploit -x 50003` |
 | Document | Edit `notes.md` |
+
+The chapter opens before the search: the versions Chapter 1's scan claimed
+are confirmed by the services themselves — a HEAD request reads the banner
+(`Server: Apache/2.4.65 (Debian)`), checked on the machine's state (Apache
+saw the request). A database entry stays a claim until its details are read:
+`-x` prints one entry's details, and the state records what was really
+examined.
 
 Goal checked on the state: searchsploit used against the services discovered in
 Chapter 1 (expected findings: CVE-2099-5001 Apache, CVE-2099-5002 OpenSSH,
-CVE-2099-5003 Custom Web App, CVE-2099-5004 Samba), and notes.md naming a CVE a
+CVE-2099-5003 Custom Web App, CVE-2099-5004 Samba), one entry examined with
+-x, and notes.md naming a CVE a
 search actually returned — the chapter checks the CVEs the searches returned,
 not the string "CVE-2099": a made-up identifier written down without a real
 search does not count. The results come in the real tool's two-column
-"Exploit Title | Path" table; -x examines one entry; the invented -s/-v/-l
+"Exploit Title | Path" table; the invented -s/-v/-l
 flags of the first simulation are gone (an unknown flag is an error).
 
 ### Chapter 3 … Exploitation
 
 | Step | Command learnt |
 |---|---|
+| Confirm the service | `nmap -sV redfort.internal` |
 | Start msfconsole | `msfconsole` |
 | Search exploits | `search cve_2099` |
 | Select exploit | `use exploit/unix/webapp/cve_2099_5003` |
 | Set options | `set RHOSTS 192.0.2.29` |
 | Run exploit | `exploit` |
+| Write down the access | Edit `notes.md` |
 
-Goal checked on the state: successful exploitation of CVE-2099-5003 using
-msfconsole with a session established on the target — and, on the machine,
+The service is confirmed once more, in person, before the shot: a stale
+scan attacks a ghost. The access is evidence: whichever route opened it,
+notes.md carries the entry the report will build on.
+
+Goal checked on the state: the service probed, successful exploitation of
+CVE-2099-5003 using msfconsole with a session established on the target (or
+the manual route below), the access written into notes.md — and, on the machine,
 the proof of execution (`/tmp/.portal-updates`, whoami as www-data), a trace
 in `/var/log/redfort-app/access.log`, and the application flagged as owned.
 
@@ -5923,14 +5939,28 @@ exploit lands far more easily than a real one ever does.
 
 | Step | Command learnt |
 |---|---|
-| Review findings | `cat scan-results.txt`, `cat vulnerabilities.txt` |
-| Document attack chain | Edit `report.md` |
-| Clean up | Remove test files |
+| Reread every phase's evidence | `cat scan-results.txt`, `cat vulnerabilities.txt`, `cat exploitation-results.txt` |
+| Close the session | `msfconsole -q -x "sessions -k"` |
+| Write the report | Edit `report.md` |
 
-Goal checked on the state: a report in report.md that names the findings the
+The report is built on every phase's record, not on memory: the three
+results files are read (the state marks each read). The engagement leaves
+the target as it found it — the session metasploit opened is closed with
+`sessions -k`, and the chapter does not end while it is up.
+
+The report's structure counts, in any language: sections (a heading), the
+findings ranked (1., 2., …), and the evidence referenced (the exploited
+CVE, the service). The template's stored text carries none of it — the
+structure is the analyst's own writing, the same check the Blue Team's
+recovery report passes.
+
+Goal checked on the state: every results file read, the session closed, and
+a report in report.md that names the findings the
 state records — the CVE of the successful attempt in the exploitation history
-(CVE-2099-5003) and the vulnerable service it targeted (custom-web-app). A
-report naming another CVE, or the exploit without the finding, does not end
+(CVE-2099-5003) and the vulnerable service it targeted (custom-web-app) —
+ranked, with its remediation. A
+report naming another CVE, or the exploit without the finding, or an
+unranked report, does not end
 the chapter. The chapter opens with the session already established: the
 proof of execution and the log line the exploit left are on the machine from
 the start.

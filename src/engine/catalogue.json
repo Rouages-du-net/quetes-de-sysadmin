@@ -6521,10 +6521,11 @@
       "tail",
       "grep",
       "nano",
+      "curl",
       "searchsploit"
      ],
-     "events": 3,
-     "minutes": 20
+     "events": 5,
+     "minutes": 25
     },
     {
      "id": "red-team-exploitation",
@@ -6542,8 +6543,8 @@
       "nmap",
       "msfconsole"
      ],
-     "events": 5,
-     "minutes": 20
+     "events": 7,
+     "minutes": 25
     },
     {
      "id": "red-team-post-exploit",
@@ -6557,10 +6558,11 @@
       "head",
       "tail",
       "grep",
-      "nano"
+      "nano",
+      "msfconsole"
      ],
-     "events": 3,
-     "minutes": 20
+     "events": 5,
+     "minutes": 25
     }
    ]
   },

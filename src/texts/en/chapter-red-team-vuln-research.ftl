@@ -46,7 +46,15 @@ red-team-vuln-hint-3 = Examine one result: searchsploit -x 50001
 
 red-team-vuln-step-welcome = Welcome to vulnerability research
 
+red-team-vuln-step-fingerprint = Fingerprint the services in person
+
+red-team-vuln-step-fingerprint-ok = The services answered for themselves.
+
 red-team-vuln-step-search = Search for vulnerabilities using searchsploit
+
+red-team-vuln-step-examine = Examine one finding's details
+
+red-team-vuln-step-examine-ok = You have read the finding's details.
 
 red-team-vuln-step-document = Document findings in notes.md
 
@@ -112,7 +120,11 @@ red-team-vulnerabilities-txt =
     Description: A vulnerability in Samba allows remote code execution via specially crafted packets
     Reference: EDB-ID:50004
 
+red-team-vuln-event-fingerprint = The banner answers in person: the version the scan claimed is the version that serves.
+
 red-team-vuln-event-search = A first search in the vulnerability database.
+
+red-team-vuln-event-examine = The finding's details are read: you know what it targets before trusting it.
 
 red-team-vuln-event-document = Your notes name a CVE the search really returned.
 

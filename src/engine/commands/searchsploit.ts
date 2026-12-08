@@ -74,6 +74,11 @@ export const SEARCHSPLOIT: Record<string, Command> = {
       if (examine) {
         const vuln = vulnerabilityByReference(game, examine);
         if (!vuln) return game.error(game.t('searchsploit-examine-none', { id: examine }), 1);
+        // The examination lands in the state: the chapters check that the
+        // finding was read before it was trusted.
+        if (game.state.searchsploit) {
+          game.state.searchsploit.examined = [...new Set([...(game.state.searchsploit.examined ?? []), vuln.id])];
+        }
         return formatVulnerabilityDetail(vuln, game.t);
       }
 

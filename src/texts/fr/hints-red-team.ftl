@@ -42,7 +42,7 @@ hint-red-team-exploitation-verify =
     .solution = msfconsole -q -x "sessions"
 
 hint-red-team-exploitation-end =
-    .lead = La session, c'est le but : le chapitre est fini quand une session est ouverte sur la cible. Relance l'exploit s'il a échoué : la recherche doit avoir nommé la CVE avant.
+    .lead = Le chapitre est fini quand l'accès est noté : une session ouverte (ou la charge utile envoyée à la main), et la route écrite dans notes.md.
     .solution = msfconsole -q -x "use exploit/unix/webapp/cve_2099_5003; set RHOSTS 192.0.2.29; exploit"
 
 hint-red-team-post-exploit-document =
@@ -54,5 +54,29 @@ hint-red-team-post-exploit-report =
     .solution = nano report.md
 
 hint-red-team-post-exploit-end =
-    .lead = Le but vérifie report.md : il doit nommer la CVE exploitée (CVE-2099-5003) et ce qu'il faut corriger.
+    .lead = Le but vérifie l'état : la session fermée, chaque fichier de résultats lu, et un report.md qui classe les découvertes (1., 2., ...), nomme la CVE exploitée (CVE-2099-5003) et le service.
     .solution = nano report.md
+
+hint-red-team-vuln-research-fingerprint =
+    .lead = Le scan annonçait des versions ; les services les confirment en personne. Une requête HEAD lit la bannière sans télécharger la page.
+    .solution = curl -I http://redfort.internal/
+
+hint-red-team-vuln-research-examine =
+    .lead = Une entrée de la base reste une affirmation tant que ses détails ne sont pas lus : le type, la description, la référence. searchsploit affiche les détails d'une entrée.
+    .solution = searchsploit -x 50003
+
+hint-red-team-exploitation-prep =
+    .lead = Confirme le service avant de tirer : le scan du premier chapitre répond depuis la machine, et un scan périmé attaque un fantôme.
+    .solution = nmap -sV redfort.internal
+
+hint-red-team-exploitation-document =
+    .lead = L'accès est une preuve pour le rapport : quelle route l'a ouvert, quelle session il a donné. notes.md est le journal de bord.
+    .solution = nano notes.md
+
+hint-red-team-post-exploit-collect =
+    .lead = Le rapport s'appuie sur les enregistrements de chaque phase, pas sur la mémoire : le scan, la recherche, l'exploitation — les trois fichiers.
+    .solution = cat scan-results.txt, puis cat vulnerabilities.txt et cat exploitation-results.txt
+
+hint-red-team-post-exploit-cleanup =
+    .lead = L'engagement laisse la cible comme il l'a trouvée : ferme la session que metasploit a ouverte. sessions -k la termine.
+    .solution = msfconsole -q -x "sessions -k"

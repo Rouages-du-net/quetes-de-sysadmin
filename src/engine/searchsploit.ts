@@ -39,6 +39,9 @@ export interface SearchsploitState {
   // The CVEs a search actually returned (the state the chapters check:
   // the notes must name a finding the search really made)
   found?: string[];
+  // The entries actually examined with -x (the state the chapters check:
+  // a finding is trusted once its details were read, not before)
+  examined?: string[];
 }
 
 /** The searchsploit database for this game state, or empty if not defined. */
@@ -48,6 +51,9 @@ export function searchsploitState(game: Game): SearchsploitState | undefined {
 
 /** The CVEs a search actually returned in this chapter so far. */
 export const foundVulnerabilities = (game: Game): string[] => searchsploitState(game)?.found ?? [];
+
+/** The CVEs whose details were actually examined (-x) in this chapter so far. */
+export const examinedVulnerabilities = (game: Game): string[] => searchsploitState(game)?.examined ?? [];
 
 /** The path the real searchsploit prints in its second column. */
 export const exploitPath = (v: Vulnerability): string =>

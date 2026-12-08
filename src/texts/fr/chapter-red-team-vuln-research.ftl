@@ -87,7 +87,15 @@ red-team-vuln-hint-3 = Examinez un résultat : searchsploit -x 50001
 
 red-team-vuln-step-welcome = Bienvenue dans la recherche de vulnérabilités
 
+red-team-vuln-step-fingerprint = Prendre les empreintes des services en personne
+
+red-team-vuln-step-fingerprint-ok = Les services ont répondu d'eux-mêmes.
+
 red-team-vuln-step-search = Chercher des vulnérabilités avec searchsploit
+
+red-team-vuln-step-examine = Examiner les détails d'une découverte
+
+red-team-vuln-step-examine-ok = Vous avez lu les détails de la découverte.
 
 red-team-vuln-step-document = Documenter vos découvertes dans notes.md
 
@@ -101,7 +109,11 @@ red-team-vuln-step-document-ok = Vous avez documenté vos découvertes.
 
 red-team-vuln-step-end-ok = Recherche de vulnérabilités terminée !
 
+red-team-vuln-event-fingerprint = La bannière répond en personne : la version que le scan annonçait est bien celle qui sert.
+
 red-team-vuln-event-search = Une première recherche dans la base de vulnérabilités.
+
+red-team-vuln-event-examine = Les détails de la découverte sont lus : vous savez ce qu'elle vise avant de vous y fier.
 
 red-team-vuln-event-document = Vos notes nomment un CVE que la recherche a vraiment renvoyé.
 
