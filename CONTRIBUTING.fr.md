@@ -50,7 +50,8 @@ texte copié. Le texte est construit par `src/engine/feedback.ts`.
 - **Sans publicité, sans cookie, sans ressource tierce**, et rien qui casse
   la politique de sécurité (CSP) de `public/.htaccess` (pas de script en
   ligne). Seules sortent du navigateur les statistiques de visite anonymes
-  de `src/stats.ts` (le propre serveur Umami du projet, seulement dans une
+  de `src/stats.ts` (le propre serveur Umami du projet, conservées 25 mois
+  au plus, seulement dans une
   construction qui a ses variables ; coupées avec Do Not Track, Global
   Privacy Control et en mode examen) : ce qu'elles envoient est listé dans
   `docs/DEPLOYMENT.md`, « Statistics » (en anglais). N'y ajoute jamais ce

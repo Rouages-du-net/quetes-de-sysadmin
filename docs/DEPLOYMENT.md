@@ -203,6 +203,13 @@ loaded: `src/stats.ts` posts to Umami's tracking API itself
 identifier: Umami recognises a visit from a hash of the request, which it
 rotates). A failed request is dropped in silence; the game never waits for it.
 
+**Retention**: the statistics are kept **25 months at most**. The Umami
+server (`ct.mayetco.fr`, run by MayetCo SAS) has limited the retention of
+its data to 25 months for all its websites since 10 December 2026, which
+covers the game's two counters; it is what the CNIL recommends for
+audience measurement exempt from consent
+([CNIL, in French](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience)).
+
 **Configuration**: the build-time variables `PUBLIC_UMAMI_HOST`,
 `PUBLIC_UMAMI_SITE_ID` and `PUBLIC_UMAMI_EMBED_ID` (see `.env.example`;
 in GitHub Actions, the repository's variables, see "Setting up"). When the

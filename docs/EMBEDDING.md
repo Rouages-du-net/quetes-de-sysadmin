@@ -150,7 +150,7 @@ cookie, no identifier kept in the browser, no third-party script: the game
 posts these figures itself. Never what the player types, their save, their
 progress codes or their name. Nothing is sent in exam mode, nor when the
 browser asks not to be tracked (Do Not Track, Global Privacy Control). The
-exact list: [docs/DEPLOYMENT.md, "Statistics"](DEPLOYMENT.md#statistics).
+figures are kept 25 months at most. The exact list: [docs/DEPLOYMENT.md, "Statistics"](DEPLOYMENT.md#statistics).
 
 To turn them off on your page, add `stats="off"`:
 

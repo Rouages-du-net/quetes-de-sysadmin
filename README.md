@@ -134,7 +134,8 @@ this independent project.
   contrast, reduced motion, forced colours, mobile; see
   [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 - **No ads, no cookies, no third-party resources**; anonymous visit
-  statistics on the project's own server (Umami), off under Do Not Track,
+  statistics on the project's own server (Umami), kept 25 months at most,
+  off under Do Not Track,
   Global Privacy Control and in exam mode: what is counted is listed in
   [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#statistics).
 - **English first**, French too; Spanish (`/es/`) and German (`/de/`) are
