@@ -1340,7 +1340,8 @@ The game will be translated into more languages. All code must allow it:
 - No ads, no cookies, no third-party resource (fonts and scripts served by
   the site). Progress in `localStorage`, with no account. The one thing
   that leaves the browser: anonymous visit statistics on the project's own
-  Umami server (`src/stats.ts`), only in a build given `PUBLIC_UMAMI_*`,
+  Umami server (`src/stats.ts`), kept 25 months at most, only in a build
+  given `PUBLIC_UMAMI_*`,
   never under Do Not Track, Global Privacy Control or in exam mode, and
   never anything typed, a save, a progress code or a name; what is sent is
   listed in `docs/DEPLOYMENT.md`, "Statistics": keep that list exact.

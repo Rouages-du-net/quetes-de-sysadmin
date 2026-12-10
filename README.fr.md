@@ -144,7 +144,8 @@ ce projet indépendant.
   forcées, mobile ; détails en anglais dans
   [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 - **Sans publicité, sans cookie, sans ressource tierce** ; des statistiques
-  de visite anonymes sur le propre serveur du projet (Umami), coupées avec
+  de visite anonymes sur le propre serveur du projet (Umami), conservées
+  25 mois au plus, coupées avec
   Do Not Track, Global Privacy Control et en mode examen : ce qui est compté
   est listé dans [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#statistics).
 - **En anglais d'abord**, et en français (page `/fr/`, attribut

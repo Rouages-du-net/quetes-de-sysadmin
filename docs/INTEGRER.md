@@ -155,7 +155,7 @@ navigateur, pas de script tiers : le jeu envoie lui-même ces chiffres.
 Jamais ce que le joueur ou la joueuse tape, sa sauvegarde, ses codes de
 progression ni son nom. Rien n'est envoyé en mode examen, ni quand le
 navigateur demande à ne pas être suivi (Do Not Track, Global Privacy
-Control). La liste exacte : [docs/DEPLOYMENT.md, « Statistics »](DEPLOYMENT.md#statistics).
+Control). Les chiffres sont conservés 25 mois au plus. La liste exacte : [docs/DEPLOYMENT.md, « Statistics »](DEPLOYMENT.md#statistics).
 
 Pour les couper sur ta page, ajoute `stats="off"` :
 
